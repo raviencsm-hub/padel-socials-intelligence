@@ -1,20 +1,18 @@
-# Putting MMC online (Render + Supabase)
+# Putting MMC online (Render + Neon Postgres)
 
-Organizers get a normal https link they can add to their phone's home screen. About 20 minutes, all free tiers.
+Organizers get a normal https link they can add to their phone's home screen. About 15 minutes, all free tiers.
+Any PostgreSQL 14+ works. Neon is the default here; Supabase notes are at the end.
 
-## 1. Database: a new Supabase project
+## 1. Database: Neon (free)
 
-Use a **separate project** from Padel OS so league data and personal training data never mix.
+1. https://neon.tech → **Sign up** (GitHub sign-in is fine).
+2. Create a project: name `mmc-league`, Postgres **16 or 17**, region **AWS Asia Pacific (Singapore)**.
+3. On the project dashboard click **Connect**, keep the defaults (branch `main`, database `neondb`, role `neondb_owner`) and copy the **connection string**. It looks like
+   `postgresql://neondb_owner:…@ep-xxxx.ap-southeast-1.aws.neon.tech/neondb?sslmode=require&channel_binding=require`
+4. Change `sslmode=require` to `sslmode=verify-full` (same security the app already enforces; it just silences a driver warning). Keep this string private — it contains the database password.
 
-1. supabase.com → New project → name `mmc-league`, region **Southeast Asia (Singapore)**, choose a strong database password and keep it in your password manager.
-2. Project → **Connect** → **Session pooler** → copy the URI. It looks like
-   `postgresql://postgres.<ref>:[YOUR-PASSWORD]@aws-0-ap-southeast-1.pooler.supabase.com:5432/postgres`
-   Replace `[YOUR-PASSWORD]`. (Use the session pooler: Render's network is IPv4; the direct host is IPv6.)
-3. Project Settings → Database → **SSL Configuration → Download certificate**. Open the `.crt` file in a text editor; you will paste its whole contents in step 2.
-
-The app creates its own tables on first start. Every table has row-level security switched on and Supabase's public `anon`/`authenticated` roles are revoked, so the public Supabase API key cannot read league data. The app connects with the database password, server-side only.
-
-Note: free Supabase projects pause after about a week without activity. Weekly Mondays normally keep it awake; if it does pause, press **Restore** in the Supabase dashboard.
+The app creates its own tables on first start. Neon's TLS certificate is publicly trusted, so no certificate file is needed.
+Neon's free plan suspends the database when idle and wakes it on the next request in about a second.
 
 ## 2. App server: Render
 
@@ -22,8 +20,7 @@ Note: free Supabase projects pause after about a week without activity. Weekly M
 2. Fill in the secret values it asks for:
    | Variable | Value |
    |---|---|
-   | `DATABASE_URL` | the session-pooler URI from step 1.2 |
-   | `DATABASE_CA_CERT` | the full certificate text from step 1.3 |
+   | `DATABASE_URL` | the Neon connection string from step 1.4 |
    | `BOOTSTRAP_ORGANIZER_EMAIL` | your email |
    | `BOOTSTRAP_ORGANIZER_PASSWORD` | a new password, 12+ characters (not the database password) |
    | `BOOTSTRAP_ORGANIZER_NAME` | your name |
@@ -56,5 +53,12 @@ npm run user:create -- them@example.com 'a-long-password' "Their Name" first org
 
 - **Free Render plan sleeps** after 15 minutes idle; the first tap afterwards can take 30–60 s. Open the app a few minutes before the session, or switch the service to the *Starter* plan (about US$7/month) to keep it awake.
 - Every push to `main` redeploys automatically and applies new migrations first.
-- Backups: Supabase free projects have no automatic downloadable backups; use **Audit & corrections → Export** after each Monday, or upgrade Supabase for daily backups.
+- Backups: Neon keeps a short restore history on the free plan; also use **Audit & corrections → Export** after each Monday.
+
+## Using Supabase instead
+
+Create a project (Singapore), copy **Connect → Session pooler** (port 5432; Render is IPv4-only), and also set
+`DATABASE_CA_CERT` to the contents of **Settings → Database → SSL → Download certificate**. Every MMC table has
+row-level security enabled and Supabase's `anon`/`authenticated` roles revoked, so the public API key cannot read league data.
+Free Supabase projects pause after about a week without activity (**Restore** in the dashboard).
 - Live play needs a connection. If the phone is offline, actions fail visibly and nothing is half-saved.

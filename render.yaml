@@ -13,10 +13,10 @@ services:
     envVars:
       - key: NODE_VERSION
         value: "22"
-      - key: DATABASE_URL           # Supabase → Connect → Session pooler (port 5432)
+      - key: DATABASE_URL           # Neon → Connect → connection string (includes sslmode=require)
         sync: false
-      - key: DATABASE_CA_CERT       # Supabase → Settings → Database → SSL → download certificate (paste PEM)
-        sync: false
+      # Optional, only for providers whose certificate is not publicly trusted (e.g. Supabase):
+      # add DATABASE_CA_CERT (PEM) in the Render dashboard.
       - key: DATABASE_POOL_MAX
         value: "5"
       - key: BETTER_AUTH_SECRET

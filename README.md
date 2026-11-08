@@ -2,7 +2,7 @@
 
 A phone-first organizer app for a four-Monday rotating-partner padel doubles league, built to [`docs/mmc/PRRD.md`](docs/mmc/PRRD.md). It covers confirmed court windows, live check-in/rest/departure, flexible opportunity-fair matchmaking with explanations, optional consented coaching, full-set results only, booking-boundary handling, auditable corrections, seeded forecasts and pilot review metrics.
 
-**Putting it online:** see [`docs/DEPLOY.md`](docs/DEPLOY.md) (Render + Supabase, free tiers).
+**Putting it online:** see [`docs/DEPLOY.md`](docs/DEPLOY.md) (Render + Neon Postgres, free tiers; Supabase also supported).
 
 Implementation notes, the requirements traceability table and intentional differences from the reference simulator are in [`docs/mmc/IMPLEMENTATION.md`](docs/mmc/IMPLEMENTATION.md).
 
