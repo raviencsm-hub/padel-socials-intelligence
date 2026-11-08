@@ -5,6 +5,33 @@ import { SeasonNav } from '../main';
 import type { AuditData, LiveData, SeasonData } from '../types';
 import { ErrorBox, Loading, SessionStatus, fmtBalance, useAction, useApi } from '../ui';
 import { fmtClock, fmtDate, zonedToInstant } from '../../shared/time';
+import { LOCAL } from '../mode';
+import { saveFile } from '../local/files';
+
+function LocalExports({ seasonId }: { seasonId: string }) {
+  const { busy, run } = useAction();
+  const kinds: [string, string][] = [['events', 'Events CSV'], ['matches', 'Matches CSV'], ['players', 'Players CSV'], ['metrics', 'Pilot metrics JSON']];
+  return (
+    <div className="row">
+      {kinds.map(([k, label]) => (
+        <button
+          key={k}
+          className="btn small"
+          disabled={busy}
+          onClick={() =>
+            run(async () => {
+              const { exportFile } = await import('../local/backend');
+              const f = exportFile(seasonId, k);
+              if ((await saveFile(f.filename, f.text, f.mime)) === 'declined') throw new Error('Download cancelled.');
+            }, `${label} downloaded.`)
+          }
+        >
+          {label}
+        </button>
+      ))}
+    </div>
+  );
+}
 
 interface Preview {
   warnings: string[];
@@ -31,14 +58,18 @@ export function AuditPage() {
       {org && (
         <div className="card">
           <h3>Export</h3>
-          <div className="row">
-            {(['events', 'matches', 'players'] as const).map((k) => (
-              <a key={k} className="btn small" href={`/api/seasons/${seasonId}/export?kind=${k}&format=csv`}>
-                {k[0].toUpperCase() + k.slice(1)} CSV
-              </a>
-            ))}
-            <a className="btn small" href={`/api/seasons/${seasonId}/export?kind=metrics`}>Pilot metrics JSON</a>
-          </div>
+          {LOCAL ? (
+            <LocalExports seasonId={seasonId!} />
+          ) : (
+            <div className="row">
+              {(['events', 'matches', 'players'] as const).map((k) => (
+                <a key={k} className="btn small" href={`/api/seasons/${seasonId}/export?kind=${k}&format=csv`}>
+                  {k[0].toUpperCase() + k.slice(1)} CSV
+                </a>
+              ))}
+              <a className="btn small" href={`/api/seasons/${seasonId}/export?kind=metrics`}>Pilot metrics JSON</a>
+            </div>
+          )}
         </div>
       )}
       <h2>Timeline ({audit.data.events.length} entries)</h2>

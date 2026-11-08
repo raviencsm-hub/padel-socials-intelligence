@@ -1,6 +1,8 @@
 import { StrictMode, createContext, useContext, useEffect, useState, type ReactNode } from 'react';
 import { createRoot } from 'react-dom/client';
-import { BrowserRouter, Link, NavLink, Navigate, Route, Routes, useNavigate, useParams } from 'react-router';
+import { BrowserRouter, MemoryRouter, Link, NavLink, Navigate, Route, Routes, useNavigate, useParams } from 'react-router';
+import { LOCAL } from './mode';
+import { LocalGate, DataPage } from './pages/Personal';
 import './styles.css';
 import { api, auth } from './api';
 import { ErrorBox, Loading, ToastProvider, useAction, useApi } from './ui';
@@ -79,8 +81,8 @@ function Shell({ me, children }: { me: Me; children: ReactNode }) {
       <header className="topbar">
         <Link to="/">{data.league.name}</Link>
         <div className="right">
-          <span className="pill neutral" title="Your role">{data.role === 'organizer' ? 'Organizer' : 'Read-only'}</span>
-          <button
+          {!LOCAL && <span className="pill neutral" title="Your role">{data.role === 'organizer' ? 'Organizer' : 'Read-only'}</span>}
+          {LOCAL ? <Link to="/data" className="pill neutral" style={{ textDecoration: 'none' }}>Your data</Link> : <button
             className="btn small"
             onClick={async () => {
               await auth.signOut().catch(() => {});
@@ -89,7 +91,7 @@ function Shell({ me, children }: { me: Me; children: ReactNode }) {
             }}
           >
             Sign out
-          </button>
+          </button>}
         </div>
       </header>
       <DemoBar info={data} reload={reload} />
@@ -107,6 +109,7 @@ export function SeasonNav({ seasonId }: { seasonId: string }) {
     ['/review', 'Fairness review'],
     ['/audit', 'Audit & corrections'],
   ];
+  if (LOCAL) links.push(['/data', 'Your data']);
   return (
     <nav className="nav" aria-label="Season">
       {links.map(([p, l]) => (
@@ -193,6 +196,8 @@ function Authed() {
         <Route path="/s/:seasonId/audit" element={<AuditPage />} />
         <Route path="/session/:id/setup" element={<SessionRoute page="setup" />} />
         <Route path="/session/:id/live" element={<SessionRoute page="live" />} />
+        <Route path="/s/:seasonId/data" element={<DataPage />} />
+        <Route path="/data" element={<DataPage />} />
         <Route path="*" element={<div className="wrap"><div className="card">Page not found. <Link to="/">Go home</Link></div></div>} />
       </Routes>
     </Shell>
@@ -200,6 +205,16 @@ function Authed() {
 }
 
 function App() {
+  if (LOCAL)
+    return (
+      <MemoryRouter>
+        <ToastProvider>
+          <LocalGate>
+            <Authed />
+          </LocalGate>
+        </ToastProvider>
+      </MemoryRouter>
+    );
   return (
     <BrowserRouter>
       <ToastProvider>

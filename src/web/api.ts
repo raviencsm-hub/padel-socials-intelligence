@@ -1,6 +1,8 @@
 // Thin API client. The server is the source of truth: no local storage of
 // league state. Commands carry an idempotency key per user action and are
 // retried with the SAME key on network failure, so retries never duplicate.
+// In personal mode (LOCAL) the same routes are answered in the page by local/backend.
+import { LOCAL } from './mode';
 
 export class ApiError extends Error {
   constructor(
@@ -14,6 +16,17 @@ export class ApiError extends Error {
 }
 
 async function request<T>(method: string, path: string, body?: unknown): Promise<T> {
+  if (LOCAL) {
+    const { handle, LocalError } = await import('./local/backend');
+    try {
+      return (await handle(method, path, (body ?? {}) as Record<string, unknown>)) as T;
+    } catch (e) {
+      if (e instanceof LocalError) throw new ApiError(e.status, e.code, e.message, e.details);
+      const de = e as { code?: string; message?: string };
+      if (de?.code && de.message) throw new ApiError(422, de.code, de.message);
+      throw e;
+    }
+  }
   let res: Response;
   try {
     res = await fetch(path, {

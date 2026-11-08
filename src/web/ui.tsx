@@ -181,3 +181,28 @@ export function Teams({ teams, players }: { teams: { id: string; name: string }[
     </div>
   );
 }
+
+/** Two-step button: the first tap arms it, a second tap within 5 s confirms. Works where confirm() dialogs are blocked. */
+export function ConfirmButton({ label, confirmLabel, onConfirm, className = 'btn danger', disabled }: { label: string; confirmLabel: string; onConfirm: () => void; className?: string; disabled?: boolean }) {
+  const [armed, setArmed] = useState(false);
+  useEffect(() => {
+    if (!armed) return;
+    const t = setTimeout(() => setArmed(false), 5000);
+    return () => clearTimeout(t);
+  }, [armed]);
+  return (
+    <button
+      className={className}
+      disabled={disabled}
+      aria-live="polite"
+      onClick={() => {
+        if (armed) {
+          setArmed(false);
+          onConfirm();
+        } else setArmed(true);
+      }}
+    >
+      {armed ? confirmLabel : label}
+    </button>
+  );
+}

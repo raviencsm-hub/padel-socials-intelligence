@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { Link, useParams } from 'react-router';
 import { api } from '../api';
 import { SeasonNav, useLeague } from '../main';
+import { LOCAL } from '../mode';
 import type { SeasonData } from '../types';
 import { ErrorBox, Loading, SessionStatus, useAction, useApi, fmtPct } from '../ui';
 import { fmtClock, fmtDate, nextMondays } from '../../shared/time';
@@ -68,7 +69,7 @@ export function SeasonPage() {
         ))}
       </div>
       {data.role === 'organizer' && <NewSession seasonId={s.id} tz={tz} onDone={reload} />}
-      {data.role === 'organizer' && <PublicLink />}
+      {data.role === 'organizer' && !LOCAL && <PublicLink />}
       <h2>Standings leaders</h2>
       <div className="card">
         {top.length === 0 || top.every((r) => r.rank === null) ? (

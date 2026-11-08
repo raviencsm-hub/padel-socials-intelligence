@@ -2,7 +2,7 @@ import { useEffect, useMemo, useState } from 'react';
 import { Link } from 'react-router';
 import { api, sendCommand, ApiError } from '../api';
 import type { LiveData, MatchData } from '../types';
-import { ErrorBox, Loading, SessionStatus, Sheet, StatusPill, Teams, fmtBalance, useAction, useApi } from '../ui';
+import { ConfirmButton, ErrorBox, Loading, SessionStatus, Sheet, StatusPill, Teams, fmtBalance, useAction, useApi } from '../ui';
 import { fmtClock, zonedToInstant } from '../../shared/time';
 
 const uuid = () => (crypto.randomUUID ? crypto.randomUUID() : `k-${Date.now()}-${Math.random()}`);
@@ -659,9 +659,7 @@ function PlayerSheet({ p, data, org, onClose, onDone }: { p: Player; data: LiveD
               ) : (
                 <button className="btn" onClick={() => cmd({ type: 'startRest', playerId: p.id }, 'Resting — no championship penalty.')}>Start rest</button>
               )}
-              <button className="btn danger" onClick={() => window.confirm(`${p.name} is leaving now?`) && cmd({ type: 'leave', playerId: p.id }, `${p.name} has left.`)}>
-                Leaving
-              </button>
+              <ConfirmButton label="Leaving" confirmLabel={`Tap to confirm ${p.name} left`} onConfirm={() => void cmd({ type: 'leave', playerId: p.id }, `${p.name} has left.`)} />
             </div>
           )}
           {p.status === 'playing' && <div className="banner info">Playing now. To let them leave, finish or stop the set first.</div>}
@@ -731,9 +729,7 @@ function CloseSession({ data, onDone }: { data: LiveData; onDone: () => void }) 
     <div className="card">
       <h3>End of session</h3>
       <p className="muted">Closing records final (terminal) waiting for everyone still checked in and makes the session read-only. Matches in progress must be resolved first.</p>
-      <button className="btn danger" disabled={busy} onClick={() => window.confirm('Close this session now?') && run(async () => { const r = await sendCommand(data.session.id, { type: 'close' }); onDone(); return r; }, 'Session closed.')}>
-        Close session
-      </button>
+      <ConfirmButton disabled={busy} label="Close session" confirmLabel="Tap again to close the session" onConfirm={() => void run(async () => { const r = await sendCommand(data.session.id, { type: 'close' }); onDone(); return r; }, 'Session closed.')} />
     </div>
   );
 }

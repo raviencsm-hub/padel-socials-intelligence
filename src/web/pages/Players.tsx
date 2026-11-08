@@ -11,6 +11,8 @@ export function PlayersPage() {
   const { data, error, reload } = useApi<SeasonData>(`/api/seasons/${seasonId}`);
   const [name, setName] = useState('');
   const [filter, setFilter] = useState('');
+  const [editing, setEditing] = useState<string | null>(null);
+  const [newName, setNewName] = useState('');
   const { busy, run } = useAction();
   if (error) return <div className="wrap"><ErrorBox error={error} retry={reload} /></div>;
   if (!data) return <div className="wrap"><Loading /></div>;
@@ -41,24 +43,33 @@ export function PlayersPage() {
         <ul className="list">
           {rows.map((p) => (
             <li key={p.id}>
+              {editing === p.id ? (
+                <form
+                  className="row"
+                  style={{ flex: 1 }}
+                  onSubmit={(e) => {
+                    e.preventDefault();
+                    if (newName.trim()) void run(async () => { await api.patch(`/api/seasons/${seasonId}/players/${p.id}`, { displayName: newName }); setEditing(null); reload(); }, 'Renamed.');
+                  }}
+                >
+                  <input id={`rename-${p.id}`} aria-label={`New name for ${p.name}`} value={newName} onChange={(e) => setNewName(e.target.value)} style={{ flex: 1, minWidth: 0 }} autoFocus />
+                  <button className="btn small primary" type="submit">Save</button>
+                  <button className="btn small ghost" type="button" onClick={() => setEditing(null)}>Cancel</button>
+                </form>
+              ) : (
               <span className="who">
                 <strong>{p.enrolled ? <Link to={`/s/${seasonId}/players/${p.id}`}>{p.name}</Link> : p.name}</strong>
                 <small>{p.status === 'archived' ? 'Archived' : p.enrolled ? 'Enrolled this season' : 'Not enrolled'}</small>
               </span>
-              {org && (
+              )}
+              {org && editing !== p.id && (
                 <span className="actions">
                   {!p.enrolled && (
                     <button className="btn small" onClick={() => run(async () => { await api.post(`/api/seasons/${seasonId}/enroll/${p.id}`); reload(); })}>
                       Enroll
                     </button>
                   )}
-                  <button
-                    className="btn small"
-                    onClick={() => {
-                      const n = window.prompt('New display name', p.name);
-                      if (n && n.trim()) void run(async () => { await api.patch(`/api/seasons/${seasonId}/players/${p.id}`, { displayName: n }); reload(); });
-                    }}
-                  >
+                  <button className="btn small" onClick={() => { setEditing(p.id); setNewName(p.name); }}>
                     Rename
                   </button>
                   <button className="btn small" onClick={() => run(async () => { await api.patch(`/api/seasons/${seasonId}/players/${p.id}`, { status: p.status === 'archived' ? 'active' : 'archived' }); reload(); })}>
