@@ -1,0 +1,167 @@
+import { useState } from 'react';
+import { Link, useParams } from 'react-router';
+import { api } from '../api';
+import { SeasonNav } from '../main';
+import type { HistoryData, SeasonData } from '../types';
+import { ErrorBox, Loading, fmtBalance, fmtMin, useAction, useApi } from '../ui';
+import { fmtClock, fmtDate } from '../../shared/time';
+
+export function PlayersPage() {
+  const { seasonId } = useParams();
+  const { data, error, reload } = useApi<SeasonData>(`/api/seasons/${seasonId}`);
+  const [name, setName] = useState('');
+  const [filter, setFilter] = useState('');
+  const { busy, run } = useAction();
+  if (error) return <div className="wrap"><ErrorBox error={error} retry={reload} /></div>;
+  if (!data) return <div className="wrap"><Loading /></div>;
+  const org = data.role === 'organizer';
+  const rows = data.roster.filter((p) => p.name.toLowerCase().includes(filter.toLowerCase()));
+  return (
+    <div className="wrap">
+      <SeasonNav seasonId={seasonId!} />
+      <h1>Players</h1>
+      {org && (
+        <div className="card">
+          <h3>Add a player</h3>
+          <p className="muted">Display name only. Adding players never rewrites past results.</p>
+          <div className="row">
+            <input aria-label="Display name" placeholder="Display name" value={name} onChange={(e) => setName(e.target.value)} style={{ flex: 1, minWidth: 0 }} />
+            <button
+              className="btn primary"
+              disabled={busy || !name.trim()}
+              onClick={() => run(async () => { await api.post(`/api/seasons/${seasonId}/players`, { displayName: name }); setName(''); reload(); }, 'Player added and enrolled.')}
+            >
+              Add
+            </button>
+          </div>
+        </div>
+      )}
+      <input aria-label="Filter players" placeholder="Filter…" value={filter} onChange={(e) => setFilter(e.target.value)} style={{ width: '100%' }} />
+      <div className="card">
+        <ul className="list">
+          {rows.map((p) => (
+            <li key={p.id}>
+              <span className="who">
+                <strong>{p.enrolled ? <Link to={`/s/${seasonId}/players/${p.id}`}>{p.name}</Link> : p.name}</strong>
+                <small>{p.status === 'archived' ? 'Archived' : p.enrolled ? 'Enrolled this season' : 'Not enrolled'}</small>
+              </span>
+              {org && (
+                <span className="actions">
+                  {!p.enrolled && (
+                    <button className="btn small" onClick={() => run(async () => { await api.post(`/api/seasons/${seasonId}/enroll/${p.id}`); reload(); })}>
+                      Enroll
+                    </button>
+                  )}
+                  <button
+                    className="btn small"
+                    onClick={() => {
+                      const n = window.prompt('New display name', p.name);
+                      if (n && n.trim()) void run(async () => { await api.patch(`/api/seasons/${seasonId}/players/${p.id}`, { displayName: n }); reload(); });
+                    }}
+                  >
+                    Rename
+                  </button>
+                  <button className="btn small" onClick={() => run(async () => { await api.patch(`/api/seasons/${seasonId}/players/${p.id}`, { status: p.status === 'archived' ? 'active' : 'archived' }); reload(); })}>
+                    {p.status === 'archived' ? 'Restore' : 'Archive'}
+                  </button>
+                </span>
+              )}
+            </li>
+          ))}
+        </ul>
+      </div>
+    </div>
+  );
+}
+
+export function PlayerHistoryPage() {
+  const { seasonId, playerId } = useParams();
+  const { data, error, reload } = useApi<HistoryData>(`/api/seasons/${seasonId}/players/${playerId}`);
+  if (error) return <div className="wrap"><ErrorBox error={error} retry={reload} /></div>;
+  if (!data) return <div className="wrap"><Loading /></div>;
+  const tz = data.timezone;
+  const l = data.ledger;
+  return (
+    <div className="wrap">
+      <SeasonNav seasonId={seasonId!} />
+      <h1>{data.player.name}</h1>
+      {l && (
+        <div className="kpis">
+          <div className="kpi"><div className="v">{l.sessionsAttended}</div><div className="l">Mondays attended</div></div>
+          <div className="kpi"><div className="v">{l.delivered}</div><div className="l">Ranked sets delivered</div></div>
+          <div className="kpi"><div className="v">{l.credit.toFixed(2)}</div><div className="l">Opportunity credit earned</div></div>
+          <div className="kpi"><div className="v">{fmtBalance(l.balance)}</div><div className="l">Opportunity balance</div></div>
+          <div className="kpi"><div className="v">{Math.round(l.eligibleMinutes)}</div><div className="l">Rank-eligible minutes</div></div>
+          <div className="kpi"><div className="v">{l.coachSets}</div><div className="l">Coach sets (unranked)</div></div>
+        </div>
+      )}
+      {Object.keys(data.partners).length > 0 && (
+        <details className="card">
+          <summary>Partners this season ({Object.keys(data.partners).length})</summary>
+          <p>{Object.entries(data.partners).sort((a, b) => b[1] - a[1]).map(([n, c]) => `${n}${c > 1 ? ` ×${c}` : ''}`).join(', ')}</p>
+        </details>
+      )}
+      {data.sessions.map((s) => (
+        <div className="card" key={s.sessionId}>
+          <div className="row between">
+            <h3>{s.label} · {s.localDate}</h3>
+            {s.attended ? <span className="pill ok">Attended</span> : <span className="pill neutral">Absent</span>}
+          </div>
+          {s.minutes && (
+            <>
+              <p className="muted" style={{ fontSize: '0.9rem' }}>
+                {s.intervals.map((iv) => `${fmtClock(iv.start, tz)}–${iv.end ? fmtClock(iv.end, tz) : 'now'}`).join(', ')} · {fmtMin(s.minutes.attended)} attended
+              </p>
+              <div className="kpis">
+                <div className="kpi"><div className="v">{fmtMin(s.minutes.ranked)}</div><div className="l">Ranked play (completed)</div></div>
+                <div className="kpi"><div className="v">{fmtMin(s.minutes.partial)}</div><div className="l">Partial (interrupted)</div></div>
+                <div className="kpi"><div className="v">{fmtMin(s.minutes.coach)}</div><div className="l">Coach play</div></div>
+                <div className="kpi"><div className="v">{fmtMin(s.minutes.readyWait)}</div><div className="l">Ready waiting</div></div>
+                <div className="kpi"><div className="v">{fmtMin(s.minutes.reservedWait)}</div><div className="l">Reserved waiting</div></div>
+                <div className="kpi"><div className="v">{fmtMin(s.minutes.rest)}</div><div className="l">Voluntary rest</div></div>
+              </div>
+              <p className="muted" style={{ fontSize: '0.85rem' }}>
+                {s.reconciles ? '✓ Time buckets reconcile to attendance (±0.01 min).' : '✗ Time buckets do not reconcile — please report.'} Longest wait: {fmtMin(Math.max(0, ...s.waitSpells.map((w) => w.minutes)))}
+                {s.waitSpells.some((w) => w.terminal) ? ' (includes final wait before leaving)' : ''}.
+              </p>
+            </>
+          )}
+          {s.results.length > 0 && (
+            <ul className="list">
+              {s.results.map((r) => (
+                <li key={r.matchId}>
+                  <span className="who">
+                    <strong>
+                      {r.outcome}
+                      {r.score ? ` ${r.score}` : ''}
+                    </strong>
+                    <small>
+                      Court {r.court} · {r.startedAt ? fmtClock(r.startedAt, tz) : '—'} · {r.partner ? `with ${r.partner} vs ${r.opponents.join(' & ')}` : `with ${r.opponents.join(', ')}`}
+                    </small>
+                  </span>
+                </li>
+              ))}
+            </ul>
+          )}
+          {s.refusals.length > 0 && <p className="muted">Ranked refusals logged: {s.refusals.map((r) => `${fmtClock(r.at, tz)} (${r.reason})`).join(', ')}</p>}
+          {s.consentHistory.length > 0 && <p className="muted">Coach consent: {s.consentHistory.map((c) => `${c.consent ? 'yes' : 'withdrawn'} at ${fmtClock(c.at, tz)} (${c.source})`).join('; ')}</p>}
+        </div>
+      ))}
+      {data.corrections.length > 0 && (
+        <div className="card">
+          <h3>Corrections affecting this player</h3>
+          <ul className="list">
+            {data.corrections.map((c) => (
+              <li key={c.id}>
+                <span className="who">
+                  <strong>{c.text}</strong>
+                  <small>{fmtDate(c.at, tz)} {fmtClock(c.at, tz)}</small>
+                </span>
+              </li>
+            ))}
+          </ul>
+        </div>
+      )}
+    </div>
+  );
+}

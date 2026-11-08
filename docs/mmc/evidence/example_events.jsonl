@@ -1,0 +1,334 @@
+{"week":1,"minute":0,"type":"check_in","player":14}
+{"week":1,"minute":0,"type":"check_in","player":3}
+{"week":1,"minute":0,"type":"check_in","player":16}
+{"week":1,"minute":0,"type":"check_in","player":17}
+{"week":1,"minute":0,"type":"check_in","player":1}
+{"week":1,"minute":0,"type":"check_in","player":19}
+{"week":1,"minute":0,"type":"check_in","player":15}
+{"week":1,"minute":0,"type":"check_in","player":23}
+{"week":1,"minute":0,"type":"check_in","player":20}
+{"week":1,"minute":0,"type":"check_in","player":2}
+{"week":1,"minute":0,"type":"check_in","player":24}
+{"week":1,"minute":0,"type":"check_in","player":12}
+{"week":1,"minute":0,"type":"check_in","player":22}
+{"week":1,"minute":0,"type":"check_in","player":8}
+{"week":1,"minute":0,"type":"check_in","player":4}
+{"week":1,"minute":0,"type":"check_in","player":6}
+{"week":1,"minute":0,"type":"check_in","player":7}
+{"week":1,"minute":0,"type":"check_in","player":9}
+{"week":1,"minute":0,"type":"check_in","player":18}
+{"week":1,"minute":0,"type":"check_in","player":5}
+{"week":1,"minute":0,"type":"start","match":"W1C1M1","court":1,"ranked":true,"players":[1,2,3,4],"teams":[[1,2],[3,4]],"buffer":65,"bookingEnd":240}
+{"week":1,"minute":0,"type":"start","match":"W1C2M1","court":2,"ranked":true,"players":[5,6,7,8],"teams":[[5,6],[7,8]],"buffer":65,"bookingEnd":240}
+{"week":1,"minute":0,"type":"start","match":"W1C3M1","court":3,"ranked":true,"players":[9,12,14,15],"teams":[[9,12],[14,15]],"buffer":65,"bookingEnd":240}
+{"week":1,"minute":0,"type":"start","match":"W1C5M1","court":5,"ranked":true,"players":[16,17,18,19],"teams":[[16,17],[18,19]],"buffer":65,"bookingEnd":120}
+{"week":1,"minute":28.938,"type":"complete","match":"W1C3M1","court":3,"ranked":true,"reason":"full set","players":[9,12,14,15],"winners":[9,12]}
+{"week":1,"minute":28.938,"type":"start","match":"W1C3M2","court":3,"ranked":true,"players":[20,22,23,24],"teams":[[20,22],[23,24]],"buffer":65,"bookingEnd":240}
+{"week":1,"minute":29.014,"type":"check_in","player":13}
+{"week":1,"minute":36.203,"type":"check_in","player":25}
+{"week":1,"minute":47.319,"type":"complete","match":"W1C1M1","court":1,"ranked":true,"reason":"full set","players":[1,2,3,4],"winners":[3,4]}
+{"week":1,"minute":47.319,"type":"start","match":"W1C1M2","court":1,"ranked":true,"players":[13,25,9,12],"teams":[[13,9],[25,12]],"buffer":65,"bookingEnd":240}
+{"week":1,"minute":47.379,"type":"check_in","player":21}
+{"week":1,"minute":47.501,"type":"check_in","player":11}
+{"week":1,"minute":52.032,"type":"complete","match":"W1C2M1","court":2,"ranked":true,"reason":"full set","players":[5,6,7,8],"winners":[5,6]}
+{"week":1,"minute":52.032,"type":"start","match":"W1C2M2","court":2,"ranked":true,"players":[21,11,14,15],"teams":[[21,14],[11,15]],"buffer":65,"bookingEnd":240}
+{"week":1,"minute":54.364,"type":"check_in","player":10}
+{"week":1,"minute":55.306,"type":"complete","match":"W1C5M1","court":5,"ranked":true,"reason":"full set","players":[16,17,18,19],"winners":[18,19]}
+{"week":1,"minute":60,"type":"start","match":"W1C4M1","court":4,"ranked":true,"players":[10,1,2,6],"teams":[[10,1],[2,6]],"buffer":65,"bookingEnd":180}
+{"week":1,"minute":68.175,"type":"complete","match":"W1C3M2","court":3,"ranked":true,"reason":"full set","players":[20,22,23,24],"winners":[23,24]}
+{"week":1,"minute":68.175,"type":"start","match":"W1C3M3","court":3,"ranked":true,"players":[7,8,16,17],"teams":[[7,16],[8,17]],"buffer":65,"bookingEnd":240}
+{"week":1,"minute":79.522,"type":"complete","match":"W1C1M2","court":1,"ranked":true,"reason":"full set","players":[13,25,9,12],"winners":[25,12]}
+{"week":1,"minute":79.522,"type":"start","match":"W1C1M3","court":1,"ranked":true,"players":[18,19,20,23],"teams":[[18,20],[19,23]],"buffer":65,"bookingEnd":240}
+{"week":1,"minute":99.912,"type":"complete","match":"W1C2M2","court":2,"ranked":true,"reason":"full set","players":[21,11,14,15],"winners":[11,15]}
+{"week":1,"minute":99.912,"type":"start","match":"W1C2M3","court":2,"ranked":true,"players":[24,5,22,4],"teams":[[24,22],[5,4]],"buffer":65,"bookingEnd":240}
+{"week":1,"minute":117.961,"type":"complete","match":"W1C4M1","court":4,"ranked":true,"reason":"full set","players":[10,1,2,6],"winners":[2,6]}
+{"week":1,"minute":126.855,"type":"complete","match":"W1C1M3","court":1,"ranked":true,"reason":"full set","players":[18,19,20,23],"winners":[18,20]}
+{"week":1,"minute":126.855,"type":"start","match":"W1C1M4","court":1,"ranked":true,"players":[3,13,25,21],"teams":[[3,21],[13,25]],"buffer":65,"bookingEnd":240}
+{"week":1,"minute":132.428,"type":"complete","match":"W1C3M3","court":3,"ranked":true,"reason":"full set","players":[7,8,16,17],"winners":[8,17]}
+{"week":1,"minute":132.428,"type":"start","match":"W1C3M4","court":3,"ranked":true,"players":[11,9,12,14],"teams":[[11,12],[9,14]],"buffer":65,"bookingEnd":240}
+{"week":1,"minute":133.661,"type":"complete","match":"W1C2M3","court":2,"ranked":true,"reason":"full set","players":[24,5,22,4],"winners":[5,4]}
+{"week":1,"minute":133.661,"type":"start","match":"W1C2M4","court":2,"ranked":true,"players":[15,1,6,18],"teams":[[15,18],[1,6]],"buffer":65,"bookingEnd":240}
+{"week":1,"minute":162.544,"type":"complete","match":"W1C3M4","court":3,"ranked":true,"reason":"full set","players":[11,9,12,14],"winners":[11,12]}
+{"week":1,"minute":162.544,"type":"start","match":"W1C3M5","court":3,"ranked":true,"players":[19,23,7,8],"teams":[[19,7],[23,8]],"buffer":65,"bookingEnd":240}
+{"week":1,"minute":167.919,"type":"complete","match":"W1C1M4","court":1,"ranked":true,"reason":"full set","players":[3,13,25,21],"winners":[13,25]}
+{"week":1,"minute":167.919,"type":"start","match":"W1C1M5","court":1,"ranked":true,"players":[16,17,24,10],"teams":[[16,24],[17,10]],"buffer":65,"bookingEnd":240}
+{"week":1,"minute":192.419,"type":"complete","match":"W1C1M5","court":1,"ranked":true,"reason":"full set","players":[16,17,24,10],"winners":[16,24]}
+{"week":1,"minute":195.862,"type":"complete","match":"W1C2M4","court":2,"ranked":true,"reason":"full set","players":[15,1,6,18],"winners":[15,18]}
+{"week":1,"minute":199.028,"type":"complete","match":"W1C3M5","court":3,"ranked":true,"reason":"full set","players":[19,23,7,8],"winners":[19,7]}
+{"week":1,"minute":205.871,"type":"check_out","player":21}
+{"week":1,"minute":240,"type":"check_out","player":14}
+{"week":1,"minute":240,"type":"check_out","player":3}
+{"week":1,"minute":240,"type":"check_out","player":16}
+{"week":1,"minute":240,"type":"check_out","player":17}
+{"week":1,"minute":240,"type":"check_out","player":1}
+{"week":1,"minute":240,"type":"check_out","player":19}
+{"week":1,"minute":240,"type":"check_out","player":15}
+{"week":1,"minute":240,"type":"check_out","player":23}
+{"week":1,"minute":240,"type":"check_out","player":10}
+{"week":1,"minute":240,"type":"check_out","player":20}
+{"week":1,"minute":240,"type":"check_out","player":2}
+{"week":1,"minute":240,"type":"check_out","player":24}
+{"week":1,"minute":240,"type":"check_out","player":12}
+{"week":1,"minute":240,"type":"check_out","player":22}
+{"week":1,"minute":240,"type":"check_out","player":8}
+{"week":1,"minute":240,"type":"check_out","player":4}
+{"week":1,"minute":240,"type":"check_out","player":6}
+{"week":1,"minute":240,"type":"check_out","player":7}
+{"week":1,"minute":240,"type":"check_out","player":11}
+{"week":1,"minute":240,"type":"check_out","player":25}
+{"week":1,"minute":240,"type":"check_out","player":13}
+{"week":1,"minute":240,"type":"check_out","player":9}
+{"week":1,"minute":240,"type":"check_out","player":18}
+{"week":1,"minute":240,"type":"check_out","player":5}
+{"week":2,"minute":0,"type":"check_in","player":17}
+{"week":2,"minute":0,"type":"check_in","player":15}
+{"week":2,"minute":0,"type":"check_in","player":13}
+{"week":2,"minute":0,"type":"check_in","player":5}
+{"week":2,"minute":0,"type":"check_in","player":19}
+{"week":2,"minute":0,"type":"check_in","player":9}
+{"week":2,"minute":0,"type":"check_in","player":18}
+{"week":2,"minute":0,"type":"check_in","player":21}
+{"week":2,"minute":0,"type":"check_in","player":3}
+{"week":2,"minute":0,"type":"check_in","player":25}
+{"week":2,"minute":0,"type":"check_in","player":10}
+{"week":2,"minute":0,"type":"check_in","player":8}
+{"week":2,"minute":0,"type":"check_in","player":22}
+{"week":2,"minute":0,"type":"check_in","player":6}
+{"week":2,"minute":0,"type":"check_in","player":24}
+{"week":2,"minute":0,"type":"check_in","player":20}
+{"week":2,"minute":0,"type":"check_in","player":12}
+{"week":2,"minute":0,"type":"check_in","player":1}
+{"week":2,"minute":0,"type":"check_in","player":7}
+{"week":2,"minute":0,"type":"check_in","player":2}
+{"week":2,"minute":0,"type":"check_in","player":4}
+{"week":2,"minute":0,"type":"start","match":"W2C1M1","court":1,"ranked":true,"players":[5,20,2,3],"teams":[[5,20],[2,3]],"buffer":65,"bookingEnd":240}
+{"week":2,"minute":0,"type":"start","match":"W2C2M1","court":2,"ranked":true,"players":[22,13,4,25],"teams":[[22,25],[13,4]],"buffer":65,"bookingEnd":240}
+{"week":2,"minute":0,"type":"start","match":"W2C3M1","court":3,"ranked":true,"players":[21,1,6,7],"teams":[[21,1],[6,7]],"buffer":65,"bookingEnd":240}
+{"week":2,"minute":0,"type":"start","match":"W2C5M1","court":5,"ranked":true,"players":[8,9,12,15],"teams":[[8,12],[9,15]],"buffer":65,"bookingEnd":120}
+{"week":2,"minute":10.996,"type":"check_in","player":11}
+{"week":2,"minute":16.602,"type":"check_in","player":23}
+{"week":2,"minute":22.771,"type":"complete","match":"W2C2M1","court":2,"ranked":true,"reason":"full set","players":[22,13,4,25],"winners":[22,25]}
+{"week":2,"minute":22.771,"type":"start","match":"W2C2M2","court":2,"ranked":true,"players":[19,18,11,17],"teams":[[19,11],[18,17]],"buffer":65,"bookingEnd":240}
+{"week":2,"minute":28.943,"type":"check_in","player":16}
+{"week":2,"minute":39.561,"type":"complete","match":"W2C3M1","court":3,"ranked":true,"reason":"full set","players":[21,1,6,7],"winners":[21,1]}
+{"week":2,"minute":39.561,"type":"start","match":"W2C3M2","court":3,"ranked":true,"players":[24,10,23,16],"teams":[[24,10],[23,16]],"buffer":65,"bookingEnd":240}
+{"week":2,"minute":45.768,"type":"check_in","player":14}
+{"week":2,"minute":51.043,"type":"complete","match":"W2C1M1","court":1,"ranked":true,"reason":"full set","players":[5,20,2,3],"winners":[2,3]}
+{"week":2,"minute":51.043,"type":"start","match":"W2C1M2","court":1,"ranked":true,"players":[5,20,2,3],"teams":[[5,2],[20,3]],"buffer":65,"bookingEnd":240}
+{"week":2,"minute":60,"type":"start","match":"W2C4M1","court":4,"ranked":true,"players":[22,13,4,25],"teams":[[22,13],[4,25]],"buffer":65,"bookingEnd":180}
+{"week":2,"minute":80.6,"type":"complete","match":"W2C1M2","court":1,"ranked":true,"reason":"full set","players":[5,20,2,3],"winners":[5,2]}
+{"week":2,"minute":80.6,"type":"start","match":"W2C1M3","court":1,"ranked":true,"players":[14,21,1,20],"teams":[[14,1],[21,20]],"buffer":65,"bookingEnd":240}
+{"week":2,"minute":87.682,"type":"complete","match":"W2C3M2","court":3,"ranked":true,"reason":"full set","players":[24,10,23,16],"winners":[23,16]}
+{"week":2,"minute":87.682,"type":"start","match":"W2C3M3","court":3,"ranked":true,"players":[24,10,2,23],"teams":[[24,2],[10,23]],"buffer":65,"bookingEnd":240}
+{"week":2,"minute":92.987,"type":"complete","match":"W2C4M1","court":4,"ranked":true,"reason":"full set","players":[22,13,4,25],"winners":[4,25]}
+{"week":2,"minute":92.987,"type":"start","match":"W2C4M2","court":4,"ranked":true,"players":[3,6,7,16],"teams":[[3,7],[6,16]],"buffer":65,"bookingEnd":180}
+{"week":2,"minute":94.689,"type":"complete","match":"W2C2M2","court":2,"ranked":true,"reason":"full set","players":[19,18,11,17],"winners":[18,17]}
+{"week":2,"minute":94.689,"type":"start","match":"W2C2M3","court":2,"ranked":true,"players":[19,11,17,22],"teams":[[19,17],[11,22]],"buffer":65,"bookingEnd":240}
+{"week":2,"minute":97.293,"type":"complete","match":"W2C5M1","court":5,"ranked":true,"reason":"full set","players":[8,9,12,15],"winners":[9,15]}
+{"week":2,"minute":116.849,"type":"complete","match":"W2C3M3","court":3,"ranked":true,"reason":"full set","players":[24,10,2,23],"winners":[24,2]}
+{"week":2,"minute":116.849,"type":"start","match":"W2C3M4","court":3,"ranked":true,"players":[8,9,12,15],"teams":[[8,9],[12,15]],"buffer":65,"bookingEnd":240}
+{"week":2,"minute":133.532,"type":"complete","match":"W2C4M2","court":4,"ranked":true,"reason":"full set","players":[3,6,7,16],"winners":[6,16]}
+{"week":2,"minute":134.258,"type":"complete","match":"W2C2M3","court":2,"ranked":true,"reason":"full set","players":[19,11,17,22],"winners":[19,17]}
+{"week":2,"minute":134.258,"type":"start","match":"W2C2M4","court":2,"ranked":true,"players":[18,13,4,5],"teams":[[18,4],[13,5]],"buffer":65,"bookingEnd":240}
+{"week":2,"minute":140.75,"type":"complete","match":"W2C1M3","court":1,"ranked":true,"reason":"full set","players":[14,21,1,20],"winners":[14,1]}
+{"week":2,"minute":140.75,"type":"start","match":"W2C1M4","court":1,"ranked":true,"players":[25,19,1,11],"teams":[[25,11],[19,1]],"buffer":65,"bookingEnd":240}
+{"week":2,"minute":148.274,"type":"complete","match":"W2C3M4","court":3,"ranked":true,"reason":"full set","players":[8,9,12,15],"winners":[12,15]}
+{"week":2,"minute":148.274,"type":"start","match":"W2C3M5","court":3,"ranked":true,"players":[8,12,24,20],"teams":[[8,20],[12,24]],"buffer":65,"bookingEnd":240}
+{"week":2,"minute":165.237,"type":"complete","match":"W2C1M4","court":1,"ranked":true,"reason":"full set","players":[25,19,1,11],"winners":[19,1]}
+{"week":2,"minute":165.237,"type":"start","match":"W2C1M5","court":1,"ranked":true,"players":[14,21,23,17],"teams":[[14,17],[21,23]],"buffer":65,"bookingEnd":240}
+{"week":2,"minute":167.74,"type":"complete","match":"W2C2M4","court":2,"ranked":true,"reason":"full set","players":[18,13,4,5],"winners":[18,4]}
+{"week":2,"minute":167.74,"type":"start","match":"W2C2M5","court":2,"ranked":true,"players":[6,2,7,16],"teams":[[6,7],[2,16]],"buffer":65,"bookingEnd":240}
+{"week":2,"minute":187.707,"type":"complete","match":"W2C3M5","court":3,"ranked":true,"reason":"full set","players":[8,12,24,20],"winners":[8,20]}
+{"week":2,"minute":190.177,"type":"complete","match":"W2C1M5","court":1,"ranked":true,"reason":"full set","players":[14,21,23,17],"winners":[21,23]}
+{"week":2,"minute":201.509,"type":"complete","match":"W2C2M5","court":2,"ranked":true,"reason":"full set","players":[6,2,7,16],"winners":[2,16]}
+{"week":2,"minute":203.332,"type":"check_out","player":22}
+{"week":2,"minute":205.126,"type":"check_out","player":10}
+{"week":2,"minute":210.272,"type":"check_out","player":15}
+{"week":2,"minute":240,"type":"check_out","player":14}
+{"week":2,"minute":240,"type":"check_out","player":17}
+{"week":2,"minute":240,"type":"check_out","player":13}
+{"week":2,"minute":240,"type":"check_out","player":5}
+{"week":2,"minute":240,"type":"check_out","player":19}
+{"week":2,"minute":240,"type":"check_out","player":9}
+{"week":2,"minute":240,"type":"check_out","player":18}
+{"week":2,"minute":240,"type":"check_out","player":21}
+{"week":2,"minute":240,"type":"check_out","player":3}
+{"week":2,"minute":240,"type":"check_out","player":25}
+{"week":2,"minute":240,"type":"check_out","player":16}
+{"week":2,"minute":240,"type":"check_out","player":8}
+{"week":2,"minute":240,"type":"check_out","player":6}
+{"week":2,"minute":240,"type":"check_out","player":24}
+{"week":2,"minute":240,"type":"check_out","player":20}
+{"week":2,"minute":240,"type":"check_out","player":12}
+{"week":2,"minute":240,"type":"check_out","player":23}
+{"week":2,"minute":240,"type":"check_out","player":1}
+{"week":2,"minute":240,"type":"check_out","player":7}
+{"week":2,"minute":240,"type":"check_out","player":2}
+{"week":2,"minute":240,"type":"check_out","player":11}
+{"week":2,"minute":240,"type":"check_out","player":4}
+{"week":3,"minute":0,"type":"check_in","player":19}
+{"week":3,"minute":0,"type":"check_in","player":14}
+{"week":3,"minute":0,"type":"check_in","player":25}
+{"week":3,"minute":0,"type":"check_in","player":9}
+{"week":3,"minute":0,"type":"check_in","player":8}
+{"week":3,"minute":0,"type":"check_in","player":24}
+{"week":3,"minute":0,"type":"check_in","player":5}
+{"week":3,"minute":0,"type":"check_in","player":1}
+{"week":3,"minute":0,"type":"check_in","player":13}
+{"week":3,"minute":0,"type":"check_in","player":10}
+{"week":3,"minute":0,"type":"check_in","player":12}
+{"week":3,"minute":0,"type":"check_in","player":11}
+{"week":3,"minute":0,"type":"check_in","player":15}
+{"week":3,"minute":0,"type":"check_in","player":6}
+{"week":3,"minute":0,"type":"check_in","player":16}
+{"week":3,"minute":0,"type":"check_in","player":2}
+{"week":3,"minute":0,"type":"check_in","player":4}
+{"week":3,"minute":0,"type":"check_in","player":17}
+{"week":3,"minute":0,"type":"check_in","player":22}
+{"week":3,"minute":0,"type":"check_in","player":7}
+{"week":3,"minute":0,"type":"check_in","player":18}
+{"week":3,"minute":0,"type":"start","match":"W3C1M1","court":1,"ranked":true,"players":[10,9,15,22],"teams":[[10,15],[9,22]],"buffer":65,"bookingEnd":240}
+{"week":3,"minute":0,"type":"start","match":"W3C2M1","court":2,"ranked":true,"players":[13,4,5,18],"teams":[[13,4],[5,18]],"buffer":65,"bookingEnd":240}
+{"week":3,"minute":0,"type":"start","match":"W3C3M1","court":3,"ranked":true,"players":[25,14,8,12],"teams":[[25,8],[14,12]],"buffer":65,"bookingEnd":240}
+{"week":3,"minute":0,"type":"start","match":"W3C5M1","court":5,"ranked":true,"players":[19,11,24,1],"teams":[[19,24],[11,1]],"buffer":65,"bookingEnd":120}
+{"week":3,"minute":15.841,"type":"check_in","player":23}
+{"week":3,"minute":25.596,"type":"check_in","player":21}
+{"week":3,"minute":27.692,"type":"complete","match":"W3C5M1","court":5,"ranked":true,"reason":"full set","players":[19,11,24,1],"winners":[11,1]}
+{"week":3,"minute":27.692,"type":"start","match":"W3C5M2","court":5,"ranked":true,"players":[17,6,2,7],"teams":[[17,6],[2,7]],"buffer":65,"bookingEnd":120}
+{"week":3,"minute":31.019,"type":"complete","match":"W3C2M1","court":2,"ranked":true,"reason":"full set","players":[13,4,5,18],"winners":[5,18]}
+{"week":3,"minute":31.019,"type":"start","match":"W3C2M2","court":2,"ranked":true,"players":[16,13,4,21],"teams":[[16,4],[13,21]],"buffer":65,"bookingEnd":240}
+{"week":3,"minute":37.679,"type":"check_in","player":3}
+{"week":3,"minute":37.771,"type":"complete","match":"W3C3M1","court":3,"ranked":true,"reason":"full set","players":[25,14,8,12],"winners":[25,8]}
+{"week":3,"minute":37.771,"type":"start","match":"W3C3M2","court":3,"ranked":true,"players":[3,5,18,23],"teams":[[3,5],[18,23]],"buffer":65,"bookingEnd":240}
+{"week":3,"minute":39.846,"type":"complete","match":"W3C1M1","court":1,"ranked":true,"reason":"full set","players":[10,9,15,22],"winners":[10,15]}
+{"week":3,"minute":39.846,"type":"start","match":"W3C1M2","court":1,"ranked":true,"players":[10,9,15,22],"teams":[[10,9],[15,22]],"buffer":65,"bookingEnd":240}
+{"week":3,"minute":41.858,"type":"check_in","player":20}
+{"week":3,"minute":60,"type":"start","match":"W3C4M1","court":4,"ranked":true,"players":[25,20,14,19],"teams":[[25,14],[20,19]],"buffer":65,"bookingEnd":180}
+{"week":3,"minute":69.157,"type":"complete","match":"W3C5M2","court":5,"ranked":true,"reason":"full set","players":[17,6,2,7],"winners":[17,6]}
+{"week":3,"minute":84.62,"type":"complete","match":"W3C2M2","court":2,"ranked":true,"reason":"full set","players":[16,13,4,21],"winners":[16,4]}
+{"week":3,"minute":84.62,"type":"start","match":"W3C2M3","court":2,"ranked":true,"players":[8,12,11,24],"teams":[[8,12],[11,24]],"buffer":65,"bookingEnd":240}
+{"week":3,"minute":98.096,"type":"complete","match":"W3C4M1","court":4,"ranked":true,"reason":"full set","players":[25,20,14,19],"winners":[25,14]}
+{"week":3,"minute":98.096,"type":"start","match":"W3C4M2","court":4,"ranked":true,"players":[1,17,6,2],"teams":[[1,6],[17,2]],"buffer":65,"bookingEnd":180}
+{"week":3,"minute":98.141,"type":"complete","match":"W3C3M2","court":3,"ranked":true,"reason":"full set","players":[3,5,18,23],"winners":[18,23]}
+{"week":3,"minute":98.141,"type":"start","match":"W3C3M3","court":3,"ranked":true,"players":[3,7,16,13],"teams":[[3,16],[7,13]],"buffer":65,"bookingEnd":240}
+{"week":3,"minute":115.082,"type":"complete","match":"W3C1M2","court":1,"ranked":true,"reason":"full set","players":[10,9,15,22],"winners":[15,22]}
+{"week":3,"minute":115.082,"type":"start","match":"W3C1M3","court":1,"ranked":true,"players":[10,9,22,4],"teams":[[10,22],[9,4]],"buffer":65,"bookingEnd":240}
+{"week":3,"minute":125.244,"type":"complete","match":"W3C2M3","court":2,"ranked":true,"reason":"full set","players":[8,12,11,24],"winners":[11,24]}
+{"week":3,"minute":125.244,"type":"start","match":"W3C2M4","court":2,"ranked":true,"players":[21,5,18,23],"teams":[[21,18],[5,23]],"buffer":65,"bookingEnd":240}
+{"week":3,"minute":127.855,"type":"complete","match":"W3C4M2","court":4,"ranked":true,"reason":"full set","players":[1,17,6,2],"winners":[1,6]}
+{"week":3,"minute":158.984,"type":"complete","match":"W3C3M3","court":3,"ranked":true,"reason":"full set","players":[3,7,16,13],"winners":[3,16]}
+{"week":3,"minute":158.984,"type":"start","match":"W3C3M4","court":3,"ranked":true,"players":[15,25,20,14],"teams":[[15,25],[20,14]],"buffer":65,"bookingEnd":240}
+{"week":3,"minute":173.934,"type":"complete","match":"W3C2M4","court":2,"ranked":true,"reason":"full set","players":[21,5,18,23],"winners":[21,18]}
+{"week":3,"minute":173.934,"type":"start","match":"W3C2M5","court":2,"ranked":true,"players":[19,8,12,11],"teams":[[19,12],[8,11]],"buffer":65,"bookingEnd":240}
+{"week":3,"minute":175.377,"type":"complete","match":"W3C1M3","court":1,"ranked":true,"reason":"full set","players":[10,9,22,4],"winners":[9,4]}
+{"week":3,"minute":198.979,"type":"complete","match":"W3C3M4","court":3,"ranked":true,"reason":"full set","players":[15,25,20,14],"winners":[15,25]}
+{"week":3,"minute":208.732,"type":"check_out","player":13}
+{"week":3,"minute":226.324,"type":"complete","match":"W3C2M5","court":2,"ranked":true,"reason":"full set","players":[19,8,12,11],"winners":[19,12]}
+{"week":3,"minute":240,"type":"check_out","player":19}
+{"week":3,"minute":240,"type":"check_out","player":14}
+{"week":3,"minute":240,"type":"check_out","player":25}
+{"week":3,"minute":240,"type":"check_out","player":9}
+{"week":3,"minute":240,"type":"check_out","player":8}
+{"week":3,"minute":240,"type":"check_out","player":23}
+{"week":3,"minute":240,"type":"check_out","player":24}
+{"week":3,"minute":240,"type":"check_out","player":5}
+{"week":3,"minute":240,"type":"check_out","player":1}
+{"week":3,"minute":240,"type":"check_out","player":3}
+{"week":3,"minute":240,"type":"check_out","player":21}
+{"week":3,"minute":240,"type":"check_out","player":10}
+{"week":3,"minute":240,"type":"check_out","player":12}
+{"week":3,"minute":240,"type":"check_out","player":11}
+{"week":3,"minute":240,"type":"check_out","player":15}
+{"week":3,"minute":240,"type":"check_out","player":6}
+{"week":3,"minute":240,"type":"check_out","player":16}
+{"week":3,"minute":240,"type":"check_out","player":2}
+{"week":3,"minute":240,"type":"check_out","player":4}
+{"week":3,"minute":240,"type":"check_out","player":17}
+{"week":3,"minute":240,"type":"check_out","player":22}
+{"week":3,"minute":240,"type":"check_out","player":7}
+{"week":3,"minute":240,"type":"check_out","player":20}
+{"week":3,"minute":240,"type":"check_out","player":18}
+{"week":4,"minute":0,"type":"check_in","player":6}
+{"week":4,"minute":0,"type":"check_in","player":22}
+{"week":4,"minute":0,"type":"check_in","player":14}
+{"week":4,"minute":0,"type":"check_in","player":16}
+{"week":4,"minute":0,"type":"check_in","player":11}
+{"week":4,"minute":0,"type":"check_in","player":25}
+{"week":4,"minute":0,"type":"check_in","player":15}
+{"week":4,"minute":0,"type":"check_in","player":24}
+{"week":4,"minute":0,"type":"check_in","player":5}
+{"week":4,"minute":0,"type":"check_in","player":18}
+{"week":4,"minute":0,"type":"check_in","player":7}
+{"week":4,"minute":0,"type":"check_in","player":3}
+{"week":4,"minute":0,"type":"check_in","player":20}
+{"week":4,"minute":0,"type":"check_in","player":8}
+{"week":4,"minute":0,"type":"check_in","player":23}
+{"week":4,"minute":0,"type":"check_in","player":2}
+{"week":4,"minute":0,"type":"check_in","player":4}
+{"week":4,"minute":0,"type":"check_in","player":17}
+{"week":4,"minute":0,"type":"check_in","player":13}
+{"week":4,"minute":0,"type":"check_in","player":12}
+{"week":4,"minute":0,"type":"check_in","player":19}
+{"week":4,"minute":0,"type":"check_in","player":9}
+{"week":4,"minute":0,"type":"start","match":"W4C1M1","court":1,"ranked":true,"players":[24,3,9,7],"teams":[[24,7],[3,9]],"buffer":65,"bookingEnd":240}
+{"week":4,"minute":0,"type":"start","match":"W4C2M1","court":2,"ranked":true,"players":[16,22,4,5],"teams":[[16,5],[22,4]],"buffer":65,"bookingEnd":240}
+{"week":4,"minute":0,"type":"start","match":"W4C3M1","court":3,"ranked":true,"players":[6,13,23,2],"teams":[[6,13],[23,2]],"buffer":65,"bookingEnd":240}
+{"week":4,"minute":0,"type":"start","match":"W4C5M1","court":5,"ranked":true,"players":[17,15,18,25],"teams":[[17,15],[18,25]],"buffer":65,"bookingEnd":120}
+{"week":4,"minute":23.735,"type":"check_in","player":21}
+{"week":4,"minute":25.886,"type":"complete","match":"W4C3M1","court":3,"ranked":true,"reason":"full set","players":[6,13,23,2],"winners":[23,2]}
+{"week":4,"minute":25.886,"type":"start","match":"W4C3M2","court":3,"ranked":true,"players":[20,14,21,8],"teams":[[20,14],[21,8]],"buffer":65,"bookingEnd":240}
+{"week":4,"minute":36.524,"type":"complete","match":"W4C5M1","court":5,"ranked":true,"reason":"full set","players":[17,15,18,25],"winners":[18,25]}
+{"week":4,"minute":36.524,"type":"start","match":"W4C5M2","court":5,"ranked":true,"players":[12,19,11,6],"teams":[[12,6],[19,11]],"buffer":65,"bookingEnd":120}
+{"week":4,"minute":36.882,"type":"complete","match":"W4C2M1","court":2,"ranked":true,"reason":"full set","players":[16,22,4,5],"winners":[16,5]}
+{"week":4,"minute":36.882,"type":"start","match":"W4C2M2","court":2,"ranked":true,"players":[16,22,4,5],"teams":[[16,22],[4,5]],"buffer":65,"bookingEnd":240}
+{"week":4,"minute":38.019,"type":"check_in","player":1}
+{"week":4,"minute":41.389,"type":"check_in","player":10}
+{"week":4,"minute":53.273,"type":"complete","match":"W4C3M2","court":3,"ranked":true,"reason":"full set","players":[20,14,21,8],"winners":[21,8]}
+{"week":4,"minute":53.273,"type":"start","match":"W4C3M3","court":3,"ranked":true,"players":[1,10,13,23],"teams":[[1,23],[10,13]],"buffer":65,"bookingEnd":240}
+{"week":4,"minute":60,"type":"start","match":"W4C4M1","court":4,"ranked":true,"players":[15,18,25,20],"teams":[[15,18],[25,20]],"buffer":65,"bookingEnd":180}
+{"week":4,"minute":76.011,"type":"complete","match":"W4C1M1","court":1,"ranked":true,"reason":"full set","players":[24,3,9,7],"winners":[3,9]}
+{"week":4,"minute":76.011,"type":"start","match":"W4C1M2","court":1,"ranked":true,"players":[24,3,9,7],"teams":[[24,3],[9,7]],"buffer":65,"bookingEnd":240}
+{"week":4,"minute":78.922,"type":"complete","match":"W4C3M3","court":3,"ranked":true,"reason":"full set","players":[1,10,13,23],"winners":[1,23]}
+{"week":4,"minute":78.922,"type":"start","match":"W4C3M4","court":3,"ranked":true,"players":[1,14,2,21],"teams":[[1,21],[14,2]],"buffer":65,"bookingEnd":240}
+{"week":4,"minute":81.851,"type":"complete","match":"W4C2M2","court":2,"ranked":true,"reason":"full set","players":[16,22,4,5],"winners":[4,5]}
+{"week":4,"minute":81.851,"type":"start","match":"W4C2M3","court":2,"ranked":true,"players":[8,10,17,16],"teams":[[8,17],[10,16]],"buffer":65,"bookingEnd":240}
+{"week":4,"minute":83.65,"type":"complete","match":"W4C5M2","court":5,"ranked":true,"reason":"full set","players":[12,19,11,6],"winners":[19,11]}
+{"week":4,"minute":115.214,"type":"complete","match":"W4C1M2","court":1,"ranked":true,"reason":"full set","players":[24,3,9,7],"winners":[9,7]}
+{"week":4,"minute":115.214,"type":"start","match":"W4C1M3","court":1,"ranked":true,"players":[12,19,11,24],"teams":[[12,11],[19,24]],"buffer":65,"bookingEnd":240}
+{"week":4,"minute":120.646,"type":"complete","match":"W4C4M1","court":4,"ranked":true,"reason":"full set","players":[15,18,25,20],"winners":[15,18]}
+{"week":4,"minute":124.384,"type":"complete","match":"W4C3M4","court":3,"ranked":true,"reason":"full set","players":[1,14,2,21],"winners":[1,21]}
+{"week":4,"minute":124.384,"type":"start","match":"W4C3M5","court":3,"ranked":true,"players":[3,7,22,4],"teams":[[3,22],[7,4]],"buffer":65,"bookingEnd":240}
+{"week":4,"minute":125.134,"type":"complete","match":"W4C2M3","court":2,"ranked":true,"reason":"full set","players":[8,10,17,16],"winners":[10,16]}
+{"week":4,"minute":125.134,"type":"start","match":"W4C2M4","court":2,"ranked":true,"players":[5,6,13,23],"teams":[[5,6],[13,23]],"buffer":65,"bookingEnd":240}
+{"week":4,"minute":141.923,"type":"complete","match":"W4C1M3","court":1,"ranked":true,"reason":"full set","players":[12,19,11,24],"winners":[12,11]}
+{"week":4,"minute":141.923,"type":"start","match":"W4C1M4","court":1,"ranked":true,"players":[9,15,18,1],"teams":[[9,18],[15,1]],"buffer":65,"bookingEnd":240}
+{"week":4,"minute":163.072,"type":"complete","match":"W4C2M4","court":2,"ranked":true,"reason":"full set","players":[5,6,13,23],"winners":[5,6]}
+{"week":4,"minute":163.072,"type":"start","match":"W4C2M5","court":2,"ranked":true,"players":[25,20,14,2],"teams":[[25,14],[20,2]],"buffer":65,"bookingEnd":240}
+{"week":4,"minute":179.349,"type":"complete","match":"W4C1M4","court":1,"ranked":true,"reason":"full set","players":[9,15,18,1],"winners":[15,1]}
+{"week":4,"minute":190.495,"type":"complete","match":"W4C3M5","court":3,"ranked":true,"reason":"full set","players":[3,7,22,4],"winners":[7,4]}
+{"week":4,"minute":196.7,"type":"check_out","player":22}
+{"week":4,"minute":198.134,"type":"check_out","player":12}
+{"week":4,"minute":210.832,"type":"complete","match":"W4C2M5","court":2,"ranked":true,"reason":"full set","players":[25,20,14,2],"winners":[20,2]}
+{"week":4,"minute":215.667,"type":"check_out","player":1}
+{"week":4,"minute":240,"type":"check_out","player":6}
+{"week":4,"minute":240,"type":"check_out","player":14}
+{"week":4,"minute":240,"type":"check_out","player":16}
+{"week":4,"minute":240,"type":"check_out","player":11}
+{"week":4,"minute":240,"type":"check_out","player":21}
+{"week":4,"minute":240,"type":"check_out","player":10}
+{"week":4,"minute":240,"type":"check_out","player":25}
+{"week":4,"minute":240,"type":"check_out","player":15}
+{"week":4,"minute":240,"type":"check_out","player":24}
+{"week":4,"minute":240,"type":"check_out","player":5}
+{"week":4,"minute":240,"type":"check_out","player":18}
+{"week":4,"minute":240,"type":"check_out","player":7}
+{"week":4,"minute":240,"type":"check_out","player":3}
+{"week":4,"minute":240,"type":"check_out","player":20}
+{"week":4,"minute":240,"type":"check_out","player":8}
+{"week":4,"minute":240,"type":"check_out","player":23}
+{"week":4,"minute":240,"type":"check_out","player":2}
+{"week":4,"minute":240,"type":"check_out","player":4}
+{"week":4,"minute":240,"type":"check_out","player":17}
+{"week":4,"minute":240,"type":"check_out","player":13}
+{"week":4,"minute":240,"type":"check_out","player":19}
+{"week":4,"minute":240,"type":"check_out","player":9}

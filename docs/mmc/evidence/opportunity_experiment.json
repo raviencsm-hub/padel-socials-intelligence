@@ -1,0 +1,30 @@
+[
+  {
+    "fewerMatches": 8,
+    "moreMatches": 8,
+    "winsSharedHalfTieProbability": 0.5056333333333334,
+    "winsRateOutrankHalfTieProbability": 0.5056333333333334,
+    "adjustedOutrankHalfTieProbability": 0.5056333333333334
+  },
+  {
+    "fewerMatches": 8,
+    "moreMatches": 9,
+    "winsSharedHalfTieProbability": 0.59205,
+    "winsRateOutrankHalfTieProbability": 0.5002333333333333,
+    "adjustedOutrankHalfTieProbability": 0.5002333333333333
+  },
+  {
+    "fewerMatches": 8,
+    "moreMatches": 12,
+    "winsSharedHalfTieProbability": 0.8070833333333334,
+    "winsRateOutrankHalfTieProbability": 0.7465333333333334,
+    "adjustedOutrankHalfTieProbability": 0.5042333333333333
+  },
+  {
+    "fewerMatches": 8,
+    "moreMatches": 14,
+    "winsSharedHalfTieProbability": 0.89565,
+    "winsRateOutrankHalfTieProbability": 0.8571,
+    "adjustedOutrankHalfTieProbability": 0.49885
+  }
+]

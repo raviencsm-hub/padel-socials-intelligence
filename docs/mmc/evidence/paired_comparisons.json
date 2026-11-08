@@ -1,0 +1,272 @@
+[
+  {
+    "players": 12,
+    "comparison": "4 vs 3 courts",
+    "metric": "ranked",
+    "nPairs": 500,
+    "mean": 0,
+    "p05": 0,
+    "p95": 0
+  },
+  {
+    "players": 12,
+    "comparison": "4 vs 3 courts",
+    "metric": "waitP90",
+    "nPairs": 500,
+    "mean": 0,
+    "p05": 0,
+    "p95": 0
+  },
+  {
+    "players": 12,
+    "comparison": "4 vs 3 courts",
+    "metric": "seasonFullGap",
+    "nPairs": 500,
+    "mean": 0,
+    "p05": 0,
+    "p95": 0
+  },
+  {
+    "players": 12,
+    "comparison": "5 vs 3 courts",
+    "metric": "ranked",
+    "nPairs": 500,
+    "mean": 0,
+    "p05": 0,
+    "p95": 0
+  },
+  {
+    "players": 12,
+    "comparison": "5 vs 3 courts",
+    "metric": "waitP90",
+    "nPairs": 500,
+    "mean": 0,
+    "p05": 0,
+    "p95": 0
+  },
+  {
+    "players": 12,
+    "comparison": "5 vs 3 courts",
+    "metric": "seasonFullGap",
+    "nPairs": 500,
+    "mean": 0,
+    "p05": 0,
+    "p95": 0
+  },
+  {
+    "players": 15,
+    "comparison": "4 vs 3 courts",
+    "metric": "ranked",
+    "nPairs": 500,
+    "mean": 0,
+    "p05": 0,
+    "p95": 0
+  },
+  {
+    "players": 15,
+    "comparison": "4 vs 3 courts",
+    "metric": "waitP90",
+    "nPairs": 500,
+    "mean": -10.594132129211026,
+    "p05": -19.80328509743588,
+    "p95": -3.3211269345564842
+  },
+  {
+    "players": 15,
+    "comparison": "4 vs 3 courts",
+    "metric": "seasonFullGap",
+    "nPairs": 500,
+    "mean": 0.39,
+    "p05": -1,
+    "p95": 2
+  },
+  {
+    "players": 15,
+    "comparison": "5 vs 3 courts",
+    "metric": "ranked",
+    "nPairs": 500,
+    "mean": 0,
+    "p05": 0,
+    "p95": 0
+  },
+  {
+    "players": 15,
+    "comparison": "5 vs 3 courts",
+    "metric": "waitP90",
+    "nPairs": 500,
+    "mean": -10.594132129211026,
+    "p05": -19.80328509743588,
+    "p95": -3.3211269345564842
+  },
+  {
+    "players": 15,
+    "comparison": "5 vs 3 courts",
+    "metric": "seasonFullGap",
+    "nPairs": 500,
+    "mean": 0.39,
+    "p05": -1,
+    "p95": 2
+  },
+  {
+    "players": 20,
+    "comparison": "4 vs 3 courts",
+    "metric": "ranked",
+    "nPairs": 500,
+    "mean": 17.95,
+    "p05": 15.950000000000003,
+    "p95": 20
+  },
+  {
+    "players": 20,
+    "comparison": "4 vs 3 courts",
+    "metric": "waitP90",
+    "nPairs": 500,
+    "mean": -19.170754363859977,
+    "p05": -28.23511012734453,
+    "p95": -10.598919227193976
+  },
+  {
+    "players": 20,
+    "comparison": "4 vs 3 courts",
+    "metric": "seasonFullGap",
+    "nPairs": 500,
+    "mean": 0.158,
+    "p05": -1,
+    "p95": 1
+  },
+  {
+    "players": 20,
+    "comparison": "5 vs 3 courts",
+    "metric": "ranked",
+    "nPairs": 500,
+    "mean": 36.01,
+    "p05": 33,
+    "p95": 39.049999999999955
+  },
+  {
+    "players": 20,
+    "comparison": "5 vs 3 courts",
+    "metric": "waitP90",
+    "nPairs": 500,
+    "mean": -29.09808339914268,
+    "p05": -39.21370012306748,
+    "p95": -20.292223372422853
+  },
+  {
+    "players": 20,
+    "comparison": "5 vs 3 courts",
+    "metric": "seasonFullGap",
+    "nPairs": 500,
+    "mean": 2.424,
+    "p05": 0,
+    "p95": 5
+  },
+  {
+    "players": 25,
+    "comparison": "4 vs 3 courts",
+    "metric": "ranked",
+    "nPairs": 500,
+    "mean": 17.95,
+    "p05": 15.950000000000003,
+    "p95": 20
+  },
+  {
+    "players": 25,
+    "comparison": "4 vs 3 courts",
+    "metric": "waitP90",
+    "nPairs": 500,
+    "mean": -23.266773590411567,
+    "p05": -33.16666828791133,
+    "p95": -14.920641851627439
+  },
+  {
+    "players": 25,
+    "comparison": "4 vs 3 courts",
+    "metric": "seasonFullGap",
+    "nPairs": 500,
+    "mean": 0.002,
+    "p05": -1,
+    "p95": 1
+  },
+  {
+    "players": 25,
+    "comparison": "5 vs 3 courts",
+    "metric": "ranked",
+    "nPairs": 500,
+    "mean": 36.01,
+    "p05": 33,
+    "p95": 39.049999999999955
+  },
+  {
+    "players": 25,
+    "comparison": "5 vs 3 courts",
+    "metric": "waitP90",
+    "nPairs": 500,
+    "mean": -35.4424716755735,
+    "p05": -45.0202548320895,
+    "p95": -26.183405507854726
+  },
+  {
+    "players": 25,
+    "comparison": "5 vs 3 courts",
+    "metric": "seasonFullGap",
+    "nPairs": 500,
+    "mean": 0.25,
+    "p05": 0,
+    "p95": 1
+  },
+  {
+    "players": 30,
+    "comparison": "4 vs 3 courts",
+    "metric": "ranked",
+    "nPairs": 500,
+    "mean": 17.95,
+    "p05": 15.950000000000003,
+    "p95": 20
+  },
+  {
+    "players": 30,
+    "comparison": "4 vs 3 courts",
+    "metric": "waitP90",
+    "nPairs": 500,
+    "mean": -25.576511121527425,
+    "p05": -34.44999349057398,
+    "p95": -16.55352625056571
+  },
+  {
+    "players": 30,
+    "comparison": "4 vs 3 courts",
+    "metric": "seasonFullGap",
+    "nPairs": 500,
+    "mean": -0.052,
+    "p05": -1,
+    "p95": 0
+  },
+  {
+    "players": 30,
+    "comparison": "5 vs 3 courts",
+    "metric": "ranked",
+    "nPairs": 500,
+    "mean": 36.01,
+    "p05": 33,
+    "p95": 39.049999999999955
+  },
+  {
+    "players": 30,
+    "comparison": "5 vs 3 courts",
+    "metric": "waitP90",
+    "nPairs": 500,
+    "mean": -42.67031433787849,
+    "p05": -53.53747416830236,
+    "p95": -32.554835646811526
+  },
+  {
+    "players": 30,
+    "comparison": "5 vs 3 courts",
+    "metric": "seasonFullGap",
+    "nPairs": 500,
+    "mean": -0.08,
+    "p05": -1,
+    "p95": 0.049999999999954525
+  }
+]

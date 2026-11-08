@@ -1,0 +1,31 @@
+# Render Blueprint: Dashboard → New → Blueprint → pick this repository.
+# Secrets marked `sync: false` are entered in the Render dashboard, never committed.
+services:
+  - type: web
+    name: mmc-league
+    runtime: node
+    plan: free            # sleeps when idle (first request ~30-60 s); "starter" stays awake
+    region: singapore     # closest Render region to Manila
+    buildCommand: npm ci && npm run build
+    startCommand: npm run start:prod   # applies pending migrations, then starts
+    healthCheckPath: /healthz
+    autoDeploy: true
+    envVars:
+      - key: NODE_VERSION
+        value: "22"
+      - key: DATABASE_URL           # Supabase → Connect → Session pooler (port 5432)
+        sync: false
+      - key: DATABASE_CA_CERT       # Supabase → Settings → Database → SSL → download certificate (paste PEM)
+        sync: false
+      - key: DATABASE_POOL_MAX
+        value: "5"
+      - key: BETTER_AUTH_SECRET
+        generateValue: true
+      - key: BOOTSTRAP_ORGANIZER_EMAIL
+        sync: false
+      - key: BOOTSTRAP_ORGANIZER_PASSWORD   # remove after the first successful sign-in
+        sync: false
+      - key: BOOTSTRAP_ORGANIZER_NAME
+        sync: false
+      - key: LEAGUE_TIMEZONE
+        value: Asia/Manila

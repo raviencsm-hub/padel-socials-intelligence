@@ -1,0 +1,83 @@
+{
+  "wins_rate": {
+    "skillCorrelation": 0.7547914163203361,
+    "attendanceCorrelation": null,
+    "top5SkillOverlap": 0.2,
+    "lossRankWorse": 0.76,
+    "winRankBetter": 0.88,
+    "champion": 18,
+    "championTies": 1
+  },
+  "wins_shared": {
+    "skillCorrelation": 0.7770554159564769,
+    "attendanceCorrelation": null,
+    "top5SkillOverlap": 0.2,
+    "lossRankWorse": 0,
+    "winRankBetter": 0.96,
+    "champion": 18,
+    "championTies": 1
+  },
+  "raw": {
+    "skillCorrelation": 0.7447429898869881,
+    "attendanceCorrelation": null,
+    "top5SkillOverlap": 0.2,
+    "lossRankWorse": 0.8,
+    "winRankBetter": 0.84,
+    "champion": 18,
+    "championTies": 1
+  },
+  "adjusted": {
+    "skillCorrelation": 0.7447429898869881,
+    "attendanceCorrelation": null,
+    "top5SkillOverlap": 0.2,
+    "lossRankWorse": 0.8,
+    "winRankBetter": 0.84,
+    "champion": 18,
+    "championTies": 1
+  },
+  "fixed_k4": {
+    "skillCorrelation": 0.7447429898869881,
+    "attendanceCorrelation": null,
+    "top5SkillOverlap": 0.2,
+    "lossRankWorse": 0.8,
+    "winRankBetter": 0.84,
+    "champion": 18,
+    "championTies": 1
+  },
+  "capacity_wins": {
+    "skillCorrelation": 0.7571738055582408,
+    "attendanceCorrelation": null,
+    "top5SkillOverlap": 0.4,
+    "lossRankWorse": 0,
+    "winRankBetter": 0.92,
+    "champion": 18,
+    "championTies": 1
+  },
+  "first3": {
+    "skillCorrelation": 0.7597043831666916,
+    "attendanceCorrelation": null,
+    "top5SkillOverlap": 0.2,
+    "lossRankWorse": 0,
+    "winRankBetter": 0.28,
+    "champion": 18,
+    "championTies": 1
+  },
+  "weekly": {
+    "skillCorrelation": 0.7395310844269605,
+    "attendanceCorrelation": null,
+    "top5SkillOverlap": 0.2,
+    "lossRankWorse": 0.76,
+    "winRankBetter": 0.76,
+    "champion": 18,
+    "championTies": 1
+  },
+  "hybrid": {
+    "skillCorrelation": 0.7447429898869881,
+    "attendanceCorrelation": null,
+    "top5SkillOverlap": 0.2,
+    "lossRankWorse": 0.8,
+    "winRankBetter": 0.84,
+    "champion": 18,
+    "championTies": 1
+  }
+}

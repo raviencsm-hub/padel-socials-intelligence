@@ -1,0 +1,545 @@
+{
+  "seed": 20261110,
+  "runsPerScenario": 500,
+  "totalSeasons": 21000,
+  "scenarioDefinitions": [
+    {
+      "id": "N12_C3",
+      "n": 12,
+      "c": 3,
+      "policy": "credit",
+      "buffer": 65,
+      "late": 0.2,
+      "rest": 0.15,
+      "early": 0.1,
+      "coach": true,
+      "ideal": true
+    },
+    {
+      "id": "N12_C4",
+      "n": 12,
+      "c": 4,
+      "policy": "credit",
+      "buffer": 65,
+      "late": 0.2,
+      "rest": 0.15,
+      "early": 0.1,
+      "coach": true,
+      "ideal": true
+    },
+    {
+      "id": "N12_C5",
+      "n": 12,
+      "c": 5,
+      "policy": "credit",
+      "buffer": 65,
+      "late": 0.2,
+      "rest": 0.15,
+      "early": 0.1,
+      "coach": true,
+      "ideal": true
+    },
+    {
+      "id": "N15_C3",
+      "n": 15,
+      "c": 3,
+      "policy": "credit",
+      "buffer": 65,
+      "late": 0.2,
+      "rest": 0.15,
+      "early": 0.1,
+      "coach": true,
+      "ideal": true
+    },
+    {
+      "id": "N15_C4",
+      "n": 15,
+      "c": 4,
+      "policy": "credit",
+      "buffer": 65,
+      "late": 0.2,
+      "rest": 0.15,
+      "early": 0.1,
+      "coach": true,
+      "ideal": true
+    },
+    {
+      "id": "N15_C5",
+      "n": 15,
+      "c": 5,
+      "policy": "credit",
+      "buffer": 65,
+      "late": 0.2,
+      "rest": 0.15,
+      "early": 0.1,
+      "coach": true,
+      "ideal": true
+    },
+    {
+      "id": "N20_C3",
+      "n": 20,
+      "c": 3,
+      "policy": "credit",
+      "buffer": 65,
+      "late": 0.2,
+      "rest": 0.15,
+      "early": 0.1,
+      "coach": true,
+      "ideal": true
+    },
+    {
+      "id": "N20_C4",
+      "n": 20,
+      "c": 4,
+      "policy": "credit",
+      "buffer": 65,
+      "late": 0.2,
+      "rest": 0.15,
+      "early": 0.1,
+      "coach": true,
+      "ideal": true
+    },
+    {
+      "id": "N20_C5",
+      "n": 20,
+      "c": 5,
+      "policy": "credit",
+      "buffer": 65,
+      "late": 0.2,
+      "rest": 0.15,
+      "early": 0.1,
+      "coach": true,
+      "ideal": true
+    },
+    {
+      "id": "N25_C3",
+      "n": 25,
+      "c": 3,
+      "policy": "credit",
+      "buffer": 65,
+      "late": 0.2,
+      "rest": 0.15,
+      "early": 0.1,
+      "coach": true,
+      "ideal": true
+    },
+    {
+      "id": "N25_C4",
+      "n": 25,
+      "c": 4,
+      "policy": "credit",
+      "buffer": 65,
+      "late": 0.2,
+      "rest": 0.15,
+      "early": 0.1,
+      "coach": true,
+      "ideal": true
+    },
+    {
+      "id": "N25_C5",
+      "n": 25,
+      "c": 5,
+      "policy": "credit",
+      "buffer": 65,
+      "late": 0.2,
+      "rest": 0.15,
+      "early": 0.1,
+      "coach": true,
+      "ideal": true
+    },
+    {
+      "id": "N30_C3",
+      "n": 30,
+      "c": 3,
+      "policy": "credit",
+      "buffer": 65,
+      "late": 0.2,
+      "rest": 0.15,
+      "early": 0.1,
+      "coach": true,
+      "ideal": true
+    },
+    {
+      "id": "N30_C4",
+      "n": 30,
+      "c": 4,
+      "policy": "credit",
+      "buffer": 65,
+      "late": 0.2,
+      "rest": 0.15,
+      "early": 0.1,
+      "coach": true,
+      "ideal": true
+    },
+    {
+      "id": "N30_C5",
+      "n": 30,
+      "c": 5,
+      "policy": "credit",
+      "buffer": 65,
+      "late": 0.2,
+      "rest": 0.15,
+      "early": 0.1,
+      "coach": true,
+      "ideal": true
+    },
+    {
+      "id": "LIVE_N20_C3",
+      "n": 20,
+      "c": 3,
+      "policy": "credit",
+      "buffer": 65,
+      "late": 0.2,
+      "rest": 0.15,
+      "early": 0.1,
+      "coach": true
+    },
+    {
+      "id": "LIVE_N20_C4",
+      "n": 20,
+      "c": 4,
+      "policy": "credit",
+      "buffer": 65,
+      "late": 0.2,
+      "rest": 0.15,
+      "early": 0.1,
+      "coach": true
+    },
+    {
+      "id": "LIVE_N20_C5",
+      "n": 20,
+      "c": 5,
+      "policy": "credit",
+      "buffer": 65,
+      "late": 0.2,
+      "rest": 0.15,
+      "early": 0.1,
+      "coach": true
+    },
+    {
+      "id": "LIVE_N25_C3",
+      "n": 25,
+      "c": 3,
+      "policy": "credit",
+      "buffer": 65,
+      "late": 0.2,
+      "rest": 0.15,
+      "early": 0.1,
+      "coach": true
+    },
+    {
+      "id": "LIVE_N25_C4",
+      "n": 25,
+      "c": 4,
+      "policy": "credit",
+      "buffer": 65,
+      "late": 0.2,
+      "rest": 0.15,
+      "early": 0.1,
+      "coach": true
+    },
+    {
+      "id": "LIVE_N25_C5",
+      "n": 25,
+      "c": 5,
+      "policy": "credit",
+      "buffer": 65,
+      "late": 0.2,
+      "rest": 0.15,
+      "early": 0.1,
+      "coach": true
+    },
+    {
+      "id": "MIXED_COURTS",
+      "n": 25,
+      "c": 3,
+      "policy": "credit",
+      "buffer": 65,
+      "late": 0.2,
+      "rest": 0.15,
+      "early": 0.1,
+      "coach": true,
+      "mixed": true
+    },
+    {
+      "id": "BOOKING_WINDOWS",
+      "n": 25,
+      "c": 5,
+      "policy": "credit",
+      "buffer": 65,
+      "late": 0.2,
+      "rest": 0.15,
+      "early": 0.1,
+      "coach": true,
+      "windows": [
+        [
+          [
+            0,
+            240
+          ]
+        ],
+        [
+          [
+            0,
+            240
+          ]
+        ],
+        [
+          [
+            0,
+            240
+          ]
+        ],
+        [
+          [
+            60,
+            180
+          ]
+        ],
+        [
+          [
+            0,
+            120
+          ],
+          [
+            180,
+            240
+          ]
+        ]
+      ]
+    },
+    {
+      "id": "SURPRISE_LOSS",
+      "n": 25,
+      "c": 5,
+      "policy": "credit",
+      "buffer": 65,
+      "late": 0.2,
+      "rest": 0.15,
+      "early": 0.1,
+      "coach": true,
+      "loss": true
+    },
+    {
+      "id": "LATE_CLUSTER",
+      "n": 25,
+      "c": 4,
+      "policy": "credit",
+      "buffer": 65,
+      "late": 0.65,
+      "rest": 0.15,
+      "early": 0.1,
+      "coach": true,
+      "lateMax": 90
+    },
+    {
+      "id": "HIGH_REST",
+      "n": 25,
+      "c": 4,
+      "policy": "credit",
+      "buffer": 65,
+      "late": 0.2,
+      "rest": 0.55,
+      "early": 0.1,
+      "coach": true
+    },
+    {
+      "id": "LONG_SETS",
+      "n": 25,
+      "c": 4,
+      "policy": "credit",
+      "buffer": 65,
+      "late": 0.2,
+      "rest": 0.15,
+      "early": 0.1,
+      "coach": true,
+      "long": true
+    },
+    {
+      "id": "LONG_SETS_CALIBRATED",
+      "n": 25,
+      "c": 4,
+      "policy": "credit",
+      "buffer": 110,
+      "late": 0.2,
+      "rest": 0.15,
+      "early": 0.1,
+      "coach": true,
+      "long": true,
+      "plannerLong": true
+    },
+    {
+      "id": "DEVELOPMENT_COURT",
+      "n": 25,
+      "c": 4,
+      "policy": "credit",
+      "buffer": 65,
+      "late": 0.2,
+      "rest": 0.15,
+      "early": 0.1,
+      "coach": true,
+      "development": true
+    },
+    {
+      "id": "BUFFER45",
+      "n": 25,
+      "c": 4,
+      "policy": "credit",
+      "buffer": 45,
+      "late": 0.2,
+      "rest": 0.15,
+      "early": 0.1,
+      "coach": true
+    },
+    {
+      "id": "BUFFER75",
+      "n": 25,
+      "c": 4,
+      "policy": "credit",
+      "buffer": 75,
+      "late": 0.2,
+      "rest": 0.15,
+      "early": 0.1,
+      "coach": true
+    },
+    {
+      "id": "PROGRESSION_FIRST",
+      "n": 25,
+      "c": 4,
+      "policy": "progression",
+      "buffer": 65,
+      "late": 0.2,
+      "rest": 0.15,
+      "early": 0.1,
+      "coach": true
+    },
+    {
+      "id": "ELAPSED_TIME_FAIRNESS",
+      "n": 25,
+      "c": 4,
+      "policy": "time",
+      "buffer": 65,
+      "late": 0.2,
+      "rest": 0.15,
+      "early": 0.1,
+      "coach": true
+    },
+    {
+      "id": "FLEXIBLE_FAIRNESS",
+      "n": 25,
+      "c": 4,
+      "policy": "flex",
+      "buffer": 65,
+      "late": 0.2,
+      "rest": 0.15,
+      "early": 0.1,
+      "coach": true
+    },
+    {
+      "id": "FLEXIBLE_HOLD8",
+      "n": 25,
+      "c": 4,
+      "policy": "flex",
+      "buffer": 65,
+      "late": 0.2,
+      "rest": 0.15,
+      "early": 0.1,
+      "coach": true,
+      "hold": 8
+    },
+    {
+      "id": "FLEX_N12_C3",
+      "n": 12,
+      "c": 3,
+      "policy": "flex",
+      "buffer": 65,
+      "late": 0.2,
+      "rest": 0.15,
+      "early": 0.1,
+      "coach": true,
+      "ideal": true
+    },
+    {
+      "id": "FLEX_HOLD8_N12_C3",
+      "n": 12,
+      "c": 3,
+      "policy": "flex",
+      "buffer": 65,
+      "late": 0.2,
+      "rest": 0.15,
+      "early": 0.1,
+      "coach": true,
+      "hold": 8,
+      "ideal": true
+    },
+    {
+      "id": "COACH_OFF",
+      "n": 15,
+      "c": 4,
+      "policy": "credit",
+      "buffer": 65,
+      "late": 0.2,
+      "rest": 0.15,
+      "early": 0.1,
+      "coach": false,
+      "ideal": true
+    },
+    {
+      "id": "BELOW_GUARANTEE",
+      "n": 10,
+      "c": 2,
+      "policy": "credit",
+      "buffer": 65,
+      "late": 0.2,
+      "rest": 0.15,
+      "early": 0.1,
+      "coach": true,
+      "ideal": true
+    },
+    {
+      "id": "MIXED_FLEX",
+      "n": 25,
+      "c": 3,
+      "policy": "flex",
+      "buffer": 65,
+      "late": 0.2,
+      "rest": 0.15,
+      "early": 0.1,
+      "coach": true,
+      "mixed": true
+    },
+    {
+      "id": "LIVE_N20_C5_NO_COACH",
+      "n": 20,
+      "c": 5,
+      "policy": "credit",
+      "buffer": 65,
+      "late": 0.2,
+      "rest": 0.15,
+      "early": 0.1,
+      "coach": false
+    },
+    {
+      "id": "LIVE_N20_C4_NO_COACH",
+      "n": 20,
+      "c": 4,
+      "policy": "credit",
+      "buffer": 65,
+      "late": 0.2,
+      "rest": 0.15,
+      "early": 0.1,
+      "coach": false
+    }
+  ],
+  "notes": [
+    "All actual durations sampled only AFTER a match is dispatched.",
+    "Known boundaries interrupt unfinished sets with no ranked result. This exposes the necessary full-set/booking-boundary policy choice.",
+    "Player arrival/leave plans and latent skills are identical by replicate across compatible scenarios. Court-specific duration/outcome streams use common random numbers; schedules may consume them differently.",
+    "No unavailable true player skill is used by matchmaking.",
+    "Wait includes terminal waiting and excludes play and voluntary rest.",
+    "Primary policy uses past-only opportunity credit accrued at 4*usable ranked courts/(44.2*rank-eligible players) per minute. Supply excludes coach occupancy and final buffer idle, and is capped at floor(eligible players/4). Playing ranked participants accrue; coach participants and voluntary rests do not.",
+    "No attendance behavior is modeled. Attendance and skill correlation are diagnostic only.",
+    "Live court removal interrupts ongoing sets in this stress test; actual operational remedy requires advance notice or an explicit finish/relocation agreement.",
+    "Forecast uses 16 independent attendance-aware trajectories per week, plus a deliberately naive court-only benchmark. It assumes stated arrival/departure windows are known and cannot anticipate surprise court loss. Forecast does not model the optional 8-minute holding rule."
+  ]
+}

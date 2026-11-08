@@ -1,0 +1,18 @@
+{
+  "README.md": "284b5fefd104c9f13006d671d93ac98e594db3396879282416a05e30a5a6aebc",
+  "REPORT.md": "9b75f28fc3a17b70da707ff5a99fa420fd76c32df2f9a798c390aabd6d24a370",
+  "config.json": "9e1c1a998e4503f1bcde09dad8ee9153e0a26e6e897e19af8b1245f7a179b105",
+  "example_events.jsonl": "5642b0c2538c9762f9855ad0ffc5ea2321d457f71f2492a2c7aa9ccaba9ca554",
+  "example_players.csv": "4704642fc0cddf8e519e12e5b49688ff9fd2ec09f3d587f802106a431626c904",
+  "example_rankings.json": "92acc7f02730e1aa63cffcb6174011e413036c3075284622eda91c69a5c8f339",
+  "example_weekly.json": "ae29e88f7b9d799f782a5a03803bf06c5a87aab873519cd03ccb9bc55f0f91c0",
+  "opportunity_experiment.json": "94cedc44439de88de0fb0ceaa1b60c177188b9cc2e6c487c4c6d96ef53e92425",
+  "paired_comparisons.json": "884a430b54f5271e16f84b3b7167505b669db6fce2cab5919a19b33806a78e2e",
+  "ranking_summary.csv": "c9e98838ee2ba0480ce73e23544f1289162b1401798af0765984db2def62e24c",
+  "ranking_summary.json": "a7788f80c6eab9fb545d055cd7485ba4fa7c871371cbb90fc7826ec6ecc728e8",
+  "scenario_summary.csv": "2fe28e848642c0f1ac90a05abae30864fd3d9d8e89b4b36e3105b44ec190d623",
+  "scenario_summary.json": "fac2421dda0891c9dba5f68bab5dc0c65252a4bd1b5765cc7c26316aaaa90399",
+  "season_metrics.csv": "fd6d5d9fb1903806ef1b0f8b2f07dc4ba5d1524fe64d79aa0e51ecca2618ebd0",
+  "simulate.mjs": "c009627b35eede94a28f5b36b942d9b1e438aeeef0fd734cd0fc44d89f40cdfc",
+  "validate_eventlog.mjs": "decf747af4b2dd43c88bd3fe83d51cd956933f45425f93271c568c332d3ddb64"
+}
