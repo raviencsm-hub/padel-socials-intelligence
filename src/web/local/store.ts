@@ -117,6 +117,12 @@ async function accountPersistence(): Promise<Persistence | null> {
 }
 
 function browserPersistence(): Persistence {
+  // Ask the browser not to evict this data under storage pressure (iOS home-screen apps especially).
+  try {
+    void navigator.storage?.persist?.();
+  } catch {
+    /* not supported */
+  }
   const ok = (() => {
     try {
       localStorage.setItem('mmc-probe', '1');

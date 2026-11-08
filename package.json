@@ -21,7 +21,8 @@
     "e2e": "playwright test --trace off",
     "export": "tsx --env-file-if-exists=.env scripts/export.ts",
     "start:prod": "node dist/scripts/migrate.mjs && node dist/server/index.mjs",
-    "build:personal": "node scripts/build-personal.mjs"
+    "build:personal": "node scripts/build-personal.mjs",
+    "build:pages": "node scripts/build-pages.mjs"
   },
   "dependencies": {
     "@hono/node-server": "^2.1.6",
