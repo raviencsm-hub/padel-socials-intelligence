@@ -146,3 +146,7 @@ Nothing below has been changed in the product rules. Each needs the owner's deci
 ## 8. Update: Level is built (interim formula)
 
 Decision 7.2 was answered by the organizer: build the level now. Because the document defining the official rating has not been provided, the app uses its own clearly stated method (`src/domain/rating.ts`): team Elo on a 1.00 baseline, win or loss only, larger steps for a player's first 8 sets (provisional), recomputed from the full validated history on every read. It appears as the Level tab in Standings and a level card with trend on the player page. It never affects selection, team splits or the championship. If the official formula differs, only `rating.ts` changes and every level is recalculated from the same match history.
+
+## 9. Update, 2 December 2026: interim Level withdrawn
+
+Section 8 is superseded. The blueprint arrived and confirmed the interim method is not the ACR, so the Level tab and player level card were removed from the app. `src/domain/rating.ts` remains only as an unused baseline comparator. See `docs/v2/GAP_ANALYSIS.md` and `docs/v2/REMEDIATION_ROADMAP.md`.

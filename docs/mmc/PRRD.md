@@ -1,3 +1,7 @@
+> **SUPERSEDED — kept for historical reference.** Since 2 December 2026 the Product & Engineering Blueprint V2.0 (`CLAUDE.md`, `docs/00`–`docs/20`) is authoritative. Where this document conflicts with V2, V2 wins.
+>
+> Superseded here: the exclusion of skill ratings (§ scope), season-total championship and its tie rules (§11), the single opportunity-credit ledger carried across Mondays and the anchor-plus-alternatives selection (§§ scheduling), the 65-minute start buffer, the 10-minute reservation expiry, and the organizer/viewer role model. Details and V2 references: `architecture-decisions/002-legacy-prrd-superseded.md`. Current state of the code against V2: `docs/v2/GAP_ANALYSIS.md`.
+
 # Monday Morning Crew — Product Requirements and Rules Document
 
 Version: 1.0, implementation specification for a pilot

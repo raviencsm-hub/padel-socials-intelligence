@@ -1,0 +1,2 @@
+# Reference contract starter (not full engine)
+`math_contract.py` verifies independent-game exact final-score likelihood including tiebreak, team probability, ACR display scale, SCI bound, fairness arithmetic, partnership split and basic ranking keys. `parameters.json` contains V2 candidate values. `test-run.txt` records actual unit test execution. The full random-effect quadrature, temporal fit/covariance, exact candidate optimization and event ledger remain to implement and test as separate modules; see docs/11–14. No production certification.

@@ -1,0 +1,37 @@
+# 10 | Decision register
+
+Status: LOCKED = explicitly agreed or core agreed constitution; DEFAULT = recommended policy pending field testing/owner override within constitution; EXPERIMENTAL = not validated production coefficient; OPEN = resolve in architecture/pilot. Updated 2026-11-29.
+
+| ID | Status | Decision |
+|---|---|---|
+| D01 | LOCKED | Every entrant 1.00 neutral relative skill; may rise/fall; no organizer seeding. |
+| D02 | LOCKED | One point per ranked win; official session champion total victories; period wins separate from skill. |
+| D03 | LOCKED | Assisted mode, organizer approves assignment. |
+| D04 | LOCKED | Winners receive continuation preference only at fairness tie. |
+| D05 | LOCKED | Split prior winning partners where feasible; prefer loser splits; dynamic challenge, not court privileges. |
+| D06 | LOCKED | Asynchronous courts; fair opportunities despite different arrival/departure; eligibility first. |
+| D07 | LOCKED | Score-aware doubles relative rating; partner/opponent strength, uncertainty, historical/indirect updates; no arbitrary transitive bonus. |
+| D08 | LOCKED | Milestones/XP independent of skill, future feature. |
+| D09 | LOCKED | Public read-only; restricted authenticated controls; reproducible audited results. |
+| D10 | DEFAULT | Official skill publish at close; internal provisional and separate session challenge index. |
+| D11 | DEFAULT | One set, one advantage chance then golden point, tiebreak 7 win by 2; hard court cutoff unless authorized extension. |
+| D12 | DEFAULT | Total wins, win%, avg game differential, opposition, shared tie; monthly performance >=12 sets / 3 sessions. |
+| D13 | DEFAULT | Provisional 0–9, developing 10–24, established >=25 plus diversity and uncertainty. |
+| D14 | DEFAULT | 48-hour ordinary dispute window, verified late corrections allowed. |
+| D15 | DEFAULT | Owner/organizer/scorekeeper/viewer; optional unlisted and truly private visibility. |
+| D16 | DEFAULT | Coaching unranked, organizer approval, never displaces fair ranked match. |
+| D17 | EXPERIMENTAL | V2 exact score likelihood + match random effect, sigma0=.50, tau=.05, sigma_match=.25; legacy lambda=.35 comparator only; no double time decay. |
+| D18 | EXPERIMENTAL | SCI bounded alpha=.50 and cap=.30; legacy residual comparator; weights 30/25/20/10/10/5; target calibration 10–15%. |
+| D19 | EXPERIMENTAL | Fairness buckets 0.25 starts and 5 minutes; two skipped feasible dispatches protected; avoid three consecutive matches. |
+| D20 | EXPERIMENTAL | Cutoff duration estimator, optional 2–3 minute rotation window, target competitive probabilities 35–65%. |
+| D21 | OPEN | Posterior uncertainty/prediction calibration, information rank/confidence threshold and dynamic vs static release choice; candidate equations specified in 11. |
+| D22 | OPEN | Full constrained multi-court optimizer, measurable matchmaking target and fairness thresholds under scarcity. |
+| D23 | OPEN | Actual venue durations/turnover, rest requests, season dates, initial roster and court booking policies. |
+| D24 | OPEN | Brand/visual assets, privacy/consent, hosting budget, backup RPO/RTO, production owner and authentication provider. |
+| D25 | OPEN | Pilot data and participant feedback; no evidence yet of real-world accuracy. |
+| D26 | DEFAULT | Prelaunch pilot separate; official launch all entrants 1.00; only shared parameter calibration transfers. |
+| D27 | DEFAULT | Freeze pre-match intelligence; publish competition independent of rating. |
+| D28 | EXPERIMENTAL | Exact optimizer priority and candidate information gain per 11; benchmark before release. |
+| D29 | OPEN | Privacy/consent, owner budget, launch date, real pilot, deployment provider approval. |
+
+Locked changes require explicit owner approval. Defaults may be configured within constitution. Experimental values require benchmark and versioning. Open items must be resolved at relevant gate.

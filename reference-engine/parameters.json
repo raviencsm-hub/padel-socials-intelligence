@@ -1,0 +1,9 @@
+{
+  "version": "2.0-candidate.1",
+  "status": "experimental; not production-approved",
+  "locked": {"initial_skill": 0.0, "initial_acr": 1.0, "points_per_win": 1, "assignment_mode": "assisted"},
+  "rating": {"sigma0": 0.5, "tau": 0.05, "sigma_match": 0.25, "quadrature_order": 24, "gradient_tol": 0.00001, "legacy_lambda": 0.35, "min_established_matches": 25, "min_established_partners": 5, "min_established_opponents": 8, "established_sigma_max": 0.25, "form_window": 10},
+  "matchmaking": {"sci_alpha": 0.5, "sci_cap": 0.3, "compatibility_scale": 0.5, "challenge_scale": 0.4, "partner_half_life_days": 28, "partner_scale": 2, "opponent_scale": 4, "info_ref": 0.25, "quality_weights": {"B": 0.30, "S": 0.25, "K": 0.20, "P": 0.10, "I": 0.10, "V": 0.05}, "calibration_share": [0.10, 0.15], "prediction_balance": [0.35, 0.65], "solver_budget_ms": 1500},
+  "rotation": {"protected_bypasses": 2, "match_bucket": 0.25, "time_bucket_min": 5, "wait_bucket_min": 5, "max_consecutive_preferred": 2, "opening_history_sessions": 4, "sync_window_min": 3, "assignment_grace_min": 2, "proposal_ttl_sec": 30, "duration_quantile": 0.90, "initial_cutoff_min": 38, "min_duration_samples": 30},
+  "competition": {"timezone": "Asia/Manila", "performance_min_matches": 12, "performance_min_sessions": 3, "dispute_window_hours": 48}
+}

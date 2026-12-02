@@ -1,0 +1,11 @@
+MONDAY MORNING CREW — CLAUDE CODE V2.0
+
+1. Unzip this archive.
+2. In Claude Code, open the extracted padel-socials-intelligence folder (the folder containing CLAUDE.md).
+3. Enable Plan Mode if available.
+4. Open KICKOFF_PROMPT.md, copy its contents, paste into Claude Code, and submit.
+5. Review Phase 0 results before approving implementation.
+
+The complete review PDF is in review/. It is for your reference; the Markdown specifications under docs/ are authoritative. No other downloads are needed.
+
+This package is the engineering blueprint, not a completed website. It includes foundational arithmetic checks and legacy simulation evidence; the full V2 algorithms and production validation remain development tasks.

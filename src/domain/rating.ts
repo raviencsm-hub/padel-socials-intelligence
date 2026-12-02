@@ -1,15 +1,13 @@
-// Player level: a rating that moves with results and the strength of the opposition.
+// INTERIM ELO BASELINE. NOT the Adaptive Competitive Rating (ACR) and NOT shown anywhere in the app.
 //
-// This is NOT the season championship (that is total wins) and it never affects who plays next or how
-// teams are split. It is a separate, descriptive measure, recomputed from the full validated match
-// history every time, so a corrected or voided result changes it automatically.
+// Kept only as the "winner-only Elo" comparator that docs/02-skill-intelligence.md (Validation) requires
+// the real ACR to be benchmarked against. It must never be published, used for matchmaking, or
+// presented as a player's rating. The ACR is specified in docs/11-mathematical-specification.md.
 //
-// Method (team Elo on a 1.00 baseline):
-//   team strength   = average of the two players' levels
+// Method (sequential team Elo on a 1.00 baseline, win or loss only, set score ignored):
+//   team strength   = average of the two players' values
 //   expected result = 1 / (1 + 10^((opponents - team) / SCALE))
-//   change          = K × (result − expected), result is 1 for a win and 0 for a loss
-// Every player starts at 1.00. K is larger while a player is provisional so early results settle fast.
-// The margin of the set (6–0 or 7–6) is not used: one set is one result.
+//   change          = K × (result − expected)
 
 export const LEVEL_RULES = {
   start: 1.0,

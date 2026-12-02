@@ -77,19 +77,12 @@ describe('personal mode backend', () => {
     const st = await call('GET', `/api/seasons/${season}/standings`);
     expect(st.reconciliation).toMatchObject({ validatedResults: 1, totalWins: 2, ok: true });
     expect(st.rows.filter((x: any) => x.rank === 1)).toHaveLength(2);
-    // Levels: everyone starts at 1.00; the two winners move to 1.04, the two losers to 0.96, the rest stay unrated.
-    const lv = (f: (x: any) => boolean) => st.rows.filter(f);
-    expect(lv((x) => x.levelStatus === 'unrated').every((x: any) => x.level === 1 && x.levelRank === null)).toBe(true);
-    expect(lv((x) => x.levelStatus === 'unrated')).toHaveLength(4);
-    expect(lv((x) => x.levelRank === 1).map((x: any) => x.level.toFixed(2))).toEqual(['1.04', '1.04']);
-    expect(lv((x) => x.levelRank === 3).map((x: any) => x.level.toFixed(2))).toEqual(['0.96', '0.96']);
-    const winner = lv((x) => x.levelRank === 1)[0];
-    const hist = await call('GET', `/api/seasons/${season}/players/${winner.playerId}`);
-    expect(hist.level).toMatchObject({ status: 'provisional', sets: 1, rank: 1, rated: 4, setsToEstablished: 7 });
-    // A voided result puts everyone back to 1.00.
-    await cmd(session, { type: 'voidResult', matchId: r.matchId, reason: 'Wrong court recorded' });
-    const again = await call('GET', `/api/seasons/${season}/standings`);
-    expect(again.rows.every((x: any) => x.level === 1 && x.levelStatus === 'unrated')).toBe(true);
+    // Containment: no rating of any kind is exposed while the official ACR is unbuilt.
+    const exposed = JSON.stringify(st);
+    expect(/level|rating|elo/i.test(exposed.replace(/"levelRules"/g, ''))).toBe(false);
+    const someone = st.rows[0];
+    const hist = await call('GET', `/api/seasons/${season}/players/${someone.playerId}`);
+    expect('level' in hist).toBe(false);
   });
 
   it('retries with the same key never duplicate; a reused key for another action is refused', async () => {

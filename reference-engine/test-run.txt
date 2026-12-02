@@ -1,0 +1,22 @@
+test_bucket (test_math_contract.ContractTests.test_bucket) ... ok
+test_competition (test_math_contract.ContractTests.test_competition) ... ok
+test_equal_set (test_math_contract.ContractTests.test_equal_set) ... ok
+test_evidence (test_math_contract.ContractTests.test_evidence) ... ok
+test_fairness (test_math_contract.ContractTests.test_fairness) ... ok
+test_invalid_score (test_math_contract.ContractTests.test_invalid_score) ... ok
+test_known_scores (test_math_contract.ContractTests.test_known_scores) ... ok
+test_minutes (test_math_contract.ContractTests.test_minutes) ... ok
+test_neutral (test_math_contract.ContractTests.test_neutral) ... ok
+test_normalization (test_math_contract.ContractTests.test_normalization) ... ok
+test_sci (test_math_contract.ContractTests.test_sci) ... ok
+test_split (test_math_contract.ContractTests.test_split) ... ok
+test_stable_sigmoid (test_math_contract.ContractTests.test_stable_sigmoid) ... ok
+test_starts (test_math_contract.ContractTests.test_starts) ... ok
+test_symmetry (test_math_contract.ContractTests.test_symmetry) ... ok
+test_team (test_math_contract.ContractTests.test_team) ... ok
+test_weights (test_math_contract.ContractTests.test_weights) ... ok
+
+----------------------------------------------------------------------
+Ran 17 tests in 0.004s
+
+OK

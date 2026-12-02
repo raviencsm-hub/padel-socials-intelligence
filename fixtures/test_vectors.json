@@ -1,0 +1,8 @@
+{
+  "score_probabilities_at_half": [[6,0,0.015625],[6,4,0.123046875],[7,5,0.0615234375],[7,6,0.0615234375]],
+  "team_ratings": [1.8,0.8,1.2,1.2],
+  "expected_game_probability": 0.5,
+  "fairness": {"players":18,"courts":3,"minutes":240,"expected_minutes":160,"batch_starts":3,"expected_starts_fraction":[2,3]},
+  "sci": {"opening_rating":1.2,"delta":0.4,"alpha":0.5,"cap":0.3,"expected_challenge_rating":1.4656833097922038},
+  "split": {"previous_winners":[["A","B"],["C","D"]],"valid":[["A","C"],["B","D"]],"invalid":[["A","B"],["C","D"]]}
+}

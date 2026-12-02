@@ -1,5 +1,7 @@
 # ProSmash Monday Morning Crew — league manager (pilot)
 
+> **Status.** The authoritative specification is the Product & Engineering Blueprint V2.0 (`CLAUDE.md`, `docs/00`–`docs/20`; overview in `BLUEPRINT_README.md`). The running app predates it: it is a working operational league manager, but its rating, matchmaking and fair-rotation logic are **not** the V2 engines, and no skill rating is shown. See `docs/v2/GAP_ANALYSIS.md` and `docs/v2/REMEDIATION_ROADMAP.md`.
+
 A phone-first organizer app for a four-Monday rotating-partner padel doubles league, built to [`docs/mmc/PRRD.md`](docs/mmc/PRRD.md). It covers confirmed court windows, live check-in/rest/departure, flexible opportunity-fair matchmaking with explanations, optional consented coaching, full-set results only, booking-boundary handling, auditable corrections, seeded forecasts and pilot review metrics.
 
 ## Use it now (personal app)
