@@ -32,6 +32,8 @@ from dataclasses import dataclass, field
 from fractions import Fraction
 from math import floor
 
+from .det import hash53
+
 MIN = 60_000
 
 
@@ -390,10 +392,8 @@ class Session:
         )
 
     def _tie(self, pid: str) -> int:
-        """Deterministic tie seed from session seed, dispatch number and the stable id."""
-        import hashlib
-
-        return int(hashlib.sha256(f"{self.seed}|{self.dispatches}|{pid}".encode()).hexdigest()[:12], 16)
+        """Deterministic tie seed from session seed, dispatch number and the stable id (portable hash)."""
+        return hash53(f"{self.seed}|{self.dispatches}|{pid}")
 
     def priority_order(self, t: int) -> list[str]:
         return sorted(self.assignable(t), key=lambda q: (tuple(-x for x in self.fairness_tier(q, t)), self._tie(q), q))

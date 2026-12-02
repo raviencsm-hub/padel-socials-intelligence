@@ -33,7 +33,6 @@ for the frozen pre-match record only.
 """
 from __future__ import annotations
 
-import hashlib
 import itertools
 import time
 from dataclasses import dataclass, field
@@ -41,6 +40,7 @@ from math import exp, log, sqrt
 
 import numpy as np
 
+from .det import Rng, hash53
 from .fre import MIN, Session
 from .likelihood import LEGAL_SCORES, gauss_hermite, match_loglik, set_win_probability
 
@@ -233,7 +233,7 @@ class StaleProposal(Exception):
 
 def _tie(seed: str, groups) -> int:
     canon = "|".join(sorted(",".join(sorted([*a, "/", *b])) for a, b in groups))
-    return int(hashlib.sha256(f"{seed}#{canon}".encode()).hexdigest()[:12], 16)
+    return hash53(f"{seed}#{canon}")
 
 
 def propose(sess: Session, t: int, skills: Skills | None = None, hist: History | None = None, p: Params = Params(), exhaustive: bool | None = None) -> Proposal:
@@ -348,8 +348,6 @@ def propose(sess: Session, t: int, skills: Skills | None = None, hist: History |
         # Bounded search. Start from the fairness-first choice (winners released by the triggering court
         # preferred inside the boundary tier), then improve by exchanges that keep objectives 1-3 fixed.
         approx_reason = f"{total} candidate assignments exceed the exhaustive limit of {p.exhaustive_limit}; bounded exchange search used"
-        import random as _random
-
         def climb():
             """First-improvement exchange search from the current best, until no exchange improves it."""
             improved = True
@@ -378,7 +376,7 @@ def propose(sess: Session, t: int, skills: Skills | None = None, hist: History |
         consider([tuple(sel[4 * i : 4 * i + 4]) for i in range(k)])
         climb()
         # Seeded restarts: other groupings and other boundary-tier choices, each climbed, best kept.
-        rng = _random.Random(_tie(sess.seed + str(sess.dispatches), [(tuple(mandatory), tuple(pool))]))
+        rng = Rng(_tie(sess.seed + str(sess.dispatches), [(tuple(mandatory), tuple(pool))]))
         overall = best
         for _ in range(p.restarts):
             if time.perf_counter() >= deadline:
@@ -403,7 +401,7 @@ def propose(sess: Session, t: int, skills: Skills | None = None, hist: History |
 
     obj, chosen, groups = best
     # courts are interchangeable: a seeded order, so no quartet is entitled to a particular court
-    court_order = sorted(courts[:k], key=lambda c: hashlib.sha256(f"{sess.seed}|{sess.dispatches}|{c}".encode()).hexdigest())
+    court_order = sorted(courts[:k], key=lambda c: (hash53(f"{sess.seed}|{sess.dispatches}|{c}"), c))
     assignments = [Assignment(court_order[i], o[3], o[4], o[5]) for i, o in enumerate(chosen)]
     relax = []
     for o in chosen:
