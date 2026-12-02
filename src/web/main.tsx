@@ -37,6 +37,7 @@ export const useLeague = () => {
 
 function DemoBar({ info, reload }: { info: LeagueInfo; reload: () => void }) {
   const { busy, run } = useAction();
+  const [leaving, setLeaving] = useState(false);
   if (info.league.clockMode !== 'demo') return null;
   const adv = (m: number) =>
     run(async () => {
@@ -45,6 +46,7 @@ function DemoBar({ info, reload }: { info: LeagueInfo; reload: () => void }) {
       window.dispatchEvent(new Event('mmc:clock'));
     });
   return (
+    <>
     <div className="demo-bar" role="note" aria-label="Demo clock: simulated time, not a real session">
       <strong>DEMO</strong>
       <span className="mono">
@@ -59,6 +61,62 @@ function DemoBar({ info, reload }: { info: LeagueInfo; reload: () => void }) {
           ))}
         </span>
       )}
+      {LOCAL && (
+        <button className="btn small ghost" onClick={() => setLeaving(true)}>
+          Use real players
+        </button>
+      )}
+    </div>
+    {leaving && <LeaveDemo onClose={() => setLeaving(false)} />}
+    </>
+  );
+}
+
+/** Leave the demo for a league with your own players. The demo's example names go with it. */
+function LeaveDemo({ onClose }: { onClose: () => void }) {
+  const { busy, run } = useAction();
+  const [name, setName] = useState('Monday Morning Crew');
+  const [back, setBack] = useState<boolean | null>(null);
+  useEffect(() => {
+    void import('./local/backend').then((b) => setBack(b.hasParkedLeague()));
+  }, []);
+  if (back === null) return null;
+  return (
+    <div className="sheet-backdrop" role="dialog" aria-modal="true" aria-label="Use real players">
+      <div className="sheet stack">
+        <h2 style={{ marginTop: 0 }}>{back ? 'Go back to your league' : 'Start with your own players'}</h2>
+        <p>
+          {back
+            ? 'Your league comes back exactly as you left it. The demo and its example players are removed.'
+            : 'The demo and its 26 example players are removed. You get an empty league on the real clock, ready for your own names.'}
+        </p>
+        <p className="muted">You can open the demo again any time from More, Your data.</p>
+        {!back && (
+          <label className="field">
+            League name
+            <input id="real-league-name" value={name} onChange={(e) => setName(e.target.value)} />
+          </label>
+        )}
+        <div className="row">
+          <button
+            className="btn primary"
+            style={{ flex: 1 }}
+            disabled={busy}
+            onClick={() =>
+              run(async () => {
+                const b = await import('./local/backend');
+                await b.useRealLeague(name);
+                window.location.reload();
+              })
+            }
+          >
+            {back ? 'Back to my league' : 'Remove demo and start'}
+          </button>
+          <button className="btn ghost" onClick={onClose}>
+            Stay in demo
+          </button>
+        </div>
+      </div>
     </div>
   );
 }

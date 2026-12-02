@@ -244,6 +244,44 @@ try {
     const t = await p.locator('body').innerText();
     rec('D2 wipe then restore from backup brings the league back', /Monday 1/.test(t) && /1 set finished/.test(t));
   }
+  // P. Practice in the demo and come back: the real league and its names are untouched.
+  if (!backupPath) {
+    await appTab('More').click();
+    await p.getByRole('link', { name: /Your data/ }).click();
+  }
+  await p.goto(URL);
+  await appTab('Players').click();
+  await p.getByRole('heading', { name: 'Players', level: 1 }).waitFor();
+  await p.waitForTimeout(400);
+  const before = (await p.getByText('Ana', { exact: true }).count()) > 0;
+  if (!before) console.log((await p.locator('body').innerText()).slice(0, 600));
+  await appTab('More').click();
+  await p.getByRole('link', { name: /Your data/ }).click();
+  await p.getByRole('button', { name: 'Open the demo' }).click();
+  await p.locator('.demo-bar').waitFor({ timeout: 60000 });
+  await sweep('demo');
+  await p.getByRole('button', { name: 'Use real players' }).click();
+  await p.getByRole('button', { name: 'Back to my league' }).click();
+  await p.locator('nav.tabbar').waitFor({ timeout: 15000 });
+  await p.waitForTimeout(500);
+  const noDemo = !(await p.locator('.demo-bar').count());
+  await appTab('Players').click();
+  await p.getByRole('heading', { name: 'Players', level: 1 }).waitFor();
+  await p.waitForTimeout(400);
+  const after = (await p.getByText('Ana', { exact: true }).count()) > 0;
+  const demoNames = (await p.getByText('Alex Santos', { exact: true }).count()) > 0;
+  rec('P1 demo and back: real league returns with its players, no demo names', before && noDemo && after && !demoNames, JSON.stringify({ before, noDemo, after, demoNames }));
+  // From the demo with nothing set aside: an empty real league.
+  await p.evaluate(() => localStorage.clear());
+  await p.goto(URL);
+  await p.getByRole('button', { name: 'Open the demo season' }).click();
+  await p.locator('.demo-bar').waitFor({ timeout: 60000 });
+  await p.getByRole('button', { name: 'Use real players' }).click();
+  await p.getByRole('button', { name: 'Remove demo and start' }).click();
+  await p.getByText('No session planned').waitFor({ timeout: 20000 });
+  await appTab('Players').click();
+  await p.waitForTimeout(300);
+  rec('P2 demo to real players: empty league, no example names', !(await p.locator('.demo-bar').count()) && !(await p.getByText('Alex Santos', { exact: true }).count()));
   rec('H1 every button, tab, link-button and field is at least 44 px tall', small.size === 0, [...small].slice(0, 6).join(' | '));
   rec('Z no page errors', errs.length === 0, errs.slice(0, 3).join(' | '));
 } catch (e) {

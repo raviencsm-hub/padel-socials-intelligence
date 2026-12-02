@@ -48,10 +48,20 @@ export const onSaveStatus = (f: (s: SaveStatus) => void) => {
 export async function initLocal(): Promise<{ hasLeague: boolean; storage: Persistence['kind'] }> {
   persistence = await openPersistence();
   state = await persistence.load().catch(() => null);
+  // A league set aside for the demo is never left stranded: with nothing else here, it comes back.
+  if (!state && parked()) {
+    await useRealLeague('');
+  }
   saveStatus = { ...saveStatus, kind: persistence.kind };
   emit();
   // Account backups need network access to Supabase; inside claude.ai the page already saves to the Claude account.
-  account.configure({ snapshot: () => (state ? { data: state, summary: summarize(state) } : null) });
+  account.configure({
+    snapshot: () => {
+      // While the demo is open, the account backup keeps holding the real league that was set aside.
+      const real = state?.league.clockMode === 'demo' ? (parked() ?? state) : state;
+      return real ? { data: real, summary: summarize(real) } : null;
+    },
+  });
   if (accountBackupsAvailable()) {
     account.load();
     if (account.status().on && state) void account.save();
@@ -143,6 +153,54 @@ export async function resetAll() {
   if (persistence) await persistence.clear().catch(() => {});
   state = null;
   cache.clear();
+}
+
+// ---- Real league set aside while the demo is open (this browser only).
+const PARK_KEY = 'mmc-league-parked-v1';
+const parkStore = () => (globalThis as { localStorage?: Storage }).localStorage ?? null;
+function parked(): StoreState | null {
+  try {
+    const raw = parkStore()?.getItem(PARK_KEY);
+    return raw ? (JSON.parse(raw) as StoreState) : null;
+  } catch {
+    return null;
+  }
+}
+export const hasParkedLeague = () => parked() !== null;
+export const isDemo = () => state?.league.clockMode === 'demo';
+
+/** Set the real league aside and open the demo season. Refuses when the league cannot be kept safely. */
+export async function openPractice(onProgress: (msg: string) => void = () => {}) {
+  if (state && state.league.clockMode !== 'demo') {
+    try {
+      const st = parkStore();
+      if (!st) throw new Error('no storage');
+      st.setItem(PARK_KEY, JSON.stringify(state));
+      if (!parked()) throw new Error('not kept');
+    } catch {
+      throw new LocalError(409, 'conflict', 'Your league could not be set aside on this device. Download a backup first, then use Start over.');
+    }
+  }
+  const { buildDemo } = await import('./demo');
+  await buildDemo(onProgress);
+}
+
+/** Leave the demo: bring back the league that was set aside, or start an empty one with no players. */
+export async function useRealLeague(name: string): Promise<'restored' | 'new'> {
+  const back = parked();
+  if (back) {
+    await replaceState(back);
+    try {
+      parkStore()?.removeItem(PARK_KEY);
+    } catch {
+      /* ignore */
+    }
+    return 'restored';
+  }
+  const st = emptyState(name.trim() || 'Monday Morning Crew', 'real');
+  newSeason(st, 'Season 1');
+  await replaceState(st);
+  return 'new';
 }
 
 export const accountBackupsAvailable = () => account.available() && persistence?.kind !== 'account';

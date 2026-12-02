@@ -129,6 +129,36 @@ function RestoreCard({ onDone }: { onDone: () => void }) {
   );
 }
 
+/** Real league only: try things in the demo season without touching the real league. */
+function PracticeCard() {
+  const [demo, setDemo] = useState<boolean | null>(null);
+  const [msg, setMsg] = useState<string | null>(null);
+  const { busy, run } = useAction();
+  useEffect(() => {
+    void load().then((b) => setDemo(b.isDemo()));
+  }, []);
+  if (demo !== false) return null;
+  return (
+    <div className="card stack">
+      <h3>Practice with the demo</h3>
+      <p className="muted">Opens a demo season with example players and a clock you can move forward. Your league is set aside on this device and comes back, unchanged, when you leave the demo.</p>
+      <button
+        className="btn"
+        disabled={busy}
+        onClick={() =>
+          run(async () => {
+            const b = await load();
+            await b.openPractice(setMsg);
+            window.location.reload();
+          })
+        }
+      >
+        {busy ? (msg ?? 'Opening…') : 'Open the demo'}
+      </button>
+    </div>
+  );
+}
+
 export function DataPage() {
   const [kind, setKind] = useState('memory');
   const [confirm, setConfirm] = useState(false);
@@ -168,6 +198,7 @@ export function DataPage() {
         </button>
       </div>
       <RestoreCard onDone={() => window.location.reload()} />
+      <PracticeCard />
       <div className="card stack">
         <h3>Start over</h3>
         <p className="muted">Deletes this league from storage and returns to the start screen. Download a backup first if you may want it back.</p>
