@@ -2,7 +2,8 @@
 // using the same domain engine (decide, replaySeason) and the same read models
 // (server/views.ts). One user, one league; no network.
 
-import { competitionView } from '../../server/views';
+import { competitionMatches, competitionView } from '../../server/views';
+import { shadowEvaluation } from '../../domain/v2/shadow';
 import { decide, NO_EXTERNAL, activationChecklist, type Command, type ExternalBusy, type NewEvent } from '../../domain/decide';
 import { formFor, replaySeason, type SeasonReplay, type SessionLog } from '../../domain/replay';
 import { type SeasonContext, type SessionEngine } from '../../domain/engine';
@@ -511,6 +512,7 @@ export function exportFile(seasonId: string, kind: string): { filename: string; 
   const tz = data.league.timezone;
   const label = Object.fromEntries(data.sessions.map((s) => [s.id, s.label]));
   if (kind === 'metrics') return { filename: 'mmc-metrics.json', mime: 'application/json', text: JSON.stringify(computeMetrics(data.ctx, data.replay), null, 2) };
+  if (kind === 'v2-shadow') return { filename: 'mmc-v2-shadow-evaluation.json', mime: 'application/json', text: JSON.stringify(shadowEvaluation(competitionMatches(data), data.replay.order), null, 2) };
   let rows: Record<string, unknown>[] = [];
   if (kind === 'events')
     rows = data.logs.flatMap((l) => l.events).sort((a, b) => a.recordedAt - b.recordedAt || a.seq - b.seq).map((e) => ({ session: label[e.sessionId], seq: e.seq, type: e.type, occurred_at: new Date(e.occurredAt).toISOString(), recorded_at: new Date(e.recordedAt).toISOString(), description: describeEvent(e, data.ctx.names, tz), payload: JSON.stringify(e) }));

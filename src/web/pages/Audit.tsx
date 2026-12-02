@@ -10,7 +10,7 @@ import { saveFile } from '../local/files';
 
 function LocalExports({ seasonId }: { seasonId: string }) {
   const { busy, run } = useAction();
-  const kinds: [string, string][] = [['events', 'Events CSV'], ['matches', 'Matches CSV'], ['players', 'Players CSV'], ['metrics', 'Pilot metrics JSON']];
+  const kinds: [string, string][] = [['events', 'Events CSV'], ['matches', 'Matches CSV'], ['players', 'Players CSV'], ['metrics', 'Pilot metrics JSON'], ['v2-shadow', 'V2 rating check JSON (no ratings)']];
   return (
     <div className="row">
       {kinds.map(([k, label]) => (
