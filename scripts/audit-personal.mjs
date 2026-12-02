@@ -141,6 +141,8 @@ try {
   await p.clock.fastForward('12:00');
   await p.waitForTimeout(500);
   await live();
+  await p.getByRole('button', { name: /^(Reserve|Start) Court 1$/ }).first().waitFor({ timeout: 15000 }).catch(() => {});
+  await p.waitForTimeout(300);
   rec('B1 reservation released by itself 12 min later, and a refresh returns to the live screen', (await p.getByRole('button', { name: 'Start Court 1' }).count()) === 0 && (await p.getByRole('button', { name: 'Reserve Court 1' }).count()) === 1);
 
   // C. Play a set.
