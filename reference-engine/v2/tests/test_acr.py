@@ -307,6 +307,82 @@ class Integrity(unittest.TestCase):
         self.assertIs(later[0], hist[0])  # the earlier snapshot is untouched
 
 
+class IdentifiabilityOverTime(unittest.TestCase):
+    """Temporal identifiability and confidence classes under inactivity and disconnection (docs/11.4)."""
+
+    RELAXED = Config(min_established_matches=6, min_developing_matches=3, min_established_partners=2, min_established_opponents=3, established_sigma_max=0.40)
+
+    def _round_robin(self, players, weeks, start=0, tag=""):
+        ms, i = [], 0
+        for wk in range(start, start + weeks):
+            a, b, c, d = players
+            for ta, tb, sc in (((a, b), (c, d), (6, 3)), ((a, c), (b, d), (6, 4)), ((a, d), (b, c), (7, 5))):
+                ms.append(M(f"{tag}{wk}-{i}", wk, ta, tb, *sc))
+                i += 1
+        return ms
+
+    def test_prolonged_inactivity_demotes_an_established_player(self):
+        ms = self._round_robin("abcd", 4)
+        now = fit(ms, 3, self.RELAXED)
+        self.assertEqual(now.players["a"].status, "established")
+        later = fit(ms, 3 + 150, self.RELAXED)
+        self.assertAlmostEqual(later.players["a"].x, now.players["a"].x, places=7)  # the estimate itself does not decay
+        self.assertGreater(later.players["a"].sigma, self.RELAXED.established_sigma_max)
+        self.assertEqual(later.players["a"].status, "developing")
+        self.assertTrue(any("uncertainty" in r for r in later.players["a"].status_reasons))
+
+    def test_inactive_uncertainty_grows_by_exactly_tau_squared_per_week(self):
+        ms = self._round_robin("abcd", 4)
+        s0 = fit(ms, 3).players["a"].sigma
+        for gap in (1, 10, 60):
+            s = fit(ms, 3 + gap).players["a"].sigma
+            self.assertAlmostEqual(s * s, s0 * s0 + CFG.tau**2 * gap, places=9)
+
+    def test_only_the_inactive_player_loses_confidence(self):
+        ms = self._round_robin("abcd", 4) + self._round_robin(["b", "c", "d", "e"], 12, start=4, tag="x")
+        r = fit(ms, 15, self.RELAXED)
+        self.assertGreater(r.players["a"].sigma, r.players["b"].sigma)  # a stopped after week 3
+        self.assertEqual(r.players["b"].status, "established")
+
+    def test_partners_never_split_stay_flagged_across_weeks_until_one_split_resolves_it(self):
+        ms = [M(f"w{w}", w, "ab", "cd", 6, 3) for w in range(8)]
+        r = fit(ms, 7, self.RELAXED)
+        self.assertTrue(all(r.players[p].weak_contrast for p in "abcd"))
+        self.assertTrue(all(r.players[p].status != "established" for p in "abcd"))  # plenty of sets, still not established
+        self.assertAlmostEqual(r.players["a"].x, r.players["b"].x, places=9)
+        mixed = fit(ms + [M("s1", 8, "ac", "bd", 6, 2), M("s2", 8, "ad", "bc", 6, 4)], 8, self.RELAXED)
+        self.assertFalse(any(mixed.players[p].weak_contrast for p in "abcd"))
+        self.assertGreater(abs(mixed.players["a"].x - mixed.players["b"].x), 1e-3)
+
+    def test_connected_but_inseparable_is_still_flagged(self):
+        # a+b always partner; they meet many different opponents, so the graph is connected, yet a and b cannot be told apart
+        ms = [M(1, 0, "ab", "cd", 6, 3), M(2, 0, "ab", "ce", 6, 4), M(3, 0, "ab", "de", 6, 2), M(4, 0, "cd", "ef", 6, 4), M(5, 0, "ce", "df", 7, 5), M(6, 0, "cf", "de", 6, 3)]
+        r = fit(ms, 0)
+        self.assertEqual(len(r.components), 1)
+        self.assertTrue(r.players["a"].weak_contrast and r.players["b"].weak_contrast)
+        self.assertFalse(r.players["c"].weak_contrast)
+
+    def test_disconnected_groups_are_not_globally_comparable_until_bridged(self):
+        g1 = self._round_robin("abcd", 3, tag="g1")
+        g2 = self._round_robin("pqrs", 3, tag="g2")
+        apart = fit(g1 + g2, 2)
+        self.assertFalse(apart.comparable_globally)
+        self.assertEqual(apart.components, [list("abcd"), list("pqrs")])
+        self.assertNotEqual(apart.players["a"].component, apart.players["p"].component)
+        only1 = fit(g1, 2)
+        for p in "abcd":  # the other group's play did not move this one
+            self.assertAlmostEqual(apart.players[p].x, only1.players[p].x, places=9)
+        bridged = fit(g1 + g2 + [M("bridge", 3, "ap", "bq", 6, 4)], 3)
+        self.assertTrue(bridged.comparable_globally)
+        self.assertEqual(len(bridged.components), 1)
+
+    def test_a_late_entrant_has_no_states_before_entry(self):
+        ms = self._round_robin("abcd", 6) + [M("late", 5, "za", "bc", 6, 4)]
+        r = fit(ms, 5, entry_weeks={"z": 5})
+        self.assertEqual([w for w, _ in r.players["z"].history], [5])
+        self.assertEqual(r.state("z", 2), 0.0)  # before entry: exactly the neutral value
+
+
 class LegacyComparator(unittest.TestCase):
     """The V1 tempered objective, kept as a comparator, reproduces the archived research checks (validation/checks.json)."""
     LEG = Config(legacy_lambda=0.35)

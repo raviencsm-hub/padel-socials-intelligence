@@ -24,3 +24,33 @@ Approve R2, R3 and R4 together. They are standalone, touch no running behaviour,
 
 ## Tomorrow's session
 Runs on the current operational app as pilot week 1 (observation): attendance, courts, starts, scores and corrections are recorded. No rating is shown. Everything recorded can be rated later by the ACR.
+
+## Status update, 2 December 2026 (evening)
+
+| Step | Status | Evidence |
+|---|---|---|
+| R1 decisions | Done (ADR-003 accepted) | `architecture-decisions/003-open-decisions.md` |
+| R2 ACR reference | **Built**, 45 tests | `reference-engine/v2/mmc_ref/acr.py`, `likelihood.py` |
+| R3 benchmarks | **Run**; gate not passed | `runs/validate-2026-12-02/RESULTS.md`, `runs/scaling-2026-12-02`, `runs/legacy-v1-repro-2026-12-02` |
+| R4 competition | **Built** (Python and TypeScript, parity), not wired to screens | `mmc_ref/competition.py`, `src/domain/competition.ts` |
+| R5 FRE reference | **Built**, 32 tests | `mmc_ref/fre.py` |
+| R6 AME reference | **Built**, 24 tests, oracle comparison | `mmc_ref/ame.py` |
+| R8 (contracts only) | Publication pipeline contracts built, 10 tests; no database yet | `mmc_ref/pipeline.py` |
+| R7, R9–R11 | Not started | — |
+
+### Next, in order
+
+1. **Closed-loop policy simulation** (FRE + AME + ACR together) against random, winner-first, fair-random and fixed-quartet baselines over 4/12/52 weeks, reporting the Gate 3 metrics. This is the largest missing piece of validation.
+2. Close the gaps in ADR-004 marked Missing (F7, F8, F9, M4, M6, A9).
+3. Owner decisions from validation (below).
+4. TypeScript ports of ACR, FRE and AME with parity fixtures, then shadow runs on real pilot logs.
+5. Sparse solver for the ACR before any community above about 64 players.
+
+### Decisions arising from validation (owner)
+
+| # | Question | Evidence | Recommendation |
+|---|---|---|---|
+| V1 | First-session rating movements are large (95th percentile about 0.5, right direction about two times in three). Reduce the entry prior, or keep it and limit what is displayed early? | `RESULTS.md` finding 7 | Keep sigma0 = 0.50 in the model for now. Do not display a number during the provisional band (0–9 sets); show "Provisional" only. Test sigma0 = 0.35 with tau = 0.05 on training seeds, then confirm on new seeds. |
+| V2 | The train-tuned parameters did not beat the registry defaults on test seeds. | Finding 4 | Keep the registry defaults. |
+| V3 | "Established" is sensitive to tau because the limit (0.25) is near the steady-state uncertainty (0.21). | Finding 9 | Leave as is until real pilot data; revisit the limit with the tau decision. |
+| V4 | Largest single-week move for an absent player was 0.27. | Finding 8 | Keep; make the "network reassessment" label mandatory in the profile design. |

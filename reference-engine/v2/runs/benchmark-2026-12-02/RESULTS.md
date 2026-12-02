@@ -48,7 +48,7 @@ The static network's coverage falls to 0.72–0.75 at 52 weeks: it becomes confi
 
 ## Solver
 
-Every fit converged with a valid covariance and no damping (up to 961 states). The dense reference took about 640 s for the 52 weekly dynamic fits of one season, roughly 12 s per fit near week 52.
+Every fit converged with a valid covariance and no damping (up to 961 states). **Timing correction (see `runs/validate-2026-12-02/RESULTS.md`):** the per-fit time first reported here was wrong; it was measured under processor oversubscription. A 52-week fit of 22 players takes about 0.5 s on one thread.
 
 ## Reading
 
@@ -68,4 +68,4 @@ Every fit converged with a valid covariance and no damping (up to 961 states). T
 1. Tune sigma_match, tau and sigma0 on training seeds, then re-test on locked seeds, with more seeds.
 2. Reproduce the legacy V1 simulation in a separate run folder and run the candidate on its logs.
 3. Use realistic volume (about 3 sets per player per session) and sparse or collinear schedules.
-4. Replace dense linear algebra with a sparse solver before any live refit.
+4. Replace dense linear algebra with a sparse solver for communities above about 64 players (see the scaling run).

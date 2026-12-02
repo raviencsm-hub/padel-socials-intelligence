@@ -4,22 +4,32 @@ Companion to `docs/18-requirements-traceability.md`. Only rows with executed tes
 
 Commands:
 - Contract: `python3 -m unittest discover -s tests -p "test_*.py"` (17 tests)
-- Reference: `cd reference-engine/v2 && python -m unittest discover -s tests -p "test_*.py"` (numpy 2.3.5; 50 tests)
+- Reference: `cd reference-engine/v2 && python -m unittest discover -s tests -p "test_*.py"` (numpy 2.3.5; 123 tests: ACR 45, FRE 32, AME 24, competition 12, pipeline 10)
 - App: `npx vitest run`
 
 | Requirement | Test ID (docs/18) | Source | Executed tests | Integrated in app |
 |---|---|---|---|---|
-| CONST-01, ACR-001 | MAT-001 | `reference-engine/v2/mmc_ref/acr.py::fit` | `test_acr.NeutralStart` (3) | No |
+| CONST-01, ACR-001 | MAT-001 | `mmc_ref/acr.py::fit` | `test_acr.NeutralStart` (3) | No |
 | ACR-002 | MAT-002 | `mmc_ref/likelihood.py::match_loglik` | `test_acr.Likelihood` (7), `ScoreAwareness` (3) | No |
-| ACR-003 | MAT-003 | `acr.py::fit` | `Likelihood.test_MAT003_derivatives…`, `Integrity.test_MAT003_converges…`, `…multistart…`, `Temporal` (1) | No |
-| ACR-004 | MAT-004 | `acr.py::fit`, `explain` | `test_acr.Network` (6) | No |
-| ACR-005, ACR-006 | MAT-005 | `acr.py` (covariance, classes, `contrast`, `predict_set_win`) | `Uncertainty` (3), `Confidence` (3) | No |
-| ACR-007, 16 publication | MAT-006 | `acr.py::publish`, `explain` | `Integrity.test_MAT006_publication…` | No |
-| ACR-002 (individual identification) | — | `acr.py::_weak_contrasts` | `IndividualIdentification` (4) | No |
-| AME-002 (SCI arithmetic) | AME-T02 (part) | `acr.py::session_challenge_index` | `ChallengeIndex` (1) | No |
-| 11.3 legacy comparator | — | `likelihood.py::legacy_tempered` | `LegacyComparator` (2): reproduces `validation/checks.json` | No |
-| COMP-002, 11.9, 12.3 | COMP-T02 | `mmc_ref/competition.py`; port `src/domain/competition.ts` | `test_competition` (12); `tests/domain/competition.test.ts` (42, incl. 36 parity cases from `fixtures/competition_vectors.json`) | **No** (module built, not yet used by the screens) |
+| ACR-003 | MAT-003 | `acr.py::fit` | `Likelihood.test_MAT003…`, `Integrity.test_MAT003…` (2), `Temporal` (1) | No |
+| ACR-004 | MAT-004 | `acr.py::fit`, `explain` | `Network` (6), `IdentifiabilityOverTime` (7) | No |
+| ACR-005, ACR-006 | MAT-005 | `acr.py` (covariance, classes, prediction) | `Uncertainty` (3), `Confidence` (3), `IdentifiabilityOverTime` | No |
+| ACR-005 lifecycle, ACR-007, 16 | MAT-006 | `acr.py::publish`, `mmc_ref/pipeline.py` | `Integrity.test_MAT006…`, `test_pipeline` (10) | No |
+| 02 Validation, VAL-01 (synthetic part) | VAL-T01 (part) | `mmc_ref/validate.py`, `scaling.py`, `baselines.py` | `runs/validate-2026-12-02`, `runs/scaling-2026-12-02`, `runs/legacy-v1-repro-2026-12-02` | No |
+| FRE-001 | FRE-T01 | `mmc_ref/fre.py` (eligibility, intervals) | `test_fre.TimeLedger` (8) | No |
+| FRE-002 | FRE-T02 | `fre.py::advance`, `start`, `finish` | `test_fre.StartLedger` (6), W5 cases | No |
+| FRE-003, FRE-004 | FRE-T03 | `fre.py::fairness_tier`, `priority_order`, `select_fair` | `test_fre.BucketsAndProtection` (11), W6 cases | No |
+| FRE-005, FRE-006 | FRE-T04 | `fre.py` (cutoff, grace, decline, closure) | `test_fre.Cutoff` (4), `Integrity` (3), W9 | No |
+| AME-001 | AME-T01 | `mmc_ref/ame.py::propose` | `test_ame.Joint` (opening seeded, no elite court) | No |
+| AME-002 | AME-T02 | `acr.py::session_challenge_index`, `pipeline.py::sci_for_session`, `ame.py` (K term) | `test_acr.ChallengeIndex`, `test_pipeline`, `test_ame.Quality` (challenge) | No |
+| AME-003 | AME-T03 | `ame.py` (objective 4, 6) | `test_ame.FairnessFirst` (cross-pairing, four players, W5) | No |
+| AME-004 | AME-T04 | `ame.py::propose` (exhaustive and bounded) | `test_ame.Joint.test_AME_T04…` (oracle, 25 instances), `Quality` (7) | No |
+| AME-005, AME-006 | AME-T05 (part) | `ame.py::fallback`, `approve`, `match_quality` (I term) | `test_ame.Approval` (4), `Quality` (information gain) | No |
+| COMP-002, 11.9, 12.3 | COMP-T02 | `mmc_ref/competition.py`; port `src/domain/competition.ts` | `test_competition` (12); `tests/domain/competition.test.ts` (42, incl. 36 parity cases) | **No** (module built, not used by the screens) |
 | COMP-001 | COMP-T01 | `src/domain/scoring.ts::validateSetScore` | `tests/domain/boundaries-coach-standings.test.ts` | Yes |
-| Containment | — | `src/server/views.ts`, `src/web/pages/*` | `tests/personal/backend.test.ts` (no rating exposed), audit F3 | Yes |
+| 13 registry | — | `pipeline.py::configs_from_registry` | `test_pipeline.Registry` (engine defaults equal `parameters.json`) | No |
+| Pilot separation (17, CONST-10) | — | `src/web/local/store.ts` (`phase`), `Season.tsx` | `tests/personal/backend.test.ts` (backup carries `phase: pilot`) | Yes |
+| Backup and restore (PRD-012 part) | OPS-T01 (part) | `src/web/local/backend.ts` | `backend.test.ts` ("a full history survives backup → wipe → restore…"), audit D1/D2 | Yes |
+| Containment | — | `src/server/views.ts`, `src/web/pages/*` | `backend.test.ts` (no rating exposed), audit F3 | Yes |
 
-Not yet covered by any executed test: AME-T01, AME-T03…T05, FRE-T01…T04 (V2 semantics), COMP-T03 (V2 state names, disputes), E2E-T01 against V2, SEC-T01/T02 (tenant RLS, scorekeeper), OPS-T01/T02, VAL-T01 (pilot).
+Not yet covered by any executed test: closed-loop policy simulation (Gate 3 targets), AME-T05 calibration share, COMP-T03 (V2 state names, disputes), E2E-T01 against V2 engines, SEC-T01/T02 (tenant RLS, scorekeeper), OPS-T01 offline and solver-failure drills in the app, OPS-T02, VAL-T01 on real pilot data. TypeScript parity exists for the competition engine only. Known assumptions and gaps: `architecture-decisions/004-reference-engine-assumptions.md`.
