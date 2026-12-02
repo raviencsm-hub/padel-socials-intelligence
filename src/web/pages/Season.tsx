@@ -4,7 +4,7 @@ import { api } from '../api';
 import { useLeague } from '../main';
 import { LOCAL } from '../mode';
 import type { SeasonData } from '../types';
-import { ActionBar, ErrorBox, Loading, SessionStatus, useAction, useApi } from '../ui';
+import { ActionBar, CourtPicker, ErrorBox, Loading, SessionStatus, useAction, useApi } from '../ui';
 import { fmtClock, fmtDate, nextMondays } from '../../shared/time';
 
 export const POLICY_LABEL: Record<string, string> = {
@@ -135,7 +135,7 @@ function NewSession({ seasonId, tz, onDone, onCancel }: { seasonId: string; tz: 
   const [start, setStart] = useState('10:00');
   const [end, setEnd] = useState('14:00');
   const [label, setLabel] = useState('Monday');
-  const [courts, setCourts] = useState(3);
+  const [courts, setCourts] = useState<number[]>([1, 2, 3]);
   const { busy, run } = useAction();
   return (
     <div className="card">
@@ -158,21 +158,12 @@ function NewSession({ seasonId, tz, onDone, onCancel }: { seasonId: string; tz: 
           <input id="session-end" type="time" value={end} onChange={(e) => setEnd(e.target.value)} />
         </label>
       </div>
-      <label className="field">
-        Courts
-        <select id="session-courts" value={courts} onChange={(e) => setCourts(+e.target.value)}>
-          {[1, 2, 3, 4, 5].map((n) => (
-            <option key={n} value={n}>
-              {n} {n === 1 ? 'court' : 'courts'}
-            </option>
-          ))}
-        </select>
-      </label>
-      <p className="muted">Times are in {tz.replace('_', ' ')} time. Every court is open for the whole session.</p>
+      <CourtPicker id="session-court" value={courts} onChange={setCourts} />
+      <p className="muted">Times are in {tz.replace('_', ' ')} time. Tick only the courts you really have; each is open for the whole session.</p>
       <div className="row">
         <button
           className="btn primary"
-          disabled={busy || !label.trim()}
+          disabled={busy || !label.trim() || courts.length === 0}
           onClick={() =>
             run(async () => {
               await api.post(`/api/seasons/${seasonId}/sessions`, { label, localDate: date, startTime: start, endTime: end, courts });

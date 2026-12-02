@@ -262,3 +262,23 @@ export function ThemeToggle() {
     </button>
   );
 }
+
+/** Tick the courts you actually have today, by their real numbers. */
+export function CourtPicker({ value, onChange, disabled, id }: { value: number[]; onChange: (v: number[]) => void; disabled?: boolean; id: string }) {
+  return (
+    <fieldset className="courts-pick" disabled={disabled}>
+      <legend>Courts you have</legend>
+      <div className="seg">
+        {[1, 2, 3, 4, 5].map((n) => {
+          const on = value.includes(n);
+          return (
+            <button key={n} id={`${id}-${n}`} type="button" role="checkbox" aria-checked={on} aria-label={`Court ${n}`} className={on ? 'on' : ''} onClick={() => onChange(on ? value.filter((x) => x !== n) : [...value, n].sort((a, b) => a - b))}>
+              {on ? '✓ ' : ''}
+              {n}
+            </button>
+          );
+        })}
+      </div>
+    </fieldset>
+  );
+}

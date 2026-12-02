@@ -2,7 +2,7 @@ import { useEffect, useState, type ReactNode } from 'react';
 import { Link, useNavigate } from 'react-router';
 import { api, sendCommand, type ApiError } from '../api';
 import type { Forecast, LiveData } from '../types';
-import { ActionBar, ErrorBox, Loading, SessionStatus, useAction, useApi } from '../ui';
+import { ActionBar, CourtPicker, ErrorBox, Loading, SessionStatus, useAction, useApi } from '../ui';
 import { fmtClock, fmtDate, zonedToInstant } from '../../shared/time';
 import { POLICY_LABEL } from './Season';
 
@@ -91,16 +91,16 @@ function StepBar({ nav, label, onPrimary, disabled, detail, children }: { nav: N
 }
 
 /** Courts that are simply open for the whole session (the default). Null when any court has its own times. */
-function wholeSessionCourts(data: LiveData): number | null {
+function wholeSessionCourts(data: LiveData): number[] | null {
   const s = data.session;
-  let n = 0;
+  const open: number[] = [];
   for (const c of data.courts) {
     if (!c.windows.length) continue;
     const w = c.windows[0];
-    if (c.windows.length !== 1 || w.status !== 'confirmed' || w.purpose !== 'league' || w.start !== s.scheduledStart || w.end !== s.scheduledEnd || c.no !== n + 1) return null;
-    n++;
+    if (c.windows.length !== 1 || w.status !== 'confirmed' || w.purpose !== 'league' || w.start !== s.scheduledStart || w.end !== s.scheduledEnd) return null;
+    open.push(c.no);
   }
-  return n;
+  return open;
 }
 
 function TimesStep({ data, editable, onDone, nav }: StepProps) {
@@ -110,10 +110,10 @@ function TimesStep({ data, editable, onDone, nav }: StepProps) {
   const canSetCourts = simple !== null && s.status !== 'live' && s.status !== 'closed';
   const [start, setStart] = useState(fmtClock(s.scheduledStart, tz));
   const [end, setEnd] = useState(fmtClock(s.scheduledEnd, tz));
-  const [courts, setCourts] = useState(simple ?? 0);
+  const [courts, setCourts] = useState<number[]>(simple ?? []);
   const { busy, run } = useAction();
   const timesChanged = start !== fmtClock(s.scheduledStart, tz) || end !== fmtClock(s.scheduledEnd, tz);
-  const changed = timesChanged || (canSetCourts && courts !== simple);
+  const changed = timesChanged || (canSetCourts && courts.join() !== (simple ?? []).join());
   const bad = !(start && end && start < end);
   return (
     <>
@@ -132,25 +132,16 @@ function TimesStep({ data, editable, onDone, nav }: StepProps) {
         </div>
         {bad && <p>The end has to be after the start.</p>}
         {canSetCourts ? (
-          <label className="field">
-            Courts
-            <select id="setup-courts" value={courts} disabled={!editable} onChange={(e) => setCourts(+e.target.value)}>
-              {[1, 2, 3, 4, 5].map((n) => (
-                <option key={n} value={n}>
-                  {n} {n === 1 ? 'court' : 'courts'}
-                </option>
-              ))}
-            </select>
-          </label>
+          <CourtPicker id="setup-court" value={courts} onChange={setCourts} disabled={!editable} />
         ) : (
           <p className="muted">{s.status === 'live' ? 'Courts are changed on the Courts tab while the session is live.' : 'Your courts have their own times. Change them under Go live, More options.'}</p>
         )}
-        {canSetCourts && <p className="muted">Every court is open for the whole session. If the venue takes one back on the day, say so on the Courts tab.</p>}
+        {canSetCourts && <p className="muted">Tick only the courts you really have. Each is open for the whole session. If the venue takes one back on the day, say so on the Courts tab.</p>}
       </div>
       <StepBar
         nav={nav}
         label={changed && editable ? 'Save and continue' : 'Continue'}
-        disabled={busy || bad || (canSetCourts && courts < 1)}
+        disabled={busy || bad || (canSetCourts && courts.length < 1)}
         onPrimary={() => {
           if (!changed || !editable) return nav.next();
           void run(async () => {
@@ -161,7 +152,7 @@ function TimesStep({ data, editable, onDone, nav }: StepProps) {
             if (timesChanged) r = await sendCommand(s.id, { type: 'configure', scheduledStart: from, scheduledEnd: to, boundaryPolicy: s.boundaryPolicy, boundaryPolicyConfirmed: s.boundaryPolicyConfirmed, demoAssumptions: s.demoAssumptions });
             if (canSetCourts)
               for (const c of data.courts) {
-                const want = c.no <= courts;
+                const want = courts.includes(c.no);
                 const has = c.windows.length > 0;
                 if (!want && !has) continue;
                 if (want && has && !timesChanged) continue;

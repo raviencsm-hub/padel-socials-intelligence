@@ -129,6 +129,16 @@ describe('personal mode backend', () => {
     expect(v.rules.bufferMode).toBe('warn');
   });
 
+  it('opens exactly the courts that were ticked, by their real numbers', async () => {
+    const st = b.emptyState('Test league', 'real');
+    const season = b.newSeason(st, 'Season 1', { confirmed: true });
+    await b.replaceState(st);
+    const today = new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Manila' }).format(new Date());
+    const { id } = await call<{ id: string }>('POST', `/api/seasons/${season.id}/sessions`, { label: 'Monday 1', localDate: today, startTime: '11:00', endTime: '14:00', courts: [5, 2, 4, 4, 9] });
+    const v = await call('GET', `/api/sessions/${id}/live`);
+    expect(v.courts.filter((c: any) => c.windows.length).map((c: any) => c.no)).toEqual([2, 4, 5]);
+  });
+
   it('late in the session a set is still offered, with a warning, and can be reserved and started', async () => {
     const st = b.emptyState('Test league', 'real');
     const season = b.newSeason(st, 'Season 1', { confirmed: true });

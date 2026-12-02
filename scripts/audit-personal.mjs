@@ -87,7 +87,7 @@ try {
   await p.locator('#session-date').fill(manila);
   await p.locator('#session-start').fill('00:00');
   await p.locator('#session-end').fill('23:59');
-  await p.locator('#session-courts').selectOption('2');
+  await p.locator('#session-court-3').click(); // untick Court 3: Courts 1 and 2 remain
   await p.getByRole('button', { name: 'Add session' }).click();
   await p.getByRole('link', { name: /Set up session|Review and go live/ }).click();
   await p.getByRole('heading', { name: 'Who is coming?' }).waitFor();

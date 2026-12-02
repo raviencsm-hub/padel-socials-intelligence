@@ -579,9 +579,12 @@ export async function handle(method: string, path: string, body: Body = {}): Pro
       st.sessions.push({ id, seasonId: season.id, label: String(body.label || 'Monday'), localDate: body.localDate, timezone: tz, scheduledStart: start, scheduledEnd: end, version: 1 });
       st.events[id] = [{ id: uuid(), seq: 1, sessionId: id, occurredAt: t, recordedAt: t, actor: 'me', type: 'session.configured', scheduledStart: start, scheduledEnd: end, boundaryPolicy: 'interrupt', boundaryPolicyConfirmed: true, demoAssumptions: season.demoAssumptions } as DomainEvent];
       // Every court is open for the whole session unless the organizer says otherwise.
-      const courts = Math.max(0, Math.min(5, Math.round(Number(body.courts ?? 3))));
-      for (let c = 1; c <= courts; c++)
-        st.events[id].push({ id: uuid(), seq: c + 1, sessionId: id, occurredAt: t, recordedAt: t, actor: 'me', type: 'court.windows_set', court: c as CourtNo, windows: [{ start, end, status: 'confirmed', purpose: 'league' }], reason: 'Open for the whole session' } as DomainEvent);
+      // `courts` is the list of court numbers in use (or a count, meaning courts 1..n).
+      const raw: unknown = body.courts ?? 3;
+      const list = (Array.isArray(raw) ? raw.map(Number) : Array.from({ length: Math.round(Number(raw)) }, (_, i) => i + 1)).filter((c, i, all) => Number.isInteger(c) && c >= 1 && c <= 5 && all.indexOf(c) === i).sort((x, y) => x - y);
+      list.forEach((c, i) =>
+        st.events[id].push({ id: uuid(), seq: i + 2, sessionId: id, occurredAt: t, recordedAt: t, actor: 'me', type: 'court.windows_set', court: c as CourtNo, windows: [{ start, end, status: 'confirmed', purpose: 'league' }], reason: 'Open for the whole session' } as DomainEvent),
+      );
       void persist(new Set([id])).catch(() => {});
       return { id };
     });

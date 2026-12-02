@@ -269,3 +269,7 @@ details[open] > summary::after { content: 'Hide'; }
 .form .chip.w { background: var(--ok-surface); color: var(--ok-text); }
 .form .chip.l { background: var(--bad-surface); color: var(--bad-text); }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; } }
+
+.courts-pick { border: 0; padding: 0; margin: 12px 0 4px; min-width: 0; }
+.courts-pick legend { font-weight: 600; padding: 0; margin-bottom: 6px; }
+.courts-pick .seg button { min-width: 52px; }
