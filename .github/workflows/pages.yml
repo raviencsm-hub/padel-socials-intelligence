@@ -33,6 +33,7 @@ jobs:
       - run: npm run test:domain
       - run: npm run test:personal
       - run: npm run build:pages
+      - run: npm run check:isolation
       - name: Browser audit of the built app (phone-sized Chromium)
         run: |
           npx playwright install --with-deps chromium

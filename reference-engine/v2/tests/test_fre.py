@@ -339,3 +339,58 @@ class Integrity(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class OperationsAddendum(unittest.TestCase):
+    """design/operations-addendum: entitlement share, rest comparison, attendance timeline (V2 engine)."""
+
+    def test_share_table(self):
+        for n, c, pct, per_hour in ((13, 3, 92.3, 55.4), (18, 2, 44.4, 26.7), (18, 3, 66.7, 40.0), (19, 3, 63.2, 37.9), (18, 4, 88.9, 53.3)):
+            s, ids = session(n, courts=c, minutes=240)
+            start_batch(s, 0, [(f"c{i + 1}", ids[4 * i : 4 * i + 4]) for i in range(min(c, n // 4))])
+            s.advance(60 * MIN)
+            got = float(s.players[ids[0]].e_time)
+            self.assertAlmostEqual(got, per_hour, places=1)
+            self.assertAlmostEqual(got / 60 * 100, pct, places=1)
+
+    def test_no_eligible_players_means_no_entitlement(self):
+        s = Session()
+        s.add_court("c1", [(0, 240 * MIN)])
+        s.add_player("a")
+        s.advance(0)
+        s.advance(60 * MIN)
+        self.assertEqual(s.players["a"].e_time, 0)
+
+    def test_rest_comparison_the_player_who_kept_waiting_has_priority(self):
+        s, ids = session(9, courts=2)
+        start_batch(s, 0, [("c1", ids[0:4]), ("c2", ids[4:8])])
+        s.finish("m1", 30 * MIN, True)
+        a, b = ids[0], ids[1]  # equal so far: one start each, same times
+        s.rest(a, 60 * MIN)
+        frozen = (s.players[a].e_time, s.players[a].e_starts, s.players[a].skips)
+        s.finish("m2", 60 * MIN, True)
+        start_batch(s, 60 * MIN, [("c2", ids[4:8])])  # a dispatch happens while a rests and b waits
+        s.advance(100 * MIN)
+        self.assertEqual((s.players[a].e_time, s.players[a].e_starts, s.players[a].skips), frozen)  # nothing accrues, no bypass
+        self.assertGreater(s.players[b].e_time, frozen[0])
+        self.assertEqual(s.players[b].skips, 1)
+        s.return_(a, 100 * MIN)
+        self.assertGreater(s.fairness_tier(b, 100 * MIN), s.fairness_tier(a, 100 * MIN))
+        self.assertEqual(s.wait_ms(s.players[a], 100 * MIN), 0)  # a new spell
+        self.assertEqual(s.players[a].starts, 1)  # history kept
+
+    def test_attendance_timeline_18_19_17_18_17(self):
+        s, ids = session(18)
+        n = lambda: sum(1 for p in s.players.values() if p.status in fre.ELIGIBLE)
+        self.assertEqual(n(), 18)
+        s.add_player("late")
+        s.check_in("late", 45 * MIN)
+        self.assertEqual(n(), 19)
+        s.rest(ids[0], 90 * MIN)
+        s.rest(ids[1], 90 * MIN)
+        self.assertEqual(n(), 17)
+        s.return_(ids[0], 120 * MIN)
+        self.assertEqual(n(), 18)
+        s.depart(ids[2], 180 * MIN)
+        self.assertEqual(n(), 17)
+        self.assertEqual(s.players["late"].e_starts, 0)

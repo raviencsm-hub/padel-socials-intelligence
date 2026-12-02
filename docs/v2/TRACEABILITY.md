@@ -4,7 +4,7 @@ Companion to `docs/18-requirements-traceability.md`. Only rows with executed tes
 
 Commands:
 - Contract: `python3 -m unittest discover -s tests -p "test_*.py"` (17 tests)
-- Reference: `cd reference-engine/v2 && python -m unittest discover -s tests -p "test_*.py"` (numpy 2.3.5; 123 tests: ACR 45, FRE 32, AME 24, competition 12, pipeline 10)
+- Reference: `cd reference-engine/v2 && python -m unittest discover -s tests -p "test_*.py"` (numpy 2.3.5; 127 tests: ACR 45, FRE 36, AME 24, competition 12, pipeline 10)
 - App: `npx vitest run`
 
 | Requirement | Test ID (docs/18) | Source | Executed tests | Integrated in app |
@@ -30,6 +30,12 @@ Commands:
 | 13 registry | — | `pipeline.py::configs_from_registry` | `test_pipeline.Registry` (engine defaults equal `parameters.json`) | No |
 | Pilot separation (17, CONST-10) | — | `src/web/local/store.ts` (`phase`), `Season.tsx` | `tests/personal/backend.test.ts` (backup carries `phase: pilot`) | Yes |
 | Backup and restore (PRD-012 part) | OPS-T01 (part) | `src/web/local/backend.ts` | `backend.test.ts` ("a full history survives backup → wipe → restore…"), audit D1/D2 | Yes |
+| Addendum: production cleanup 1–9 | OPS-CLEAN | `src/web/local/cleanup.ts`, `backend.ts::cleanDemoData`, `importBackup` guard, `src/web/mode.ts`, `scripts/build-pages.mjs` | `tests/personal/cleanup.test.ts` (9), `scripts/check-isolation.mjs` (11), audit A0, P0–P4 | Yes |
+| Addendum: attendance lifecycle 1–8, 11, 12 (legacy engine) | OPS-LIFE | `src/domain/engine.ts`, `decide.ts` | `tests/personal/lifecycle.test.ts` (26) | Yes (legacy engine) |
+| Addendum: lifecycle on the V2 engine | FRE-T01…T04 | `mmc_ref/fre.py` | `test_fre.OperationsAddendum` (4) and the rest of `test_fre` (36 in total) | **No** (reference only) |
+| Addendum: lifecycle 9, 10 (ACR for new and returning players) | MAT-001, MAT-004 | `mmc_ref/acr.py` | `test_acr.NeutralStart`, `IdentifiabilityOverTime` | **No** (no rating in the app) |
+| Addendum: operational exceptions | OPS-EXC | `decide.ts`, `src/web/pages/Live.tsx` | `lifecycle.test.ts` ("operational exceptions…", 5), e2e court loss | Yes (legacy engine) |
+| Addendum: attendance control panel, empty states | OPS-UI | `Live.tsx::PlayersPanel`, `AddPlayerSheet`, `Season.tsx`, `Personal.tsx` | audit W1, P4, H1 (44 px), 320 px checks | Yes |
 | Containment | — | `src/server/views.ts`, `src/web/pages/*` | `backend.test.ts` (no rating exposed), audit F3 | Yes |
 
 Not yet covered by any executed test: closed-loop policy simulation (Gate 3 targets), AME-T05 calibration share, COMP-T03 (V2 state names, disputes), E2E-T01 against V2 engines, SEC-T01/T02 (tenant RLS, scorekeeper), OPS-T01 offline and solver-failure drills in the app, OPS-T02, VAL-T01 on real pilot data. TypeScript parity exists for the competition engine only. Known assumptions and gaps: `architecture-decisions/004-reference-engine-assumptions.md`.

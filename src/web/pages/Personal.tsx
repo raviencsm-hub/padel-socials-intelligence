@@ -3,6 +3,8 @@ import { useNavigate } from 'react-router';
 import { Loading, useAction, useToast } from '../ui';
 import { saveFile } from '../local/files';
 import { AccountCard } from './Account';
+import { DemoCleanup } from './Cleanup';
+import { HAS_PRACTICE, PRACTICE } from '../mode';
 
 type Backend = typeof import('../local/backend');
 const load = () => import('../local/backend');
@@ -15,17 +17,26 @@ const STORAGE_LABEL: Record<string, string> = {
 
 /** First run: choose the demo or an empty league. Shows the app once a league exists. */
 export function LocalGate({ children }: { children: ReactNode }) {
-  const [phase, setPhase] = useState<'loading' | 'welcome' | 'ready'>('loading');
+  const [phase, setPhase] = useState<'loading' | 'welcome' | 'demo-found' | 'ready'>('loading');
   const [storage, setStorage] = useState('memory');
   useEffect(() => {
     void load().then(async (b) => {
       const r = await b.initLocal();
       setStorage(r.storage);
-      setPhase(r.hasLeague ? 'ready' : 'welcome');
+      // The live app never runs on demo data silently: say so first, and offer to remove it.
+      setPhase(!r.hasLeague ? 'welcome' : !PRACTICE && b.demoScan()?.clean === false ? 'demo-found' : 'ready');
     });
   }, []);
   if (phase === 'loading') return <div className="wrap"><Loading what="Opening your league" /></div>;
   if (phase === 'welcome') return <Welcome storage={storage} onDone={() => setPhase('ready')} />;
+  if (phase === 'demo-found')
+    return (
+      <div className="wrap" style={{ maxWidth: 560, paddingTop: 24 }}>
+        <div className="card stack">
+          <DemoCleanup onDone={() => window.location.reload()} onCancel={() => setPhase('ready')} />
+        </div>
+      </div>
+    );
   return <SaveBar>{children}</SaveBar>;
 }
 
@@ -62,35 +73,43 @@ function Welcome({ storage, onDone }: { storage: string; onDone: () => void }) {
       setBusy(null);
     }
   };
+  if (PRACTICE)
+    return (
+      <div className="wrap" style={{ maxWidth: 560, paddingTop: 24 }}>
+        <div className="card stack">
+          <div className="eyebrow">Practice app</div>
+          <h1>Try it with example players</h1>
+          <p>This is a separate practice copy. It holds 26 example players and three example Mondays, with a clock you can move forward. Nothing here touches your real league, and nothing is sent to your account.</p>
+          <button className="btn primary block" disabled={!!busy} onClick={() => run((b) => b.openPractice((m) => setBusy(m)), 'demo')}>
+            {busy ?? 'Open the practice season'}
+          </button>
+          <a className="btn ghost block" href="../">
+            Go to the live app
+          </a>
+        </div>
+      </div>
+    );
   return (
     <div className="wrap" style={{ maxWidth: 560, paddingTop: 24 }}>
       <div className="card">
-        <h1>Monday Morning Crew</h1>
-        <p>Run a four-Monday rotating-partner padel league from your phone: check-ins, fair next-match suggestions, full-set results and standings.</p>
+        <h1>Ready for game day</h1>
+        <p>Run your padel socials from your phone: check-ins, fair next-match suggestions, full-set results and standings.</p>
         <p className="muted" style={{ fontSize: '0.9rem' }}>{STORAGE_LABEL[storage]}</p>
       </div>
       <div className="card stack">
-        <h2 style={{ marginTop: 0 }}>Try it with a demo season</h2>
-        <p>26 example players and three Mondays already played. Monday 4 is ready for you to run live on a demo clock you can move forward.</p>
-        <button className="btn primary block" disabled={!!busy} onClick={() => run((b) => import('../local/demo').then((d) => d.buildDemo((m) => setBusy(m))), 'demo')}>
-          {busy && busy !== 'mine' ? busy : 'Open the demo season'}
-        </button>
-      </div>
-      <div className="card stack">
-        <h2 style={{ marginTop: 0 }}>Start my own league</h2>
-        <p>Empty league on the real clock. You add your players and Mondays.</p>
+        <h2 style={{ marginTop: 0 }}>Start your league</h2>
+        <p>An empty league on the real clock. You add your players and sessions; nothing is filled in for you.</p>
         <label className="field">
           League name
           <input id="league-name" value={name} onChange={(e) => setName(e.target.value)} />
         </label>
         <button
-          className="btn block"
+          className="btn primary block"
           disabled={!!busy || !name.trim()}
           onClick={() =>
             run(async (b) => {
               const st = b.emptyState(name.trim(), 'real');
-              const season = b.newSeason(st, 'Season 1', { confirmed: true });
-              void season;
+              b.newSeason(st, 'Season 1', { confirmed: true });
               await b.replaceState(st);
             }, 'mine')
           }
@@ -100,6 +119,11 @@ function Welcome({ storage, onDone }: { storage: string; onDone: () => void }) {
       </div>
       <AccountCard hasLeague={false} onRestored={onDone} />
       <RestoreCard onDone={onDone} />
+      {HAS_PRACTICE && (
+        <p className="muted" style={{ textAlign: 'center' }}>
+          Want to try things out first? <a href="practice/">Open the practice app</a>. It uses example players and is kept apart from your league.
+        </p>
+      )}
     </div>
   );
 }
@@ -129,32 +153,31 @@ function RestoreCard({ onDone }: { onDone: () => void }) {
   );
 }
 
-/** Real league only: try things in the demo season without touching the real league. */
-function PracticeCard() {
-  const [demo, setDemo] = useState<boolean | null>(null);
-  const [msg, setMsg] = useState<string | null>(null);
+/** Live app: confirms there is no demo data on this device, or offers to remove it. Practice app: rebuild the demo. */
+function DemoDataCard() {
   const { busy, run } = useAction();
-  useEffect(() => {
-    void load().then((b) => setDemo(b.isDemo()));
-  }, []);
-  if (demo !== false) return null;
+  const [msg, setMsg] = useState<string | null>(null);
+  if (PRACTICE)
+    return (
+      <div className="card stack">
+        <h3>Practice data</h3>
+        <p className="muted">This practice app holds example data only. It is stored apart from your real league and is never sent to your account.</p>
+        <button className="btn" disabled={busy} onClick={() => run(async () => { await (await load()).openPractice(setMsg); window.location.reload(); })}>
+          {busy ? (msg ?? 'Rebuilding…') : 'Rebuild the practice season'}
+        </button>
+        <a className="btn ghost" href="../">
+          Go to the live app
+        </a>
+      </div>
+    );
   return (
-    <div className="card stack">
-      <h3>Practice with the demo</h3>
-      <p className="muted">Opens a demo season with example players and a clock you can move forward. Your league is set aside on this device and comes back, unchanged, when you leave the demo.</p>
-      <button
-        className="btn"
-        disabled={busy}
-        onClick={() =>
-          run(async () => {
-            const b = await load();
-            await b.openPractice(setMsg);
-            window.location.reload();
-          })
-        }
-      >
-        {busy ? (msg ?? 'Opening…') : 'Open the demo'}
-      </button>
+    <div className="card stack" id="demo-check">
+      <DemoCleanup onDone={() => window.location.reload()} />
+      {HAS_PRACTICE && (
+        <p className="muted">
+          To try things with example players, use the separate <a href="practice/">practice app</a>.
+        </p>
+      )}
     </div>
   );
 }
@@ -178,7 +201,7 @@ export function DataPage() {
         <p>{STORAGE_LABEL[kind]}</p>
         <p className="muted" style={{ fontSize: '0.9rem' }}>Only you can open it. Changes save as you go.</p>
       </div>
-      <AccountCard hasLeague onRestored={() => window.location.reload()} />
+      {!PRACTICE && <AccountCard hasLeague onRestored={() => window.location.reload()} />}
       <div className="card stack">
         <h3>Backup</h3>
         <p className="muted">A single file with everything: players, Mondays, every check-in, match and correction.</p>
@@ -198,7 +221,7 @@ export function DataPage() {
         </button>
       </div>
       <RestoreCard onDone={() => window.location.reload()} />
-      <PracticeCard />
+      <DemoDataCard />
       <div className="card stack">
         <h3>Start over</h3>
         <p className="muted">Deletes this league from storage and returns to the start screen. Download a backup first if you may want it back.</p>

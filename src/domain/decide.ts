@@ -137,7 +137,8 @@ export function courtAvailability(eng: SessionEngine, court: CourtNo, now: Insta
 }
 
 export function readyCandidates(eng: SessionEngine, now: Instant, form: Record<PlayerId, { w: number; m: number }> = {}, external: ExternalBusy = NO_EXTERNAL): Candidate[] {
-  const buffer = blockingBufferMinutes(eng.rules(now));
+  // A planned departure always uses the full start buffer: "warn instead of block" applies to court bookings only.
+  const buffer = eng.rules(now).startBufferMinutes;
   const out: Candidate[] = [];
   for (const p of Object.values(eng.state.players)) {
     if (!p.present || p.status !== 'ready' || p.readySince === null) continue;
@@ -217,7 +218,7 @@ export function recommend(eng: SessionEngine, now: Instant, form: Record<PlayerI
   const idle: { court: CourtNo; reason: string }[] = [];
   const notes: string[] = [];
   const nearDeparture = allReady - pool.length;
-  if (nearDeparture > 0) notes.push(`${nearDeparture} waiting ${nearDeparture === 1 ? 'player is' : 'players are'} leaving within ${blockingBufferMinutes(rules)} minutes, so will not be put into a new set.`);
+  if (nearDeparture > 0) notes.push(`${nearDeparture} waiting ${nearDeparture === 1 ? 'player is' : 'players are'} leaving within ${rules.startBufferMinutes} minutes, so will not be put into a new set.`);
   if (s.status !== 'live') return { proposals, idle, readyCount: allReady, eligibleCount: pool.length, notes: ['Session is not live.'], basisVersion, generatedAt: now };
   const devCourts: CourtNo[] = [];
   const coachCourts: CourtNo[] = [];
@@ -548,7 +549,7 @@ export function decide(cmd: Command, input: DecideInput): Decision {
       for (const id of m.players) {
         const p = eng.player(id);
         if (p.matchId !== m.id || p.status !== 'reserved') err(AVAILABILITY_CHANGED, `${eng.name(id)} is no longer reserved for this match.`);
-        if (!departureOk(p, now, blockingBufferMinutes(rules))) err(AVAILABILITY_CHANGED, `${eng.name(id)} plans to leave within the ${blockingBufferMinutes(rules)}-min buffer.`);
+        if (!departureOk(p, now, rules.startBufferMinutes)) err(AVAILABILITY_CHANGED, `${eng.name(id)} plans to leave within the ${rules.startBufferMinutes}-min buffer.`);
       }
       if (m.kind === 'coach' && !coachAvailableAt(eng, now)) err(AVAILABILITY_CHANGED, 'The coach is no longer available.');
       return { events: [ev({ type: 'match.started', matchId: m.id })], matchId: m.id, warnings };
@@ -690,7 +691,7 @@ function decideReserve(cmd: Extract<Command, { type: 'reserve' }>, input: Decide
     const p = eng.player(id);
     if (!p.present || p.status !== 'ready') err(AVAILABILITY_CHANGED, `${eng.name(id)} is no longer ready (${p.status}). Refresh for a new suggestion.`);
     if (external.players.has(id)) err(AVAILABILITY_CHANGED, `${eng.name(id)} is assigned in another session.`);
-    if (!departureOk(p, now, blockingBufferMinutes(rules))) err(AVAILABILITY_CHANGED, `${eng.name(id)} plans to leave within the ${blockingBufferMinutes(rules)}-min start buffer.`);
+    if (!departureOk(p, now, rules.startBufferMinutes)) err(AVAILABILITY_CHANGED, `${eng.name(id)} plans to leave within the ${rules.startBufferMinutes}-min start buffer.`);
   }
   const form = input.form ?? {};
   const recs = recommend(eng, now, form, external);

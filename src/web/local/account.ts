@@ -229,6 +229,7 @@ export function markChanged() {
 export async function save(opts: { take?: boolean } = {}): Promise<void> {
   const take = !!opts.take;
   if (!signedIn() || !state || (!take && (state.error === 'other' || state.error === 'signedout'))) return;
+  if (!snapshot()) return; // nothing that may be uploaded (for example demo data): leave the saved copy as it is
   if (running) {
     again = true;
     return;

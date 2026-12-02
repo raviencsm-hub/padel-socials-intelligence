@@ -38,6 +38,12 @@ export function SeasonPage() {
       {s.demoAssumptions && <div className="banner">This is the demo season. Its court rules are examples, not agreed with the venue.</div>}
       {!s.demoAssumptions && s.phase === 'pilot' && <div className="banner">Pilot season. Everything is recorded, but these results are kept apart from the official competition and from any future ratings.</div>}
 
+      <div className="kpis" aria-label="Totals from your recorded results">
+        <div className="kpi"><div className="v">{data.sessions.length}</div><div className="l">{data.sessions.length === 1 ? 'Session' : 'Sessions'}</div></div>
+        <div className="kpi"><div className="v">{data.standings.reconciliation.validatedResults}</div><div className="l">Sets counted</div></div>
+        <div className="kpi"><div className="v">{data.standings.reconciliation.totalWins}</div><div className="l">Victories</div></div>
+      </div>
+
       {lead ? (
         <div className="card lead">
           <div className="row between">
@@ -55,8 +61,8 @@ export function SeasonPage() {
         </div>
       ) : (
         <div className="card lead">
-          <h2 style={{ margin: 0 }}>No session planned</h2>
-          <p className="muted">{org ? 'Add a session date and it will appear here, ready to set up.' : 'The organizer has not added the next date yet.'}</p>
+          <h2 style={{ margin: 0 }}>No active session</h2>
+          <p className="muted">{org ? 'Create a session to start. It will appear here, ready to set up.' : 'The organizer has not added the next date yet.'}</p>
         </div>
       )}
       {org && noPlayers && (

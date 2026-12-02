@@ -159,3 +159,7 @@ The look follows the UI/UX Design Reference V2.0 in `design/`. Plan, component m
 - Light and dark themes (More → Appearance); the choice is remembered on the device.
 - Works down to 320px wide, every control is at least 44px tall, and text contrast is 4.5:1 or better in both themes.
 - `npm run audit:personal` checks these in a real browser on every deploy.
+
+## Live app and practice app
+
+`npm run build:pages` writes two separate apps: `site/` (the live app, for real players only, with no demo generator in it) and `site/practice/` (example data, its own storage key, no account access). `npm run check:isolation` proves the split and runs on every deploy. Status of the operations addendum: `docs/v2/OPERATIONS_STATUS.md`.

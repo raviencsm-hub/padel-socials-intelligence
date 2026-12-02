@@ -541,52 +541,71 @@ function CourtCard({ c, m, data, org, onAction, onDone }: { c: LiveData['courts'
   );
 }
 
-/** Someone turns up who is not on the list: add them to the league and check them in, in one step. */
-function AddNewPlayer({ data, onDone }: { data: LiveData; onDone: () => void }) {
+/** Add a player who is not on the list and check them in. A name already in use asks first: names are not identities. */
+function AddPlayerSheet({ data, onClose, onDone }: { data: LiveData; onClose: () => void; onDone: () => void }) {
   const [name, setName] = useState('');
+  const [different, setDifferent] = useState(false);
   const { busy, run } = useAction();
   const clean = name.replace(/\s+/g, ' ').trim();
-  const existing = clean ? data.players.find((p) => p.name.toLowerCase() === clean.toLowerCase()) : undefined;
-  const where: Record<string, string> = { absent: 'Not here', ready: 'Waiting', reserved: 'On court', playing: 'On court', resting: 'Resting', left: 'Left' };
+  const same = clean ? data.players.filter((p) => !p.archived && p.name.toLowerCase() === clean.toLowerCase()) : [];
+  const where: Record<string, string> = { absent: 'not here yet', ready: 'waiting to play', reserved: 'about to play', playing: 'on court', resting: 'resting', left: 'left earlier' };
+  const add = () =>
+    run(async () => {
+      try {
+        const { id } = await api.post<{ id: string }>(`/api/seasons/${data.season.id}/players`, { displayName: clean });
+        await sendCommand(data.session.id, { type: 'checkIn', playerId: id });
+        onClose();
+      } finally {
+        onDone();
+      }
+    }, `${clean} added and checked in.`);
   return (
-    <details className="card" style={{ marginBottom: 8 }}>
-      <summary>
-        <strong>Add someone new</strong>
-      </summary>
-      <p className="muted">For a player who is not on your list yet. They join the league and are checked in now. Their turns start counting from this moment.</p>
+    <Sheet title="Add and check in a player" onClose={onClose}>
+      <p className="muted">For someone who is not on your list yet. They join the league and are checked in now. Their turns count from this moment.</p>
       <label className="field">
         Name
-        <input id="new-player-name" value={name} maxLength={60} autoComplete="off" onChange={(e) => setName(e.target.value)} />
+        <input id="new-player-name" value={name} maxLength={60} autoComplete="off" autoFocus onChange={(e) => { setName(e.target.value); setDifferent(false); }} />
       </label>
-      {existing && (
-        <p>
-          {existing.name} is already on the list, under “{where[existing.status] ?? existing.status}”.
-        </p>
+      {same.length > 0 && (
+        <div className="banner attn" role="status">
+          You already have {same.length === 1 ? 'a player' : `${same.length} players`} called {same[0].name} ({same.map((p) => where[p.status] ?? p.status).join(', ')}). Is this the same person?
+        </div>
       )}
-      <button
-        className="btn"
-        disabled={busy || !clean || !!existing}
-        onClick={() =>
-          run(async () => {
-            try {
-              const { id } = await api.post<{ id: string }>(`/api/seasons/${data.season.id}/players`, { displayName: clean });
-              await sendCommand(data.session.id, { type: 'checkIn', playerId: id });
-              setName('');
-            } finally {
-              onDone();
-            }
-          }, `${clean} added and checked in.`)
-        }
-      >
-        Add and check in
-      </button>
-    </details>
+      {same.length > 0 && !different ? (
+        <div className="stack">
+          {same.filter((p) => p.status === 'absent' || p.status === 'left').map((p) => (
+            <button
+              key={p.id}
+              className="btn"
+              disabled={busy}
+              onClick={() => run(async () => { try { await sendCommand(data.session.id, { type: 'checkIn', playerId: p.id }); onClose(); } finally { onDone(); } }, `${p.name} checked in.`)}
+            >
+              Yes, check in {p.name}
+            </button>
+          ))}
+          <button className="btn" onClick={() => setDifferent(true)}>
+            No, this is a different person
+          </button>
+        </div>
+      ) : (
+        <>
+          {same.length > 0 && <p className="muted">Two players will share this name. Adding an initial or nickname makes them easier to tell apart, but it is not required.</p>}
+          <button className="btn primary block" disabled={busy || !clean} onClick={add}>
+            {same.length > 0 ? `Add a second ${same[0].name} and check in` : 'Add and check in'}
+          </button>
+        </>
+      )}
+    </Sheet>
   );
 }
 
+const waitedLabel = (p: Player) => (p.startsToday === 0 && (p.waitMinutes ?? 0) < 1 ? 'Just arrived' : `${Math.floor(p.waitMinutes ?? 0)} min`);
+
+/** Attendance control: who is on court, waiting, resting, not here or gone, with the action each one needs. */
 function PlayersPanel({ data, org, onPlayer, onDone }: { data: LiveData; org: boolean; onPlayer: (p: Player) => void; onDone: () => void }) {
   const tz = data.league.timezone;
   const [tab, setTab] = useState<'ready' | 'busy' | 'resting' | 'absent' | 'left'>('ready');
+  const [adding, setAdding] = useState(false);
   const { busy, run } = useAction();
   const groups = {
     ready: data.players.filter((p) => p.status === 'ready').sort((a, b) => a.balance - b.balance || (a.readySince ?? 0) - (b.readySince ?? 0)),
@@ -595,50 +614,71 @@ function PlayersPanel({ data, org, onPlayer, onDone }: { data: LiveData; org: bo
     absent: data.players.filter((p) => p.status === 'absent' && !p.archived).sort((a, b) => (a.rsvp?.status === 'yes' ? 0 : 1) - (b.rsvp?.status === 'yes' ? 0 : 1) || a.name.localeCompare(b.name)),
     left: data.players.filter((p) => p.status === 'left'),
   };
-  const labels = { ready: 'Waiting', busy: 'On court', resting: 'Resting', absent: 'Not here', left: 'Left' };
+  const labels = { busy: 'On court', ready: 'Waiting', resting: 'Resting', absent: 'Not here', left: 'Left' };
+  const headings = { busy: 'On court', ready: 'Waiting queue', resting: 'Resting', absent: 'Not here yet', left: 'Left today' };
+  const empty = {
+    ready: 'Nobody is waiting to play. Players appear here when they check in or finish a set.',
+    busy: 'Nobody is on court.',
+    resting: 'Nobody is taking a break.',
+    absent: 'Everyone on the list has checked in.',
+    left: 'Nobody has left yet.',
+  };
   const cmd = (c: Record<string, unknown>, msg?: string) => run(async () => { try { return await sendCommand(data.session.id, c); } finally { onDone(); } }, msg);
   const expected = groups.absent.filter((p) => p.rsvp?.status === 'yes' && (p.rsvp.expectedArrival ?? 0) <= data.now);
+  const live = data.session.status === 'live';
+  const restMin = (p: Player) => (p.restingSince ? Math.max(0, Math.floor((data.now - p.restingSince) / 60000)) : 0);
   return (
     <>
-      {org && data.session.status === 'live' && <AddNewPlayer data={data} onDone={onDone} />}
-      <div className="seg" role="tablist" aria-label="Player groups" style={{ marginBottom: 8 }}>
-        {(Object.keys(groups) as (keyof typeof groups)[]).map((k) => (
-          <button key={k} role="tab" aria-selected={tab === k} className={tab === k ? 'on' : ''} onClick={() => setTab(k)}>
-            {labels[k]} {groups[k].length}
+      <div className="tiles" role="tablist" aria-label="Player groups">
+        {(['busy', 'ready', 'resting', 'absent', 'left'] as const).map((k) => (
+          <button key={k} role="tab" aria-selected={tab === k} className={`tile ${tab === k ? 'on' : ''}`} onClick={() => setTab(k)}>
+            <span className="l">{labels[k]}</span> <span className="v">{groups[k].length}</span>
           </button>
         ))}
       </div>
+      {org && live && (
+        <button className={`btn block ${expected.length > 1 ? '' : 'primary'}`} style={{ margin: '12px 0' }} onClick={() => setAdding(true)}>
+          Add and check in player
+        </button>
+      )}
+      {adding && <AddPlayerSheet data={data} onClose={() => setAdding(false)} onDone={onDone} />}
+      <h2 style={{ marginTop: 16 }}>{headings[tab]}</h2>
       <div className="card">
-        {groups[tab].length === 0 && <p className="muted">{tab === 'ready' ? 'Nobody is waiting to play. Players appear here when they check in or finish a set.' : tab === 'busy' ? 'Nobody is on court.' : tab === 'resting' ? 'Nobody is taking a break.' : tab === 'absent' ? 'Everyone on the list has checked in.' : 'Nobody has left yet.'}</p>}
-        <ul className="list">
-          {groups[tab].map((p) => (
+        {groups[tab].length === 0 && <p className="muted">{empty[tab]}</p>}
+        <ul className="list queue">
+          {groups[tab].map((p, i) => (
             <li key={p.id}>
-              <button className="who btn ghost" style={{ justifyContent: 'flex-start', textAlign: 'left', padding: 4, minHeight: 44, border: 0 }} onClick={() => onPlayer(p)}>
-                <span style={{ minWidth: 0 }}>
-                  <strong>{p.name}</strong>
-                  <small className="muted">
-                    {p.status === 'ready' && `waiting ${Math.floor(p.waitMinutes ?? 0)} min · ${p.setsToday} ${p.setsToday === 1 ? 'set' : 'sets'} today · ${fmtBalance(p.balance)}`}
-                    {(p.status === 'reserved' || p.status === 'playing') && `${p.status === 'playing' ? 'playing' : 'about to play'} · ${p.setsToday} ${p.setsToday === 1 ? 'set' : 'sets'} today`}
-                    {p.status === 'resting' && `resting since ${fmtClock(p.restingSince, tz)}`}
-                    {p.status === 'absent' && (p.rsvp?.status === 'yes' ? `expected ${fmtClock(p.rsvp.expectedArrival, tz)}` : p.rsvp?.status === 'maybe' ? 'might come' : 'not expected')}
-                    {p.status === 'left' && `${p.setsToday} sets today`}
-                    {p.plannedDeparture && p.status !== 'left' ? ` · leaves ${fmtClock(p.plannedDeparture, tz)}` : ''}
-                  </small>
-                </span>
-              </button>
-              <span className="hide-narrow"><StatusPill status={p.status} /></span>
+              <span className="avatar" aria-hidden>
+                {p.name.trim().charAt(0).toUpperCase()}
+              </span>
+              <span className="who">
+                <strong>{p.name}</strong>
+                <small className="muted">
+                  {p.status === 'ready' && i === 0 && groups.ready.length > 1 && <b className="next">Next in line · </b>}
+                  {p.status === 'ready' && `${waitedLabel(p)} · ${p.setsToday} ${p.setsToday === 1 ? 'set' : 'sets'}`}
+                  {(p.status === 'reserved' || p.status === 'playing') && `${p.status === 'playing' ? 'Playing' : 'About to play'} · ${p.setsToday} ${p.setsToday === 1 ? 'set' : 'sets'}`}
+                  {p.status === 'resting' && `Resting · ${restMin(p)} min`}
+                  {p.status === 'absent' && (p.rsvp?.status === 'yes' ? `Expected ${fmtClock(p.rsvp.expectedArrival, tz)}` : p.rsvp?.status === 'maybe' ? 'Might come' : 'Not expected')}
+                  {p.status === 'left' && `${p.setsToday} ${p.setsToday === 1 ? 'set' : 'sets'} today`}
+                  {p.plannedDeparture && p.status !== 'left' ? ` · leaves ${fmtClock(p.plannedDeparture, tz)}` : ''}
+                </small>
+              </span>
               {org && (
                 <span className="actions">
                   {p.status === 'absent' && <button className="btn small" disabled={busy} onClick={() => cmd({ type: 'checkIn', playerId: p.id }, `${p.name} checked in.`)}>Check in</button>}
                   {p.status === 'left' && <button className="btn small" disabled={busy} onClick={() => cmd({ type: 'checkIn', playerId: p.id }, `${p.name} is back.`)}>Re-check in</button>}
                   {p.status === 'ready' && <button className="btn small" disabled={busy} onClick={() => cmd({ type: 'startRest', playerId: p.id }, `${p.name} is resting (no penalty).`)}>Rest</button>}
-                  {p.status === 'resting' && <button className="btn small primary" disabled={busy} onClick={() => cmd({ type: 'endRest', playerId: p.id }, `${p.name} is ready.`)}>Return</button>}
+                  {p.status === 'resting' && <button className="btn small ok" disabled={busy} onClick={() => cmd({ type: 'endRest', playerId: p.id }, `${p.name} is ready.`)}>Return</button>}
+                  <button className="btn small quiet more" aria-label={`More for ${p.name}`} onClick={() => onPlayer(p)}>
+                    ⋮
+                  </button>
                 </span>
               )}
             </li>
           ))}
         </ul>
       </div>
+      {tab === 'ready' && groups.ready.length > 1 && <p className="muted">The queue is in the order the app will pick from: whoever has had the least play for their time here is first.</p>}
     </>
   );
 }
@@ -868,7 +908,7 @@ function PlayerSheet({ p, data, org, onClose, onDone }: { p: Player; data: LiveD
                   Save
                 </button>
               </div>
-              {data.rules.bufferMode !== 'warn' && <p className="muted">New sets need {data.rules.startBufferMinutes} min before a planned departure.</p>}
+              <p className="muted">A player is not suggested for a new set in the last {data.rules.startBufferMinutes} minutes before a planned departure.</p>
             </div>
           )}
           {p.present && p.status !== 'playing' && (
@@ -879,6 +919,12 @@ function PlayerSheet({ p, data, org, onClose, onDone }: { p: Player; data: LiveD
                 <button className="btn" onClick={() => cmd({ type: 'startRest', playerId: p.id }, 'Resting — no championship penalty.')}>Start rest</button>
               )}
               <ConfirmButton label="Leaving" confirmLabel={`Tap to confirm ${p.name} left`} onConfirm={() => void cmd({ type: 'leave', playerId: p.id }, `${p.name} has left.`)} />
+            </div>
+          )}
+          {p.status === 'ready' && p.startsToday === 0 && p.checkedInAt !== null && (
+            <div className="stack" style={{ marginTop: 8 }}>
+              <p className="muted">Checked in by mistake? This takes the check-in back, as if they had not arrived. Both entries stay in the history.</p>
+              <ConfirmButton label="Checked in by mistake" confirmLabel={`Tap to undo ${p.name}'s check-in`} onConfirm={() => void cmd({ type: 'leave', playerId: p.id, occurredAt: p.checkedInAt }, `${p.name}'s check-in was undone.`)} />
             </div>
           )}
           {p.status === 'playing' && <div className="banner info">Playing now. To let them leave, finish or stop the set first.</div>}

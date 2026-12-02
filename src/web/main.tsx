@@ -1,7 +1,8 @@
 import { StrictMode, createContext, useContext, useEffect, useState, type ReactNode } from 'react';
 import { createRoot } from 'react-dom/client';
 import { BrowserRouter, MemoryRouter, Link, NavLink, Navigate, Route, Routes, useLocation, useNavigate, useParams } from 'react-router';
-import { LOCAL } from './mode';
+import { LOCAL, PRACTICE, STORAGE_PREFIX } from './mode';
+import { DemoCleanup } from './pages/Cleanup';
 import { LocalGate, DataPage } from './pages/Personal';
 import './styles.css';
 import { api, auth } from './api';
@@ -48,7 +49,7 @@ function DemoBar({ info, reload }: { info: LeagueInfo; reload: () => void }) {
   return (
     <>
     <div className="demo-bar" role="note" aria-label="Demo clock: simulated time, not a real session">
-      <strong>DEMO</strong>
+      <strong>{PRACTICE ? 'PRACTICE' : 'DEMO'}</strong>
       <span className="mono">
         {fmtDate(info.league.now, info.league.timezone)} {fmtClock(info.league.now, info.league.timezone)}
       </span>
@@ -61,63 +62,25 @@ function DemoBar({ info, reload }: { info: LeagueInfo; reload: () => void }) {
           ))}
         </span>
       )}
-      {LOCAL && (
+      {LOCAL && !PRACTICE && (
         <button className="btn small ghost" onClick={() => setLeaving(true)}>
-          Use real players
+          Remove demo data
         </button>
       )}
+      {PRACTICE && (
+        <a className="btn small ghost" href="../">
+          Open the live app
+        </a>
+      )}
     </div>
-    {leaving && <LeaveDemo onClose={() => setLeaving(false)} />}
-    </>
-  );
-}
-
-/** Leave the demo for a league with your own players. The demo's example names go with it. */
-function LeaveDemo({ onClose }: { onClose: () => void }) {
-  const { busy, run } = useAction();
-  const [name, setName] = useState('Monday Morning Crew');
-  const [back, setBack] = useState<boolean | null>(null);
-  useEffect(() => {
-    void import('./local/backend').then((b) => setBack(b.hasParkedLeague()));
-  }, []);
-  if (back === null) return null;
-  return (
-    <div className="sheet-backdrop" role="dialog" aria-modal="true" aria-label="Use real players">
-      <div className="sheet stack">
-        <h2 style={{ marginTop: 0 }}>{back ? 'Go back to your league' : 'Start with your own players'}</h2>
-        <p>
-          {back
-            ? 'Your league comes back exactly as you left it. The demo and its example players are removed.'
-            : 'The demo and its 26 example players are removed. You get an empty league on the real clock, ready for your own names.'}
-        </p>
-        <p className="muted">You can open the demo again any time from More, Your data.</p>
-        {!back && (
-          <label className="field">
-            League name
-            <input id="real-league-name" value={name} onChange={(e) => setName(e.target.value)} />
-          </label>
-        )}
-        <div className="row">
-          <button
-            className="btn primary"
-            style={{ flex: 1 }}
-            disabled={busy}
-            onClick={() =>
-              run(async () => {
-                const b = await import('./local/backend');
-                await b.useRealLeague(name);
-                window.location.reload();
-              })
-            }
-          >
-            {back ? 'Back to my league' : 'Remove demo and start'}
-          </button>
-          <button className="btn ghost" onClick={onClose}>
-            Stay in demo
-          </button>
+    {leaving && (
+      <div className="sheet-backdrop" role="dialog" aria-modal="true" aria-label="Remove demo data">
+        <div className="sheet stack">
+          <DemoCleanup onDone={() => window.location.reload()} onCancel={() => setLeaving(false)} />
         </div>
       </div>
-    </div>
+    )}
+    </>
   );
 }
 
@@ -308,7 +271,7 @@ function Authed() {
   );
 }
 
-const ROUTE_KEY = 'mmc-league-last-screen';
+const ROUTE_KEY = `${STORAGE_PREFIX}-last-screen`;
 /** Personal mode keeps its route in memory; remember it so a refresh or relaunch returns to the same screen. */
 function lastScreen(): string {
   try {

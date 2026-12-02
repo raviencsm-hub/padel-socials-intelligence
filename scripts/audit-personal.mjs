@@ -13,7 +13,8 @@ const types = { '.html': 'text/html', '.js': 'text/javascript', '.webmanifest': 
 const srv = http
   .createServer((q, r) => {
     const u = q.url.split('?')[0];
-    const f = u.replace('/app/', '') || 'index.html';
+    let f = u.replace('/app/', '') || 'index.html';
+    if (f.endsWith('/')) f += 'index.html';
     const fp = path.join('site', f);
     if (!u.startsWith('/app/') || !fs.existsSync(fp)) {
       r.statusCode = 404;
@@ -61,8 +62,10 @@ const sweep = async (where) => {
 try {
   // A. A real league from scratch, through the setup steps.
   await p.goto(URL);
+  await p.getByRole('button', { name: 'Start my league' }).waitFor();
+  rec('A0 the live app offers no demo: a fresh install is empty until you start your league', (await p.getByRole('button', { name: /demo/i }).count()) === 0 && (await p.evaluate(() => localStorage.getItem('mmc-league-personal-v1'))) === null);
   await p.getByRole('button', { name: 'Start my league' }).click();
-  await p.getByText('No session planned').waitFor({ timeout: 20000 });
+  await p.getByText('No active session').waitFor({ timeout: 20000 });
   rec('A1 start own league (real clock, no demo bar)', !(await p.locator('.demo-bar').count()));
   await sweep('home');
   await appTab('Players').click();
@@ -122,15 +125,18 @@ try {
 
   // W. A walk-in who is not on the list is added and checked in from the live Players tab.
   await tab('Players').click();
-  await p.getByText('Add someone new').click();
+  await p.getByRole('button', { name: 'Add and check in player' }).click();
   await p.locator('#new-player-name').fill('ana');
-  const dupBlocked = (await p.getByRole('button', { name: 'Add and check in' }).isDisabled()) && (await p.getByText(/Ana is already on the list/).count()) === 1;
+  const dupWarned = (await p.getByText(/You already have a player called Ana/).count()) === 1 && (await p.getByRole('button', { name: 'No, this is a different person' }).count()) === 1 && (await p.getByRole('button', { name: 'Add and check in', exact: true }).count()) === 0;
+  await p.getByRole('button', { name: 'No, this is a different person' }).click();
+  const dupAllowed = (await p.getByRole('button', { name: 'Add a second Ana and check in' }).count()) === 1;
   await p.locator('#new-player-name').fill('Walk In');
   await sweep('live add player');
-  await p.getByRole('button', { name: 'Add and check in' }).click();
+  await p.getByRole('button', { name: 'Add and check in', exact: true }).click();
   await p.getByText('Walk In added and checked in.').waitFor();
   await p.getByRole('tab', { name: /^Waiting/ }).click();
-  rec('W1 a new player can be added mid-session and is waiting to play; a name already on the list is refused', dupBlocked && (await p.getByText('Walk In', { exact: true }).count()) >= 1);
+  const tiles = await p.locator('.tiles').innerText();
+  rec('W1 attendance panel: counts for each group, a new player is added mid-session and waits; a name already in use warns but can be a different person', dupWarned && dupAllowed && /On court\s*\d+/.test(tiles) && /Waiting\s*\d+/.test(tiles) && /Not here\s*\d+/.test(tiles) && (await p.getByText('Walk In', { exact: true }).count()) >= 1, JSON.stringify({ dupWarned, dupAllowed }));
   await tab('Now').click();
   await p.getByRole('button', { name: 'Reserve Court 1' }).waitFor({ timeout: 10000 });
 
@@ -246,44 +252,66 @@ try {
     const t = await p.locator('body').innerText();
     rec('D2 wipe then restore from backup brings the league back', /Monday 1/.test(t) && /1 set finished/.test(t));
   }
-  // P. Practice in the demo and come back: the real league and its names are untouched.
-  if (!backupPath) {
-    await appTab('More').click();
-    await p.getByRole('link', { name: /Your data/ }).click();
-  }
+  // P. Demo data: isolation of the practice app, and cleanup of a device left holding the demo.
   await p.goto(URL);
-  await appTab('Players').click();
-  await p.getByRole('heading', { name: 'Players', level: 1 }).waitFor();
-  await p.waitForTimeout(400);
-  const before = (await p.getByText('Ana', { exact: true }).count()) > 0;
-  if (!before) console.log((await p.locator('body').innerText()).slice(0, 600));
+  await p.locator('nav.tabbar').waitFor({ timeout: 15000 });
+  const mine = await p.evaluate(() => localStorage.getItem('mmc-league-personal-v1'));
   await appTab('More').click();
   await p.getByRole('link', { name: /Your data/ }).click();
-  await p.getByRole('button', { name: 'Open the demo' }).click();
-  await p.locator('.demo-bar').waitFor({ timeout: 60000 });
-  await sweep('demo');
-  await p.getByRole('button', { name: 'Use real players' }).click();
-  await p.getByRole('button', { name: 'Back to my league' }).click();
+  await p.getByRole('heading', { name: 'No demo data here' }).waitFor();
+  rec('P0 a real league reports "No demo data here" and offers no way to create any', (await p.getByRole('button', { name: /Open the demo|Rebuild/ }).count()) === 0);
+  // The practice app, next to the live one: demo data under its own key, the real league untouched.
+  await p.goto(URL + 'practice/');
+  await p.getByRole('button', { name: 'Open the practice season' }).click();
+  await p.locator('.demo-bar').waitFor({ timeout: 90000 });
+  await sweep('practice');
+  const keys = await p.evaluate(() => ({ real: localStorage.getItem('mmc-league-personal-v1'), practice: localStorage.getItem('mmc-practice-personal-v1') }));
+  const practiceLabel = (await p.locator('.demo-bar').innerText()).includes('PRACTICE');
+  rec('P1 practice app: example data under its own key, labelled PRACTICE, and the real league is byte-for-byte unchanged', keys.real === mine && !!keys.practice && /p01-/.test(keys.practice) && practiceLabel);
+  // A demo backup file cannot be restored into the live app.
+  const demoFile = path.join(os.tmpdir(), `mmc-demo-${Date.now()}.json`);
+  fs.writeFileSync(demoFile, keys.practice);
+  await p.goto(URL);
   await p.locator('nav.tabbar').waitFor({ timeout: 15000 });
-  await p.waitForTimeout(500);
-  const noDemo = !(await p.locator('.demo-bar').count());
+  await appTab('More').click();
+  await p.getByRole('link', { name: /Your data/ }).click();
+  await p.locator('#restore-file').setInputFiles(demoFile);
+  await p.getByText(/contains demo data, so it was not restored/).first().waitFor({ timeout: 15000 });
+  rec('P2 restoring a backup that holds demo data is refused; the league is unchanged', (await p.evaluate(() => localStorage.getItem('mmc-league-personal-v1'))) === mine);
+  // A device left in the old state: the demo sits in the live app's storage, with two real names added to it.
+  await p.evaluate((raw) => {
+    const st = JSON.parse(raw);
+    for (const [i, n] of ['Marco R', 'Daniel L'].entries()) {
+      const id = `00000000-0000-4000-8000-00000000000${i}`;
+      st.players.push({ id, displayName: n, status: 'active', createdAt: Date.now() });
+      st.seasons[0].enrolled.push(id);
+    }
+    localStorage.clear();
+    localStorage.setItem('mmc-league-personal-v1', JSON.stringify(st));
+    localStorage.setItem('mmc-league-personal-v1:rev', 'seeded');
+  }, keys.practice);
+  await p.goto(URL);
+  await p.getByRole('heading', { name: 'Demo data found on this device' }).waitFor({ timeout: 20000 });
+  const preview = await p.locator('body').innerText();
+  await sweep('cleanup');
+  const dl2 = p.waitForEvent('download', { timeout: 15000 }).catch(() => null);
+  await p.getByRole('button', { name: 'Back up, then remove demo data' }).click();
+  const safety = await dl2;
+  await p.getByText('No active session').waitFor({ timeout: 20000 });
+  const cleaned = JSON.parse(await p.evaluate(() => localStorage.getItem('mmc-league-personal-v1')));
+  const kept = await p.evaluate(() => !!localStorage.getItem('mmc-league-before-cleanup-v1'));
   await appTab('Players').click();
   await p.getByRole('heading', { name: 'Players', level: 1 }).waitFor();
-  await p.waitForTimeout(400);
-  const after = (await p.getByText('Ana', { exact: true }).count()) > 0;
-  const demoNames = (await p.getByText('Alex Santos', { exact: true }).count()) > 0;
-  rec('P1 demo and back: real league returns with its players, no demo names', before && noDemo && after && !demoNames, JSON.stringify({ before, noDemo, after, demoNames }));
-  // From the demo with nothing set aside: an empty real league.
-  await p.evaluate(() => localStorage.clear());
-  await p.goto(URL);
-  await p.getByRole('button', { name: 'Open the demo season' }).click();
-  await p.locator('.demo-bar').waitFor({ timeout: 60000 });
-  await p.getByRole('button', { name: 'Use real players' }).click();
-  await p.getByRole('button', { name: 'Remove demo and start' }).click();
-  await p.getByText('No session planned').waitFor({ timeout: 20000 });
-  await appTab('Players').click();
   await p.waitForTimeout(300);
-  rec('P2 demo to real players: empty league, no example names', !(await p.locator('.demo-bar').count()) && !(await p.getByText('Alex Santos', { exact: true }).count()));
+  const names = await p.locator('body').innerText();
+  rec(
+    'P3 cleanup: says what goes and what stays, backs up first, removes 26 example players and their sessions, keeps the two real players with their ids',
+    /26 example players/.test(preview) && /Marco R, Daniel L/.test(preview) && !!safety && kept && cleaned.league.clockMode === 'real' && cleaned.players.length === 2 && cleaned.players.every((x) => x.id.startsWith('00000000-')) && cleaned.sessions.length === 0 && /Marco R/.test(names) && /Daniel L/.test(names) && !/Alex Santos/.test(names) && !(await p.locator('.demo-bar').count()),
+    JSON.stringify({ players: cleaned.players.length, sessions: cleaned.sessions.length, clock: cleaned.league.clockMode, safety: !!safety, kept }),
+  );
+  await appTab('Home').click();
+  const home = await p.locator('.kpis').first().innerText();
+  rec('P4 clean production home: real counts only (0 sessions, 0 sets, 0 victories) and a clear way to create a session', /0\s*Sessions/.test(home) && /0\s*Sets counted/.test(home) && /0\s*Victories/.test(home) && (await p.getByRole('button', { name: 'Add a session date' }).count()) === 1, home.replace(/\n/g, ' '));
   rec('H1 every button, tab, link-button and field is at least 44 px tall', small.size === 0, [...small].slice(0, 6).join(' | '));
   rec('Z no page errors', errs.length === 0, errs.slice(0, 3).join(' | '));
 } catch (e) {

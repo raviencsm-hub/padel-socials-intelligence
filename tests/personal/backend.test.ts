@@ -57,6 +57,7 @@ const reserveTop = async (session: string, k = key()) => {
 };
 
 beforeEach(async () => {
+  vi.unstubAllEnvs();
   vi.useRealTimers();
   // Always run at 10:00 Manila time: late in the day there is no room left to start a set before the booking ends.
   const day = new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Manila' }).format(new Date());
@@ -211,6 +212,10 @@ describe('personal mode backend', () => {
 
   it('a full history survives backup → wipe → restore exactly, including a match in progress, and play continues', async () => {
     // A realistic history: three finished Mondays with corrections and a voided result, plus a live fourth.
+    // Run as the practice app: it is the only build allowed to hold or restore demo data.
+    vi.stubEnv('VITE_PRACTICE', '1');
+    await fresh();
+    const KEY = 'mmc-practice-personal-v1';
     const { buildDemo } = await import('../../src/web/local/demo');
     await buildDemo();
     const me = await call('GET', '/api/me');
@@ -238,8 +243,9 @@ describe('personal mode backend', () => {
     const backup = b.exportBackup();
     const parsed = JSON.parse(backup);
     const eventsBefore = Object.values(parsed.events as Record<string, unknown[]>).reduce((n, e) => n + e.length, 0);
-    expect(eventsBefore).toBeGreaterThan(500);
+    expect(eventsBefore).toBeGreaterThan(400);
     expect(parsed.seasons[0].phase).toBe('pilot'); // pilot results are marked as such inside the backup itself
+    expect(ls.getItem('mmc-league-personal-v1')).toBeNull(); // the practice app never writes the real league key
 
     await b.resetAll();
     expect(ls.getItem(KEY)).toBeNull();

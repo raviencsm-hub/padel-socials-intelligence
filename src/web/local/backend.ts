@@ -13,6 +13,8 @@ import type { SeasonData } from '../../server/service';
 import { describeEvent } from '../../shared/describe';
 import { zonedToInstant } from '../../shared/time';
 import * as account from './account';
+import { PRACTICE, STORAGE_PREFIX } from '../mode';
+import { containsDemo, removeDemo, scanForDemo, type DemoScan } from './cleanup';
 import { openPersistence, REV_KEY, StaleTabError, type LocalSeason, type Persistence, type StoreState } from './store';
 
 export class LocalError extends Error {
@@ -72,8 +74,9 @@ export async function initLocal(): Promise<{ hasLeague: boolean; storage: Persis
   account.configure({
     snapshot: () => {
       // While the demo is open, the account backup keeps holding the real league that was set aside.
-      const real = state?.league.clockMode === 'demo' ? (parked() ?? state) : state;
-      return real ? { data: real, summary: summarize(real) } : null;
+      // Demo data is never uploaded. If a real league was set aside (older versions), that one is kept backed up.
+      const real = state && containsDemo(state) ? parked() : state;
+      return real && !containsDemo(real) ? { data: real, summary: summarize(real) } : null;
     },
   });
   if (accountBackupsAvailable()) {
@@ -148,7 +151,7 @@ export function emptyState(name: string, mode: 'real' | 'demo'): StoreState {
 
 function forgetScreen() {
   try {
-    (globalThis as { localStorage?: Storage }).localStorage?.removeItem('mmc-league-last-screen');
+    (globalThis as { localStorage?: Storage }).localStorage?.removeItem(`${STORAGE_PREFIX}-last-screen`);
   } catch {
     /* ignore */
   }
@@ -170,7 +173,7 @@ export async function resetAll() {
 }
 
 // ---- Real league set aside while the demo is open (this browser only).
-const PARK_KEY = 'mmc-league-parked-v1';
+const PARK_KEY = 'mmc-league-parked-v1'; // legacy: a real league set aside when the demo was opened inside the live app
 const parkStore = () => (globalThis as { localStorage?: Storage }).localStorage ?? null;
 function parked(): StoreState | null {
   try {
@@ -183,18 +186,9 @@ function parked(): StoreState | null {
 export const hasParkedLeague = () => parked() !== null;
 export const isDemo = () => state?.league.clockMode === 'demo';
 
-/** Set the real league aside and open the demo season. Refuses when the league cannot be kept safely. */
+/** Practice build only: (re)build the demo season. The production build has no demo generator. */
 export async function openPractice(onProgress: (msg: string) => void = () => {}) {
-  if (state && state.league.clockMode !== 'demo') {
-    try {
-      const st = parkStore();
-      if (!st) throw new Error('no storage');
-      st.setItem(PARK_KEY, JSON.stringify(state));
-      if (!parked()) throw new Error('not kept');
-    } catch {
-      throw new LocalError(409, 'conflict', 'Your league could not be set aside on this device. Download a backup first, then use Start over.');
-    }
-  }
+  if (!PRACTICE) throw new LocalError(403, 'forbidden', 'Demo data cannot be created in the live app. Use the practice app.');
   const { buildDemo } = await import('./demo');
   await buildDemo(onProgress);
 }
@@ -217,7 +211,65 @@ export async function useRealLeague(name: string): Promise<'restored' | 'new'> {
   return 'new';
 }
 
-export const accountBackupsAvailable = () => account.available() && persistence?.kind !== 'account';
+// ---- Demo data cleanup (live app). Nothing is removed without a prior safety copy.
+const SAFETY_KEY = 'mmc-league-before-cleanup-v1';
+export function demoScan(): DemoScan | null {
+  return state ? scanForDemo(state) : null;
+}
+export function hasSafetyCopy(): boolean {
+  try {
+    return !!parkStore()?.getItem(SAFETY_KEY);
+  } catch {
+    return false;
+  }
+}
+/** The untouched state from just before the last cleanup, as a backup file body. */
+export function safetyCopy(): string | null {
+  try {
+    return parkStore()?.getItem(SAFETY_KEY) ?? null;
+  } catch {
+    return null;
+  }
+}
+/**
+ * Remove demo records, keeping every genuine player. A full copy of the previous state is kept on the
+ * device first; if that copy cannot be written the cleanup does not run.
+ */
+export async function cleanDemoData(): Promise<{ removedPlayers: number; removedSessions: number; keptPlayers: number; restoredParked: boolean; ambiguous: number }> {
+  const st = S();
+  const scan = scanForDemo(st);
+  if (scan.clean) return { removedPlayers: 0, removedSessions: 0, keptPlayers: st.players.length, restoredParked: false, ambiguous: 0 };
+  const before = JSON.stringify(st);
+  try {
+    const store = parkStore();
+    if (!store) throw new Error('no storage');
+    store.setItem(SAFETY_KEY, before);
+    if (store.getItem(SAFETY_KEY) !== before) throw new Error('not kept');
+  } catch {
+    throw new LocalError(409, 'conflict', 'A safety copy could not be kept on this device, so nothing was removed. Download a backup first and try again.');
+  }
+  const back = parked();
+  if (scan.demoLeague && back && !containsDemo(back)) {
+    // Older versions set the real league aside while the demo was open: bring it back and add anyone new.
+    const known = new Set(back.players.map((p) => p.id));
+    const added = st.players.filter((p) => !scanForDemo(st).demoPlayers.some((d) => d.id === p.id) && !known.has(p.id));
+    back.players.push(...added.map((p) => ({ ...p })));
+    for (const s of back.seasons.slice(0, 1)) s.enrolled.push(...added.map((p) => p.id));
+    await replaceState(back);
+    try {
+      parkStore()?.removeItem(PARK_KEY);
+    } catch {
+      /* ignore */
+    }
+    return { removedPlayers: scan.demoPlayers.length, removedSessions: scan.demoSessions.length + scan.practiceSessions.length, keptPlayers: back.players.length, restoredParked: true, ambiguous: 0 };
+  }
+  const { state: next } = removeDemo(st, (name) => emptyState(name, 'real'), (s) => void newSeason(s, 'Season 1', { confirmed: true }));
+  await replaceState(next);
+  account.markChanged();
+  return { removedPlayers: scan.demoPlayers.length - scan.ambiguous.length, removedSessions: scan.demoSessions.length + (scan.demoLeague ? scan.practiceSessions.length : 0), keptPlayers: next.players.length, restoredParked: false, ambiguous: scan.ambiguous.length };
+}
+
+export const accountBackupsAvailable = () => !PRACTICE && account.available() && persistence?.kind !== 'account';
 
 export function summarize(st: StoreState): string {
   const events = Object.values(st.events).reduce((n, e) => n + e.length, 0);
@@ -237,6 +289,9 @@ export function exportBackup(): string {
 export async function importBackup(json: string) {
   const parsed = JSON.parse(json) as StoreState;
   if (parsed?.v !== 1 || !parsed.league || !Array.isArray(parsed.seasons)) throw new Error('This is not an MMC League backup file.');
+  // The live app never takes demo data back in, from a file or from the account.
+  if (!PRACTICE && containsDemo(parsed)) throw new LocalError(422, 'demo_data', 'This copy contains demo data, so it was not restored. Your league is unchanged.');
+  if (PRACTICE && !containsDemo(parsed)) throw new LocalError(422, 'real_data', 'This is a real league. It cannot be loaded into the practice app.');
   await replaceState(parsed);
 }
 

@@ -54,3 +54,28 @@ Runs on the current operational app as pilot week 1 (observation): attendance, c
 | V2 | The train-tuned parameters did not beat the registry defaults on test seeds. | Finding 4 | Keep the registry defaults. |
 | V3 | "Established" is sensitive to tau because the limit (0.25) is near the steady-state uncertainty (0.21). | Finding 9 | Leave as is until real pilot data; revisit the limit with the tau decision. |
 | V4 | Largest single-week move for an absent player was 0.27. | Finding 8 | Keep; make the "network reassessment" label mandatory in the profile design. |
+
+## Status update, 3 December 2026: operations addendum
+
+Source: `design/operations-addendum/`. Detail: `docs/v2/OPERATIONS_STATUS.md`.
+
+| Item | Status |
+|---|---|
+| Production data cleanup and permanent demo isolation | **Done and deployed.** Live build has no demo generator; practice app is separate; restore guard; on-device cleanup with safety copy. |
+| Attendance lifecycle verification (legacy engine) | **Done**, 26 tests. One defect found and fixed (planned departure under the simple time rules). |
+| Fairness entitlement formula | **Verified** on the legacy engine and the V2 reference against the addendum's table. |
+| Operational exceptions | **Verified**; "checked in by mistake" and same-name players added. |
+| Attendance control panel, production empty states | **Done and deployed.** |
+| V2 Fair Rotation Engine in the app | **Not done.** Still roadmap steps R7 (TypeScript port) and R9 (switch behind a flag). The panel shows no "Priority" label until then. |
+
+### Added to the roadmap
+
+| Step | Deliverable | Depends on |
+|---|---|---|
+| R7a | Lifecycle parity fixtures: the 26 legacy lifecycle scenarios replayed through the V2 reference, as the acceptance set for the TypeScript port | R7 |
+| R9a | When V2 rotation is switched on: protected "Priority" label, bypass counts, strict stale-proposal rule (any event), 38-minute cutoff, 2-minute assignment grace | R9 |
+| R8a | Server-side demo and environment separation (development, staging, production projects) once data moves off the device | R8 |
+
+### Owner decision outstanding
+
+Delete the three demo copies in the account's version history (ids 3, 4, 5)? They cannot be restored into the live app any more. One contains a session created inside the demo.

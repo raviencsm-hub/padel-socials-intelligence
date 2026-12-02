@@ -24,7 +24,7 @@ const R=[]; const ok=(n,c,d='')=>{R.push(!!c); console.log(c?'PASS':'FAIL',n,d);
 const A=await phone(); const p=A.p; const errs=[]; p.on('pageerror',e=>errs.push(e.message));
 const tabOf=(pg,name)=>pg.locator('nav.tabbar').getByRole('link',{name,exact:true});
 const toData=async(pg)=>{ await tabOf(pg,'More').click(); await pg.getByRole('link',{name:/Your data/}).click(); };
-await p.goto(URL); await p.getByRole('button',{name:'Start my league'}).click(); await p.getByText('No session planned').waitFor();
+await p.goto(URL); await p.getByRole('button',{name:'Start my league'}).click(); await p.getByText('No active session').waitFor();
 await tabOf(p,'Players').click(); for(const n of ['Ana','Ben']){ await p.getByPlaceholder('Display name').fill(n); await p.getByRole('button',{name:'Add',exact:true}).click(); await p.getByText(n,{exact:true}).waitFor(); }
 ok('no account traffic while signed out', db.hits.length===0, String(db.hits.length));
 await toData(p); await p.getByRole('heading',{name:'Back up to your account'}).waitFor();
@@ -43,7 +43,7 @@ ok('later change uploaded automatically', db.row.data.players.length===3, db.row
 // new phone restores
 const B=await phone(); const q=B.p; await q.goto(URL); await q.getByRole('heading',{name:'Restore from your account'}).waitFor();
 await q.locator('#acct-email').fill('me@example.com'); await q.locator('#acct-password').fill('correct horse'); await q.getByRole('button',{name:'Sign in',exact:true}).click();
-await q.getByText('No session planned').waitFor({timeout:10000}); await tabOf(q,'Players').click(); await q.getByText('Ana',{exact:true}).waitFor({timeout:8000}).catch(()=>{});
+await q.getByText('No active session').waitFor({timeout:10000}); await tabOf(q,'Players').click(); await q.getByText('Ana',{exact:true}).waitFor({timeout:8000}).catch(()=>{});
 ok('new phone: sign in restores the league', (await q.getByText('Cy',{exact:true}).count())>0 && (await q.getByText('Ana',{exact:true}).count())>0);
 // old phone now pauses instead of overwriting
 await q.getByPlaceholder('Display name').fill('Dee'); await q.getByRole('button',{name:'Add',exact:true}).click(); await q.getByText('Dee',{exact:true}).waitFor(); await q.waitForTimeout(4500);

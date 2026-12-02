@@ -154,6 +154,9 @@ export function liveView(data: SeasonData, eng: SessionEngine, now: number, exte
       assigned: bal.assigned,
       balance: bal.balance,
       checkInEventId: null as string | null,
+      /** When the current spell of attendance began (latest check-in), for "checked in by mistake". */
+      checkedInAt: ps?.present ? (ps.intervals[ps.intervals.length - 1]?.start ?? null) : null,
+      startsToday: st.matchOrder.filter((id) => st.matches[id].players.includes(p.id) && st.matches[id].status !== 'cancelled').length,
     };
   });
   const log = data.logs.find((l) => l.sessionId === st.sessionId)!;

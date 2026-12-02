@@ -4,6 +4,7 @@
 // documents so no single document approaches the 256 KiB limit.
 
 import type { DomainEvent, OperationalRules, ScoringRules } from '../../domain/types';
+import { PRACTICE, STORAGE_PREFIX } from '../mode';
 
 export interface LocalSeason {
   id: string;
@@ -43,7 +44,7 @@ export interface StoreState {
 }
 
 const CHUNK = 80;
-const LS_KEY = 'mmc-league-personal-v1';
+const LS_KEY = `${STORAGE_PREFIX}-personal-v1`;
 
 type Db = {
   doc(path: string): { get(): Promise<{ exists: boolean; data(): Record<string, unknown> | undefined }>; set(d: Record<string, unknown>): Promise<void>; delete(): Promise<void> };
@@ -62,7 +63,7 @@ export interface Persistence {
 /** Thrown by save() when another tab saved first; the caller must reload and not overwrite. */
 export class StaleTabError extends Error {}
 
-export const REV_KEY = 'mmc-league-personal-v1:rev';
+export const REV_KEY = `${STORAGE_PREFIX}-personal-v1:rev`;
 
 function useClaude<T>(name: string): Promise<T | null> {
   const c = (globalThis as { claude?: { use?: (n: string) => Promise<T | null> } }).claude;
@@ -195,5 +196,6 @@ function browserPersistence(): Persistence {
 }
 
 export async function openPersistence(): Promise<Persistence> {
+  if (PRACTICE) return browserPersistence(); // practice data stays in its own browser key
   return (await accountPersistence()) ?? browserPersistence();
 }
