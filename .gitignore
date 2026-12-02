@@ -10,3 +10,6 @@ ravecsm-ctrl/
 site
 # Nested working copy of this same repo (cloud session layout)
 padel-socials-intelligence/
+
+__pycache__/
+*.pyc
