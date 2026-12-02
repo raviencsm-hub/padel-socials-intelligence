@@ -272,7 +272,7 @@ def propose(sess: Session, t: int, skills: Skills | None = None, hist: History |
                     continue  # hard side requirement: never relaxed
                 wr = sum(_repeat(sess, *pair, True) for pair in (ta, tb))
                 lr = sum(_repeat(sess, *pair, False) for pair in (ta, tb))
-                opts.append((wr, lr, -q["Q"], ta, tb, q))
+                opts.append((wr, lr, -round(q["Q"], 9), ta, tb, q))  # 9 dp: a symmetric tie must not hang on the last bit
             opts.sort(key=lambda o: (o[0], o[1], o[2], o[3], o[4]))
             cache[key] = opts
         return cache[key]
@@ -294,7 +294,7 @@ def propose(sess: Session, t: int, skills: Skills | None = None, hist: History |
             chosen.append(o)
         cont = sum(1 for g in groups for x in g if x in just_released_winner)
         teams = [(o[3], o[4]) for o in chosen]
-        return (-wr, cont, -lr, round(q, 12), -_tie(sess.seed + str(sess.dispatches), teams)), chosen
+        return (-wr, cont, -lr, round(q, 9), -_tie(sess.seed + str(sess.dispatches), teams)), chosen
 
     def partitions(players):
         players = sorted(players)
