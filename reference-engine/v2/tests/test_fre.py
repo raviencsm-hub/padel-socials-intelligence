@@ -2,6 +2,7 @@
 import sys
 import unittest
 from fractions import Fraction as F
+from fractions import Fraction
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
@@ -394,3 +395,35 @@ class OperationsAddendum(unittest.TestCase):
         s.depart(ids[2], 180 * MIN)
         self.assertEqual(n(), 17)
         self.assertEqual(s.players["late"].e_starts, 0)
+
+
+class HistoricalReplay(unittest.TestCase):
+    """Replaying recorded facts: the ledger follows what happened even where the V2 rules would have refused it."""
+
+    def test_forced_assignment_inside_the_cutoff_is_recorded_and_debited(self):
+        s, ids = session(8, courts=1, minutes=60, cutoff=38)
+        t = 40 * MIN  # 20 minutes left: V2 would not allow a new set
+        with self.assertRaises(fre.FairnessError):
+            s.confirm("m1", "c1", tuple(ids[0:4]), t)
+        s.confirm("m1", "c1", tuple(ids[0:4]), t, force=True)
+        s.start(["m1"], t, force=True)
+        self.assertEqual(s.players[ids[0]].starts, 1)
+        self.assertEqual(s.players[ids[7]].e_starts, Fraction(4, 8))
+        self.assertEqual(s.players[ids[7]].skips, 1)
+
+    def test_history_replay_keeps_reservations_when_windows_change(self):
+        s, ids = session(8, courts=1, minutes=120)
+        s.confirm("m1", "c1", tuple(ids[0:4]), 0)
+        s.set_windows("c1", [(0, 20 * MIN)], MIN, drop=False)
+        self.assertEqual(s.matches["m1"].state, "confirmed")  # the recorded cancellation, if any, arrives as its own event
+
+    def test_relocation_keeps_one_match_and_frees_the_old_court(self):
+        s, ids = session(8, courts=2)
+        start_batch(s, 0, [("c1", ids[0:4])])
+        s.relocate("m1", "c2", 20 * MIN)
+        self.assertEqual((s.courts["c1"].state, s.courts["c2"].state, s.matches["m1"].court), ("free", "occupied", "c2"))
+        s.finish("m1", 40 * MIN, True)
+        self.assertEqual(s.players[ids[0]].actual_min, Fraction(40))
+        self.assertEqual(s.players[ids[0]].starts, 1)
+        with self.assertRaises(fre.FairnessError):
+            s.relocate("m1", "c1", 41 * MIN)

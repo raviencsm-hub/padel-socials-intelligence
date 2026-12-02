@@ -48,6 +48,8 @@ export interface OperationalRules {
   flexTolerance: number;
   maxAlternatives: number;
   startBufferMinutes: number;
+  /** Which rotation engine recommends who plays next. Absent means the legacy engine. Versioned like every rule. */
+  rotationEngine?: 'legacy' | 'v2';
   /** 'block' (default): no new set inside the start buffer. 'warn': allowed, with a warning to the organizer. */
   bufferMode?: 'block' | 'warn';
   /** Minutes a reservation is held before it releases itself. 0 = held until started or cancelled. */
@@ -85,6 +87,12 @@ export const blockingBufferMinutes = (r: OperationalRules): number => (r.bufferM
 /** Simplified time rules for a single organizer: the buffer warns instead of blocking, reservations do not time out. */
 export const SIMPLE_TIME_RULES: Pick<OperationalRules, 'bufferMode' | 'reservationTtlMinutes'> = { bufferMode: 'warn', reservationTtlMinutes: 0 };
 
+/**
+ * Rule changes applied when the V2 Fair Rotation Engine is switched on (ADR-003 Q3, Q4; docs/13):
+ * the V2 cutoff of 38 minutes blocks late starts, and an approved assignment is held for 2 minutes.
+ */
+export const V2_ROTATION_RULES: Pick<OperationalRules, 'rotationEngine' | 'bufferMode' | 'startBufferMinutes' | 'reservationTtlMinutes'> = { rotationEngine: 'v2', bufferMode: 'block', startBufferMinutes: 38, reservationTtlMinutes: 2 };
+
 /** Stand-in expiry for a reservation that never times out. */
 export const NO_EXPIRY_MS = 3650 * 24 * 60 * 60_000;
 
@@ -115,6 +123,8 @@ export interface ProposalSnapshot {
   balances: { playerId: PlayerId; credit: number; assigned: number; balance: number; band?: 1 | -1 | 0 }[];
   fallback: boolean;
   override?: { reason: string; fairnessEffect: string } | null;
+  /** Which rotation engine produced the recommendation. Absent means the legacy engine. */
+  engine?: 'v2-fre';
 }
 
 export type ExplanationReason =
@@ -129,7 +139,8 @@ export type ExplanationReason =
   | { code: 'team_split'; immediateRepeats: number; seasonRepeats: number; opponentRepeats: number; bandImbalance: number; formImbalance: number }
   | { code: 'coach_standby'; readyCount: number }
   | { code: 'development_court' }
-  | { code: 'override'; reason: string };
+  | { code: 'override'; reason: string }
+  | { code: 'v2_fairness'; lines: string[] };
 
 // ---------------------------------------------------------------- events
 

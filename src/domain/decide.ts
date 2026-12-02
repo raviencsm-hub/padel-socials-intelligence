@@ -25,6 +25,7 @@ import { SessionEngine, validateWindows, windowAt, type PlayerSession } from './
 import { chooseTeams, selectFour, type Candidate, type TeamChoice } from './selection';
 import { validateSetScore } from './scoring';
 import { fmtClock } from '../shared/time';
+import { recommendV2 } from './v2/advisor';
 
 export type Command =
   | { type: 'configure'; scheduledStart: Instant; scheduledEnd: Instant; boundaryPolicy: BoundaryPolicy; boundaryPolicyConfirmed: boolean; demoAssumptions?: boolean }
@@ -209,6 +210,12 @@ export interface Recommendations {
 
 /** Compute proposals for every idle court. Previewing changes no state. */
 export function recommend(eng: SessionEngine, now: Instant, form: Record<PlayerId, { w: number; m: number }> = {}, external: ExternalBusy = NO_EXTERNAL): Recommendations {
+  // V2 rotation (Milestone 01), when the season's rules say so. If the V2 ledger could not follow the
+  // session's history, the legacy recommender below is used and the reason is reported in the notes.
+  if (eng.rules(now).rotationEngine === 'v2') {
+    const v2 = recommendV2(eng, now);
+    if (v2) return v2;
+  }
   const rules = eng.rules(now);
   const s = eng.state;
   const basisVersion = s.lastSeq;

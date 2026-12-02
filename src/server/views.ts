@@ -6,6 +6,7 @@ import { computeMetrics } from '../domain/metrics';
 import { formFor } from '../domain/replay';
 import { computeStandings } from '../domain/scoring';
 import { MINUTE, blockingBufferMinutes, type DomainEvent } from '../domain/types';
+import { v2LedgerView } from '../domain/v2/advisor';
 import { describeEvent } from '../shared/describe';
 import type { SeasonData } from './service';
 
@@ -194,7 +195,7 @@ export function liveView(data: SeasonData, eng: SessionEngine, now: number, exte
       activatedAt: st.activatedAt,
       closedAt: st.closedAt,
     },
-    rules: { version: rules.version, startBufferMinutes: rules.startBufferMinutes, bufferMode: rules.bufferMode ?? 'block', flexTolerance: rules.flexTolerance, meanSetMinutes: rules.meanSetMinutes, reservationTtlMinutes: rules.reservationTtlMinutes, holdingMinutes: rules.holdingMinutes, durationModel: rules.durationModel },
+    rules: { version: rules.version, startBufferMinutes: rules.startBufferMinutes, bufferMode: rules.bufferMode ?? 'block', rotationEngine: rules.rotationEngine ?? 'legacy', flexTolerance: rules.flexTolerance, meanSetMinutes: rules.meanSetMinutes, reservationTtlMinutes: rules.reservationTtlMinutes, holdingMinutes: rules.holdingMinutes, durationModel: rules.durationModel },
     creditRate: { perHour: rate.rate * 60, eligible: rate.n, usableCourts: rate.usable, cappedCourts: rate.capped },
     courts: [1, 2, 3, 4, 5].map((c) => courtView(eng, c, now)),
     active,
@@ -203,6 +204,8 @@ export function liveView(data: SeasonData, eng: SessionEngine, now: number, exte
     recommendations: recs,
     exceptions: exceptions(eng, now, recs),
     checklist: activationChecklist(eng, data.ctx.scoringConfirmed),
+    /** V2 Fair Rotation ledger for this session. It always follows the session; it decides who plays only when rules.rotationEngine is 'v2'. */
+    v2: v2LedgerView(eng, now),
     incidents: st.incidents.slice(-20),
   };
 }

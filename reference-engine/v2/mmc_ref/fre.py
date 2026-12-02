@@ -321,12 +321,16 @@ class Session:
         self.players[pid].status = "no_show"
 
     # ------------------------------------------------------------------ court events
-    def set_windows(self, cid: str, windows: list[tuple[int, int]], t: int):
-        """Booking change or approved extension. Reservations that no longer fit are cancelled (no debit)."""
+    def set_windows(self, cid: str, windows: list[tuple[int, int]], t: int, drop: bool = True):
+        """Booking change or approved extension. Reservations that no longer fit are cancelled (no debit).
+
+        drop=False is for replaying recorded history, where any cancellation is its own recorded event.
+        """
         self._event(t, "court_windows", court=cid, windows=windows)
         c = self.courts.setdefault(cid, Court(cid))
         c.windows = sorted(windows)
-        self._drop_impossible(c, t)
+        if drop:
+            self._drop_impossible(c, t)
 
     def block_court(self, cid: str, t: int, reason: str):
         self._event(t, "court_blocked", court=cid, reason=reason)
@@ -417,20 +421,25 @@ class Session:
         }
 
     # ------------------------------------------------------------------ assignment events
-    def confirm(self, mid: str, cid: str, players: tuple[str, ...], t: int, teams=None, ranked: bool = True):
-        """Organizer-approved reservation. Atomic: either all four players and the court are reserved or nothing is."""
+    def confirm(self, mid: str, cid: str, players: tuple[str, ...], t: int, teams=None, ranked: bool = True, force: bool = False):
+        """Organizer-approved reservation. Atomic: either all four players and the court are reserved or nothing is.
+
+        force=True records an assignment that actually happened (replay of history, or an approved organizer
+        override): the ledger follows the facts and the legality checks are not applied.
+        """
         self.advance(t)
         c = self.courts[cid]
-        if len(set(players)) != 4:
-            raise FairnessError("a match needs four distinct players")
         if mid in self.matches:
             raise FairnessError("duplicate match id")
-        if not self.court_can_start(c, t):
-            raise FairnessError(f"court {cid} cannot legally start a full set now: {self.idle_reason(cid, t) or c.state}")
-        ok = set(self.assignable(t))
-        bad = [q for q in players if q not in ok]
-        if bad:
-            raise FairnessError(f"not assignable: {', '.join(bad)}")
+        if not force:
+            if len(set(players)) != 4:
+                raise FairnessError("a match needs four distinct players")
+            if not self.court_can_start(c, t):
+                raise FairnessError(f"court {cid} cannot legally start a full set now: {self.idle_reason(cid, t) or c.state}")
+            ok = set(self.assignable(t))
+            bad = [q for q in players if q not in ok]
+            if bad:
+                raise FairnessError(f"not assignable: {', '.join(bad)}")
         self._event(t, "confirm", match=mid, court=cid, players=list(players), ranked=ranked)
         self.matches[mid] = MatchRec(mid, cid, tuple(players), teams, ranked, confirmed_at=t)
         c.state, c.match = "reserved", mid
@@ -465,7 +474,7 @@ class Session:
                 out.append(m.id)
         return out
 
-    def start(self, mids: list[str], t: int):
+    def start(self, mids: list[str], t: int, force: bool = False):
         """Actual start of one or more matches at the same instant: one dispatch.
 
         Debits happen here and only here. Each eligible player accrues 4k/N_e expected starts for the k
@@ -478,7 +487,7 @@ class Session:
             if m.state != "confirmed":
                 raise FairnessError(f"match {m.id} is not a confirmed reservation")
             w = self._window(self.courts[m.court], t)
-            if w is None or self.courts[m.court].blocked or self.paused:
+            if not force and (w is None or self.courts[m.court].blocked or self.paused):
                 raise FairnessError(f"court {m.court} cannot be used now")
         ranked = [m for m in ms if m.ranked]
         elig = [p for p in self.players.values() if p.status in ELIGIBLE]
@@ -507,6 +516,21 @@ class Session:
                 p.consecutive = 0
                 if p.skips >= self.p.protected_bypasses and p.protected_since is None:
                     p.protected_since = t
+
+    def relocate(self, mid: str, cid: str, t: int):
+        """A match in play moves to another court with the same players: one match, play continues (docs/15)."""
+        self.advance(t)
+        m = self.matches[mid]
+        if m.state != "playing":
+            raise FairnessError("only a match in play can be relocated")
+        dest = self.courts[cid]
+        if dest.state != "free":
+            raise FairnessError(f"court {cid} is in use")
+        self._event(t, "relocate", match=mid, court=cid)
+        old = self.courts[m.court]
+        old.state, old.match = "free", None
+        dest.state, dest.match = "occupied", mid
+        m.court = cid
 
     def finish(self, mid: str, t: int, completed: bool = True, winners: tuple[str, str] | None = None, reason: str = ""):
         """End of play at the actual end time (not the time the score was entered).

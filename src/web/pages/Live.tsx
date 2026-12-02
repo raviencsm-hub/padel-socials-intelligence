@@ -402,6 +402,7 @@ function SuggestionCard({ p, data, onDone, onOverride, lead = false }: { p: Prop
           ))}
         </ul>
         <p className="muted">“Behind” and “ahead” compare the sets a player has had with their fair share for the time they have been available.{remaining !== null ? ` This court is booked for ${remaining} more minutes.` : ''}</p>
+        {p.snapshot.engine === 'v2-fre' && <p className="muted">Chosen by V2 fair rotation (preview): fairness only, no ratings.</p>}
         {p.snapshot.fallback && <p className="banner">Few ready players had a similar amount of play, so the players furthest behind were picked in order.</p>}
       </details>
       {p.tradeoff && <div className="banner">{p.tradeoff}</div>}
@@ -607,8 +608,13 @@ function PlayersPanel({ data, org, onPlayer, onDone }: { data: LiveData; org: bo
   const [tab, setTab] = useState<'ready' | 'busy' | 'resting' | 'absent' | 'left'>('ready');
   const [adding, setAdding] = useState(false);
   const { busy, run } = useAction();
+  // Under V2 fair rotation the queue follows the V2 priority order, and protected players are labelled.
+  const v2on = data.rules.rotationEngine === 'v2' && !!data.v2 && !data.v2.error;
+  const order = v2on ? data.v2!.order : [];
+  const rank = (id: string) => (order.indexOf(id) < 0 ? 1e9 : order.indexOf(id));
+  const isProtected = (id: string) => v2on && !!data.v2!.players.find((x) => x.id === id)?.protected;
   const groups = {
-    ready: data.players.filter((p) => p.status === 'ready').sort((a, b) => a.balance - b.balance || (a.readySince ?? 0) - (b.readySince ?? 0)),
+    ready: data.players.filter((p) => p.status === 'ready').sort((a, b) => (v2on ? rank(a.id) - rank(b.id) : 0) || a.balance - b.balance || (a.readySince ?? 0) - (b.readySince ?? 0)),
     busy: data.players.filter((p) => p.status === 'reserved' || p.status === 'playing'),
     resting: data.players.filter((p) => p.status === 'resting'),
     absent: data.players.filter((p) => p.status === 'absent' && !p.archived).sort((a, b) => (a.rsvp?.status === 'yes' ? 0 : 1) - (b.rsvp?.status === 'yes' ? 0 : 1) || a.name.localeCompare(b.name)),
@@ -654,7 +660,8 @@ function PlayersPanel({ data, org, onPlayer, onDone }: { data: LiveData; org: bo
               <span className="who">
                 <strong>{p.name}</strong>
                 <small className="muted">
-                  {p.status === 'ready' && i === 0 && groups.ready.length > 1 && <b className="next">Next in line · </b>}
+                  {p.status === 'ready' && isProtected(p.id) && <b className="next">Priority · </b>}
+                  {p.status === 'ready' && !isProtected(p.id) && i === 0 && groups.ready.length > 1 && <b className="next">Next in line · </b>}
                   {p.status === 'ready' && `${waitedLabel(p)} · ${p.setsToday} ${p.setsToday === 1 ? 'set' : 'sets'}`}
                   {(p.status === 'reserved' || p.status === 'playing') && `${p.status === 'playing' ? 'Playing' : 'About to play'} · ${p.setsToday} ${p.setsToday === 1 ? 'set' : 'sets'}`}
                   {p.status === 'resting' && `Resting · ${restMin(p)} min`}
@@ -678,7 +685,13 @@ function PlayersPanel({ data, org, onPlayer, onDone }: { data: LiveData; org: bo
           ))}
         </ul>
       </div>
-      {tab === 'ready' && groups.ready.length > 1 && <p className="muted">The queue is in the order the app will pick from: whoever has had the least play for their time here is first.</p>}
+      {tab === 'ready' && groups.ready.length > 1 && (
+        <p className="muted">
+          {v2on
+            ? 'V2 fair rotation (preview). “Priority” means a player was available and passed over twice; they go first. After that the order follows sets owed, court time owed and waiting time, for today only.'
+            : 'The queue is in the order the app will pick from: whoever has had the least play for their time here is first.'}
+        </p>
+      )}
     </>
   );
 }

@@ -1,0 +1,156 @@
+// V2 rotation in the app: a fairness-first recommendation taken from the V2 Fair Rotation Engine ledger
+// that shadows every recorded event of the session (SessionEngine.v2).
+//
+// This is Milestone 01: who plays next is decided by V2 fairness tiers (protected first, then bands of match
+// debt, time debt and waiting), and teams are formed by the deterministic fallback rule (split the last
+// winning partners, then the last losing partners, then a seeded tie). Match-quality optimisation is the
+// Adaptive Matchmaking Engine (Milestone 02) and is not part of this file.
+
+import type { SessionEngine } from '../engine';
+import type { Proposal, Recommendations } from '../decide';
+import type { CourtNo, Instant, PlayerId, Teams } from '../types';
+import { hash53 } from './det';
+import { MIN, type FreSession } from './fre';
+
+const PAIRINGS: [[number, number], [number, number]][] = [
+  [[0, 1], [2, 3]],
+  [[0, 2], [1, 3]],
+  [[0, 3], [1, 2]],
+];
+
+/** a and b were partners in the last ranked set of both, with that result, and neither has played ranked since. */
+function repeat(fre: FreSession, a: string, b: string, won: boolean): boolean {
+  const pa = fre.players.get(a)!;
+  const pb = fre.players.get(b)!;
+  return pa.lastRankedPartner === b && pb.lastRankedPartner === a && pa.lastRankedWon === won && pb.lastRankedWon === won;
+}
+
+/** Fallback pairing (docs/12.1): split winners if possible, then losers, then a seeded stable choice. */
+export function fallbackTeams(fre: FreSession, group: string[]): { teams: Teams; winnersTogether: number; losersTogether: number } {
+  const four = [...group].sort();
+  let best: { key: [number, number, number, string]; teams: Teams } | null = null;
+  for (const [[i, j], [m, n]] of PAIRINGS) {
+    const ta: [string, string] = [four[i], four[j]];
+    const tb: [string, string] = [four[m], four[n]];
+    const wr = Number(repeat(fre, ta[0], ta[1], true)) + Number(repeat(fre, tb[0], tb[1], true));
+    const lr = Number(repeat(fre, ta[0], ta[1], false)) + Number(repeat(fre, tb[0], tb[1], false));
+    const label = `${ta.join('&')} v ${tb.join('&')}`;
+    const key: [number, number, number, string] = [wr, lr, hash53(`${fre.seed}|${fre.dispatches}|${label}`), label];
+    const better = !best || key[0] < best.key[0] || (key[0] === best.key[0] && (key[1] < best.key[1] || (key[1] === best.key[1] && (key[2] < best.key[2] || (key[2] === best.key[2] && key[3] < best.key[3])))));
+    if (better) best = { key, teams: [ta, tb] };
+  }
+  return { teams: best!.teams, winnersTogether: best!.key[0], losersTogether: best!.key[1] };
+}
+
+const list = (xs: string[]) => (xs.length <= 1 ? xs.join('') : `${xs.slice(0, -1).join(', ')} and ${xs[xs.length - 1]}`);
+
+/** Plain-language reasons for a V2 fairness selection. Describes fairness facts only; never skill or wins. */
+export function explainFairness(eng: SessionEngine, fre: FreSession, group: string[], t: Instant, pairing: { winnersTogether: number; losersTogether: number }): { summary: string; lines: string[] } {
+  const n = (id: string) => eng.name(id);
+  const lines: string[] = [];
+  const prot = group.filter((q) => fre.isProtected(fre.players.get(q)!));
+  const first = group.filter((q) => !prot.includes(q) && fre.players.get(q)!.starts === 0);
+  const rest = group.filter((q) => !prot.includes(q) && !first.includes(q));
+  if (prot.length) lines.push(`${list(prot.map(n))} ${prot.length === 1 ? 'has' : 'have'} been passed over twice or more, so ${prot.length === 1 ? 'goes' : 'go'} first.`);
+  if (first.length) lines.push(`${list(first.map(n))} ${first.length === 1 ? 'has' : 'have'} not played yet today.`);
+  if (rest.length) {
+    const waited = Math.max(...rest.map((q) => fre.waitMs(fre.players.get(q)!, t)));
+    lines.push(`${list(rest.map(n))} ${rest.length === 1 ? 'is' : 'are'} next by fair share of play${waited >= 5 * MIN ? `, after waiting up to ${Math.floor(waited / MIN)} minutes` : ''}.`);
+  }
+  if (pairing.winnersTogether) lines.push('The last winning pair could not be split with these four.');
+  else if (group.some((q) => fre.players.get(q)!.lastRankedWon === true)) lines.push('Partners who won their last set together are on opposite sides.');
+  return { summary: lines.join(' '), lines };
+}
+
+/** Recommendations from the V2 ledger, in the same shape the legacy recommender returns. Changes no state. */
+export function recommendV2(eng: SessionEngine, at: Instant): Recommendations | null {
+  if (!eng.v2 || eng.v2Error) return null;
+  const now = Math.round(at);
+  const s = eng.state;
+  const rules = eng.rules(now);
+  const basisVersion = s.lastSeq;
+  const fre = eng.v2.clone();
+  fre.advance(Math.max(now, fre.clock ?? now));
+  const allReady = Object.values(s.players).filter((p) => p.present && p.status === 'ready').length;
+  const empty = (notes: string[]): Recommendations => ({ proposals: [], idle: [], readyCount: allReady, eligibleCount: fre.assignable(now).length, notes, basisVersion, generatedAt: now });
+  if (s.status !== 'live') return empty(['Session is not live.']);
+  const pick = fre.selectFair(now);
+  const proposals: Proposal[] = [];
+  pick.groups.forEach((group, i) => {
+    const court = Number(pick.courts[i]) as CourtNo;
+    const pairing = fallbackTeams(fre, group);
+    const why = explainFairness(eng, fre, group, now, pairing);
+    proposals.push({
+      kind: 'ranked',
+      court,
+      players: group as PlayerId[],
+      teams: pairing.teams,
+      summary: why.summary,
+      holdAdvice: null,
+      tradeoff: null,
+      lateStart: null,
+      snapshot: {
+        basisVersion,
+        generatedAt: now,
+        ruleVersion: rules.version,
+        summary: why.summary,
+        reasons: [{ code: 'v2_fairness', lines: why.lines }],
+        balances: group.map((q) => {
+          const p = fre.players.get(q)!;
+          return { playerId: q, credit: p.eStarts.toNumber(), assigned: p.starts, balance: p.starts - p.eStarts.toNumber() };
+        }),
+        fallback: false,
+        engine: 'v2-fre',
+      },
+    });
+  });
+  const used = new Set(pick.courts);
+  const idle: { court: CourtNo; reason: string }[] = [];
+  const words: Record<string, (c: string) => string> = {
+    'session paused': (c) => `Court ${c}: the session is paused.`,
+    'court blocked': (c) => `Court ${c} is not available.`,
+    'outside the booking': (c) => `Court ${c} is outside its booking.`,
+    'too close to the end of the booking for a full set': (c) => `Court ${c} is too close to the end of its booking for a full set (${Math.round(fre.cutoffMs / MIN)} minutes are needed).`,
+    'fewer than four players available': (c) => `Court ${c} is free, but fewer than four players are waiting.`,
+    'awaiting organizer approval': (c) => `Court ${c} is free.`,
+  };
+  for (const c of fre.courts.values()) {
+    if (used.has(c.id) || c.state !== 'free') continue;
+    const r = fre.idleReason(c.id, now);
+    if (r && r !== 'awaiting organizer approval') idle.push({ court: Number(c.id) as CourtNo, reason: (words[r] ?? ((x) => `Court ${x}: ${r}.`))(c.id) });
+  }
+  const notes = pick.protected_unserved.map((x) => `${eng.name(x.player)} has priority but could not be placed: ${x.reason}.`);
+  return { proposals, idle, readyCount: allReady, eligibleCount: fre.assignable(now).length, notes, basisVersion, generatedAt: now };
+}
+
+/** The V2 ledger of a session, for the organizer's fairness view and for tests. Read-only. */
+export function v2LedgerView(eng: SessionEngine, at: Instant) {
+  if (!eng.v2) return null;
+  const now = Math.round(at);
+  if (eng.v2Error) return { error: eng.v2Error, players: [], order: [] as string[] };
+  const fre = eng.v2.clone();
+  fre.advance(Math.max(now, fre.clock ?? now));
+  const order = fre.priorityOrder(now);
+  return {
+    error: null as string | null,
+    order,
+    dispatches: fre.dispatches,
+    cutoffMin: fre.cutoffMs / MIN,
+    players: [...fre.players.values()].map((p) => ({
+      id: p.id,
+      status: p.status,
+      expectedMin: p.eTime.toNumber(),
+      actualMin: p.actualMin.toNumber(),
+      timeDebtMin: p.eTime.sub(p.actualMin).toNumber(),
+      expectedStarts: p.eStarts.toNumber(),
+      starts: p.starts,
+      matchDebt: p.eStarts.toNumber() - p.starts,
+      completed: p.completed,
+      incomplete: p.incomplete,
+      waitMin: fre.waitMs(p, now) / MIN,
+      skips: p.skips,
+      protected: fre.isProtected(p),
+      consecutive: p.consecutive,
+    })),
+  };
+}

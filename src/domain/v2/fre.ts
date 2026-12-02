@@ -342,7 +342,7 @@ export class FreSession {
 
   // ------------------------------------------------------------------ court events
   /** Booking change or approved extension. Reservations that no longer fit are cancelled (no debit). */
-  setWindows(cid: string, windows: [number, number][], t: number): void {
+  setWindows(cid: string, windows: [number, number][], t: number, drop = true): void {
     this.event(t, 'court_windows', { court: cid, windows });
     let c = this.courts.get(cid);
     if (!c) {
@@ -350,7 +350,7 @@ export class FreSession {
       this.courts.set(cid, c);
     }
     c.windows = [...windows].sort((a, b) => a[0] - b[0] || a[1] - b[1]);
-    this.dropImpossible(c, t);
+    if (drop) this.dropImpossible(c, t); // drop=false replays history: a cancellation is its own recorded event
   }
 
   blockCourt(cid: string, t: number, reason: string): void {
@@ -457,16 +457,19 @@ export class FreSession {
 
   // ------------------------------------------------------------------ assignment events
   /** Organizer-approved reservation. Atomic: either all four players and the court are reserved or nothing is. */
-  confirm(mid: string, cid: string, players: string[], t: number, teams: FreMatch['teams'] = null, ranked = true): void {
+  confirm(mid: string, cid: string, players: string[], t: number, teams: FreMatch['teams'] = null, ranked = true, force = false): void {
     this.advance(t);
     const c = this.courts.get(cid);
     if (!c) throw new FairnessError(`unknown court ${cid}`);
-    if (new Set(players).size !== 4) throw new FairnessError('a match needs four distinct players');
     if (this.matches.has(mid)) throw new FairnessError('duplicate match id');
-    if (!this.courtCanStart(c, t)) throw new FairnessError(`court ${cid} cannot legally start a full set now: ${this.idleReason(cid, t) ?? c.state}`);
-    const ok = new Set(this.assignable(t));
-    const bad = players.filter((q) => !ok.has(q));
-    if (bad.length) throw new FairnessError(`not assignable: ${bad.join(', ')}`);
+    if (!force) {
+      // force=true records an assignment that actually happened: the ledger follows the facts.
+      if (new Set(players).size !== 4) throw new FairnessError('a match needs four distinct players');
+      if (!this.courtCanStart(c, t)) throw new FairnessError(`court ${cid} cannot legally start a full set now: ${this.idleReason(cid, t) ?? c.state}`);
+      const ok = new Set(this.assignable(t));
+      const bad = players.filter((q) => !ok.has(q));
+      if (bad.length) throw new FairnessError(`not assignable: ${bad.join(', ')}`);
+    }
     this.event(t, 'confirm', { match: mid, court: cid, players: [...players], ranked });
     this.matches.set(mid, { id: mid, court: cid, players: [...players], teams, ranked, state: 'confirmed', confirmedAt: t, startedAt: null, endedAt: null });
     c.state = 'reserved';
@@ -517,7 +520,7 @@ export class FreSession {
    * Actual start of one or more matches at the same instant: one dispatch. Debits happen here and only here.
    * Bypass counts rise once per dispatch for waiting players who could feasibly have been included.
    */
-  start(mids: string[], t: number): void {
+  start(mids: string[], t: number, force = false): void {
     this.advance(t);
     const ms = mids.map((i) => {
       const m = this.matches.get(i);
@@ -527,7 +530,7 @@ export class FreSession {
     for (const m of ms) {
       if (m.state !== 'confirmed') throw new FairnessError(`match ${m.id} is not a confirmed reservation`);
       const c = this.courts.get(m.court)!;
-      if (this.windowAt(c, t) === null || c.blocked || this.paused) throw new FairnessError(`court ${m.court} cannot be used now`);
+      if (!force && (this.windowAt(c, t) === null || c.blocked || this.paused)) throw new FairnessError(`court ${m.court} cannot be used now`);
     }
     const ranked = ms.filter((m) => m.ranked);
     const elig = [...this.players.values()].filter((p) => ELIGIBLE.has(p.status));
@@ -561,6 +564,40 @@ export class FreSession {
         if (p.skips >= this.p.protectedBypasses && p.protectedSince === null) p.protectedSince = t;
       }
     }
+  }
+
+  /** A match in play moves to another court with the same players: one match, play continues (docs/15). */
+  relocate(mid: string, cid: string, t: number): void {
+    this.advance(t);
+    const m = this.matches.get(mid);
+    if (!m || m.state !== 'playing') throw new FairnessError('only a match in play can be relocated');
+    const dest = this.courts.get(cid);
+    if (!dest) throw new FairnessError(`unknown court ${cid}`);
+    if (dest.state !== 'free') throw new FairnessError(`court ${cid} is in use`);
+    this.event(t, 'relocate', { match: mid, court: cid });
+    const old = this.courts.get(m.court)!;
+    old.state = 'free';
+    old.match = null;
+    dest.state = 'occupied';
+    dest.match = mid;
+    m.court = cid;
+  }
+
+  /** An independent copy (fractions are immutable and shared). Used to look ahead without touching the ledger. */
+  clone(): FreSession {
+    const c = new FreSession({ params: this.p, cutoffMin: this.cutoffMs / MIN, openingHistory: this.openingHistory, seed: this.seed });
+    for (const [k, v] of this.players) c.players.set(k, { ...v });
+    for (const [k, v] of this.courts) c.courts.set(k, { ...v, windows: v.windows.map((w) => [w[0], w[1]] as [number, number]) });
+    for (const [k, v] of this.matches) c.matches.set(k, { ...v, players: [...v.players] });
+    c.clock = this.clock;
+    c.paused = this.paused;
+    c.dispatches = this.dispatches;
+    c.log.push(...this.log);
+    c.bookedCourtMs = this.bookedCourtMs;
+    c.usableCourtMs = this.usableCourtMs;
+    c.occupiedCourtMs = this.occupiedCourtMs;
+    for (const [k, v] of this.idleReasons) c.idleReasons.set(k, v);
+    return c;
   }
 
   /**

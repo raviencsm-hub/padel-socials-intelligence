@@ -1,0 +1,38 @@
+name: Checks (no deploy)
+
+# Runs the test suites on every branch except main. Nothing is published from here:
+# development branches never touch the live app.
+on:
+  push:
+    branches-ignore: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .node-version
+          cache: npm
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - run: npm ci
+      - run: python3 -m unittest discover -s tests -p "test_*.py"
+      - run: pip install -r reference-engine/v2/requirements.txt
+      - run: cd reference-engine/v2 && python -m unittest discover -s tests -p "test_*.py"
+      - run: npm run tokens:check
+      - run: npm run typecheck
+      - run: npm run test:domain
+      - run: npm run test:personal
+      - run: npm run build:pages
+      - run: npm run check:isolation
+      - name: Browser audit of the built apps
+        run: |
+          npx playwright install --with-deps chromium
+          npm run audit:personal
+          npm run audit:account

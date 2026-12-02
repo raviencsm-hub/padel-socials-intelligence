@@ -3,7 +3,8 @@ import { useParams } from 'react-router';
 import { api } from '../api';
 import { SeasonNav } from '../main';
 import type { SeasonData } from '../types';
-import { ErrorBox, Loading, useAction, useApi } from '../ui';
+import { ConfirmButton, ErrorBox, Loading, useAction, useApi } from '../ui';
+import { LOCAL } from '../mode';
 import { fmtClock, fmtDate } from '../../shared/time';
 
 export function RulesPage() {
@@ -72,6 +73,7 @@ export function RulesPage() {
         </details>
         {org && <RulesChange seasonId={s.id} current={r} onDone={reload} />}
       </div>
+      {org && LOCAL && <RotationEngineCard seasonId={s.id} current={r} onDone={reload} />}
     </div>
   );
 }
@@ -118,6 +120,37 @@ function ScoringDecision({ data, onDone }: { data: SeasonData; onDone: () => voi
           Confirm standings rules
         </button>
       </fieldset>
+    </div>
+  );
+}
+
+/** Which engine decides who plays next. V2 is a preview: off unless switched on here; every switch is a dated rule version. */
+function RotationEngineCard({ seasonId, current, onDone }: { seasonId: string; current: SeasonData['currentRules']; onDone: () => void }) {
+  const { busy, run } = useAction();
+  const v2 = current.rotationEngine === 'v2';
+  const to = v2 ? 'legacy' : 'v2';
+  return (
+    <div className="card stack">
+      <h3>Who plays next</h3>
+      <p>
+        <strong>{v2 ? 'V2 fair rotation (preview)' : 'Current rotation'}</strong> is deciding.
+      </p>
+      {v2 ? (
+        <p className="muted">Players passed over twice go first. After that, the order follows bands of sets owed, court time owed and waiting time, counted for this session only. No new set is suggested with under 38 minutes left on a court, and an approved match is held for 2 minutes.</p>
+      ) : (
+        <p className="muted">The player with the least play for the time they have been here goes first. V2 fair rotation is available as a preview. It follows every session in the background already, so you can compare before switching.</p>
+      )}
+      <ConfirmButton
+        label={v2 ? 'Switch back to the current rotation' : 'Switch to V2 fair rotation (preview)'}
+        confirmLabel={v2 ? 'Tap to switch back' : 'Tap to switch on V2 from now on'}
+        onConfirm={() =>
+          void run(async () => {
+            await api.post(`/api/seasons/${seasonId}/rules`, { reason: v2 ? 'Switched back to the current rotation from the rules screen' : 'Switched to V2 fair rotation (preview) from the rules screen', settings: { rotationEngine: to } });
+            onDone();
+          }, v2 ? 'Switched back. It applies from now on.' : 'V2 fair rotation is on, from now on.')
+        }
+      />
+      {busy && <p className="muted">Saving…</p>}
     </div>
   );
 }

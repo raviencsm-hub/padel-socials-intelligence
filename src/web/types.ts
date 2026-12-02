@@ -33,6 +33,7 @@ export interface SeasonData {
     maxAlternatives: number;
     startBufferMinutes: number;
     bufferMode?: 'block' | 'warn';
+    rotationEngine?: 'legacy' | 'v2';
     reservationTtlMinutes: number;
     holdingMinutes: number;
     boundaryWarningMinutes: number;

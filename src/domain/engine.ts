@@ -22,6 +22,7 @@ import {
   blockingBufferMinutes,
   DEFAULT_SCORING_RULES,
 } from './types';
+import { FreSession } from './v2/fre';
 import { validateSetScore } from './scoring';
 
 export type PlayerStatus = 'absent' | 'ready' | 'reserved' | 'playing' | 'resting' | 'left';
@@ -299,18 +300,111 @@ export function validateWindows(windows: CourtWindow[]): string | null {
  * for histories containing back-dated entries or corrections.
  */
 export class SessionEngine {
+  /**
+   * V2 Fair Rotation Engine ledger for this session, kept in step with every applied event (a shadow of the
+   * recorded facts). It never affects the legacy ledger. If it cannot follow an event it stops and records why;
+   * the session carries on with the legacy engine.
+   */
+  v2: FreSession | null;
+  v2Error: string | null = null;
+
   constructor(
     public state: SessionState,
     public ledger: Record<PlayerId, LedgerEntry>,
     public ctx: SeasonContext,
-  ) {}
+    v2?: FreSession | null,
+  ) {
+    this.v2 = v2 === undefined ? new FreSession({ seed: state.sessionId }) : v2;
+  }
 
   static create(sessionId: string, ctx: SeasonContext, ledger: Record<PlayerId, LedgerEntry> = {}): SessionEngine {
     return new SessionEngine(newSessionState(sessionId), ledger, ctx);
   }
 
   clone(): SessionEngine {
-    return new SessionEngine(structuredClone(this.state), structuredClone(this.ledger), this.ctx);
+    const c = new SessionEngine(structuredClone(this.state), structuredClone(this.ledger), this.ctx, this.v2 ? this.v2.clone() : null);
+    c.v2Error = this.v2Error;
+    return c;
+  }
+
+  /** Apply one recorded event to the V2 ledger. Facts are recorded as they happened (force), never refused. */
+  private mirror(e: DomainEvent, at: Instant): void {
+    const v = this.v2;
+    if (!v || this.v2Error) return;
+    const t = Math.round(at); // the exact ledger works in whole milliseconds
+    try {
+      const courtWindows = (no: number): [number, number][] =>
+        this.state.courts[no].windows.filter((w) => w.status === 'confirmed' && w.purpose === 'league').map((w) => [w.start, w.end]);
+      switch (e.type) {
+        case 'court.windows_set':
+        case 'court.withdrawn':
+          v.setWindows(String(e.court), courtWindows(e.court), t, false);
+          break;
+        case 'player.checked_in':
+          v.addPlayer(e.playerId);
+          v.checkIn(e.playerId, t);
+          if (e.plannedDeparture !== null) v.setPlannedDeparture(e.playerId, e.plannedDeparture, t);
+          break;
+        case 'player.departure_planned':
+          v.addPlayer(e.playerId);
+          v.setPlannedDeparture(e.playerId, e.plannedDeparture, t);
+          break;
+        case 'player.rest_started':
+          v.rest(e.playerId, t, e.reason ?? 'voluntary rest');
+          break;
+        case 'player.rest_ended':
+          v.returnFromRest(e.playerId, t);
+          break;
+        case 'player.left':
+          v.depart(e.playerId, t);
+          break;
+        case 'match.reserved':
+          if (!v.courts.has(String(e.court))) v.setWindows(String(e.court), courtWindows(e.court), t, false);
+          v.confirm(e.matchId, String(e.court), e.players, t, e.kind === 'ranked' && e.teams ? (e.teams as [[string, string], [string, string]]) : null, e.kind === 'ranked', true);
+          break;
+        case 'match.cancelled':
+          v.cancel(e.matchId, t, e.reason);
+          break;
+        case 'match.started':
+          v.start([e.matchId], t, true);
+          break;
+        case 'match.completed':
+          v.finish(e.matchId, t, true, null);
+          this.mirrorResult(e.matchId, e.score ? (e.score.gamesA > e.score.gamesB ? 0 : 1) : null);
+          break;
+        case 'match.interrupted':
+          v.finish(e.matchId, t, false, null, e.reason);
+          break;
+        case 'match.relocated':
+          v.relocate(e.matchId, String(e.toCourt), t);
+          break;
+        case 'result.recorded':
+        case 'result.corrected':
+          this.mirrorResult(e.matchId, e.score.gamesA > e.score.gamesB ? 0 : 1);
+          break;
+        case 'result.voided':
+          this.mirrorResult(e.matchId, null);
+          break;
+        default:
+          break;
+      }
+    } catch (err) {
+      this.v2Error = `${e.type} at seq ${e.seq}: ${(err as Error).message}`;
+    }
+  }
+
+  /** Record who won a finished ranked set, for the "split the last winning partners" rule. Only a player's latest set counts. */
+  private mirrorResult(matchId: string, winner: 0 | 1 | null): void {
+    const m = this.v2?.matches.get(matchId);
+    if (!m || !m.ranked || !m.teams || m.state !== 'finalized') return;
+    for (const q of m.players) {
+      const p = this.v2!.players.get(q)!;
+      const later = [...this.v2!.matches.values()].some((x) => x !== m && x.ranked && x.players.includes(q) && (x.state === 'playing' || ((x.state === 'finalized' || x.state === 'abandoned') && (x.endedAt ?? 0) > (m.endedAt ?? 0))));
+      if (later) continue;
+      const team = m.teams[0].includes(q) ? m.teams[0] : m.teams[1];
+      p.lastRankedPartner = winner === null ? null : team.find((x) => x !== q)!;
+      p.lastRankedWon = winner === null ? null : m.teams[winner].includes(q);
+    }
   }
 
   rules(t: Instant = this.state.clock): OperationalRules {
@@ -778,7 +872,7 @@ export class SessionEngine {
         const never: never = e;
         throw new DomainError('unknown_event', `Unknown event ${(never as DomainEvent).type}`);
       }
-    }
+    }    this.mirror(e, t);
   }
 
   private addResult(m: MatchState, kind: 'recorded' | 'corrected', score: SetScore, t: Instant, actor: string, reason: string | null) {

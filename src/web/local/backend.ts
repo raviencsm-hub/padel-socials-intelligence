@@ -7,7 +7,7 @@ import { formFor, replaySeason, type SeasonReplay, type SessionLog } from '../..
 import { type SeasonContext, type SessionEngine } from '../../domain/engine';
 import { coachWhatIf, prepareForecast, runForecastChunk, summarizeForecast, type TrajectoryBatch } from '../../domain/forecast';
 import { computeMetrics } from '../../domain/metrics';
-import { AVAILABILITY_CHANGED, DEFAULT_OPERATIONAL_RULES, DEFAULT_SCORING_RULES, DomainError, SIMPLE_TIME_RULES, lognormalMean, type CourtNo, type DomainEvent, type OperationalRules } from '../../domain/types';
+import { AVAILABILITY_CHANGED, DEFAULT_OPERATIONAL_RULES, DEFAULT_SCORING_RULES, DomainError, SIMPLE_TIME_RULES, V2_ROTATION_RULES, lognormalMean, type CourtNo, type DomainEvent, type OperationalRules } from '../../domain/types';
 import { auditView, liveView, playerHistory, reviewView, standingsView } from '../../server/views';
 import type { SeasonData } from '../../server/service';
 import { describeEvent } from '../../shared/describe';
@@ -593,6 +593,8 @@ export async function handle(method: string, path: string, body: Body = {}): Pro
         flexTolerance: s.flexTolerance ?? cur.flexTolerance,
         startBufferMinutes: s.startBufferMinutes ?? cur.startBufferMinutes,
         holdingMinutes: s.holdingMinutes ?? cur.holdingMinutes,
+        // Switching the rotation engine also switches the time rules that belong to it (ADR-003 Q3, Q4).
+        ...(s.rotationEngine === 'v2' ? V2_ROTATION_RULES : s.rotationEngine === 'legacy' ? { rotationEngine: 'legacy' as const, startBufferMinutes: DEFAULT_OPERATIONAL_RULES.startBufferMinutes, ...SIMPLE_TIME_RULES } : {}),
         durationModel,
         meanSetMinutes: Math.round(lognormalMean(durationModel) * 10) / 10,
       };
