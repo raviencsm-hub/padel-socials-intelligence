@@ -22,7 +22,9 @@
     "export": "tsx --env-file-if-exists=.env scripts/export.ts",
     "start:prod": "node dist/scripts/migrate.mjs && node dist/server/index.mjs",
     "build:personal": "node scripts/build-personal.mjs",
-    "build:pages": "node scripts/build-pages.mjs"
+    "build:pages": "node scripts/build-pages.mjs",
+    "test:personal": "vitest run tests/personal",
+    "audit:personal": "node scripts/audit-personal.mjs"
   },
   "dependencies": {
     "@hono/node-server": "^2.1.6",

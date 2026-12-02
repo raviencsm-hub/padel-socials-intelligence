@@ -2,7 +2,19 @@
 
 A phone-first organizer app for a four-Monday rotating-partner padel doubles league, built to [`docs/mmc/PRRD.md`](docs/mmc/PRRD.md). It covers confirmed court windows, live check-in/rest/departure, flexible opportunity-fair matchmaking with explanations, optional consented coaching, full-set results only, booking-boundary handling, auditable corrections, seeded forecasts and pilot review metrics.
 
-**Putting it online:** see [`docs/DEPLOY.md`](docs/DEPLOY.md) (Render + Neon Postgres, free tiers; Supabase also supported).
+## Use it now (personal app)
+
+**https://raviencsm-hub.github.io/padel-socials-intelligence/** — open on a phone, then Share → *Add to Home Screen*.
+
+This is the app running entirely in the page for **one organizer on one device**: the same rules engine and screens, no server and no accounts. Data stays in that browser (use *Your data → Download backup*). It works offline once opened. Choose *Open the demo season* to explore, or *Start my league* for real use. It is published automatically from `main` by `.github/workflows/pages.yml` after the domain tests, the personal-mode tests and a browser audit pass.
+
+| | Personal app (published) | Server app (in this repo, not deployed) |
+|---|---|---|
+| Who | one organizer, one device | several organizers at once, viewers, public standings link |
+| Data | that browser's storage + backup file | PostgreSQL |
+| Needs | nothing | Node server + database, see [`docs/DEPLOY.md`](docs/DEPLOY.md) |
+
+The PRRD asks for a shared, persisted backend with authentication for the pilot; the personal app is a deliberate simpler step for single-organizer use. Moving to the server app later means deploying it and re-entering or importing the league.
 
 Implementation notes, the requirements traceability table and intentional differences from the reference simulator are in [`docs/mmc/IMPLEMENTATION.md`](docs/mmc/IMPLEMENTATION.md).
 
@@ -108,11 +120,12 @@ npm run e2e              # Playwright, 390 px; builds the app and resets/seeds E
 npm run sim              # quick seeded stress suite on the app engine (~7 s)
 npm run sim:full         # reference-scale: 32 scenarios × 500 seasons (~4–5 min)
 npm run typecheck
+npm run build:pages && npm run audit:personal   # build the published personal app and audit it in a phone-sized browser (15 checks)
 ```
 
 Results observed on 2026-11-08 in the build container:
 
-- `npm test`: **73/73 passed** (60 domain, 13 integration against PostgreSQL 16).
+- `npm test`: **80/80 passed** (60 domain, 7 personal-mode, 13 integration against PostgreSQL 16).
 - `npm run e2e`: **5/5 passed**. The run covers the full organizer journey on a phone, a two-device stale conflict, corrections, the public link and the read-only viewer. No page scrolls horizontally at 390 px.
 - `npm run sim:full`: 16,000 seasons, **all invariants passed** (no player, court or coach overlap; wins = 2 × validated sets; appearances = 4 × validated sets; no dangling provisional debits; time buckets reconcile per player). It took 251 s. Results are in `docs/mmc/sim-results-full.json` and summarized in `docs/mmc/IMPLEMENTATION.md`.
 - Forecast performance: 200 trajectories in about 0.3–0.9 s. The work runs in chunks of 5 that yield to the event loop, so live commands are not blocked.

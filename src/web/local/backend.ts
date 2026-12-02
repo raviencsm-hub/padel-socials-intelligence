@@ -12,7 +12,7 @@ import { auditView, liveView, playerHistory, reviewView, standingsView } from '.
 import type { SeasonData } from '../../server/service';
 import { describeEvent } from '../../shared/describe';
 import { zonedToInstant } from '../../shared/time';
-import { openPersistence, type LocalSeason, type Persistence, type StoreState } from './store';
+import { openPersistence, REV_KEY, StaleTabError, type LocalSeason, type Persistence, type StoreState } from './store';
 
 export class LocalError extends Error {
   constructor(
@@ -49,6 +49,14 @@ export async function initLocal(): Promise<{ hasLeague: boolean; storage: Persis
   state = await persistence.load().catch(() => null);
   saveStatus = { ...saveStatus, kind: persistence.kind };
   emit();
+  try {
+    // Another tab of this browser saved: show its changes here straight away.
+    globalThis.addEventListener?.('storage', (e) => {
+      if ((e as StorageEvent).key === REV_KEY) void refreshIfChanged();
+    });
+  } catch {
+    /* non-browser */
+  }
   return { hasLeague: !!state, storage: persistence.kind };
 }
 
@@ -61,16 +69,61 @@ async function persist(dirty: Set<string> | 'all') {
     await persistence.save(state, dirty);
     saveStatus = { ...saveStatus, saving: false, error: null, savedAt: Date.now() };
   } catch (e) {
+    if (e instanceof StaleTabError) {
+      // Another tab saved first: drop this tab's unsaved change and show the latest.
+      await reloadFromStorage();
+      saveStatus = { ...saveStatus, saving: false, error: null };
+      emit();
+      throw new LocalError(409, AVAILABILITY_CHANGED, 'This league was changed in another tab or window. The latest version is now shown; please repeat your last action.');
+    }
     saveStatus = { ...saveStatus, saving: false, error: (e as Error).message ?? 'Could not save' };
   }
   emit();
+}
+
+async function reloadFromStorage() {
+  if (!persistence) return;
+  state = await persistence.load().catch(() => state);
+  cache.clear();
+  try {
+    globalThis.dispatchEvent?.(new Event('mmc:clock')); // open screens refetch
+  } catch {
+    /* non-browser */
+  }
+}
+
+/** Before answering any request, pick up changes saved by another tab of this browser. */
+async function refreshIfChanged() {
+  if (!suspended && persistence?.changedElsewhere?.()) await reloadFromStorage();
+}
+
+/** Release reservations whose expiry has passed, without waiting for the next organizer action. */
+async function sweepExpired(sessionId: string) {
+  const st = S();
+  const session = st.sessions.find((x) => x.id === sessionId);
+  if (!session) return;
+  const eng = seasonData(session.seasonId).replay.engines[sessionId];
+  const t = now();
+  if (!eng || !eng.activeMatches().some((m) => m.status === 'reserved' && m.expiresAt <= t)) return;
+  const key = `sweep-${uuid()}`;
+  await executeCommand(sessionId, { type: 'sweep' }, key);
+  st.idem = st.idem.filter((x) => x.key !== key);
 }
 
 export function emptyState(name: string, mode: 'real' | 'demo'): StoreState {
   return { v: 1, league: { id: uuid(), name, timezone: 'Asia/Manila', clockMode: mode, demoOffsetMs: 0 }, players: [], seasons: [], sessions: [], events: {}, idem: [], forecasts: [] };
 }
 
+function forgetScreen() {
+  try {
+    (globalThis as { localStorage?: Storage }).localStorage?.removeItem('mmc-league-last-screen');
+  } catch {
+    /* ignore */
+  }
+}
+
 export async function replaceState(next: StoreState) {
+  forgetScreen();
   state = next;
   cache.clear();
   if (persistence) await persistence.clear().catch(() => {});
@@ -78,6 +131,7 @@ export async function replaceState(next: StoreState) {
 }
 
 export async function resetAll() {
+  forgetScreen();
   if (persistence) await persistence.clear().catch(() => {});
   state = null;
   cache.clear();
@@ -230,6 +284,7 @@ export async function executeCommand(sessionId: string, cmd: Command, key: strin
     cache.delete(season.id);
     const p = persist(new Set([sessionId]));
     if (opts.persistNow !== false) await p;
+    else p.catch(() => {});
   }
   if (failure) throw failure;
   const body = { ok: true, matchId: result.matchId ?? null, warnings: result.warnings, version: session.version, events: decided.map((e) => e.type) };
@@ -271,7 +326,7 @@ async function runForecast(sessionId: string, opts: Record<string, unknown>, wha
   if (!whatIf && store && out.mode === 'pre_session' && out.scenario === 'confirmed') {
     const st = S();
     st.forecasts = [...st.forecasts.filter((f) => f.sessionId !== sessionId), { sessionId, generatedAt: t, result: { ranked: out.ranked, mode: out.mode, scenario: out.scenario } }].slice(-40);
-    void persist(new Set());
+    void persist(new Set()).catch(() => {});
   }
   return out;
 }
@@ -314,6 +369,7 @@ export async function handle(method: string, path: string, body: Body = {}): Pro
   const p = path.split('?')[0].split('/').filter(Boolean); // ['api', ...]
   const r = p.slice(1);
   const is = (m: string, ...pat: string[]) => method === m && pat.length === r.length && pat.every((x, i) => x.startsWith(':') || x === r[i]);
+  await refreshIfChanged();
   const st = S();
 
   if (is('GET', 'me')) return { user: ME, leagues: [{ leagueId: st.league.id, name: st.league.name, role: 'organizer', clockMode: st.league.clockMode, timezone: st.league.timezone }] };
@@ -429,7 +485,7 @@ export async function handle(method: string, path: string, body: Body = {}): Pro
       const id = uuid();
       st.sessions.push({ id, seasonId: season.id, label: String(body.label || 'Monday'), localDate: body.localDate, timezone: tz, scheduledStart: start, scheduledEnd: end, version: 1 });
       st.events[id] = [{ id: uuid(), seq: 1, sessionId: id, occurredAt: t, recordedAt: t, actor: 'me', type: 'session.configured', scheduledStart: start, scheduledEnd: end, boundaryPolicy: 'interrupt', boundaryPolicyConfirmed: false, demoAssumptions: season.demoAssumptions } as DomainEvent];
-      void persist(new Set([id]));
+      void persist(new Set([id])).catch(() => {});
       return { id };
     });
   if (is('GET', 'seasons', ':id', 'standings')) return standingsView(seasonData(r[1]));
@@ -441,6 +497,7 @@ export async function handle(method: string, path: string, body: Body = {}): Pro
   if (is('GET', 'seasons', ':id', 'audit')) return { timezone: st.league.timezone, ...auditView(seasonData(r[1])) };
   if (is('GET', 'seasons', ':id', 'review')) return reviewView(seasonData(r[1]), st.forecasts as never);
   if (is('GET', 'sessions', ':id', 'live')) {
+    await sweepExpired(r[1]);
     const s = sessionOf(r[1]);
     const data = seasonData(s.seasonId);
     const t = now();

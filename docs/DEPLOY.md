@@ -1,4 +1,7 @@
-# Putting MMC online (Render + Neon Postgres)
+# Putting the multi-organizer server app online (Render + Neon Postgres)
+
+> Not needed for personal use: the single-organizer app is already published with GitHub Pages (see the README).
+> This guide is for the shared version, where several organizers use the same league at once.
 
 Organizers get a normal https link they can add to their phone's home screen. About 15 minutes, all free tiers.
 Any PostgreSQL 14+ works. Neon is the default here; Supabase notes are at the end.
@@ -16,7 +19,7 @@ Neon's free plan suspends the database when idle and wakes it on the next reques
 
 ## 2. App server: Render
 
-1. render.com → sign up with GitHub → **New → Blueprint** → choose the `mmc-league` repository. Render reads `render.yaml`.
+1. render.com → sign up with GitHub → **New → Blueprint** → choose this repository (`padel-socials-intelligence`). Render reads `render.yaml`.
 2. Fill in the secret values it asks for:
    | Variable | Value |
    |---|---|

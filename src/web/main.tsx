@@ -1,6 +1,6 @@
 import { StrictMode, createContext, useContext, useEffect, useState, type ReactNode } from 'react';
 import { createRoot } from 'react-dom/client';
-import { BrowserRouter, MemoryRouter, Link, NavLink, Navigate, Route, Routes, useNavigate, useParams } from 'react-router';
+import { BrowserRouter, MemoryRouter, Link, NavLink, Navigate, Route, Routes, useLocation, useNavigate, useParams } from 'react-router';
 import { LOCAL } from './mode';
 import { LocalGate, DataPage } from './pages/Personal';
 import './styles.css';
@@ -204,12 +204,35 @@ function Authed() {
   );
 }
 
+const ROUTE_KEY = 'mmc-league-last-screen';
+/** Personal mode keeps its route in memory; remember it so a refresh or relaunch returns to the same screen. */
+function lastScreen(): string {
+  try {
+    const p = localStorage.getItem(ROUTE_KEY);
+    return p && p.startsWith('/') && p !== '/data' ? p : '/';
+  } catch {
+    return '/';
+  }
+}
+function RememberScreen() {
+  const loc = useLocation();
+  useEffect(() => {
+    try {
+      localStorage.setItem(ROUTE_KEY, loc.pathname);
+    } catch {
+      /* storage unavailable */
+    }
+  }, [loc.pathname]);
+  return null;
+}
+
 function App() {
   if (LOCAL)
     return (
-      <MemoryRouter>
+      <MemoryRouter initialEntries={[lastScreen()]}>
         <ToastProvider>
           <LocalGate>
+            <RememberScreen />
             <Authed />
           </LocalGate>
         </ToastProvider>

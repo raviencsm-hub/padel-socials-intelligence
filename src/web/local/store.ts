@@ -53,7 +53,14 @@ export interface Persistence {
   load(): Promise<StoreState | null>;
   save(state: StoreState, dirtySessions: Set<string> | 'all'): Promise<void>;
   clear(): Promise<void>;
+  /** True when another tab/window of this browser has saved since we last loaded or saved. */
+  changedElsewhere?(): boolean;
 }
+
+/** Thrown by save() when another tab saved first; the caller must reload and not overwrite. */
+export class StaleTabError extends Error {}
+
+export const REV_KEY = 'mmc-league-personal-v1:rev';
 
 function useClaude<T>(name: string): Promise<T | null> {
   const c = (globalThis as { claude?: { use?: (n: string) => Promise<T | null> } }).claude;
@@ -123,22 +130,38 @@ function browserPersistence(): Persistence {
   } catch {
     /* not supported */
   }
-  const ok = (() => {
+  // Probe ONCE. (Probing on every read would write a key each time, and every write fires a
+  // `storage` event in other tabs of this app, which would probe again: an endless ping-pong.)
+  const store: Storage | null = (() => {
     try {
-      localStorage.setItem('mmc-probe', '1');
-      localStorage.removeItem('mmc-probe');
-      return true;
+      const x = (globalThis as { localStorage?: Storage }).localStorage ?? null;
+      if (!x) return null;
+      x.setItem('mmc-probe', '1');
+      x.removeItem('mmc-probe');
+      return x;
     } catch {
-      return false;
+      return null;
     }
   })();
+  const ls = (): Storage | null => store;
+  const ok = store !== null;
+  const REV = `${LS_KEY}:rev`;
   let memory: StoreState | null = null;
+  let known = '0'; // revision of the stored copy this tab last loaded or wrote
+  const storedRev = () => {
+    try {
+      return ls()?.getItem(REV) ?? '0';
+    } catch {
+      return known;
+    }
+  };
   return {
     kind: ok ? 'browser' : 'memory',
     async load() {
       if (!ok) return memory;
       try {
-        const raw = localStorage.getItem(LS_KEY);
+        known = storedRev();
+        const raw = ls()!.getItem(LS_KEY);
         return raw ? (JSON.parse(raw) as StoreState) : null;
       } catch {
         return null;
@@ -147,20 +170,25 @@ function browserPersistence(): Persistence {
     async save(state) {
       memory = state;
       if (!ok) return;
-      try {
-        localStorage.setItem(LS_KEY, JSON.stringify(state));
-      } catch {
-        /* storage full or blocked: keep in memory */
-      }
+      // Another tab saved since we loaded: never overwrite its changes.
+      if (storedRev() !== known) throw new StaleTabError('changed in another tab');
+      const next = `${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 8)}`;
+      ls()!.setItem(LS_KEY, JSON.stringify(state)); // throws when storage is full: surfaced to the user
+      ls()!.setItem(REV, next);
+      known = next;
     },
     async clear() {
       memory = null;
       try {
-        localStorage.removeItem(LS_KEY);
+        ls()?.removeItem(LS_KEY);
+        const next = `cleared-${Date.now().toString(36)}`;
+        ls()?.setItem(REV, next);
+        known = next;
       } catch {
         /* ignore */
       }
     },
+    changedElsewhere: () => ok && storedRev() !== known,
   };
 }
 

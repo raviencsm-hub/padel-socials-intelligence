@@ -13,6 +13,26 @@ export async function saveFile(filename: string, text: string, mime: string): Pr
       throw new Error((e as { message?: string }).message ?? 'The file could not be saved.');
     }
   }
+  // Installed home-screen apps (notably on iPhone) often ignore download links: use the share sheet ("Save to Files").
+  const standalone = (() => {
+    try {
+      return matchMedia('(display-mode: standalone)').matches || (navigator as { standalone?: boolean }).standalone === true;
+    } catch {
+      return false;
+    }
+  })();
+  if (standalone && typeof File !== 'undefined' && navigator.canShare) {
+    const file = new File([text], filename, { type: mime });
+    if (navigator.canShare({ files: [file] })) {
+      try {
+        await navigator.share({ files: [file], title: filename });
+        return 'saved';
+      } catch (e) {
+        if ((e as Error).name === 'AbortError') return 'declined';
+        // fall through to a normal download
+      }
+    }
+  }
   const url = URL.createObjectURL(new Blob([text], { type: mime }));
   const a = Object.assign(document.createElement('a'), { href: url, download: filename });
   document.body.append(a);

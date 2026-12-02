@@ -1,7 +1,8 @@
 name: Publish to GitHub Pages
 
 # Builds the personal (single-organizer, no-server) app and publishes it with
-# GitHub Pages whenever main is pushed. Domain tests must pass first.
+# GitHub Pages whenever main is pushed. Domain tests, personal-mode tests and a
+# browser audit of the built app must pass first.
 on:
   push:
     branches: [main]
@@ -28,7 +29,12 @@ jobs:
       - run: npm ci
       - run: npm run typecheck
       - run: npm run test:domain
+      - run: npm run test:personal
       - run: npm run build:pages
+      - name: Browser audit of the built app (phone-sized Chromium)
+        run: |
+          npx playwright install --with-deps chromium
+          npm run audit:personal
       - uses: actions/upload-pages-artifact@v3
         with:
           path: site
