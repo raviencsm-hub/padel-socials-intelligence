@@ -193,6 +193,57 @@ describe('personal mode backend', () => {
     expect(await call('GET', `/api/seasons/${season}/standings`)).toEqual(before);
   });
 
+  it('a full history survives backup → wipe → restore exactly, including a match in progress, and play continues', async () => {
+    // A realistic history: three finished Mondays with corrections and a voided result, plus a live fourth.
+    const { buildDemo } = await import('../../src/web/local/demo');
+    await buildDemo();
+    const me = await call('GET', '/api/me');
+    const league = await call('GET', `/api/leagues/${me.leagues[0].leagueId}`);
+    const sid = league.seasons[0].id;
+    let season = await call('GET', `/api/seasons/${sid}`);
+    const live = season.sessions.at(-1).id;
+    await cmd(live, { type: 'activate' });
+    await call('POST', `/api/leagues/${me.leagues[0].leagueId}/clock`, { advanceMinutes: 45 }); // demo clock to 10:25, courts open
+    let v = await call('GET', `/api/sessions/${live}/live`);
+    for (const p of v.players.slice(0, 9)) await cmd(live, { type: 'checkIn', playerId: p.id });
+    const r = await reserveTop(live);
+    await cmd(live, { type: 'start', matchId: r.matchId }); // left in progress on purpose
+
+    const snapshot = async () => ({
+      season: await call('GET', `/api/seasons/${sid}`),
+      standings: await call('GET', `/api/seasons/${sid}/standings`),
+      audit: await call('GET', `/api/seasons/${sid}/audit`),
+      review: await call('GET', `/api/seasons/${sid}/review`),
+      history: await Promise.all(season.roster.slice(0, 5).map((p: any) => call('GET', `/api/seasons/${sid}/players/${p.id}`))),
+      exports: ['events', 'matches', 'players', 'metrics'].map((k) => b.exportFile(sid, k).text),
+    });
+    const strip = (x: unknown) => JSON.parse(JSON.stringify(x, (k, val) => (k === 'now' || k === 'generatedAt' ? undefined : val)));
+    const before = strip(await snapshot());
+    const backup = b.exportBackup();
+    const parsed = JSON.parse(backup);
+    const eventsBefore = Object.values(parsed.events as Record<string, unknown[]>).reduce((n, e) => n + e.length, 0);
+    expect(eventsBefore).toBeGreaterThan(500);
+    expect(parsed.seasons[0].phase).toBe('pilot'); // pilot results are marked as such inside the backup itself
+
+    await b.resetAll();
+    expect(ls.getItem(KEY)).toBeNull();
+    await b.importBackup(backup);
+    expect(b.exportBackup()).toBe(backup); // byte-identical after the round trip
+    season = await call('GET', `/api/seasons/${sid}`);
+    expect(strip(await snapshot())).toEqual(before);
+
+    // A fresh page load reads the same thing from storage, and the session carries on.
+    await fresh();
+    expect(b.exportBackup()).toBe(backup);
+    v = await call('GET', `/api/sessions/${live}/live`);
+    expect(v.active).toHaveLength(1);
+    expect(v.active[0].status).toBe('in_progress');
+    await cmd(live, { type: 'complete', matchId: v.active[0].id, score: { gamesA: 6, gamesB: 4 } });
+    const after = await call('GET', `/api/seasons/${sid}/standings`);
+    expect(after.reconciliation.validatedResults).toBe(before.standings.reconciliation.validatedResults + 1);
+    expect(after.reconciliation.ok).toBe(true);
+  });
+
   it('builds the demo season with the real engine; it reconciles and Monday 4 is ready', async () => {
     const { buildDemo } = await import('../../src/web/local/demo');
     await buildDemo();

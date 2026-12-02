@@ -1,0 +1,61 @@
+{
+  "equal_baseline": {
+    "pass": true,
+    "detail": "Every unseen skill is zero, rating exp(0)=1."
+  },
+  "margin": {
+    "pass": true,
+    "detail": {
+      "6-0": [
+        1.1905960165758536,
+        1.1905960165758536,
+        0.8399154592134396,
+        0.8399154592134396
+      ],
+      "6-4": [
+        1.0478389904607819,
+        1.0478389904607819,
+        0.9543450941449076,
+        0.9543450941449076
+      ]
+    }
+  },
+  "partnership_split": {
+    "pass": true,
+    "detail": {
+      "ratings": [
+        1.3690545188393857,
+        0.8984898722900152,
+        0.9605216368971815,
+        0.8463673833076014
+      ]
+    }
+  },
+  "indirect_movement": {
+    "pass": true,
+    "detail": {
+      "absent_A_before": 1.3690545188393857,
+      "absent_A_after": 1.4454521118987447
+    }
+  },
+  "inactivity_without_new_evidence": {
+    "pass": true,
+    "detail": "Extra inactive week does not change point estimate."
+  },
+  "deterministic_replay": {
+    "pass": true,
+    "detail": "Same log and configuration."
+  },
+  "score_correction": {
+    "pass": true,
+    "detail": "Replacing one result changes estimates; rebuilding original reproduces original."
+  },
+  "disconnected_unplayed_players": {
+    "pass": true,
+    "detail": "Unconnected, unplayed players remain at 1."
+  },
+  "set_probability_symmetry": {
+    "pass": true,
+    "detail": "Simplified independent-game prediction."
+  }
+}

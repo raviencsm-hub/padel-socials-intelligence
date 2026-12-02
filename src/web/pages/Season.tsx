@@ -36,6 +36,7 @@ export function SeasonPage() {
       <div className="eyebrow">{s.name}</div>
       <h1>{live ? 'Playing now' : upcoming ? 'Next session' : 'Season'}</h1>
       {s.demoAssumptions && <div className="banner">This is the demo season. Its court rules are examples, not agreed with the venue.</div>}
+      {!s.demoAssumptions && s.phase === 'pilot' && <div className="banner">Pilot season. Everything is recorded, but these results are kept apart from the official competition and from any future ratings.</div>}
 
       {lead ? (
         <div className="card lead">

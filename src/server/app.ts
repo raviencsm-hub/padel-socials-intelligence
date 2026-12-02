@@ -160,6 +160,7 @@ export function createApp(svc: Service, auth: Auth) {
       season: {
         id: data.season.id,
         name: data.season.name,
+        phase: 'pilot' as const,
         demoAssumptions: data.season.demoAssumptions,
         scoring: data.ctx.scoring,
         scoringConfirmedAt: data.season.scoringConfirmedAt?.getTime() ?? null,

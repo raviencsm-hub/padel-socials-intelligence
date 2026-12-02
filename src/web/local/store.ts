@@ -12,6 +12,8 @@ export interface LocalSeason {
   scoringConfirmedAt: number | null;
   scoringFrozenAt: number | null;
   demoAssumptions: boolean;
+  /** Pilot seasons are kept apart from official competition and rating history (docs/17, CONST-10). Absent means pilot. */
+  phase?: 'pilot' | 'official';
   version: number;
   createdAt: number;
   enrolled: string[];

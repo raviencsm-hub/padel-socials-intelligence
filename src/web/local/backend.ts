@@ -254,6 +254,7 @@ export function newSeason(st: StoreState, name: string, opts: { demo?: boolean; 
     scoringConfirmedAt: opts.confirmed ? Date.now() : null,
     scoringFrozenAt: null,
     demoAssumptions: !!opts.demo,
+    phase: 'pilot',
     version: 1,
     createdAt: Date.now(),
     enrolled: [],
@@ -488,7 +489,7 @@ export async function handle(method: string, path: string, body: Body = {}): Pro
       now: t,
       role: 'organizer',
       league: { id: st.league.id, name: st.league.name, timezone: st.league.timezone, clockMode: st.league.clockMode },
-      season: { id: season.id, name: season.name, demoAssumptions: season.demoAssumptions, scoring: data.ctx.scoring, scoringConfirmedAt: season.scoringConfirmedAt, scoringFrozenAt: season.scoringFrozenAt, version: season.version },
+      season: { id: season.id, name: season.name, phase: season.phase ?? 'pilot', demoAssumptions: season.demoAssumptions, scoring: data.ctx.scoring, scoringConfirmedAt: season.scoringConfirmedAt, scoringFrozenAt: season.scoringFrozenAt, version: season.version },
       ruleVersions: season.ruleVersions,
       currentRules: data.ctx.ruleVersions.filter((v) => v.effectiveAt <= t).at(-1)?.rules ?? DEFAULT_OPERATIONAL_RULES,
       sessions: data.sessions.map((s) => {

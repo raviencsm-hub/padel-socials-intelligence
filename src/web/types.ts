@@ -17,6 +17,7 @@ export interface SeasonData {
   season: {
     id: string;
     name: string;
+    phase: 'pilot' | 'official';
     demoAssumptions: boolean;
     scoring: { tiePolicy: 'shared' | 'raw_rate_tiebreak'; adjustedK: number; setFormat: string; standings: string; qualification: string };
     scoringConfirmedAt: number | null;
