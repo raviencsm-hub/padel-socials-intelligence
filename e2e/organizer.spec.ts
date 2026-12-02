@@ -153,7 +153,11 @@ test.describe.serial('organizer on a 390px phone', () => {
     const league = await (await page.request.get(`/api/leagues/${me.leagues[0].leagueId}`)).json();
     const pub = await page.context().newPage();
     await pub.goto(`/public/${league.league.publicToken}`);
-    await expect(pub.getByText('Read-only')).toBeVisible();
+    await expect(pub.getByText('View only')).toBeVisible();
+    await expect(pub.getByRole('tab', { name: 'Rankings' })).toBeVisible();
+    await pub.getByRole('tab', { name: 'Rankings' }).click();
+    await expect(pub.getByText(/One point for every set you win/)).toBeVisible();
+    await expect(pub.getByText(/Skill ratings are not published yet/)).toBeVisible();
     await expect(pub.getByRole('button', { name: /Reserve|Check in|Start/ })).toHaveCount(0);
     // Direct unauthenticated mutation attempts fail on the server.
     const r = await request.post(`/api/sessions/x/commands`, { data: { idempotencyKey: 'abcdefghij', command: { type: 'activate' } } });
