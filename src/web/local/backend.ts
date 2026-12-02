@@ -2,6 +2,7 @@
 // using the same domain engine (decide, replaySeason) and the same read models
 // (server/views.ts). One user, one league; no network.
 
+import { competitionView } from '../../server/views';
 import { decide, NO_EXTERNAL, activationChecklist, type Command, type ExternalBusy, type NewEvent } from '../../domain/decide';
 import { formFor, replaySeason, type SeasonReplay, type SessionLog } from '../../domain/replay';
 import { type SeasonContext, type SessionEngine } from '../../domain/engine';
@@ -435,6 +436,7 @@ export async function executeCommand(sessionId: string, cmd: Command, key: strin
     if (opts.persistNow !== false) await p;
     else p.catch(() => {});
   }
+  if (append.length) publishStandings(sessionId);
   if (failure) throw failure;
   const body = { ok: true, matchId: result.matchId ?? null, warnings: result.warnings, version: session.version, events: decided.map((e) => e.type) };
   st.idem.push({ key, hash, response: body });
@@ -478,6 +480,29 @@ async function runForecast(sessionId: string, opts: Record<string, unknown>, wha
     void persist(new Set()).catch(() => {});
   }
   return out;
+}
+
+// ------------------------------------------------------------------ standings publications
+/**
+ * Publish the standings of a closed session, independently of any rating (docs/15, docs/16). The first
+ * publication is made when the session closes; if a later correction changes the board, a revision is added
+ * and the earlier publication stays in the history. Nothing is published for a session still in play.
+ */
+function publishStandings(sessionId: string) {
+  const st = S();
+  const session = st.sessions.find((x) => x.id === sessionId);
+  if (!session) return;
+  const data = seasonData(session.seasonId);
+  const eng = data.replay.engines[sessionId];
+  if (!eng || eng.state.status !== 'closed') return;
+  const board = competitionView(data, now()).sessions.find((x) => x.sessionId === sessionId);
+  if (!board) return;
+  const rows = board.rows.map((r) => ({ player: r.player, name: r.name, rank: r.rank, points: r.points, played: r.played, winRate: r.winRate, avgDifferential: r.avgDifferential }));
+  const pubs = (st.publications ??= []);
+  const prev = pubs.filter((p) => p.sessionId === sessionId).at(-1);
+  if (prev && JSON.stringify(prev.rows) === JSON.stringify(rows)) return;
+  pubs.push({ version: pubs.length + 1, sessionId, period: `session:${sessionId}`, status: prev ? 'revised' : 'published', at: now(), watermark: (st.events[sessionId] ?? []).length, supersedes: prev?.version ?? null, champions: board.champions, rows });
+  void persist(new Set([sessionId])).catch(() => {});
 }
 
 // ------------------------------------------------------------------ exports
@@ -646,7 +671,10 @@ export async function handle(method: string, path: string, body: Body = {}): Pro
       void persist(new Set([id])).catch(() => {});
       return { id };
     });
-  if (is('GET', 'seasons', ':id', 'standings')) return standingsView(seasonData(r[1]));
+  if (is('GET', 'seasons', ':id', 'standings')) {
+    const sids = new Set(st.sessions.filter((x) => x.seasonId === r[1]).map((x) => x.id));
+    return { ...standingsView(seasonData(r[1])), publications: (st.publications ?? []).filter((p) => sids.has(p.sessionId)) };
+  }
   if (is('GET', 'seasons', ':id', 'players', ':pid')) {
     const data = seasonData(r[1]);
     if (!(r[3] in data.ctx.names)) throw new LocalError(404, 'not_found', 'Player not found in this season.');

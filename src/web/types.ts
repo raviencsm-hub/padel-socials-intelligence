@@ -4,7 +4,7 @@ import type { ForecastResult } from '../domain/forecast';
 
 export type LiveData = ReturnType<typeof liveView> & { role: 'organizer' | 'viewer' };
 export type MatchData = ReturnType<typeof matchView>;
-export type StandingsData = ReturnType<typeof standingsView>;
+export type StandingsData = ReturnType<typeof standingsView> & { publications?: import('./local/store').StandingsPublication[] };
 export type HistoryData = ReturnType<typeof playerHistory> & { timezone: string };
 export type AuditData = ReturnType<typeof auditView> & { timezone: string };
 export type ReviewData = ReturnType<typeof reviewView>;

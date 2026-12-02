@@ -32,6 +32,19 @@ export interface LocalSession {
   version: number;
 }
 
+export interface StandingsPublication {
+  version: number;
+  sessionId: string;
+  period: string; // "session:<id>"
+  status: 'published' | 'revised';
+  at: number;
+  /** Number of recorded events of the session the board was computed from. */
+  watermark: number;
+  supersedes: number | null;
+  champions: string[];
+  rows: { player: string; name: string; rank: number; points: number; played: number; winRate: [number, number]; avgDifferential: [number, number] }[];
+}
+
 export interface StoreState {
   v: 1;
   league: { id: string; name: string; timezone: string; clockMode: 'real' | 'demo'; demoOffsetMs: number };
@@ -41,6 +54,11 @@ export interface StoreState {
   events: Record<string, DomainEvent[]>;
   idem: { key: string; hash: string; response: Record<string, unknown> }[];
   forecasts: { sessionId: string; generatedAt: number; result: { ranked: unknown; mode: string; scenario: string } }[];
+  /**
+   * Published competition standings, one entry per publication (docs/15, docs/16): made when a session closes,
+   * and again as a revision whenever a later correction changes that session's board. Entries are never edited.
+   */
+  publications?: StandingsPublication[];
 }
 
 const CHUNK = 80;

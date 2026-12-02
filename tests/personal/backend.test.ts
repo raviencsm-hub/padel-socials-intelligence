@@ -80,7 +80,7 @@ describe('personal mode backend', () => {
     expect(st.rows.filter((x: any) => x.rank === 1)).toHaveLength(2);
     // Containment: no rating of any kind is exposed while the official ACR is unbuilt.
     const exposed = JSON.stringify(st);
-    expect(/level|rating|elo/i.test(exposed.replace(/"levelRules"/g, ''))).toBe(false);
+    expect(/"(level|rating|acr|elo|skill)[A-Za-z]*":/i.test(exposed)).toBe(false); // no rating field of any name
     const someone = st.rows[0];
     const hist = await call('GET', `/api/seasons/${season}/players/${someone.playerId}`);
     expect('level' in hist).toBe(false);

@@ -7,6 +7,7 @@ import { formFor } from '../domain/replay';
 import { computeStandings } from '../domain/scoring';
 import { MINUTE, blockingBufferMinutes, type DomainEvent } from '../domain/types';
 import { v2LedgerView } from '../domain/v2/advisor';
+import { champions, inPeriod, monthKey, performanceBoard, pointsBoard, weekKey, type BoardRow, type CompMatch, type Period } from '../domain/competition';
 import { describeEvent } from '../shared/describe';
 import type { SeasonData } from './service';
 
@@ -210,6 +211,53 @@ export function liveView(data: SeasonData, eng: SessionEngine, now: number, exte
   };
 }
 
+/** Every counted set of the season as input for the competition engine. No rating is involved: opposition strength is not available. */
+export function competitionMatches(data: SeasonData): CompMatch[] {
+  const out: CompMatch[] = [];
+  for (const sid of data.replay.order) {
+    const st = data.replay.engines[sid].state;
+    const date = data.sessions.find((x) => x.id === sid)?.localDate ?? '';
+    for (const id of st.matchOrder) {
+      const m = st.matches[id];
+      if (!countsInStandings(m) || !m.teams) continue;
+      const r = currentResult(m)!;
+      out.push({ id: m.id, sessionId: sid, date, teams: [m.teams[0], m.teams[1]], gamesA: r.score!.gamesA, gamesB: r.score!.gamesB, preSkill: null });
+    }
+  }
+  return out;
+}
+
+/**
+ * Competition boards (docs/05 COMP-002, docs/11.9): one point per ranked victory; order by victories, exact win
+ * rate, exact average game differential, then a shared place. Session points start from zero every session.
+ */
+export function competitionView(data: SeasonData, now: number) {
+  const ms = competitionMatches(data);
+  const name = (id: string) => data.ctx.names[id] ?? id;
+  // Players sharing a place are listed alphabetically; that order is for display only.
+  const named = (rows: BoardRow[]) => rows.map((r) => ({ ...r, name: name(r.player) })).sort((a, b) => a.rank - b.rank || a.name.localeCompare(b.name));
+  const board = (p: Period, players: string[] = []) => {
+    const b = pointsBoard(ms.filter((m) => inPeriod(m, p)), players);
+    return { rows: named(b.rows), champions: champions(b.rows).map(name).sort((x, y) => x.localeCompare(y)), sets: ms.filter((m) => inPeriod(m, p)).length };
+  };
+  const today = new Intl.DateTimeFormat('en-CA', { timeZone: data.league.timezone }).format(new Date(now));
+  const sessions = data.replay.order.map((sid) => {
+    const s = data.sessions.find((x) => x.id === sid)!;
+    const st = data.replay.engines[sid].state;
+    return { sessionId: sid, label: s.label, date: s.localDate, status: st.status, final: st.status === 'closed', ...board({ kind: 'session', key: sid }) };
+  });
+  const perf = performanceBoard(ms);
+  return {
+    rule: 'One point for every set you win. Order: victories, then win rate, then average game difference. Equal on all three share a place.',
+    sessions,
+    week: { key: weekKey(today), ...board({ kind: 'week', key: weekKey(today) }) },
+    month: { key: monthKey(today), ...board({ kind: 'month', key: monthKey(today) }) },
+    season: board({ kind: 'all' }),
+    performance: { minSets: 12, minSessions: 3, rows: named(perf), champions: champions(perf).map(name).sort((x, y) => x.localeCompare(y)) },
+    oppositionTieBreak: 'not available: it needs published pre-match ratings',
+  };
+}
+
 export function standingsView(data: SeasonData) {
   const wins: Record<string, number> = {};
   const apps: Record<string, number> = {};
@@ -232,22 +280,30 @@ export function standingsView(data: SeasonData) {
     data.ctx.scoring,
   );
   const ledger = data.replay.ledger;
+  const competition = competitionView(data, Date.now());
+  const v2rank = new Map(competition.season.rows.map((r) => [r.player, r]));
   return {
     scoring: data.ctx.scoring,
+    competition,
     scoringConfirmed: data.ctx.scoringConfirmed,
     frozenAt: data.season.scoringFrozenAt?.getTime() ?? null,
     rows: rows.map((r) => {
       const l = ledger[r.playerId];
       const attended = data.replay.order.filter((sid) => (data.replay.engines[sid].state.players[r.playerId]?.intervals.length ?? 0) > 0).length;
+      const c = v2rank.get(r.playerId);
       return {
         ...r,
+        // Season place by the V2 competition order (victories, win rate, game difference, shared place).
+        rank: c ? c.rank : null,
+        gamesFor: c?.gamesFor ?? 0,
+        gamesAgainst: c?.gamesAgainst ?? 0,
         attendance: attended,
         delivered: l?.delivered ?? 0,
         rankedMinutes: l?.rankedMinutes ?? 0,
         coachSets: l?.coachSets ?? 0,
         balance: l ? l.delivered + l.provisional - l.credit : 0,
       };
-    }),
+    }).sort((a, b) => (a.rank ?? 1e9) - (b.rank ?? 1e9) || a.name.localeCompare(b.name)),
     reconciliation: (() => {
       const validated = rows.reduce((s, r) => s + r.appearances, 0) / 4;
       const totalWins = rows.reduce((s, r) => s + r.wins, 0);
