@@ -23,6 +23,18 @@ export class Frac {
     this.d = dd / g;
   }
   static readonly ZERO = new Frac(0n);
+  static of(n: number | bigint): Frac {
+    return new Frac(n);
+  }
+  isZero(): boolean {
+    return this.n === 0n;
+  }
+  neg(): Frac {
+    return new Frac(-this.n, this.d);
+  }
+  div(o: Frac): Frac {
+    return new Frac(this.n * o.d, this.d * o.n);
+  }
   add(o: Frac): Frac {
     return new Frac(this.n * o.d + o.n * this.d, this.d * o.d);
   }
