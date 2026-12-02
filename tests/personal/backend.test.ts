@@ -58,6 +58,10 @@ const reserveTop = async (session: string, k = key()) => {
 
 beforeEach(async () => {
   vi.useRealTimers();
+  // Always run at 10:00 Manila time: late in the day there is no room left to start a set before the booking ends.
+  const day = new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Manila' }).format(new Date());
+  vi.useFakeTimers({ toFake: ['Date'] });
+  vi.setSystemTime(new Date(`${day}T10:00:00+08:00`));
   ls = new FakeStorage();
   (globalThis as any).localStorage = ls;
   await fresh();
