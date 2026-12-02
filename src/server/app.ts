@@ -6,6 +6,7 @@ import type { Auth } from './auth';
 import * as t from './db/schema';
 import { HttpError, Service, type Actor, type SeasonData } from './service';
 import { auditView, liveView, playerHistory, reviewView, standingsView } from './views';
+import { publicView } from './publicView';
 import {
   clockSchema,
   coachTradeoffSchema,
@@ -474,6 +475,7 @@ export function createApp(svc: Service, auth: Auth) {
       season: { name: data.season.name, tiePolicy: data.ctx.scoring.tiePolicy, adjustedK: data.ctx.scoring.adjustedK },
       sessions: data.sessions.map((s) => ({ label: s.label, localDate: s.localDate, scheduledStart: s.scheduledStart.getTime(), scheduledEnd: s.scheduledEnd.getTime(), status: data.replay.engines[s.id].state.status })),
       standings: st.rows.map((r) => ({ name: r.name, rank: r.rank, wins: r.wins, losses: r.losses, appearances: r.appearances, rawRate: r.rawRate, adjustedRate: r.adjustedRate, attendance: r.attendance })),
+      view: publicView(data, svc.now(league)),
     });
   });
 

@@ -1,4 +1,6 @@
-import { useParams } from 'react-router';
+import { Link, useParams } from 'react-router';
+import type { PublicView } from '../../server/publicView';
+import { PublicBoard, TvScreen } from './Board';
 import { ErrorBox, Loading, fmtPct, useApi } from '../ui';
 import { fmtClock, fmtDate } from '../../shared/time';
 
@@ -6,15 +8,17 @@ interface PublicData {
   league: { name: string; timezone: string };
   season: { name: string; tiePolicy: string; adjustedK: number } | null;
   sessions?: { label: string; localDate: string; scheduledStart: number; scheduledEnd: number; status: string }[];
+  view?: PublicView;
   standings?: { name: string; rank: number | null; wins: number; losses: number; appearances: number; rawRate: number | null; adjustedRate: number | null; attendance: number }[];
 }
 
 /** Read-only view: display names and results only. No contact details, no mutations. */
-export function PublicPage() {
+export function PublicPage({ tv = false }: { tv?: boolean }) {
   const { token } = useParams();
   const { data, error, reload } = useApi<PublicData>(`/api/public/${token}`, { poll: 30000 });
   if (error) return <div className="wrap"><ErrorBox error={error} retry={reload} /></div>;
   if (!data) return <div className="wrap"><Loading /></div>;
+  if (data.view) return tv ? <TvScreen v={data.view} exit={<Link className="btn small" to={`/public/${token}`}>Leave TV screen</Link>} /> : <PublicBoard v={data.view} tvLink={`/public/${token}/tv`} />;
   const tz = data.league.timezone;
   return (
     <div className="wrap">

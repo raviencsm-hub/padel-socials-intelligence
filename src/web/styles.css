@@ -291,3 +291,26 @@ ul.plain li { margin: 6px 0; }
 .btn.ok { background: var(--ok-surface); color: var(--ok-text); }
 .btn.more { min-width: 44px; padding-inline: 0; font-size: 1.3rem; line-height: 1; text-decoration: none; }
 .list.queue b.next { color: var(--accent-text); font-weight: 700; }
+
+/* ---- public player view and Court TV (read-only) ---- */
+.pub-head { display: flex; justify-content: space-between; align-items: flex-end; gap: 12px; padding-top: 16px; }
+.pub-courts { display: grid; gap: var(--gap); grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); }
+.pub-courts .card, .tv-courts .card { margin: 0; }
+.pub-teams { display: grid; gap: 2px; margin-top: 10px; font-family: var(--font-head); font-size: 1.1rem; font-weight: 600; }
+.pub-teams small { font-family: var(--font-body, inherit); font-size: 0.8rem; font-weight: 400; color: var(--text-2); }
+.pub-board > li { min-height: 48px; }
+.pub-form { display: flex; gap: 6px; flex-wrap: wrap; margin: 8px 0 0; }
+.linklike { border: 0; background: none; padding: 0; margin: 0; font: inherit; font-weight: inherit; color: inherit; text-align: left; cursor: pointer; text-decoration: underline; text-underline-offset: 3px; min-height: 44px; }
+.linklike:focus-visible { outline: 3px solid var(--accent-text); outline-offset: 2px; }
+.tv { min-height: 100vh; padding: clamp(16px, 2.5vw, 40px); display: flex; flex-direction: column; gap: clamp(12px, 2vw, 28px); font-size: clamp(1rem, 1.25vw, 1.6rem); }
+.tv-head { display: flex; justify-content: space-between; align-items: flex-end; gap: 16px; }
+.tv-head h1 { margin: 0; font-size: clamp(1.8rem, 3.6vw, 4rem); }
+.tv-clock { font-family: var(--font-display); font-weight: 700; font-size: clamp(1.8rem, 3.6vw, 4rem); font-variant-numeric: tabular-nums; }
+.tv-body { flex: 1; display: grid; gap: clamp(12px, 2vw, 28px); grid-template-columns: minmax(0, 2fr) minmax(280px, 1fr); align-items: start; }
+.tv-body aside.card { margin: 0; }
+.tv-courts { display: grid; gap: clamp(12px, 1.6vw, 24px); grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr)); }
+.tv .pub-teams { font-size: 1.35em; }
+.tv .court-no { font-size: 1.2em; }
+.tv .pill { font-size: 0.8em; }
+.tv-foot { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; }
+@media (max-width: 900px) { .tv-body { grid-template-columns: 1fr; } }

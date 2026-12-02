@@ -18,6 +18,7 @@ import { LivePage } from './pages/Live';
 import { ReviewPage } from './pages/Review';
 import { AuditPage } from './pages/Audit';
 import { PublicPage } from './pages/Public';
+import { PlayerViewPage } from './pages/Board';
 
 export interface Me {
   user: { userId: string; name: string };
@@ -93,11 +94,15 @@ function Shell({ me, children }: { me: Me; children: ReactNode }) {
     return () => window.removeEventListener('mmc:clock', h);
   }, [reload]);
   const nav = useNavigate();
+  // The player view and TV screen are what players see: no organizer header, banner or tab bar around them.
+  const playerScreen = /^\/s\/[^/]+\/(board|tv)$/.test(useLocation().pathname);
   if (!leagueId) return <div className="wrap"><div className="card">Your account is not a member of any league yet. Ask an organizer to add you.</div></div>;
   if (error) return <div className="wrap"><ErrorBox error={error} retry={reload} /></div>;
   if (!data) return <div className="wrap"><Loading /></div>;
   return (
     <LeagueCtx.Provider value={{ info: data, reload }}>
+      {playerScreen ? children : null}
+      {playerScreen ? null : <>
       <header className="topbar">
         <Link className="brand" to="/">{data.league.name}</Link>
         <div className="right">{!LOCAL && data.role !== 'organizer' && <span className="pill neutral">View only</span>}</div>
@@ -105,6 +110,7 @@ function Shell({ me, children }: { me: Me; children: ReactNode }) {
       <DemoBar info={data} reload={reload} />
       {children}
       <AppTabs seasonId={data.seasons[0]?.id} />
+      </>}
     </LeagueCtx.Provider>
   );
 }
@@ -145,6 +151,14 @@ function MorePage() {
     <div className="wrap">
       <h1>More</h1>
       <div className="menu" style={{ marginTop: 16 }}>
+        <Link to={`${base}/board`}>
+          <strong>Player view</strong>
+          <span>What players see: live courts, rankings and player pages. View only</span>
+        </Link>
+        <Link to={`${base}/tv`}>
+          <strong>TV screen</strong>
+          <span>Courts and today's victories in large type, for a screen at the venue</span>
+        </Link>
         <Link to={`${base}/rules`}>
           <strong>Rules</strong>
           <span>How matches are picked and how the standings work</span>
@@ -255,6 +269,8 @@ function Authed() {
         <Route path="/" element={<Home />} />
         <Route path="/s/:seasonId" element={<SeasonPage />} />
         <Route path="/s/:seasonId/standings" element={<StandingsPage />} />
+        <Route path="/s/:seasonId/board" element={<PlayerViewPage />} />
+        <Route path="/s/:seasonId/tv" element={<PlayerViewPage tv />} />
         <Route path="/s/:seasonId/rules" element={<RulesPage />} />
         <Route path="/s/:seasonId/players" element={<PlayersPage />} />
         <Route path="/s/:seasonId/players/:playerId" element={<PlayerHistoryPage />} />
@@ -311,6 +327,7 @@ function App() {
         <Routes>
           <Route path="/login" element={<LoginPage />} />
           <Route path="/public/:token" element={<PublicPage />} />
+          <Route path="/public/:token/tv" element={<PublicPage tv />} />
           <Route path="/*" element={<Authed />} />
         </Routes>
       </ToastProvider>

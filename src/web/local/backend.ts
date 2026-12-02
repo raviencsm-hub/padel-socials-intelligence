@@ -4,6 +4,7 @@
 
 import { competitionMatches, competitionView } from '../../server/views';
 import { shadowEvaluation } from '../../domain/v2/shadow';
+import { publicView } from '../../server/publicView';
 import { decide, NO_EXTERNAL, activationChecklist, type Command, type ExternalBusy, type NewEvent } from '../../domain/decide';
 import { formFor, replaySeason, type SeasonReplay, type SessionLog } from '../../domain/replay';
 import { type SeasonContext, type SessionEngine } from '../../domain/engine';
@@ -673,6 +674,7 @@ export async function handle(method: string, path: string, body: Body = {}): Pro
       void persist(new Set([id])).catch(() => {});
       return { id };
     });
+  if (is('GET', 'seasons', ':id', 'public')) return publicView(seasonData(r[1]), now());
   if (is('GET', 'seasons', ':id', 'standings')) {
     const sids = new Set(st.sessions.filter((x) => x.seasonId === r[1]).map((x) => x.id));
     return { ...standingsView(seasonData(r[1])), publications: (st.publications ?? []).filter((p) => sids.has(p.sessionId)) };
