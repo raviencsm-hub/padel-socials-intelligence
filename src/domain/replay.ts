@@ -3,7 +3,7 @@
 // effective-time changes so the whole affected timeline is re-integrated.
 
 import { countsInStandings, currentResult, SessionEngine, type LedgerEntry, type SeasonContext } from './engine';
-import type { DomainEvent, Instant, PlayerId, Teams } from './types';
+import { DomainError, type DomainEvent, type Instant, type PlayerId, type Teams } from './types';
 
 export interface SessionLog {
   sessionId: string;
@@ -104,10 +104,56 @@ export function replaySeason(ctx: SeasonContext, logs: SessionLog[], opts: { now
         l.push({ outPlayer: e.outPlayer, inPlayer: e.inPlayer, reason: e.reason });
         subsByMatch.set(e.matchId, l);
       }
+    // A reservation whose players were corrected ("who actually played") can name someone who was still
+    // busy at the instant it was recorded: with independent courts, a player often walks on after finishing
+    // elsewhere. Such a reservation takes effect at the first later instant all four are free. If that has
+    // not happened by the time the set starts, the correction describes something that cannot have happened.
+    const waiting: TimelineItem[] = [];
+    const isReady = (id: PlayerId) => {
+      const pl = eng.state.players[id];
+      return !!pl && pl.present && pl.status === 'ready';
+    };
+    const place = (it: TimelineItem, at: Instant) => {
+      const e = it.event;
+      if (e.type !== 'match.reserved') return;
+      eng.apply(e, at);
+      eng.state.matches[e.matchId].substitutions = subsByMatch.get(e.matchId)!;
+    };
+    const settle = (at: Instant) => {
+      for (const w of [...waiting]) {
+        const e = w.event;
+        if (e.type === 'match.reserved' && e.players.every(isReady) && !eng.state.courts[e.court]?.matchId) {
+          waiting.splice(waiting.indexOf(w), 1);
+          place(w, at);
+        }
+      }
+    };
     for (const it of items) {
-      eng.apply(it.event, it.at);
-      if (it.event.type === 'match.reserved' && subsByMatch.has(it.event.matchId))
-        eng.state.matches[it.event.matchId].substitutions = subsByMatch.get(it.event.matchId)!;
+      const e = it.event;
+      if (e.type === 'match.reserved' && subsByMatch.has(e.matchId)) {
+        if (e.players.every(isReady)) place(it, it.at);
+        else waiting.push(it);
+        continue;
+      }
+      const mid = 'matchId' in e ? e.matchId : null;
+      const held = mid ? waiting.find((w) => w.event.type === 'match.reserved' && w.event.matchId === mid) : undefined;
+      if (held && held.event.type === 'match.reserved') {
+        settle(it.at);
+        if (waiting.includes(held)) {
+          if (e.type === 'match.cancelled') {
+            waiting.splice(waiting.indexOf(held), 1); // a reservation that was cancelled before it could ever apply
+            continue;
+          }
+          if (e.type === 'participation.corrected') {
+            eng.apply(e, it.at);
+            continue;
+          }
+          const busy = held.event.players.filter((id) => !isReady(id)).map((id) => eng.name(id));
+          throw new DomainError('impossible_swap', `${busy.join(' and ') || 'A player'} ${busy.length > 1 ? 'were' : 'was'} not free when the set on Court ${held.event.court} started, so cannot have played it.`);
+        }
+      }
+      eng.apply(e, it.at);
+      if (waiting.length) settle(it.at);
     }
     if (opts.now !== undefined && (eng.state.status === 'live' || eng.state.status === 'reopened') && opts.now > eng.state.clock)
       eng.advanceTo(opts.now);

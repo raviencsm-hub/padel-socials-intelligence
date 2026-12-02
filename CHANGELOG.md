@@ -26,6 +26,11 @@ Dates are Manila time. "Live" means deployed from `main`. "Branch" means on `v2-
 ### Milestone 05: Player experience
 - Read-only player view (home or live, rankings, players) and TV screen; served by the public link in server mode.
 
+### Swaps and free pair choice (owner request, 2 Dec)
+- "Swap a player" on every court card, before or after the set has started: one player out, another in. If the incoming player is on another running court, the two trade places in one step. Points, play time and fair turns follow who actually played.
+- "Change pairs" on a suggestion: the three ways the four can pair up. Free to choose; only partners who just won together need a reason to stay together.
+- A reservation whose players were corrected now takes effect when those players were actually free, so a player who walked on straight after finishing elsewhere can be recorded. A swap that cannot have happened is refused and nothing changes.
+
 ### Validation
 - Integrated simulation of all engines together (`reference-engine/v2/runs/integrated-2026-12-03`), plus a regression run after the tie-comparison change.
 

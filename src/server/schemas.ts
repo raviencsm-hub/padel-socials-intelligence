@@ -38,6 +38,7 @@ export const commandSchema = z.discriminatedUnion('type', [
     teams: teams.nullable().optional(),
     basisVersion: z.number().int(),
     override: z.object({ reason }).nullable().optional(),
+    teamsReason: z.string().max(500).optional(),
   }),
   z.object({ type: z.literal('cancel'), matchId: z.string(), reason }),
   z.object({ type: z.literal('start'), matchId: z.string() }),
@@ -52,6 +53,7 @@ export const commandSchema = z.discriminatedUnion('type', [
   z.object({ type: z.literal('correctAttendance'), targetEventId: z.string(), newOccurredAt: instant, reason }),
   z.object({ type: z.literal('backdateRest'), playerId, start: instant, end: instant, reason }),
   z.object({ type: z.literal('correctParticipation'), matchId: z.string(), outPlayer: playerId, inPlayer: playerId, reason }),
+  z.object({ type: z.literal('swapPlayers'), matchId: z.string(), outPlayer: playerId, inPlayer: playerId, reason: z.string().max(500).optional() }),
 ]);
 
 export const commandEnvelope = z.object({

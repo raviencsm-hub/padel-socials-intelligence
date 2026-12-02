@@ -25,7 +25,7 @@ import { SessionEngine, validateWindows, windowAt, type PlayerSession } from './
 import { chooseTeams, selectFour, type Candidate, type TeamChoice } from './selection';
 import { validateSetScore } from './scoring';
 import { fmtClock } from '../shared/time';
-import { recommendV2 } from './v2/advisor';
+import { protectedWaiting, recommendV2, winningPairsTogether } from './v2/advisor';
 
 export type Command =
   | { type: 'configure'; scheduledStart: Instant; scheduledEnd: Instant; boundaryPolicy: BoundaryPolicy; boundaryPolicyConfirmed: boolean; demoAssumptions?: boolean }
@@ -44,7 +44,7 @@ export type Command =
   | { type: 'endRest'; playerId: PlayerId; occurredAt?: Instant }
   | { type: 'leave'; playerId: PlayerId; occurredAt?: Instant }
   | { type: 'refuse'; playerId: PlayerId; reason: string; rest: boolean }
-  | { type: 'reserve'; kind: MatchKind; court: CourtNo; players: PlayerId[]; teams?: Teams | null; basisVersion: number; override?: { reason: string } | null }
+  | { type: 'reserve'; kind: MatchKind; court: CourtNo; players: PlayerId[]; teams?: Teams | null; basisVersion: number; override?: { reason: string } | null; teamsReason?: string }
   | { type: 'cancel'; matchId: MatchId; reason: string }
   | { type: 'start'; matchId: MatchId }
   | { type: 'complete'; matchId: MatchId; score: SetScore | null; occurredAt?: Instant }
@@ -58,6 +58,8 @@ export type Command =
   | { type: 'correctAttendance'; targetEventId: string; newOccurredAt: Instant; reason: string }
   | { type: 'backdateRest'; playerId: PlayerId; start: Instant; end: Instant; reason: string }
   | { type: 'correctParticipation'; matchId: MatchId; outPlayer: PlayerId; inPlayer: PlayerId; reason: string }
+  /** Record who is really on a court: one player out, another in. If the incoming player is on another active court, the two trade places. */
+  | { type: 'swapPlayers'; matchId: MatchId; outPlayer: PlayerId; inPlayer: PlayerId; reason?: string }
   | { type: 'sweep' };
 
 export type CommandType = Command['type'];
@@ -671,6 +673,37 @@ export function decide(cmd: Command, input: DecideInput): Decision {
       if (!cmd.reason.trim()) err('reason_required', 'Corrections need a reason.');
       return { events: [ev({ type: 'participation.corrected', matchId: m.id, outPlayer: cmd.outPlayer, inPlayer: cmd.inPlayer, reason: cmd.reason })], warnings };
     }
+    case 'swapPlayers': {
+      requireCorrectable(eng);
+      const m = eng.match(cmd.matchId);
+      if (m.status === 'cancelled') err('invalid_state', 'That reservation was cancelled.');
+      if (cmd.outPlayer === cmd.inPlayer) err('invalid_players', 'Choose two different players.');
+      if (!m.players.includes(cmd.outPlayer)) err('invalid_players', `${eng.name(cmd.outPlayer)} is not on Court ${m.court}.`);
+      if (m.players.includes(cmd.inPlayer)) err('invalid_players', `${eng.name(cmd.inPlayer)} is already on Court ${m.court}.`);
+      player(cmd.inPlayer);
+      const reason = cmd.reason?.trim() || 'Players swapped at the court';
+      const active = m.status === 'reserved' || m.status === 'in_progress';
+      const other = eng.activeMatches().find((y) => y.id !== m.id && y.players.includes(cmd.inPlayer));
+      const events = [ev({ type: 'participation.corrected', matchId: m.id, outPlayer: cmd.outPlayer, inPlayer: cmd.inPlayer, reason })];
+      const swapIn = (t: Teams | null, a: PlayerId, b: PlayerId): Teams | null => (t ? (t.map((team) => team.map((x) => (x === a ? b : x))) as Teams) : null);
+      const pairs: [string, string][] = [];
+      if (other) {
+        if (other.kind !== m.kind) err('invalid_players', 'A ranked set and a coach set cannot trade players.');
+        events.push(ev({ type: 'participation.corrected', matchId: other.id, outPlayer: cmd.inPlayer, inPlayer: cmd.outPlayer, reason }));
+        const t2 = swapIn(other.teams, cmd.inPlayer, cmd.outPlayer);
+        if (t2) pairs.push(...winningPairsTogether(eng, t2));
+      } else if (active) {
+        const pin = eng.player(cmd.inPlayer);
+        if (!pin.present || pin.status !== 'ready') err('invalid_players', `${eng.name(cmd.inPlayer)} is not waiting (currently ${pin.status}). Change their real state first.`);
+        // someone from the waiting list takes a place: say so if a player with priority is still waiting
+        const prot = protectedWaiting(eng, now).filter((q) => q !== cmd.inPlayer);
+        if (prot.length && !protectedWaiting(eng, now).includes(cmd.inPlayer)) warnings.push(`${prot.map((q) => eng.name(q)).join(' and ')} ${prot.length === 1 ? 'has' : 'have'} priority after being passed over and ${prot.length === 1 ? 'is' : 'are'} still waiting.`);
+      }
+      const t1 = swapIn(m.teams, cmd.outPlayer, cmd.inPlayer);
+      if (t1 && active) pairs.push(...winningPairsTogether(eng, t1));
+      for (const [a, b] of pairs) warnings.push(`${eng.name(a)} and ${eng.name(b)} won their last set together and are now on the same side.`);
+      return { events, warnings };
+    }
     case 'sweep': {
       const events = eng
         .activeMatches()
@@ -757,6 +790,12 @@ function decideReserve(cmd: Extract<Command, { type: 'reserve' }>, input: Decide
       if (teams) {
         const key = (t: Teams) => t.map((x) => [...x].sort().join('&')).sort().join(' v ');
         if (key(teams) !== key(recommended.teams!)) {
+          // Players may arrange their own pairs. The one exception: partners who just won together stay on
+          // opposite sides unless the organizer says why not.
+          const kept = winningPairsTogether(eng, teams).filter(([a, b]) => !winningPairsTogether(eng, recommended.teams!).some(([x, y]) => (x === a && y === b) || (x === b && y === a)));
+          if (kept.length && !cmd.teamsReason?.trim())
+            err('reason_required', `${kept.map(([a, b]) => `${eng.name(a)} and ${eng.name(b)}`).join('; ')} won their last set together, so they go on opposite sides. To keep them together, give a reason.`, { winnersTogether: kept });
+          if (kept.length) snapshot = { ...snapshot, summary: `${snapshot.summary} Winning pair kept together by organizer: ${cmd.teamsReason!.trim()}.` };
           // the engine's frozen record describes the teams it proposed; mark that the organizer played different ones
           snapshot = { ...snapshot, summary: `${snapshot.summary} Teams adjusted by organizer.`, ...(snapshot.ame ? { ame: { ...snapshot.ame, teams_adjusted_by_organizer: true } } : {}) };
         }

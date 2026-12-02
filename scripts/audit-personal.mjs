@@ -121,6 +121,22 @@ try {
   await p.getByRole('button', { name: 'Reserve Court 1' }).waitFor({ timeout: 10000 });
   rec('A4 the suggestion explains itself in plain words', (await p.getByText(/has had the least play for the time spent here/).count()) > 0 && (await p.getByText(/ranked opportunities|opportunity balance|strict order/).count()) === 0);
   rec('A5 one primary action; the second court is offered behind "1 more court can start"', (await p.locator('.btn.primary:visible').count()) === 1 && (await p.getByText('1 more court can start').count()) === 1);
+  // T. Players may choose their own pairs before the court is reserved.
+  {
+    await p.getByText('Change pairs').first().click();
+    const opts = p.locator('details', { hasText: 'Change pairs' }).first().locator('.seg button');
+    const n = await opts.count();
+    const barBefore = await p.locator('.btn.primary:visible').locator('xpath=ancestor::*[contains(@class,"action")][1]').innerText().catch(() => '');
+    let other = -1;
+    for (let i = 0; i < n; i++) if (!/suggested/.test(await opts.nth(i).innerText())) { other = i; break; }
+    await opts.nth(other).click();
+    const picked = (await opts.nth(other).innerText()).trim();
+    const body = await p.locator('body').innerText();
+    rec('T1 "Change pairs" offers the three pairings, marks the suggested one, and the chosen pairs are what gets reserved', n === 3 && other >= 0 && body.split(picked).length > 2, `${n} options; picked "${picked}"`);
+    for (let i = 0; i < n; i++) if (/suggested/.test(await opts.nth(i).innerText())) await opts.nth(i).click();
+    await p.getByText('Change pairs').first().click();
+    void barBefore;
+  }
   await sweep('live now');
 
   // W. A walk-in who is not on the list is added and checked in from the live Players tab.
@@ -157,6 +173,32 @@ try {
   await live();
   await p.getByRole('button', { name: 'Set finished' }).first().waitFor();
   rec('C1 refresh mid-set keeps the running match', true);
+
+  // S. Swap a player on a running court (and back again, so the rest of this audit is unchanged).
+  {
+    await tab('Courts').click();
+    await p.getByRole('button', { name: 'Swap a player' }).first().click();
+    const groups = p.locator('.sheet fieldset');
+    const outName = (await groups.nth(0).getByRole('button').first().innerText()).trim();
+    const inName = (await groups.nth(1).getByRole('button').first().innerText()).trim();
+    await groups.nth(0).getByRole('button').first().click();
+    await groups.nth(1).getByRole('button').first().click();
+    const says = await p.locator('.sheet .explain').innerText();
+    await p.getByRole('button', { name: 'Swap', exact: true }).click();
+    await p.getByText('Players swapped.').waitFor({ timeout: 10000 });
+    await p.waitForTimeout(400);
+    const card = await p.locator('.card', { hasText: 'Court 1' }).first().innerText();
+    rec('S1 swap a player after the set has started: the court shows who is really playing', card.includes(inName) && !card.includes(outName) && says.includes('goes back to the waiting list'), `${outName} -> ${inName}`);
+    await p.getByRole('button', { name: 'Swap a player' }).first().click();
+    await p.locator('.sheet fieldset').nth(0).getByRole('button', { name: inName, exact: true }).click();
+    await p.locator('.sheet fieldset').nth(1).getByRole('button', { name: outName, exact: true }).click();
+    await p.getByRole('button', { name: 'Swap', exact: true }).click();
+    await p.waitForTimeout(600);
+    const back = await p.locator('.card', { hasText: 'Court 1' }).first().innerText();
+    rec('S2 swapping back restores the original four', back.includes(outName) && !back.includes(inName));
+    await tab('Now').click();
+    await p.getByRole('button', { name: 'Set finished' }).first().waitFor();
+  }
   await p.getByRole('button', { name: 'Set finished' }).first().click();
   await p.locator('.score-grid').first().getByRole('button', { name: '6–3' }).click();
   await sweep('result sheet');

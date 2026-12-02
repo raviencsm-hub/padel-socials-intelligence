@@ -28,6 +28,22 @@ function repeat(fre: FreSession, a: string, b: string, won: boolean): boolean {
   return pa.lastRankedPartner === b && pb.lastRankedPartner === a && pa.lastRankedWon === won && pb.lastRankedWon === won;
 }
 
+/** Pairs in these teams who won their last ranked set together (and have not played ranked since). */
+export function winningPairsTogether(eng: SessionEngine, teams: Teams): [string, string][] {
+  const fre = eng.v2;
+  if (!fre || eng.v2Error) return [];
+  return teams.filter((t) => fre.players.has(t[0]) && fre.players.has(t[1]) && repeat(fre, t[0], t[1], true)).map((t) => [t[0], t[1]]);
+}
+
+/** Waiting players with protected priority (passed over twice or more) at this instant. */
+export function protectedWaiting(eng: SessionEngine, at: Instant): string[] {
+  if (!eng.v2 || eng.v2Error) return [];
+  const now = Math.round(at);
+  const fre = eng.v2.clone();
+  fre.advance(Math.max(now, fre.clock ?? now));
+  return fre.assignable(now).filter((q) => fre.isProtected(fre.players.get(q)!));
+}
+
 /** Fallback pairing (docs/12.1): split winners if possible, then losers, then a seeded stable choice. */
 export function fallbackTeams(fre: FreSession, group: string[]): { teams: Teams; winnersTogether: number; losersTogether: number } {
   const four = [...group].sort();

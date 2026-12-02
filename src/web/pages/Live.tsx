@@ -25,6 +25,7 @@ export function LivePage({ sessionId }: { sessionId: string }) {
 }
 
 type Tab = 'now' | 'courts' | 'players' | 'more';
+type PairChoice = { teams: string[][] | null; reason: string };
 type SheetState = null | { kind: string; match?: MatchData; player?: Player; proposal?: Proposal; court?: number };
 
 function Live({ data, reload, stale }: { data: LiveData; reload: () => void; stale: boolean }) {
@@ -54,7 +55,12 @@ function Live({ data, reload, stale }: { data: LiveData; reload: () => void; sta
   const reserveKey = useMemo(uuid, [lead?.court, lead?.players.join(), data.recommendations.basisVersion]);
   const startKey = useMemo(uuid, [reserved?.id]);
   const teamLine = (t: { name: string }[][] | null, ps: { name: string }[]) => (t ? `${t[0].map((x) => x.name).join(' & ')} vs ${t[1].map((x) => x.name).join(' & ')}` : ps.map((x) => x.name).join(', '));
-  const leadTeams = lead?.teams ? lead.teams.map((t) => t.map((id) => ({ id, name: names[id] }))) : null;
+  // Pairs the players chose for the lead suggestion; forgotten as soon as the suggestion changes.
+  const leadKey = lead ? `${lead.court}-${lead.players.join()}-${data.recommendations.basisVersion}` : '';
+  const [leadPairs, setLeadPairs] = useState<PairChoice & { key: string }>({ key: '', teams: null, reason: '' });
+  const leadChoice: PairChoice = leadPairs.key === leadKey ? leadPairs : { teams: null, reason: '' };
+  const leadChosen = leadChoice.teams ?? lead?.teams ?? null;
+  const leadTeams = leadChosen ? leadChosen.map((t) => t.map((id) => ({ id, name: names[id] }))) : null;
 
   const nowTab = (
     <>
@@ -76,7 +82,7 @@ function Live({ data, reload, stale }: { data: LiveData; reload: () => void; sta
           </button>
         </div>
       )}
-      {org && !reserved && lead && <SuggestionCard key={`${lead.court}-${lead.players.join()}-${data.recommendations.basisVersion}`} p={lead} data={data} onDone={reload} onOverride={() => setSheet({ kind: 'override', proposal: lead, court: lead.court })} lead />}
+      {org && !reserved && lead && <SuggestionCard key={`${lead.court}-${lead.players.join()}-${data.recommendations.basisVersion}`} p={lead} data={data} onDone={reload} onOverride={() => setSheet({ kind: 'override', proposal: lead, court: lead.court })} lead pairs={leadChoice} onPairs={(c) => setLeadPairs({ ...c, key: leadKey })} />}
       {org && !reserved && !lead && (
         <div className="card lead">
           <div className="eyebrow">Next up</div>
@@ -273,7 +279,7 @@ function Live({ data, reload, stale }: { data: LiveData; reload: () => void; sta
             onClick={() =>
               run(async () => {
                 try {
-                  return await sendCommand(s.id, { type: 'reserve', kind: lead.kind, court: lead.court, players: lead.players, teams: lead.teams, basisVersion: data.recommendations.basisVersion }, reserveKey);
+                  return await sendCommand(s.id, { type: 'reserve', kind: lead.kind, court: lead.court, players: lead.players, teams: leadChosen, basisVersion: data.recommendations.basisVersion, ...(leadChoice.reason.trim() ? { teamsReason: leadChoice.reason.trim() } : {}) }, reserveKey);
                 } finally {
                   reload();
                 }
@@ -337,6 +343,7 @@ function Live({ data, reload, stale }: { data: LiveData; reload: () => void; sta
       {sheet?.kind === 'extend' && sheet.match && <ExtendSheet m={sheet.match} data={data} onClose={close} onDone={done} />}
       {sheet?.kind === 'withdraw' && sheet.court && <WithdrawSheet court={sheet.court} data={data} onClose={close} onDone={done} />}
       {sheet?.kind === 'player' && sheet.player && <PlayerSheet p={data.players.find((x) => x.id === sheet.player!.id) ?? sheet.player} data={data} org={org} onClose={close} onDone={done} />}
+      {sheet?.kind === 'swap' && sheet.match && <SwapSheet m={data.active.find((x) => x.id === sheet.match!.id) ?? sheet.match} data={data} onClose={close} onDone={done} />}
       {sheet?.kind === 'override' && sheet.court && <OverrideSheet court={sheet.court} proposal={sheet.proposal} data={data} onClose={close} onDone={done} />}
     </div>
   );
@@ -369,13 +376,17 @@ function ResolveSheet({ m, onClose, onPick }: { m: MatchData; onClose: () => voi
   );
 }
 
-function SuggestionCard({ p, data, onDone, onOverride, lead = false }: { p: Proposal; data: LiveData; onDone: () => void; onOverride: () => void; lead?: boolean }) {
+function SuggestionCard({ p, data, onDone, onOverride, lead = false, pairs, onPairs }: { p: Proposal; data: LiveData; onDone: () => void; onOverride: () => void; lead?: boolean; pairs?: PairChoice; onPairs?: (c: PairChoice) => void }) {
+  const [own, setOwn] = useState<PairChoice>({ teams: null, reason: '' });
+  const choice = pairs ?? own;
+  const setChoice = onPairs ?? setOwn;
+  const chosen = choice.teams ?? p.teams;
   const key = useMemo(uuid, []); // one key per suggestion shown: double taps/retries cannot double-reserve
   const { busy, run } = useAction();
   const [coachOk, setCoachOk] = useState(false);
   const [tradeoff, setTradeoff] = useState<null | { without: { mean: number | null }; with: { mean: number | null }; difference: number | null }>(null);
   const names = Object.fromEntries(data.players.map((x) => [x.id, x.name]));
-  const teams = p.teams ? p.teams.map((t) => t.map((id) => ({ id, name: names[id] }))) : null;
+  const teams = chosen ? chosen.map((t) => t.map((id) => ({ id, name: names[id] }))) : null;
   const court = data.courts.find((c) => c.no === p.court)!;
   const remaining = court.windowEnd ? Math.floor((court.windowEnd - data.now) / 60000) : null;
   // On the "Now" screen the ranked suggestion's Reserve button is the screen's primary action in the bottom bar.
@@ -388,6 +399,7 @@ function SuggestionCard({ p, data, onDone, onOverride, lead = false }: { p: Prop
       </div>
       <Teams teams={teams} players={p.players.map((id) => ({ id, name: names[id] }))} />
       <p className="explain">{p.summary}</p>
+      {p.kind === 'ranked' && p.teams && chosen && <PairsPicker p={p} names={names} teams={chosen} onTeams={(t) => setChoice({ ...choice, teams: t })} reason={choice.reason} onReason={(r) => setChoice({ ...choice, reason: r })} />}
       <details>
         <summary>Why these players</summary>
         <ul className="list">
@@ -438,7 +450,7 @@ function SuggestionCard({ p, data, onDone, onOverride, lead = false }: { p: Prop
             onClick={() =>
               run(async () => {
                 try {
-                  return await sendCommand(data.session.id, { type: 'reserve', kind: p.kind, court: p.court, players: p.players, teams: p.teams, basisVersion: data.recommendations.basisVersion }, key);
+                  return await sendCommand(data.session.id, { type: 'reserve', kind: p.kind, court: p.court, players: p.players, teams: chosen, basisVersion: data.recommendations.basisVersion, ...(choice.reason.trim() ? { teamsReason: choice.reason.trim() } : {}) }, key);
                 } finally {
                   onDone();
                 }
@@ -507,6 +519,7 @@ function CourtCard({ c, m, data, org, onAction, onDone }: { c: LiveData['courts'
                   <button className="btn ghost" disabled={busy} onClick={() => run(async () => { const r = await sendCommand(data.session.id, { type: 'cancel', matchId: m.id, reason: 'Cancelled by organizer before start' }); onDone(); return r; }, 'Reservation cancelled. The players are back in the queue.')}>
                     Cancel
                   </button>
+                  <button className="btn ghost" onClick={() => onAction('swap')}>Swap a player</button>
                 </div>
               )}
             </>
@@ -527,6 +540,7 @@ function CourtCard({ c, m, data, org, onAction, onDone }: { c: LiveData['courts'
                   </button>
                   <button className="btn danger" onClick={() => onAction('interrupt')}>Stop</button>
                   <button className="btn ghost" onClick={() => onAction('relocate')}>Move court</button>
+                  <button className="btn ghost" onClick={() => onAction('swap')}>Swap a player</button>
                   <button className="btn ghost" onClick={() => onAction('extend')}>Extra time</button>
                 </div>
               )}
@@ -999,6 +1013,96 @@ function OverrideSheet({ court, proposal, data, onClose, onDone }: { court: numb
         Reserve with override ({sel.length}/4)
       </button>
     </Sheet>
+  );
+}
+
+/** Who is really on this court: one player out, another in. Works before and after the set has started. */
+function SwapSheet({ m, data, onClose, onDone }: { m: MatchData; data: LiveData; onClose: () => void; onDone: () => void }) {
+  const key = useMemo(uuid, []);
+  const [out, setOut] = useState<string | null>(null);
+  const [inn, setInn] = useState<string | null>(null);
+  const [note, setNote] = useState('');
+  const { busy, run } = useAction();
+  const waiting = data.players.filter((p) => p.status === 'ready').sort((a, b) => a.name.localeCompare(b.name));
+  const elsewhere = data.active.filter((x) => x.id !== m.id && x.kind === m.kind).flatMap((x) => x.players.map((p) => ({ ...p, court: x.court })));
+  const name = (id: string | null) => [...m.players, ...waiting, ...elsewhere].find((p) => p.id === id)?.name ?? '';
+  const other = elsewhere.find((p) => p.id === inn);
+  return (
+    <Sheet title={`Swap a player on Court ${m.court}`} onClose={onClose}>
+      <p className="muted">Record who is really playing. Points, play time and fair turns follow the players you set here.</p>
+      <fieldset className="courts-pick">
+        <legend>Who is not on this court?</legend>
+        <div className="seg">
+          {m.players.map((p) => (
+            <button key={p.id} type="button" aria-pressed={out === p.id} className={out === p.id ? 'on' : ''} onClick={() => setOut(p.id)}>
+              {p.name}
+            </button>
+          ))}
+        </div>
+      </fieldset>
+      <fieldset className="courts-pick">
+        <legend>Who is playing instead?</legend>
+        {waiting.length + elsewhere.length === 0 && <p className="muted">Nobody is waiting or on another court.</p>}
+        <div className="seg">
+          {waiting.map((p) => (
+            <button key={p.id} type="button" aria-pressed={inn === p.id} className={inn === p.id ? 'on' : ''} onClick={() => setInn(p.id)}>
+              {p.name}
+            </button>
+          ))}
+          {elsewhere.map((p) => (
+            <button key={p.id} type="button" aria-pressed={inn === p.id} className={inn === p.id ? 'on' : ''} onClick={() => setInn(p.id)}>
+              {p.name} <small>· Court {p.court}</small>
+            </button>
+          ))}
+        </div>
+      </fieldset>
+      {out && inn && (
+        <p className="explain">
+          {other ? `${name(out)} and ${name(inn)} trade places: ${name(inn)} plays on Court ${m.court}, ${name(out)} on Court ${other.court}.` : `${name(inn)} plays on Court ${m.court}. ${name(out)} goes back to the waiting list.`}
+        </p>
+      )}
+      <label className="field">Note (optional)<input value={note} onChange={(e) => setNote(e.target.value)} placeholder="e.g. Went to the wrong court" /></label>
+      <button
+        className="btn primary block"
+        disabled={busy || !out || !inn}
+        onClick={() =>
+          run(async () => {
+            const r = await sendCommand(data.session.id, { type: 'swapPlayers', matchId: m.id, outPlayer: out, inPlayer: inn, ...(note.trim() ? { reason: note.trim() } : {}) }, key);
+            onDone();
+            return r;
+          }, 'Players swapped.')
+        }
+      >
+        Swap
+      </button>
+    </Sheet>
+  );
+}
+
+/** The three ways four players can pair up. Players may choose; the suggestion is marked. */
+function PairsPicker({ p, names, teams, onTeams, reason, onReason }: { p: Proposal; names: Record<string, string>; teams: string[][]; onTeams: (t: string[][]) => void; reason: string; onReason: (r: string) => void }) {
+  const [a, b, c, d] = p.players;
+  const options = [[[a, b], [c, d]], [[a, c], [b, d]], [[a, d], [b, c]]];
+  const sig = (t: string[][]) => t.map((x) => [...x].sort().join('&')).sort().join('|');
+  const changed = sig(teams) !== sig(p.teams!);
+  return (
+    <details>
+      <summary>Change pairs</summary>
+      <div className="seg" style={{ flexDirection: 'column', alignItems: 'stretch', marginTop: 8 }}>
+        {options.map((t) => (
+          <button key={sig(t)} type="button" aria-pressed={sig(t) === sig(teams)} className={sig(t) === sig(teams) ? 'on' : ''} style={{ textAlign: 'left' }} onClick={() => onTeams(t)}>
+            {t[0].map((id) => names[id]).join(' & ')} vs {t[1].map((id) => names[id]).join(' & ')}
+            {sig(t) === sig(p.teams!) ? ' · suggested' : ''}
+          </button>
+        ))}
+      </div>
+      {changed && (
+        <label className="field">
+          Reason (only needed if this keeps a pair together who just won together)
+          <input value={reason} onChange={(e) => onReason(e.target.value)} placeholder="e.g. They asked for a rematch" />
+        </label>
+      )}
+    </details>
   );
 }
 

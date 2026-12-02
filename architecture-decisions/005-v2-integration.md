@@ -21,6 +21,10 @@ The owner asked for Blueprint V2.0 to be implemented milestone by milestone: Fai
 10. **Competition publication is local.** Standings are published at session close and re-published as a numbered revision when a correction changes them. They are stored with the league data on the device and in the account backup. They do not depend on any rating job.
 11. **Public view carries a fixed, narrow set of fields**, tested against a deny-list (ratings, predictions, ledgers, suggestions, override reasons, contact details). Player pages show counts from finished sets only. Profile tabs "Progression" (rating history) and any ACR element from the design reference are omitted until ratings are released; nothing is fabricated in their place.
 
+12. **Swaps record reality; they are not overrides of a suggestion.** `swapPlayers` writes the existing audited `participation.corrected` event (two of them for a trade between courts) with a default reason "Players swapped at the court" and an optional note. It is allowed on reserved, running and finished sets while the session is live or reopened. It warns, but does not refuse, when the swap leaves a player with protected priority waiting or puts partners who just won together on the same side: refusing would make the record wrong. Owner decision, 2 December.
+13. **Replay rule for corrected reservations.** A reservation with corrected players is applied at the first instant all its players are free, no later than the set's start; otherwise the correction is rejected as impossible. Reservations without corrections replay exactly as before.
+14. **Pairs are the players' choice, except winners.** Changing the pairs of a suggested four needs no reason unless it keeps together partners who just won together (locked rule: split winning partners wherever feasible); then a reason is required and stored on the reservation.
+
 ## Not done, and why
 
 | Item | Why not |
