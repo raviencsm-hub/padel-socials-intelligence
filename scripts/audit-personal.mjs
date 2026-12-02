@@ -34,8 +34,9 @@ const ctx = await b.newContext({ viewport: { width: 390, height: 844 }, acceptDo
 const p = await ctx.newPage();
 const errs = [];
 p.on('pageerror', (e) => errs.push(e.message));
-await p.clock.install({ time: new Date() });
 const manila = new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Manila', year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date());
+// Always run at 10:00 Manila time: late in the day there is no room left to start a set before the booking ends.
+await p.clock.install({ time: new Date(`${manila}T10:00:00+08:00`) });
 const fits = async (pg = p) => (await pg.evaluate(() => document.documentElement.scrollWidth <= document.documentElement.clientWidth));
 // Every visible button, link-button, tab and form control must be at least 44 px tall.
 const smallTargets = async () =>
