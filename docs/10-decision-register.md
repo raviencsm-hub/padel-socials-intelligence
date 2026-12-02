@@ -33,5 +33,6 @@ Status: LOCKED = explicitly agreed or core agreed constitution; DEFAULT = recomm
 | D27 | DEFAULT | Freeze pre-match intelligence; publish competition independent of rating. |
 | D28 | EXPERIMENTAL | Exact optimizer priority and candidate information gain per 11; benchmark before release. |
 | D29 | OPEN | Privacy/consent, owner budget, launch date, real pilot, deployment provider approval. |
+| D30 | OPEN | V2 integration (ADR-005): promotion of branch `v2-integration` to the live app; first real session with V2 switched on; matchmaking runs without skill input until ACR release; app search limits 20,000 exact / 300 ms. |
 
 Locked changes require explicit owner approval. Defaults may be configured within constitution. Experimental values require benchmark and versioning. Open items must be resolved at relevant gate.

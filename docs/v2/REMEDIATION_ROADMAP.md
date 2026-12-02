@@ -79,3 +79,20 @@ Source: `design/operations-addendum/`. Detail: `docs/v2/OPERATIONS_STATUS.md`.
 ### Owner decision outstanding
 
 None. The three demo copies in the account's version history were deleted on the owner's instruction on 3 December 2026.
+
+
+## Status update, 2 December 2026 (late): V2 integration branch
+
+Branch `v2-integration`; nothing below is on the live app. Details: `architecture-decisions/005-v2-integration.md`, `CHANGELOG.md`, `docs/v2/KNOWN_ISSUES.md`, `docs/v2/TRACEABILITY.md`.
+
+| Milestone | State | What is still open |
+|---|---|---|
+| M01 Fair Rotation | Ported, parity proven, integrated behind a switch, lifecycle tested | Sync window, interrupt/resume, consecutive-set limit (ADR-004) |
+| M02 Matchmaking | Ported, parity proven, integrated behind the same switch with neutral skills | Skill inputs wait for rating release; calibration-share target; alternatives are stored but not shown to the organizer |
+| M03 ACR | Ported, parity proven, shadow evaluation built | Gate not passed; publication job, live refit and SCI not integrated; needs release approval |
+| M04 Competition | Integrated: boards, champions, publication and revisions | Daily and all-time boards in screens; opposition tie-break needs ratings |
+| M05 Player experience | Player view and TV screen built | Internet access needs R8; rating elements of the profile wait for release |
+| Server data (R8) | Existing server and schema tested locally only | Hosting decision, migration with rollback, realtime, offline reconciliation |
+| Integrated validation | Synthetic run of all engines, plus regression | Real pilot data; phone performance; concurrent devices |
+
+Owner decisions needed: promotion of the branch to the live app; when to switch V2 on; early rating display; hosting for R8 (ADR-005).

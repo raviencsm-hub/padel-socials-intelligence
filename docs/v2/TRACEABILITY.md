@@ -39,3 +39,28 @@ Commands:
 | Containment | — | `src/server/views.ts`, `src/web/pages/*` | `backend.test.ts` (no rating exposed), audit F3 | Yes |
 
 Not yet covered by any executed test: closed-loop policy simulation (Gate 3 targets), AME-T05 calibration share, COMP-T03 (V2 state names, disputes), E2E-T01 against V2 engines, SEC-T01/T02 (tenant RLS, scorekeeper), OPS-T01 offline and solver-failure drills in the app, OPS-T02, VAL-T01 on real pilot data. TypeScript parity exists for the competition engine only. Known assumptions and gaps: `architecture-decisions/004-reference-engine-assumptions.md`.
+
+
+## V2 integration branch (`v2-integration`), 2 December 2026
+
+Not on the live app. "In app" below means on this branch, behind the V2 rule switch (off by default) or hidden. This section supersedes the "Integrated in app" column above for the rows it repeats.
+
+Commands and results on this date:
+- `npx vitest run`: 358 of 358 (19 files)
+- `cd reference-engine/v2 && python -m unittest discover -s tests`: 130 of 130
+- `python3 -m unittest discover -s tests -p "test_*.py"`: 17 of 17
+- `npm run check:isolation` 11 of 11; `npm run audit:personal` 29 of 29; `npm run audit:account` 10 of 10; `npm run e2e` 5 of 5
+
+| Requirement | Source | Executed tests | In app (branch) |
+|---|---|---|---|
+| FRE-001 to FRE-006: TypeScript equals reference | `src/domain/v2/fre.ts`, `frac.ts`, `det.ts` | `tests/domain/v2-fre-parity.test.ts` (44; 40 scenarios, 1,890 steps) | Yes, shadow always; decides when switched on |
+| FRE lifecycle in the app (addendum 1 to 12) | `src/domain/engine.ts::mirror`, `v2/advisor.ts` | `tests/personal/lifecycle-v2.test.ts` (18) | Yes, behind the switch |
+| AME-001 to AME-006: TypeScript equals reference | `src/domain/v2/ame.ts`, `likelihood.ts`, `gh.ts` | `tests/domain/v2-ame-parity.test.ts` (44; 309 proposals, 52 bounded) | Yes, behind the switch |
+| AME in the app: joint proposal, winners split, variety, fairness first, frozen record, organizer team change | `v2/advisor.ts::ameProposal`, `decide.ts` | `tests/personal/matchmaking-v2.test.ts` (8) | Yes, behind the switch; neutral skills |
+| ACR-001 to ACR-006: TypeScript equals reference; locked rules | `src/domain/v2/acr.ts` | `tests/domain/v2-acr-parity.test.ts` (49; 42 histories) | **No display.** Shadow only |
+| VAL (real-data evidence, aggregate) | `src/domain/v2/shadow.ts` | `tests/domain/v2-shadow.test.ts` (6) | Organizer download only; no ratings |
+| COMP-002, 11.9, 12.3, publication and revision | `src/domain/competition.ts`, `src/server/views.ts::competitionView`, `backend.ts::publishStandings` | `tests/domain/competition.test.ts` (42), `tests/personal/competition-app.test.ts` (7) | Yes |
+| 07 UI: public home, rankings, players, Court TV; containment | `src/server/publicView.ts`, `src/web/pages/Board.tsx`, `Public.tsx` | `tests/personal/public-view.test.ts` (6), e2e "standings and public read-only link" | Yes (organizer device; public link in server mode) |
+| E2E-T01 (synthetic, all engines) | `reference-engine/v2/mmc_ref/integrated.py` | `runs/integrated-2026-12-03/RESULTS.md`, `runs/integrated-2026-12-02-regression/4w` | Reference only |
+
+Still not covered by any executed test: AME-T05 calibration share, COMP-T03 (disputes, V2 state names), SEC-T01/T02 beyond the 13 server integration tests, OPS-T01 offline reconciliation, OPS-T02, VAL-T01 on real pilot data, consecutive-set limit. Assumptions and gaps: ADR-004 and ADR-005.
