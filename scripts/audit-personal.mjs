@@ -176,6 +176,11 @@ try {
   await p.getByRole('heading', { name: 'Standings', level: 1 }).waitFor();
   await p.getByText('How the standings work').click();
   rec('F2 standings add up (2 wins from 1 counted set)', (await p.getByText(/2 wins from 1 counted sets/).count()) > 0);
+  await p.getByRole('tab', { name: 'Level' }).click();
+  await p.getByText('How levels work').waitFor();
+  const lvText = await p.locator('ol.list').innerText();
+  rec('F3 level tab: winners at 1.04, losers at 0.96, marked provisional, the rest still at 1.00', (lvText.match(/1\.04/g) ?? []).length === 2 && (lvText.match(/0\.96/g) ?? []).length === 2 && /Provisional/.test(lvText) && (await p.getByText(/Still at 1\.00/).count()) === 1, lvText.replace(/\n/g, ' ').slice(0, 200));
+  await sweep('level');
   await sweep('standings');
 
   // G. Theme choice is remembered.

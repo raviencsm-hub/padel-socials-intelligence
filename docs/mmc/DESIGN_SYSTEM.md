@@ -142,3 +142,7 @@ Nothing below has been changed in the product rules. Each needs the owner's deci
 7. **Colour rule.** The earlier brief reserved green and red for approve and delete. The design reference uses green for live/confirmed/won and red for lost/stale. The reference is followed, always with a text label.
 8. **Brand.** "MMC.", "THE MONDAY CLUB." and "PLAY. COMPETE. EVOLVE." are marked illustrative in the reference. The app keeps the league's own name until a wordmark is approved.
 9. **Display font.** The reference says "subject to font licensing". Barlow Condensed (SIL Open Font Licence) is bundled; it can be swapped in one line.
+
+## 8. Update: Level is built (interim formula)
+
+Decision 7.2 was answered by the organizer: build the level now. Because the document defining the official rating has not been provided, the app uses its own clearly stated method (`src/domain/rating.ts`): team Elo on a 1.00 baseline, win or loss only, larger steps for a player's first 8 sets (provisional), recomputed from the full validated history on every read. It appears as the Level tab in Standings and a level card with trend on the player page. It never affects selection, team splits or the championship. If the official formula differs, only `rating.ts` changes and every level is recalculated from the same match history.

@@ -129,6 +129,35 @@ export function PlayerHistoryPage() {
     <div className="wrap">
       <SeasonNav seasonId={seasonId!} />
       <h1>{data.player.name}</h1>
+      {data.level && (
+        <div className="card">
+          <div className="row between" style={{ alignItems: 'flex-start' }}>
+            <div>
+              <div className="eyebrow">Level</div>
+              <div className="big">{data.level.value.toFixed(2)}</div>
+              <small>
+                {data.level.status === 'unrated'
+                  ? 'Starting level. It moves after the first finished set.'
+                  : `${data.level.change === null || Math.abs(data.level.change) < 0.005 ? 'No change' : `${data.level.change > 0 ? '+' : '−'}${Math.abs(data.level.change).toFixed(2)}`} in the last session played`}
+              </small>
+            </div>
+            <div style={{ textAlign: 'right' }}>
+              <span className={`pill ${data.level.status === 'established' ? 'ok' : 'neutral'}`}>{data.level.status === 'established' ? 'Established' : data.level.status === 'provisional' ? 'Provisional' : 'Not started'}</span>
+              {data.level.rank !== null && (
+                <small style={{ display: 'block', marginTop: 6 }}>
+                  Place {data.level.rank} of {data.level.rated}
+                </small>
+              )}
+            </div>
+          </div>
+          {data.level.history.length > 0 && <LevelTrend history={data.level.history} />}
+          {data.level.status === 'provisional' && (
+            <p className="muted" style={{ fontSize: '0.9rem' }}>
+              Provisional: {data.level.setsToEstablished} more {data.level.setsToEstablished === 1 ? 'set' : 'sets'} until this level is established.
+            </p>
+          )}
+        </div>
+      )}
       {l && (
         <div className="kpis">
           <div className="kpi"><div className="v">{l.sessionsAttended}</div><div className="l">Mondays attended</div></div>
@@ -207,5 +236,28 @@ export function PlayerHistoryPage() {
         </div>
       )}
     </div>
+  );
+}
+
+/** Level at the end of each session played, starting from 1.00. The same numbers are listed in text below the line. */
+function LevelTrend({ history }: { history: { label: string; level: number; sets: number }[] }) {
+  const pts = [{ label: 'Start', level: 1 }, ...history];
+  const lo = Math.min(...pts.map((p) => p.level)) - 0.05;
+  const hi = Math.max(...pts.map((p) => p.level)) + 0.05;
+  const W = 300;
+  const H = 72;
+  const x = (i: number) => (pts.length === 1 ? W / 2 : 6 + (i * (W - 12)) / (pts.length - 1));
+  const y = (v: number) => H - 8 - ((v - lo) / (hi - lo)) * (H - 16);
+  return (
+    <figure style={{ margin: '12px 0 0' }}>
+      <svg viewBox={`0 0 ${W} ${H}`} width="100%" height={H} role="img" aria-label={`Level after each session: ${history.map((h) => `${h.label} ${h.level.toFixed(2)}`).join(', ')}`} preserveAspectRatio="none">
+        <line x1="0" x2={W} y1={y(1)} y2={y(1)} stroke="var(--border)" strokeWidth="1" strokeDasharray="4 4" vectorEffect="non-scaling-stroke" />
+        <polyline fill="none" stroke="var(--accent-text)" strokeWidth="2.5" strokeLinejoin="round" strokeLinecap="round" vectorEffect="non-scaling-stroke" points={pts.map((p, i) => `${x(i)},${y(p.level)}`).join(' ')} />
+      </svg>
+      <figcaption className="muted" style={{ fontSize: '0.85rem' }}>
+        Start 1.00
+        {history.map((h) => ` → ${h.label} ${h.level.toFixed(2)}`).join('')}
+      </figcaption>
+    </figure>
   );
 }

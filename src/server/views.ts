@@ -6,6 +6,7 @@ import { computeMetrics } from '../domain/metrics';
 import { formFor } from '../domain/replay';
 import { computeStandings } from '../domain/scoring';
 import { MINUTE, blockingBufferMinutes, type DomainEvent } from '../domain/types';
+import { LEVEL_RULES, computeLevels, levelRanks, type RatedSet } from '../domain/rating';
 import { describeEvent } from '../shared/describe';
 import type { SeasonData } from './service';
 
@@ -204,6 +205,21 @@ export function liveView(data: SeasonData, eng: SessionEngine, now: number, exte
   };
 }
 
+/** Levels from every counted set of the season, in the order the sets ended. */
+export function levelsFor(data: SeasonData) {
+  const sets: RatedSet[] = [];
+  for (const sid of data.replay.order) {
+    const st = data.replay.engines[sid].state;
+    for (const id of st.matchOrder) {
+      const m = st.matches[id];
+      if (!countsInStandings(m) || !m.teams) continue;
+      sets.push({ sessionId: sid, at: m.endedAt ?? m.startedAt ?? 0, teams: [m.teams[0], m.teams[1]], winner: currentResult(m)!.winnerTeam as 0 | 1 });
+    }
+  }
+  const levels = computeLevels(data.players.map((p) => p.id), sets, data.replay.order);
+  return { levels, ranks: levelRanks(levels) };
+}
+
 export function standingsView(data: SeasonData) {
   const wins: Record<string, number> = {};
   const apps: Record<string, number> = {};
@@ -226,8 +242,10 @@ export function standingsView(data: SeasonData) {
     data.ctx.scoring,
   );
   const ledger = data.replay.ledger;
+  const { levels, ranks } = levelsFor(data);
   return {
     scoring: data.ctx.scoring,
+    levelRules: LEVEL_RULES,
     scoringConfirmed: data.ctx.scoringConfirmed,
     frozenAt: data.season.scoringFrozenAt?.getTime() ?? null,
     rows: rows.map((r) => {
@@ -240,6 +258,10 @@ export function standingsView(data: SeasonData) {
         rankedMinutes: l?.rankedMinutes ?? 0,
         coachSets: l?.coachSets ?? 0,
         balance: l ? l.delivered + l.provisional - l.credit : 0,
+        level: levels[r.playerId]?.level ?? LEVEL_RULES.start,
+        levelStatus: levels[r.playerId]?.status ?? ('unrated' as const),
+        levelChange: levels[r.playerId]?.lastChange ?? null,
+        levelRank: ranks[r.playerId] ?? null,
       };
     }),
     reconciliation: (() => {
@@ -313,7 +335,21 @@ export function playerHistory(data: SeasonData, playerId: string) {
     .map((e) => ({ id: e.id, at: e.recordedAt, text: describeEvent(e, data.ctx.names, tz) }));
   const partners: Record<string, number> = {};
   for (const [id, c] of Object.entries(l?.partners ?? {})) partners[data.ctx.names[id] ?? id] = c;
+  const lv = levelsFor(data);
+  const mine = lv.levels[playerId];
   return {
+    level: mine
+      ? {
+          value: mine.level,
+          status: mine.status,
+          sets: mine.sets,
+          change: mine.lastChange,
+          rank: lv.ranks[playerId] ?? null,
+          rated: Object.values(lv.levels).filter((x) => x.status !== 'unrated').length,
+          setsToEstablished: Math.max(0, LEVEL_RULES.provisionalSets - mine.sets),
+          history: mine.history.map((h) => ({ label: data.sessions.find((x) => x.id === h.sessionId)?.label ?? '', level: h.level, sets: h.sets })),
+        }
+      : null,
     player: { id: playerId, name },
     ledger: l ? { credit: l.credit, delivered: l.delivered, provisional: l.provisional, balance: l.delivered + l.provisional - l.credit, eligibleMinutes: l.eligibleMinutes, coachSets: l.coachSets, sessionsAttended: l.sessionsAttended } : null,
     partners,
