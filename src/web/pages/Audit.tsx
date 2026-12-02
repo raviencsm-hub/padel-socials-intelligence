@@ -53,7 +53,7 @@ export function AuditPage() {
   return (
     <div className="wrap">
       <SeasonNav seasonId={seasonId!} />
-      <h1>Audit &amp; corrections</h1>
+      <h1>History and corrections</h1>
       {org && <Corrections season={season.data} onDone={() => { audit.reload(); season.reload(); }} />}
       {org && (
         <div className="card">

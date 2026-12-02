@@ -1,167 +1,177 @@
 import { useState } from 'react';
 import { Link, useParams } from 'react-router';
 import { api } from '../api';
-import { SeasonNav, useLeague } from '../main';
+import { useLeague } from '../main';
 import { LOCAL } from '../mode';
 import type { SeasonData } from '../types';
-import { ErrorBox, Loading, SessionStatus, useAction, useApi, fmtPct } from '../ui';
+import { ActionBar, ErrorBox, Loading, SessionStatus, useAction, useApi } from '../ui';
 import { fmtClock, fmtDate, nextMondays } from '../../shared/time';
 
 export const POLICY_LABEL: Record<string, string> = {
-  interrupt: 'Interrupt at the boundary — no ranked result',
-  relocate: 'Relocate and continue when a valid court is free',
-  grace: 'Finish under an explicitly confirmed grace window',
+  interrupt: 'Stop the set. It does not count',
+  relocate: 'Move to a free court and carry on',
+  grace: 'Finish, if the venue allows extra time',
 };
 
 export function SeasonPage() {
   const { seasonId } = useParams();
   const { data, error, reload } = useApi<SeasonData>(`/api/seasons/${seasonId}`, { poll: 20000 });
+  const [adding, setAdding] = useState(false);
   if (error) return <div className="wrap"><ErrorBox error={error} retry={reload} /></div>;
   if (!data) return <div className="wrap"><Loading /></div>;
   const tz = data.league.timezone;
   const s = data.season;
-  const top = data.standings.rows.slice(0, 5);
+  const org = data.role === 'organizer';
+  const ranked = data.standings.rows.filter((r) => r.rank !== null);
+  const top = ranked.slice(0, 3);
+  // Lead with the session that needs attention: live now, else the next one not finished.
   const live = data.sessions.find((x) => x.status === 'live');
+  const upcoming = data.sessions.find((x) => x.status === 'draft' || x.status === 'ready');
+  const lead = live ?? upcoming;
+  const past = data.sessions.filter((x) => x !== lead);
+  const noPlayers = data.roster.filter((p) => p.enrolled).length === 0;
+  const when = (x: SeasonData['sessions'][number]) => `${fmtDate(x.scheduledStart, tz)} · ${fmtClock(x.scheduledStart, tz)}–${fmtClock(x.scheduledEnd, tz)}`;
   return (
     <div className="wrap">
-      <SeasonNav seasonId={s.id} />
-      <h1>{s.name}</h1>
-      {s.demoAssumptions && (
-        <div className="banner warn">
-          <strong>Demo assumptions:</strong> the boundary policy (interrupt, no ranked result) and shared ties are labeled pilot defaults, not rules approved by ProSmash.
+      <div className="eyebrow">{s.name}</div>
+      <h1>{live ? 'Playing now' : upcoming ? 'Next session' : 'Season'}</h1>
+      {s.demoAssumptions && <div className="banner">This is the demo season. Its court rules are examples, not agreed with the venue.</div>}
+
+      {lead ? (
+        <div className="card lead">
+          <div className="row between">
+            <h2 style={{ margin: 0 }}>{lead.label}</h2>
+            <SessionStatus status={lead.displayStatus} />
+          </div>
+          <p>{when(lead)}</p>
+          <p className="muted">
+            {lead.status === 'live'
+              ? `${lead.attendance} checked in · ${lead.rankedCompleted} ${lead.rankedCompleted === 1 ? 'set' : 'sets'} finished`
+              : lead.displayStatus === 'ready'
+                ? `${lead.rsvpYes} expected. Everything is set: go live when you are at the courts.`
+                : 'Not set up yet. Add the court times the venue confirmed before you can go live.'}
+          </p>
+        </div>
+      ) : (
+        <div className="card lead">
+          <h2 style={{ margin: 0 }}>No session planned</h2>
+          <p className="muted">{org ? 'Add a session date and it will appear here, ready to set up.' : 'The organizer has not added the next date yet.'}</p>
         </div>
       )}
-      {live && (
-        <Link to={`/session/${live.id}/live`} className="btn primary block" style={{ textDecoration: 'none', margin: '8px 0' }}>
-          ▶ Open live dashboard — {live.label}
-        </Link>
+      {org && noPlayers && (
+        <div className="banner">
+          No players yet. <Link to={`/s/${s.id}/players`}>Add your players</Link> first; you can paste a whole list.
+        </div>
       )}
-      <h2>Mondays</h2>
-      <div className="grid">
-        {data.sessions.map((x) => (
-          <div className="card" key={x.id}>
-            <div className="row between">
-              <h3>{x.label}</h3>
-              <SessionStatus status={x.displayStatus} />
-            </div>
-            <p className="muted">
-              {fmtDate(x.scheduledStart, tz)} · {fmtClock(x.scheduledStart, tz)}–{fmtClock(x.scheduledEnd, tz)}
-            </p>
-            <p>
-              {x.status === 'draft' ? `${x.rsvpYes} RSVP yes` : `${x.attendance} attended · ${x.rankedCompleted} completed ranked sets`}
-            </p>
-            <p className="muted" style={{ fontSize: '0.85rem' }}>
-              Boundary: {POLICY_LABEL[x.boundaryPolicy]} {x.boundaryPolicyConfirmed ? '(confirmed)' : x.demoAssumptions ? '(demo assumption)' : '(not confirmed)'}
-            </p>
-            <div className="row">
-              {(x.status === 'live' || x.status === 'closed' || x.status === 'reopened') && (
-                <Link className="btn small primary" to={`/session/${x.id}/live`}>
-                  {x.status === 'live' ? 'Live dashboard' : 'Session view'}
-                </Link>
-              )}
-              {data.role === 'organizer' && x.status !== 'closed' && (
-                <Link className="btn small" to={`/session/${x.id}/setup`}>
-                  Setup &amp; forecast
-                </Link>
-              )}
-            </div>
-          </div>
-        ))}
-      </div>
-      {data.role === 'organizer' && <NewSession seasonId={s.id} tz={tz} onDone={reload} />}
-      {data.role === 'organizer' && !LOCAL && <PublicLink />}
-      <h2>Standings leaders</h2>
-      <div className="card">
-        {top.length === 0 || top.every((r) => r.rank === null) ? (
-          <p className="muted">No ranked results yet.</p>
-        ) : (
+
+      <h2>Leaders</h2>
+      {top.length === 0 ? (
+        <p className="muted">Nobody has a result yet. The top three appear here after the first finished set.</p>
+      ) : (
+        <div className="card">
           <ul className="list">
             {top.map((r) => (
               <li key={r.playerId}>
+                <span className="big" style={{ minWidth: 40 }}>{r.rank}</span>
                 <span className="who">
-                  <strong>
-                    {r.rank ?? '—'}. {r.name}
-                  </strong>
+                  <strong>{r.name}</strong>
                   <small>
-                    {r.wins} wins · {r.appearances} sets · raw {fmtPct(r.rawRate)}
+                    {r.wins} {r.wins === 1 ? 'win' : 'wins'} from {r.appearances} {r.appearances === 1 ? 'set' : 'sets'}
                   </small>
                 </span>
               </li>
             ))}
           </ul>
-        )}
-        <Link to={`/s/${s.id}/standings`}>Full standings →</Link>
-      </div>
-      <h2>Frozen rules</h2>
-      <div className="card explain">
-        <p>
-          <strong>Championship:</strong> total validated ranked wins.{' '}
-          {s.scoring.tiePolicy === 'shared' ? 'Equal wins share a rank (1, 1, 3).' : 'Equal wins are ordered by raw win rate (an extra loss can lower a tied rank).'}
-        </p>
-        <p>
-          <strong>Performance (separate):</strong> raw win rate and adjusted rate (wins + {s.scoring.adjustedK / 2}) / (sets + {s.scoring.adjustedK}). No attendance points, no minimum-match qualification.
-        </p>
-        <p>
-          <strong>Results:</strong> only completed, validated full sets (6–0…6–4, 7–5, 7–6) count. Interrupted, cancelled and coach sets never create ranked results.
-        </p>
-        <p className="muted">
-          {s.scoringFrozenAt ? `Frozen since ${fmtDate(s.scoringFrozenAt, tz)} (first ranked start).` : s.scoringConfirmedAt ? 'Confirmed; freezes when the first ranked set starts.' : 'Not yet confirmed — required before live play.'}{' '}
-          <Link to={`/s/${s.id}/rules`}>Rules page →</Link>
-        </p>
-      </div>
+          <Link className="btn ghost block" to={`/s/${s.id}/standings`}>
+            See full standings
+          </Link>
+        </div>
+      )}
+
+      {past.length > 0 && (
+        <>
+          <h2>All sessions</h2>
+          <div className="menu">
+            {past.map((x) => (
+              <Link key={x.id} to={x.status === 'draft' || x.status === 'ready' ? `/session/${x.id}/setup` : `/session/${x.id}/live`}>
+                <strong>{x.label}</strong>
+                <span>
+                  {fmtDate(x.scheduledStart, tz)} · {x.status === 'closed' || x.status === 'reopened' ? `${x.attendance} played, ${x.rankedCompleted} sets` : x.displayStatus === 'ready' ? 'ready to go live' : 'not set up yet'}
+                </span>
+              </Link>
+            ))}
+          </div>
+        </>
+      )}
+
+      {org && (
+        <>
+          <h2>Plan ahead</h2>
+          {adding ? <NewSession seasonId={s.id} tz={tz} onDone={() => { setAdding(false); reload(); }} onCancel={() => setAdding(false)} /> : <button className="btn ghost" onClick={() => setAdding(true)}>Add a session date</button>}
+          {!LOCAL && <PublicLink />}
+        </>
+      )}
+
+      {lead && lead.status === 'live' && (
+        <ActionBar title={lead.label} detail="Session in progress">
+          <Link className="btn primary" to={`/session/${lead.id}/live`}>
+            Open session
+          </Link>
+        </ActionBar>
+      )}
+      {lead && lead.status !== 'live' && org && (
+        <ActionBar title={lead.label} detail={lead.displayStatus === 'ready' ? 'Ready when you are' : 'Needs court times'}>
+          <Link className="btn primary" to={`/session/${lead.id}/setup`}>
+            {lead.displayStatus === 'ready' ? 'Review and go live' : 'Set up session'}
+          </Link>
+        </ActionBar>
+      )}
     </div>
   );
 }
 
-function NewSession({ seasonId, tz, onDone }: { seasonId: string; tz: string; onDone: () => void }) {
-  const [open, setOpen] = useState(false);
+function NewSession({ seasonId, tz, onDone, onCancel }: { seasonId: string; tz: string; onDone: () => void; onCancel: () => void }) {
   const [date, setDate] = useState(() => nextMondays(Date.now(), 1, tz)[0]);
   const [start, setStart] = useState('10:00');
   const [end, setEnd] = useState('14:00');
   const [label, setLabel] = useState('Monday');
   const { busy, run } = useAction();
-  if (!open)
-    return (
-      <button className="btn" onClick={() => setOpen(true)}>
-        + Add a Monday
-      </button>
-    );
   return (
     <div className="card">
-      <h3>Add a session</h3>
+      <h3>Add a session date</h3>
       <label className="field">
-        Label
-        <input value={label} onChange={(e) => setLabel(e.target.value)} />
+        Name
+        <input id="session-label" value={label} onChange={(e) => setLabel(e.target.value)} />
       </label>
       <label className="field">
-        Date ({tz})
-        <input type="date" value={date} onChange={(e) => setDate(e.target.value)} />
+        Date
+        <input id="session-date" type="date" value={date} onChange={(e) => setDate(e.target.value)} />
       </label>
       <div className="win-row">
         <label className="field">
           Start
-          <input type="time" value={start} onChange={(e) => setStart(e.target.value)} />
+          <input id="session-start" type="time" value={start} onChange={(e) => setStart(e.target.value)} />
         </label>
         <label className="field">
           End
-          <input type="time" value={end} onChange={(e) => setEnd(e.target.value)} />
+          <input id="session-end" type="time" value={end} onChange={(e) => setEnd(e.target.value)} />
         </label>
       </div>
+      <p className="muted">Times are in {tz.replace('_', ' ')} time.</p>
       <div className="row">
         <button
           className="btn primary"
-          disabled={busy}
+          disabled={busy || !label.trim()}
           onClick={() =>
             run(async () => {
               await api.post(`/api/seasons/${seasonId}/sessions`, { label, localDate: date, startTime: start, endTime: end });
-              setOpen(false);
               onDone();
-            }, 'Session added as a draft.')
+            }, `${label} added. Next: set its court times.`)
           }
         >
-          Save draft
+          Add session
         </button>
-        <button className="btn ghost" onClick={() => setOpen(false)}>
+        <button className="btn ghost" onClick={onCancel}>
           Cancel
         </button>
       </div>

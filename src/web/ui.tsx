@@ -78,9 +78,11 @@ export function useAction() {
         else if (msg) toast(msg);
         return r;
       } catch (e) {
+        // A refusal (the app said no, with a reason) and a fault (something broke) must not look alike.
         const err = e as ApiError;
-        const prefix = err.code === 'availability_changed' ? 'Availability changed — refreshed. ' : '';
-        toast(prefix + (err.message ?? 'Something went wrong.'), 'error');
+        const fault = !(e instanceof ApiError) || err.status >= 500;
+        const prefix = fault ? 'Something went wrong. ' : err.code === 'availability_changed' ? 'This changed while you were looking. ' : '';
+        toast(prefix + (err.message ?? 'Please try again.'), fault ? 'error' : 'ok');
         return undefined;
       } finally {
         setBusy(false);
@@ -103,8 +105,8 @@ export function Sheet({ title, onClose, children }: { title: string; onClose: ()
       <div className="sheet" role="dialog" aria-modal="true" aria-label={title} onClick={(e) => e.stopPropagation()}>
         <div className="row between">
           <h2 style={{ margin: 0 }}>{title}</h2>
-          <button className="btn small ghost" onClick={onClose} aria-label="Close">
-            ✕ Close
+          <button className="btn small ghost" onClick={onClose}>
+            Close
           </button>
         </div>
         {children}
@@ -125,41 +127,38 @@ export function ErrorBox({ error, retry }: { error: ApiError | null; retry?: () 
   if (!error) return null;
   return (
     <div className="banner bad" role="alert">
-      <strong>Could not load.</strong> {error.message} {retry && <button className="btn small" onClick={retry}>Try again</button>}
+      {error.message} {retry && <button className="btn small" onClick={retry}>Try again</button>}
     </div>
   );
 }
 
-const STATUS: Record<string, [string, string, string]> = {
-  ready: ['ok', '●', 'Ready'],
-  reserved: ['info', '◆', 'Reserved'],
-  playing: ['info', '▶', 'Playing'],
-  resting: ['warn', '❚❚', 'Resting'],
-  left: ['neutral', '⏏', 'Left'],
-  absent: ['neutral', '○', 'Not checked in'],
+// Status is carried by words and a shape, never by colour alone.
+const STATUS: Record<string, [string, string]> = {
+  ready: ['', 'Ready'],
+  reserved: ['info', 'Reserved'],
+  playing: ['info', 'Playing'],
+  resting: ['neutral', 'Resting'],
+  left: ['neutral', 'Left'],
+  absent: ['neutral', 'Not here'],
 };
 export function StatusPill({ status, label }: { status: string; label?: string }) {
-  const [cls, icon, text] = STATUS[status] ?? ['neutral', '•', status];
-  return (
-    <span className={`pill ${cls}`}>
-      <span aria-hidden>{icon}</span> {label ?? text}
-    </span>
-  );
+  const [cls, text] = STATUS[status] ?? ['neutral', status];
+  return <span className={`pill ${cls}`}>{label ?? text}</span>;
 }
 
 export function SessionStatus({ status }: { status: string }) {
   const map: Record<string, [string, string]> = {
-    draft: ['neutral', 'Draft'],
-    ready: ['info', 'Ready to activate'],
-    live: ['ok', 'Live'],
-    closed: ['neutral', 'Closed'],
-    reopened: ['warn', 'Reopened for corrections'],
+    draft: ['neutral', 'Not set up yet'],
+    ready: ['info', 'Ready to go live'],
+    live: ['live', 'Live now'],
+    closed: ['neutral', 'Finished'],
+    reopened: ['warn', 'Open for corrections'],
   };
   const [cls, text] = map[status] ?? ['neutral', status];
   return <span className={`pill ${cls}`}>{text}</span>;
 }
 
-export const fmtBalance = (b: number) => (b < -0.05 ? `owed ${Math.abs(b).toFixed(1)}` : b > 0.05 ? `ahead ${b.toFixed(1)}` : 'even');
+export const fmtBalance = (b: number) => (b < -0.05 ? `${Math.abs(b).toFixed(1)} sets behind` : b > 0.05 ? `${b.toFixed(1)} sets ahead` : 'level');
 export const fmtMin = (m: number | null | undefined) => (m === null || m === undefined ? '—' : `${Math.round(m)} min`);
 export const fmtPct = (x: number | null | undefined) => (x === null || x === undefined ? '—' : `${(x * 100).toFixed(1)}%`);
 
@@ -192,7 +191,7 @@ export function ConfirmButton({ label, confirmLabel, onConfirm, className = 'btn
   }, [armed]);
   return (
     <button
-      className={className}
+      className={`${className}${armed ? ' armed' : ''}`}
       disabled={disabled}
       aria-live="polite"
       onClick={() => {
@@ -203,6 +202,63 @@ export function ConfirmButton({ label, confirmLabel, onConfirm, className = 'btn
       }}
     >
       {armed ? confirmLabel : label}
+    </button>
+  );
+}
+
+/** The screen's one primary action, fixed at the bottom within thumb reach, with a summary of the current choice. */
+export function ActionBar({ title, detail, children, tabs = true }: { title?: ReactNode; detail?: ReactNode; children: ReactNode; tabs?: boolean }) {
+  return (
+    <div className={`actionbar${tabs ? '' : ' no-tabs'}`} role="region" aria-label="Next step">
+      <div className="inner">
+        {(title || detail) && (
+          <div className="summary">
+            {title && <strong>{title}</strong>}
+            {detail && <span>{detail}</span>}
+          </div>
+        )}
+        {children}
+      </div>
+    </div>
+  );
+}
+
+// ------------------------------------------------------------- theme
+const THEME_KEY = 'mmc-league-theme';
+export type Theme = 'light' | 'dark';
+/** Light is the default (readable courtside in daylight); the person's choice is remembered. */
+export function currentTheme(): Theme {
+  try {
+    const t = localStorage.getItem(THEME_KEY);
+    if (t === 'light' || t === 'dark') return t;
+  } catch {
+    /* storage unavailable */
+  }
+  const attr = document.documentElement.getAttribute('data-theme');
+  return attr === 'dark' ? 'dark' : 'light';
+}
+export function applyTheme(t: Theme, remember = true) {
+  document.documentElement.setAttribute('data-theme', t);
+  if (remember)
+    try {
+      localStorage.setItem(THEME_KEY, t);
+    } catch {
+      /* storage unavailable */
+    }
+}
+export function ThemeToggle() {
+  const [t, setT] = useState<Theme>(currentTheme());
+  const next: Theme = t === 'light' ? 'dark' : 'light';
+  return (
+    <button
+      className="btn small ghost"
+      aria-pressed={t === 'dark'}
+      onClick={() => {
+        applyTheme(next);
+        setT(next);
+      }}
+    >
+      {t === 'light' ? 'Dark mode' : 'Light mode'}
     </button>
   );
 }

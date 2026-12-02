@@ -17,7 +17,7 @@ export function ReviewPage() {
       <p className="muted">Descriptive pilot measurements from recorded history. No universal pass/fail threshold has been established; reference values are comparisons, not promises.</p>
       <div className="kpis">
         <div className="kpi"><div className="v">{m.totals.rankedCompleted}</div><div className="l">Completed ranked sets</div></div>
-        <div className="kpi"><div className="v">{m.totals.validatedResults}</div><div className="l">Validated results ({m.totals.reconciles ? 'reconciled ✓' : 'mismatch ✗'})</div></div>
+        <div className="kpi"><div className="v">{m.totals.validatedResults}</div><div className="l">Counted results ({m.totals.reconciles ? 'numbers add up' : 'numbers do not add up'})</div></div>
         <div className="kpi"><div className="v">{m.totals.coachSets}</div><div className="l">Coach sets (unranked)</div></div>
         <div className="kpi"><div className="v">{m.totals.interrupted}</div><div className="l">Interrupted starts</div></div>
         <div className="kpi"><div className="v">{fmtPct(m.repeatPartnerRate)}</div><div className="l">Repeat partnerships ({m.repeatPartnerships}/{m.partnerships})</div></div>

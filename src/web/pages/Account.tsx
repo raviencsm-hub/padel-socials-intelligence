@@ -175,7 +175,7 @@ function SignedOut({ hasLeague, onRestored }: { hasLeague: boolean; onRestored: 
           <input id="acct-code" inputMode="numeric" autoComplete="one-time-code" value={code} onChange={(e) => setCode(e.target.value)} required={mode === 'resetcode'} />
         </label>
       )}
-      {error && <div className="banner bad" role="alert">{error}</div>}
+      {error && <div className="banner" role="alert">{error}</div>}
       <button className="btn primary block" type="submit" disabled={busy}>
         {busy ? 'Working…' : mode === 'signin' ? 'Sign in' : mode === 'create' ? 'Create account' : mode === 'verify' ? (code.trim() ? 'Confirm code' : 'I confirmed — sign in') : mode === 'reset' ? 'Email me a reset code' : 'Set new password and sign in'}
       </button>
@@ -219,7 +219,7 @@ function SignedIn({ onRestored }: { onRestored: () => void }) {
         Signed in as <strong>{st.email}</strong>
       </p>
       {st.error ? (
-        <div className={`banner ${st.error === 'offline' ? 'warn' : 'bad'}`} role="alert">
+        <div className={st.error === 'server' ? 'banner bad' : 'banner'} role="alert">
           {account.MESSAGES[st.error]}
         </div>
       ) : (

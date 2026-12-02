@@ -7,7 +7,7 @@ async function login(page: Page, email = 'organizer@example.com', password = 'co
   await page.getByLabel('Email').fill(email);
   await page.getByLabel('Password').fill(password);
   await page.getByRole('button', { name: 'Sign in' }).click();
-  await expect(page.getByRole('heading', { name: 'Mondays' })).toBeVisible();
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText(/Next session|Playing now|Season/);
 }
 
 async function noHorizontalScroll(page: Page) {
@@ -16,80 +16,87 @@ async function noHorizontalScroll(page: Page) {
   expect(sw, `page must not scroll horizontally at 390px: ${wide.join(' | ')}`).toBeLessThanOrEqual(cw);
 }
 
-async function advance(page: Page, minutes: 1 | 5 | 15 | 45) {
-  await page.getByRole('button', { name: `+${minutes} min` }).click();
+const advance = async (page: Page, minutes: 5 | 15 | 45) => {
+  await page.getByRole('button', { name: `Move the demo clock forward ${minutes} minutes` }).click();
   await page.waitForTimeout(600);
-}
+};
+const liveTab = (page: Page, name: string) => page.getByRole('tab', { name: new RegExp(`^${name}`) });
+const appTab = (page: Page, name: string) => page.locator('nav.tabbar').getByRole('link', { name, exact: true });
 
 test.describe.serial('organizer on a 390px phone', () => {
   test('setup → live → check-in → suggestion → reserve/start → rest/return → result → court loss', async ({ page }) => {
     await login(page);
     await noHorizontalScroll(page);
-    await page.screenshot({ path: `${SHOTS}/01-season.png`, fullPage: true });
+    await page.screenshot({ path: `${SHOTS}/01-home.png`, fullPage: true });
 
-    await page.getByRole('link', { name: 'Setup & forecast' }).click();
-    await expect(page.getByText('Naive court-only')).toBeVisible({ timeout: 30_000 });
+    await page.getByRole('link', { name: 'Review and go live' }).click();
+    await expect(page.getByText(/most likely about/)).toBeVisible({ timeout: 30_000 });
     await noHorizontalScroll(page);
-    await page.screenshot({ path: `${SHOTS}/02-setup-forecast.png`, fullPage: true });
-    await page.getByRole('button', { name: 'Activate live session' }).click();
-    await page.getByRole('link', { name: 'Go to live dashboard' }).click();
-    await expect(page.getByRole('heading', { name: 'Next up' })).toBeVisible();
+    await page.screenshot({ path: `${SHOTS}/02-go-live.png`, fullPage: true });
+    await page.getByRole('button', { name: 'Go live' }).click();
+    await expect(page.getByRole('heading', { name: 'Next up', level: 1 })).toBeVisible();
 
-    // Demo clock to 10:25 so RSVP'd arrivals are due; bulk check-in.
+    // Demo clock to about 10:25 so expected arrivals are due; check everyone in with the one primary action.
     await advance(page, 45);
+    await liveTab(page, 'Players').click();
     await page.getByRole('tab', { name: /Not here/ }).click();
-    await page.getByRole('button', { name: /Check in all \d+ expected/ }).click();
+    await page.getByRole('button', { name: /Check in all \d+/ }).click();
     await expect(page.getByText(/players checked in/)).toBeVisible({ timeout: 20_000 });
-    await page.reload();
-    await expect(page.getByRole('button', { name: 'Reserve Court 1' })).toBeVisible();
+    await liveTab(page, 'Now').click();
+    const reserve = page.getByRole('button', { name: /^Reserve Court \d$/ });
+    await expect(reserve).toBeVisible();
+    await expect(page.locator('.btn.primary:visible')).toHaveCount(1); // one primary action per screen
     await noHorizontalScroll(page);
-    await page.screenshot({ path: `${SHOTS}/03-live-suggestions.png`, fullPage: true });
+    await page.screenshot({ path: `${SHOTS}/03-live-next-up.png`, fullPage: true });
+    await expect(page.getByText(/has had the least play for the time spent here/).first()).toBeVisible();
 
-    // The explanation names the most-owed player.
-    await expect(page.getByText(/is most behind in ranked opportunities/).first()).toBeVisible();
-
-    // Reserve and start Court 1 (double tap is harmless: same idempotency key).
-    const reserve = page.getByRole('button', { name: 'Reserve Court 1' });
+    // Reserve and start (a double tap is harmless: same idempotency key).
     await reserve.dblclick();
-    await expect(page.getByRole('button', { name: '▶ Start' })).toBeVisible();
-    await page.getByRole('button', { name: '▶ Start' }).click();
-    await expect(page.getByRole('button', { name: 'Set finished' })).toBeVisible();
+    const start = page.getByRole('button', { name: /^Start Court \d$/ });
+    await expect(start).toBeVisible();
+    await start.click();
+    await expect(page.getByRole('button', { name: 'Set finished' }).first()).toBeVisible();
 
-    // Rest and return a ready player.
-    await page.getByRole('tab', { name: /^Ready/ }).click();
-    const firstRest = page.getByRole('button', { name: 'Rest' }).first();
-    await firstRest.click();
-    await expect(page.getByText(/is resting \(no penalty\)/)).toBeVisible();
+    // Rest and return a waiting player.
+    await liveTab(page, 'Players').click();
+    await page.getByRole('tab', { name: /^Waiting/ }).click();
+    await page.getByRole('button', { name: 'Rest' }).first().click();
+    await expect(page.getByText(/is resting/)).toBeVisible();
     await page.getByRole('tab', { name: /^Resting/ }).click();
     await page.getByRole('button', { name: 'Return' }).first().click();
     await expect(page.getByText(/is ready\./)).toBeVisible();
 
     // Finish the set with a valid score.
     await advance(page, 45);
+    await liveTab(page, 'Now').click();
     await page.getByRole('button', { name: 'Set finished' }).first().click();
     await page.locator('.score-grid').first().getByRole('button', { name: '6–3' }).click();
     await expect(page.getByText(/win 6–3/)).toBeVisible();
     await noHorizontalScroll(page);
     await page.screenshot({ path: `${SHOTS}/04-result-entry.png`, fullPage: true });
     await page.getByRole('button', { name: 'Confirm result' }).click();
-    await expect(page.getByRole('heading', { name: 'Finished today' })).toBeVisible();
+    await expect(page.getByText('Set recorded.')).toBeVisible();
 
-    // Court loss mid-set: start Court 2, then the venue withdraws it.
+    // Court loss mid-set: start the next suggested set, then the venue takes that court back.
     await page.reload();
-    await page.getByRole('button', { name: 'Reserve Court 2' }).click();
-    await page.getByRole('button', { name: '▶ Start' }).first().click();
+    const next = page.getByRole('button', { name: /^Reserve Court \d$/ });
+    const court = (await next.innerText()).match(/\d/)![0];
+    await next.click();
+    await page.getByRole('button', { name: `Start Court ${court}` }).click();
     await expect(page.getByRole('button', { name: 'Set finished' }).first()).toBeVisible();
-    const court2 = page.locator('.card', { has: page.getByText('Court 2', { exact: true }) }).first();
-    await court2.getByRole('button', { name: /Court withdrawn by venue/ }).click();
+    await liveTab(page, 'Courts').click();
+    const card = page.locator('.card', { has: page.getByText(`Court ${court}`, { exact: true }) }).first();
+    await card.getByRole('button', { name: 'The venue took this court back' }).click();
     await page.getByLabel('Reason').fill('Private booking arrived early');
-    await page.getByRole('button', { name: 'Withdraw Court 2' }).click();
-    await advance(page, 1);
-    await expect(page.getByText(/Boundary attention: confirm physical state/).first()).toBeVisible();
+    await page.getByRole('button', { name: `Withdraw Court ${court}` }).click();
+    await advance(page, 5);
+    await liveTab(page, 'Now').click();
+    await expect(page.getByText(/the booking time has passed/).first()).toBeVisible();
     await noHorizontalScroll(page);
     await page.screenshot({ path: `${SHOTS}/05-court-loss.png`, fullPage: true });
-    // Resolve truthfully: stop the set (no ranked result).
-    const attention = page.locator('.card.urgent').first();
-    await attention.getByRole('button', { name: 'Stop' }).click();
+    // Resolve truthfully: one question, then stop the set (no ranked result).
+    await page.getByRole('button', { name: 'Record what happened' }).last().click();
+    await page.getByRole('button', { name: /They stopped/ }).click();
     await page.getByRole('button', { name: 'Record interruption' }).click();
     await expect(page.getByText(/interrupted \(no ranked result\)/)).toBeVisible();
   });
@@ -100,25 +107,26 @@ test.describe.serial('organizer on a 390px phone', () => {
     await login(a);
     await login(b);
     for (const p of [a, b]) {
-      await p.getByRole('link', { name: /Open live dashboard/ }).click();
-      await expect(p.getByRole('heading', { name: 'Next up' })).toBeVisible();
+      await p.getByRole('link', { name: 'Open session' }).click();
+      await expect(p.getByRole('heading', { name: 'Next up', level: 1 })).toBeVisible();
     }
-    const btnA = a.getByRole('button', { name: /^Reserve Court \d$/ }).first();
-    const label = await btnA.textContent();
-    const btnB = b.getByRole('button', { name: label!.trim() });
+    const btnA = a.getByRole('button', { name: /^Reserve Court \d$/ });
+    const label = (await btnA.innerText()).trim();
+    const btnB = b.getByRole('button', { name: label });
     await expect(btnB).toBeVisible();
     await btnA.click();
     await expect(a.getByText(/reserved\. Start when players/)).toBeVisible();
     await btnB.click();
-    await expect(b.getByText(/Availability changed/)).toBeVisible();
+    await expect(b.getByText(/This changed while you were looking/)).toBeVisible();
     await b.reload();
-    await expect(b.getByRole('button', { name: '▶ Start' }).first()).toBeVisible(); // second device shows the persisted reservation
+    await expect(b.getByRole('button', { name: /^Start Court \d$/ })).toBeVisible(); // the second device shows the saved reservation
   });
 
   test('corrections: preview impact then commit a winner correction', async ({ page }) => {
     await login(page);
-    await page.getByRole('link', { name: 'Audit & corrections' }).click();
-    await page.getByLabel('Session').selectOption({ label: 'Monday 4 (live)' });
+    await appTab(page, 'More').click();
+    await page.getByRole('link', { name: /History and corrections/ }).click();
+    await page.getByRole('combobox', { name: 'Session', exact: true }).selectOption({ label: 'Monday 4 (live)' });
     await page.getByLabel('Match').selectOption({ index: 1 });
     await page.getByLabel('Games, first team').fill('3');
     await page.getByLabel('Games, second team').fill('6');
@@ -135,8 +143,11 @@ test.describe.serial('organizer on a 390px phone', () => {
 
   test('standings and public read-only link', async ({ page, request }) => {
     await login(page);
-    await page.getByRole('link', { name: 'Standings', exact: true }).first().click();
-    await expect(page.getByText(/wins = 2 ×/)).toBeVisible();
+    await appTab(page, 'Standings').click();
+    await expect(page.getByRole('heading', { name: 'Standings', level: 1 })).toBeVisible();
+    await page.getByText('How the standings work').click();
+    await expect(page.getByText(/\d+ wins from \d+ counted sets/)).toBeVisible();
+    await noHorizontalScroll(page);
     await page.screenshot({ path: `${SHOTS}/07-standings.png`, fullPage: true });
     const me = await (await page.request.get('/api/me')).json();
     const league = await (await page.request.get(`/api/leagues/${me.leagues[0].leagueId}`)).json();
@@ -151,9 +162,10 @@ test.describe.serial('organizer on a 390px phone', () => {
 
   test('read-only viewer sees no organizer controls and cannot mutate by direct request', async ({ page }) => {
     await login(page, 'viewer@example.com', 'viewer-demo-2026');
-    await page.getByRole('link', { name: /Open live dashboard/ }).click();
-    await expect(page.getByRole('heading', { name: 'Courts' })).toBeVisible();
-    await expect(page.getByRole('button', { name: /Reserve Court|Check in|Rest/ })).toHaveCount(0);
+    await page.getByRole('link', { name: 'Open session' }).click();
+    await expect(page.getByRole('heading', { name: 'Next up', level: 1 })).toBeVisible();
+    await expect(page.getByText(/Only the organizer can make changes/)).toBeVisible();
+    await expect(page.getByRole('button', { name: /Reserve Court|Start Court|Check in|^Rest$|Set finished/ })).toHaveCount(0);
     const sessionId = page.url().split('/session/')[1].split('/')[0];
     const r = await page.request.post(`/api/sessions/${sessionId}/commands`, { data: { idempotencyKey: 'viewer-attempt-1', command: { type: 'close' } } });
     expect(r.status()).toBe(403);

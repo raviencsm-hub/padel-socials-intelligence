@@ -16,7 +16,7 @@ const html = `<!doctype html>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#0f5132">
+<meta name="theme-color" content="#ffffff">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="MMC League">
@@ -26,6 +26,7 @@ const html = `<!doctype html>
 <link rel="apple-touch-icon" href="icon-180.png">
 </head>
 <body>
+<noscript><p style="font:16px system-ui;padding:24px">MMC League needs JavaScript to run. Turn it on in your browser settings, then reload this page.</p></noscript>
 ${body}
 <script>
 if ('serviceWorker' in navigator) window.addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(() => {}));
@@ -46,8 +47,8 @@ fs.writeFileSync(
       scope: './',
       display: 'standalone',
       orientation: 'portrait',
-      background_color: '#f4f6f3',
-      theme_color: '#0f5132',
+      background_color: '#f1f3f5',
+      theme_color: '#14181b',
       icons: [
         { src: 'icon-192.png', sizes: '192x192', type: 'image/png', purpose: 'any maskable' },
         { src: 'icon-512.png', sizes: '512x512', type: 'image/png', purpose: 'any maskable' },

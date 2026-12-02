@@ -147,3 +147,13 @@ Screenshots from the e2e run (390 px) are in `docs/screenshots/`.
 ## Not done / external setup still needed
 
 See "Remaining issues" in `docs/mmc/IMPLEMENTATION.md`. Nothing has been deployed, no paid service has been used, and ProSmash has not been contacted. Before live use, the organizer must record the venue-agreed boundary policy (launch decision B) and confirm the standings tie rule (launch decision A) in the app.
+
+## Design
+
+The interface follows one brief: one job per screen, the best option first, and one main action at the bottom of the screen.
+
+- Bottom tabs: Home, Standings, Players, More. A live session has its own tabs: Now, Courts, Players, More.
+- One accent colour (yellow fill, dark text). Red appears only on delete and stop actions.
+- Light and dark themes (More → Appearance); the choice is remembered on the device.
+- Works down to 320px wide, every control is at least 44px tall, and text contrast is 4.5:1 or better in both themes.
+- `npm run audit:personal` checks these in a real browser on every deploy.

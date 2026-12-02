@@ -2,7 +2,7 @@ import { useEffect, useMemo, useState } from 'react';
 import { Link } from 'react-router';
 import { api, sendCommand, ApiError } from '../api';
 import type { LiveData, MatchData } from '../types';
-import { ConfirmButton, ErrorBox, Loading, SessionStatus, Sheet, StatusPill, Teams, fmtBalance, useAction, useApi } from '../ui';
+import { ActionBar, ConfirmButton, ErrorBox, Loading, SessionStatus, Sheet, StatusPill, Teams, fmtBalance, useAction, useApi } from '../ui';
 import { fmtClock, zonedToInstant } from '../../shared/time';
 
 const uuid = () => (crypto.randomUUID ? crypto.randomUUID() : `k-${Date.now()}-${Math.random()}`);
@@ -21,146 +21,312 @@ export function LivePage({ sessionId }: { sessionId: string }) {
   return <Live data={data} reload={reload} stale={!!error} />;
 }
 
+type Tab = 'now' | 'courts' | 'players' | 'more';
+type SheetState = null | { kind: string; match?: MatchData; player?: Player; proposal?: Proposal; court?: number };
+
 function Live({ data, reload, stale }: { data: LiveData; reload: () => void; stale: boolean }) {
   const tz = data.league.timezone;
   const s = data.session;
   const org = data.role === 'organizer' && s.status === 'live';
-  const [sheet, setSheet] = useState<null | { kind: string; match?: MatchData; player?: Player; proposal?: Proposal; court?: number }>(null);
+  const [tab, setTab] = useState<Tab>('now');
+  const [sheet, setSheet] = useState<SheetState>(null);
+  const { busy, run } = useAction();
   const close = () => setSheet(null);
   const done = () => {
     setSheet(null);
     reload();
   };
+  const names = Object.fromEntries(data.players.map((x) => [x.id, x.name]));
   const urgent = data.exceptions.filter((e) => e.severity === 'urgent');
   const other = data.exceptions.filter((e) => e.severity !== 'urgent');
-  return (
-    <div className="wrap">
-      <nav className="nav">
-        <Link to={`/s/${data.season.id}`}>← Season</Link>
-        <Link to={`/session/${s.id}/setup`}>Setup &amp; forecast</Link>
-        <Link to={`/s/${data.season.id}/standings`}>Standings</Link>
-      </nav>
-      <div className="row between">
-        <h1>
-          {s.label} · <span className="mono">{fmtClock(data.now, tz)}</span>
-        </h1>
-        <SessionStatus status={s.displayStatus} />
-      </div>
-      <p className="muted" style={{ fontSize: '0.88rem' }}>
-        Start buffer {data.rules.startBufferMinutes} min (pilot assumption) · boundary: {s.boundaryPolicy}
-        {s.boundaryPolicyConfirmed ? '' : s.demoAssumptions ? ' (demo assumption)' : ' (unconfirmed)'} · coaching {s.coachingEnabled ? 'on' : 'off'}
-      </p>
-      {stale && <div className="banner warn">Connection problem — showing the last saved state. It refreshes automatically.</div>}
-      {s.status !== 'live' && (
-        <div className="banner info">
-          This session is {s.status}. {s.status === 'draft' && <Link to={`/session/${s.id}/setup`}>Finish setup to go live.</Link>}
-          {(s.status === 'closed' || s.status === 'reopened') && <Link to={`/s/${data.season.id}/audit`}> Corrections are on the Audit page.</Link>}
-        </div>
-      )}
+  const playing = data.active.filter((m) => m.status === 'in_progress').sort((x, y) => (x.startedAt ?? 0) - (y.startedAt ?? 0));
+  const attention = playing.find((m) => m.boundary === 'attention');
+  const reserved = data.active.filter((m) => m.status === 'reserved').sort((x, y) => x.expiresAt - y.expiresAt)[0];
+  const proposals = data.recommendations.proposals;
+  const lead = proposals.find((p) => p.kind === 'ranked' && !p.holdAdvice) ?? proposals[0];
+  const others = proposals.filter((p) => p !== lead);
+  const expected = data.players.filter((p) => p.status === 'absent' && !p.archived && p.rsvp?.status === 'yes' && (p.rsvp.expectedArrival ?? 0) <= data.now);
+  const ready = data.players.filter((p) => p.status === 'ready').length;
+  // One key per intended action, so a double tap or a retry can never do it twice.
+  const reserveKey = useMemo(uuid, [lead?.court, lead?.players.join(), data.recommendations.basisVersion]);
+  const startKey = useMemo(uuid, [reserved?.id]);
+  const teamLine = (t: { name: string }[][] | null, ps: { name: string }[]) => (t ? `${t[0].map((x) => x.name).join(' & ')} vs ${t[1].map((x) => x.name).join(' & ')}` : ps.map((x) => x.name).join(', '));
+  const leadTeams = lead?.teams ? lead.teams.map((t) => t.map((id) => ({ id, name: names[id] }))) : null;
+
+  const nowTab = (
+    <>
       {urgent.map((e, i) => (
-        <div key={i} className="banner bad" role="alert">
-          <strong>⚠ Action needed:</strong> {e.text}
+        <div key={i} className="banner attn" role="alert">
+          {e.text}
         </div>
       ))}
-
-      {org && (
-        <>
-          <h2>Next up</h2>
-          {data.recommendations.proposals.length === 0 && (
-            <div className="card">
-              <p>
-                <strong>No match can start right now.</strong>
-              </p>
-              <ul>
-                {data.recommendations.idle.map((x) => (
-                  <li key={x.court}>{x.reason}</li>
-                ))}
-                {data.recommendations.idle.length === 0 && <li>No court is open and free.</li>}
-              </ul>
-            </div>
-          )}
-          {data.recommendations.proposals.map((p) => (
+      {!org && s.status === 'live' && <div className="banner">You are viewing this session. Only the organizer can make changes.</div>}
+      {org && reserved && (
+        <div className="card lead">
+          <div className="eyebrow">Ready to start · Court {reserved.court}</div>
+          <Teams teams={reserved.teams} players={reserved.players} />
+          <p className="muted">
+            {reserved.kind === 'coach' ? 'Coach set, not ranked. ' : ''}Held for these players until {fmtClock(reserved.expiresAt, tz)}. Start when they are on court.
+          </p>
+          <button className="btn quiet" disabled={busy} onClick={() => run(async () => { const r = await sendCommand(s.id, { type: 'cancel', matchId: reserved.id, reason: 'Cancelled by organizer before start' }); reload(); return r; }, 'Reservation cancelled. The players are back in the queue.')}>
+            Cancel this reservation
+          </button>
+        </div>
+      )}
+      {org && !reserved && lead && <SuggestionCard key={`${lead.court}-${lead.players.join()}-${data.recommendations.basisVersion}`} p={lead} data={data} onDone={reload} onOverride={() => setSheet({ kind: 'override', proposal: lead, court: lead.court })} lead />}
+      {org && !reserved && !lead && (
+        <div className="card lead">
+          <div className="eyebrow">Next up</div>
+          <h2 style={{ marginTop: 4 }}>No match can start right now</h2>
+          <ul>
+            {data.recommendations.idle.map((x) => (
+              <li key={x.court}>{x.reason}</li>
+            ))}
+            {data.recommendations.idle.length === 0 && <li>Every open court is in use.</li>}
+          </ul>
+          <p className="muted">The next suggestion appears here as soon as a court and four ready players are free.</p>
+        </div>
+      )}
+      <h2>On court now</h2>
+      {playing.length === 0 ? (
+        <p className="muted">No sets are being played. Sets you start appear here with a button to record the result.</p>
+      ) : (
+        <ul className="list">
+          {playing.map((m) => (
+            <li key={m.id} className="card" style={{ margin: 0, padding: 14, flexWrap: 'wrap' }}>
+              <span className="who">
+                <strong style={{ whiteSpace: 'normal' }}>
+                  Court {m.court} · <span className="mono">{Math.floor(m.elapsedMinutes ?? 0)} min</span>
+                  {m.kind === 'coach' ? ' · coach set' : ''}
+                </strong>
+                <small style={{ display: 'block' }}>{teamLine(m.teams, m.players)}</small>
+                {m.boundary === 'approaching' && <small style={{ display: 'block' }}>Booking ends {fmtClock(m.authorizedEnd, tz)}.</small>}
+              </span>
+              {m.boundary === 'attention' && <span className="pill bad">Needs you</span>}
+              {org && (
+                <button className="btn" onClick={() => setSheet({ kind: m.boundary === 'attention' ? 'resolve' : 'result', match: m })}>
+                  {m.boundary === 'attention' ? 'Record what happened' : 'Set finished'}
+                </button>
+              )}
+            </li>
+          ))}
+        </ul>
+      )}
+      {org && (reserved ? proposals.length > 0 : others.length > 0) && (
+        <details className="card">
+          <summary>
+            {(reserved ? proposals : others).length} more {(reserved ? proposals : others).length === 1 ? 'court' : 'courts'} can start
+          </summary>
+          {(reserved ? proposals : others).map((p) => (
             <SuggestionCard key={`${p.court}-${p.players.join()}-${data.recommendations.basisVersion}`} p={p} data={data} onDone={reload} onOverride={() => setSheet({ kind: 'override', proposal: p, court: p.court })} />
           ))}
-          {data.recommendations.proposals.length > 0 && data.recommendations.idle.length > 0 && (
-            <details className="card">
-              <summary>Other courts ({data.recommendations.idle.length})</summary>
-              <ul>
-                {data.recommendations.idle.map((x) => (
-                  <li key={x.court}>{x.reason}</li>
-                ))}
-              </ul>
-            </details>
-          )}
-        </>
+        </details>
       )}
+    </>
+  );
 
-      <h2>Courts</h2>
-      <div className="grid">
-        {data.courts.map((c) => {
-          const m = data.active.find((x) => x.id === c.matchId);
-          return <CourtCard key={c.no} c={c} m={m} data={data} org={org} onAction={(kind) => setSheet({ kind, match: m, court: c.no })} onDone={reload} />;
-        })}
-      </div>
+  const courtsList = (
+    <div className="grid">
+      {data.courts.map((c) => {
+        const m = data.active.find((x) => x.id === c.matchId);
+        return <CourtCard key={c.no} c={c} m={m} data={data} org={org} onAction={(kind) => setSheet({ kind, match: m, court: c.no })} onDone={reload} />;
+      })}
+    </div>
+  );
 
-      {other.length > 0 && (
-        <details className="card" open={other.some((e) => e.severity === 'warning')}>
-          <summary>Notices ({other.length})</summary>
-          <ul>
-            {other.map((e, i) => (
-              <li key={i}>
-                {e.severity === 'warning' ? '⚠ ' : 'ℹ '}
-                {e.text}
-                {e.matchId && data.finished.some((f) => f.id === e.matchId && f.resultStatus === 'pending') && org && (
-                  <button className="btn small" style={{ marginLeft: 6 }} onClick={() => setSheet({ kind: 'record', match: data.finished.find((f) => f.id === e.matchId) })}>
-                    Enter result
+  const moreTab = (
+    <>
+      <h2 style={{ marginTop: 8 }}>Finished today</h2>
+      {data.finished.length === 0 ? (
+        <p className="muted">Completed sets will be listed here with their scores.</p>
+      ) : (
+        <div className="card">
+          <ul className="list">
+            {data.finished.map((m) => (
+              <li key={m.id}>
+                <span className="who">
+                  <strong>
+                    Court {m.court} · {m.kind === 'coach' ? 'Coach set' : m.status === 'interrupted' ? 'Stopped early' : m.completion === 'overrun' ? 'Ran past the booking' : m.result ? `${m.result.gamesA}–${m.result.gamesB}` : 'Score missing'}
+                  </strong>
+                  <small style={{ whiteSpace: 'normal' }}>
+                    {teamLine(m.teams, m.players)} · {fmtClock(m.startedAt, tz)}–{fmtClock(m.endedAt, tz)}
+                    {m.resultStatus === 'voided' ? ' · result removed' : m.resultStatus === 'corrected' ? ' · corrected' : ''}
+                  </small>
+                </span>
+                {org && m.kind === 'ranked' && m.status === 'completed' && m.resultStatus === 'pending' && (
+                  <button className="btn small" onClick={() => setSheet({ kind: 'record', match: m })}>
+                    Enter score
                   </button>
                 )}
               </li>
             ))}
           </ul>
-        </details>
+        </div>
       )}
-
-      <PlayersPanel data={data} org={org} onPlayer={(p) => setSheet({ kind: 'player', player: p })} onDone={reload} />
-
-      {data.finished.length > 0 && (
+      {other.length > 0 && (
         <>
-          <h2>Finished today</h2>
+          <h2>Good to know</h2>
           <div className="card">
-            <ul className="list">
-              {data.finished.map((m) => (
-                <li key={m.id}>
-                  <span className="who">
-                    <strong>
-                      Court {m.court} · {m.kind === 'coach' ? 'Coach set' : m.status === 'interrupted' ? 'Interrupted' : m.completion === 'overrun' ? 'Overrun incident' : m.result ? `${m.result.gamesA}–${m.result.gamesB}` : 'Result pending'}
-                    </strong>
-                    <small>
-                      {m.teams ? `${m.teams[0].map((x) => x.name).join(' & ')} vs ${m.teams[1].map((x) => x.name).join(' & ')}` : m.players.map((x) => x.name).join(', ')} · {fmtClock(m.startedAt, tz)}–{fmtClock(m.endedAt, tz)}
-                      {m.resultStatus === 'voided' ? ' · voided' : m.resultStatus === 'corrected' ? ' · corrected' : ''}
-                    </small>
-                  </span>
-                  {org && m.kind === 'ranked' && m.status === 'completed' && m.resultStatus === 'pending' && (
-                    <button className="btn small primary" onClick={() => setSheet({ kind: 'record', match: m })}>
-                      Enter result
-                    </button>
-                  )}
-                </li>
+            <ul style={{ margin: 0, paddingLeft: 18 }}>
+              {other.map((e, i) => (
+                <li key={i}>{e.text}</li>
               ))}
             </ul>
           </div>
         </>
       )}
-
-      {org && <CloseSession data={data} onDone={reload} />}
-      <details className="card explain">
-        <summary>How opportunity credit is accruing right now</summary>
+      <h2>This session</h2>
+      <div className="menu">
+        <Link to={`/session/${s.id}/setup`}>
+          <strong>Courts, times and forecast</strong>
+          <span>Change court times, who is expected, coaching</span>
+        </Link>
+        <Link to={`/s/${data.season.id}/standings`}>
+          <strong>Standings</strong>
+          <span>Leave this screen and see the table</span>
+        </Link>
+        <Link to={`/s/${data.season.id}`}>
+          <strong>Back to home</strong>
+          <span>The session keeps running</span>
+        </Link>
+      </div>
+      <details className="card explain" style={{ marginTop: 12 }}>
+        <summary>How playing time is being shared right now</summary>
         <p>
-          {data.creditRate.eligible} rank-eligible players, {data.creditRate.usableCourts} usable ranked court(s), capped at {data.creditRate.cappedCourts} by players (four per court). Each eligible player is earning{' '}
-          {data.creditRate.perHour.toFixed(2)} opportunity credits per hour (mean set length {data.rules.meanSetMinutes} min). Resting, absent and coach-playing players earn none.
+          {data.creditRate.eligible} players are available and {data.creditRate.cappedCourts} court{data.creditRate.cappedCourts === 1 ? '' : 's'} can be filled (four players each). Everyone available is earning {data.creditRate.perHour.toFixed(2)} turns per hour. Players who are resting, away or in a coach set earn none, and are never penalised for it.
         </p>
+        <p className="muted">New sets need {data.rules.startBufferMinutes} minutes before a court's booking ends. That lowers the risk of a cut-off; it cannot guarantee a set finishes.</p>
       </details>
+      {org && <CloseSession data={data} onDone={reload} />}
+    </>
+  );
 
+  return (
+    <div className="wrap wide">
+      <div className="row between">
+        <div>
+          <div className="eyebrow">
+            {s.label} · <span className="mono">{fmtClock(data.now, tz)}</span>
+          </div>
+          <h1>{tab === 'now' ? 'Next up' : tab === 'courts' ? 'Courts' : tab === 'players' ? 'Players' : 'More'}</h1>
+        </div>
+        <SessionStatus status={s.displayStatus} />
+      </div>
+      {stale && <div className="banner">No connection. This is the last saved state; it updates by itself when you are back online.</div>}
+      {s.status !== 'live' && (
+        <div className="banner">
+          {s.status === 'draft' ? (
+            <>This session has not started. <Link to={`/session/${s.id}/setup`}>Finish setting it up</Link> to go live.</>
+          ) : (
+            <>This session is finished. To fix a score or a time, go to <Link to={`/s/${data.season.id}/audit`}>History and corrections</Link>.</>
+          )}
+        </div>
+      )}
+      {tab === 'now' && (
+        <div className="split">
+          <div>{nowTab}</div>
+          <aside className="wide-only">
+            <h2 style={{ marginTop: 0 }}>Courts</h2>
+            {courtsList}
+          </aside>
+        </div>
+      )}
+      {tab === 'courts' && courtsList}
+      {tab === 'players' && <PlayersPanel data={data} org={org} onPlayer={(p) => setSheet({ kind: 'player', player: p })} onDone={reload} />}
+      {tab === 'more' && moreTab}
+
+      {/* The one primary action for this screen, within thumb reach. */}
+      {org && tab === 'now' && attention && (
+        <ActionBar title={`Court ${attention.court} needs you`} detail="Its booking time has passed">
+          <button className="btn primary" onClick={() => setSheet({ kind: 'resolve', match: attention })}>
+            Record what happened
+          </button>
+        </ActionBar>
+      )}
+      {org && tab === 'now' && !attention && reserved && (
+        <ActionBar title={`Court ${reserved.court} is reserved`} detail={teamLine(reserved.teams, reserved.players)}>
+          <button
+            className="btn primary"
+            disabled={busy}
+            onClick={() =>
+              run(async () => {
+                try {
+                  return await sendCommand(s.id, { type: 'start', matchId: reserved.id }, startKey);
+                } finally {
+                  reload();
+                }
+              }, `Court ${reserved.court} started. Record the score when the set ends.`)
+            }
+          >
+            Start Court {reserved.court}
+          </button>
+        </ActionBar>
+      )}
+      {org && tab === 'now' && !attention && !reserved && lead && lead.kind === 'ranked' && !lead.holdAdvice && (
+        <ActionBar title={`Next: Court ${lead.court}`} detail={teamLine(leadTeams, lead.players.map((id) => ({ name: names[id] })))}>
+          <button
+            className="btn primary"
+            disabled={busy}
+            onClick={() =>
+              run(async () => {
+                try {
+                  return await sendCommand(s.id, { type: 'reserve', kind: lead.kind, court: lead.court, players: lead.players, teams: lead.teams, basisVersion: data.recommendations.basisVersion }, reserveKey);
+                } finally {
+                  reload();
+                }
+              }, `Court ${lead.court} reserved. Start when players are on court.`)
+            }
+          >
+            Reserve Court {lead.court}
+          </button>
+        </ActionBar>
+      )}
+      {org && tab === 'players' && expected.length > 1 && (
+        <ActionBar title={`${expected.length} players are due`} detail="Check them in together">
+          <button
+            className="btn primary"
+            disabled={busy}
+            onClick={() =>
+              run(async () => {
+                let n = 0;
+                for (const p of expected) {
+                  try {
+                    await sendCommand(s.id, { type: 'checkIn', playerId: p.id });
+                    n++;
+                  } catch (e) {
+                    if (!(e instanceof ApiError)) throw e;
+                  }
+                }
+                reload();
+                return { warnings: [] as string[], n };
+              }, (r) => `${r.n} players checked in.`)
+            }
+          >
+            Check in all {expected.length}
+          </button>
+        </ActionBar>
+      )}
+
+      <nav className="tabbar" role="tablist" aria-label="Session">
+        {(
+          [
+            ['now', 'Now', ''],
+            ['courts', 'Courts', playing.length ? String(playing.length) : ''],
+            ['players', 'Players', ready ? String(ready) : ''],
+            ['more', 'More', ''],
+          ] as [Tab, string, string][]
+        ).map(([k, label, count]) => (
+          <button key={k} role="tab" aria-selected={tab === k} onClick={() => { setTab(k); window.scrollTo(0, 0); }}>
+            <span className="mark" />
+            <span>
+              {label}
+              {count && <span className="count"> {count}</span>}
+            </span>
+          </button>
+        ))}
+      </nav>
+
+      {sheet?.kind === 'resolve' && sheet.match && <ResolveSheet m={sheet.match} onClose={close} onPick={(kind) => setSheet({ kind, match: sheet.match })} />}
       {sheet?.kind === 'result' && sheet.match && <ResultSheet m={sheet.match} data={data} onClose={close} onDone={done} mode="complete" />}
       {sheet?.kind === 'record' && sheet.match && <ResultSheet m={sheet.match} data={data} onClose={close} onDone={done} mode="record" />}
       {sheet?.kind === 'interrupt' && sheet.match && <InterruptSheet m={sheet.match} data={data} onClose={close} onDone={done} />}
@@ -173,7 +339,34 @@ function Live({ data, reload, stale }: { data: LiveData; reload: () => void; sta
   );
 }
 
-function SuggestionCard({ p, data, onDone, onOverride }: { p: Proposal; data: LiveData; onDone: () => void; onOverride: () => void }) {
+/** A booking boundary passed: one question, three answers. */
+function ResolveSheet({ m, onClose, onPick }: { m: MatchData; onClose: () => void; onPick: (kind: string) => void }) {
+  return (
+    <Sheet title={`Court ${m.court}: what happened?`} onClose={onClose}>
+      <p>The booking time for this court has passed. Nothing has been recorded yet, and these players stay on this match until you say what happened.</p>
+      <div className="menu">
+        <button onClick={() => onPick('result')}>
+          <strong>The set finished</strong>
+          <span>Enter the score and the time it ended</span>
+        </button>
+        <button onClick={() => onPick('interrupt')}>
+          <strong>They stopped</strong>
+          <span>No result counts; the minutes played are kept</span>
+        </button>
+        <button onClick={() => onPick('relocate')}>
+          <strong>They moved to another court</strong>
+          <span>Same match, same score, continues there</span>
+        </button>
+        <button onClick={() => onPick('extend')}>
+          <strong>The venue allowed extra time</strong>
+          <span>Record who approved it and until when</span>
+        </button>
+      </div>
+    </Sheet>
+  );
+}
+
+function SuggestionCard({ p, data, onDone, onOverride, lead = false }: { p: Proposal; data: LiveData; onDone: () => void; onOverride: () => void; lead?: boolean }) {
   const key = useMemo(uuid, []); // one key per suggestion shown: double taps/retries cannot double-reserve
   const { busy, run } = useAction();
   const [coachOk, setCoachOk] = useState(false);
@@ -182,13 +375,13 @@ function SuggestionCard({ p, data, onDone, onOverride }: { p: Proposal; data: Li
   const teams = p.teams ? p.teams.map((t) => t.map((id) => ({ id, name: names[id] }))) : null;
   const court = data.courts.find((c) => c.no === p.court)!;
   const remaining = court.windowEnd ? Math.floor((court.windowEnd - data.now) / 60000) : null;
+  // On the "Now" screen the ranked suggestion's Reserve button is the screen's primary action in the bottom bar.
+  const inlineReserve = !lead || p.kind === 'coach' || !!p.holdAdvice;
   return (
-    <div className="card" style={{ borderLeft: `6px solid ${p.kind === 'coach' ? 'var(--warn)' : 'var(--brand)'}` }}>
-      <div className="row between">
-        <h3 style={{ margin: 0 }}>
-          Court {p.court} · {p.kind === 'coach' ? 'Coach set (unranked)' : 'Ranked set'}
-        </h3>
-        {remaining !== null && <span className="pill neutral">{remaining} min to boundary</span>}
+    <div className={lead ? 'card lead' : 'card'} style={lead ? undefined : { background: 'var(--page)' }}>
+      <div className="eyebrow">
+        {lead ? 'Next up · ' : ''}Court {p.court}
+        {p.kind === 'coach' ? ' · coach set, not ranked' : ''}
       </div>
       <Teams teams={teams} players={p.players.map((id) => ({ id, name: names[id] }))} />
       <p className="explain">{p.summary}</p>
@@ -198,59 +391,61 @@ function SuggestionCard({ p, data, onDone, onOverride }: { p: Proposal; data: Li
           {p.snapshot.balances.map((b) => (
             <li key={b.playerId}>
               <span>{names[b.playerId]}</span>
-              <span className="mono muted">
-                {fmtBalance(b.balance)} · {b.assigned} assigned / {b.credit.toFixed(2)} credit{b.band ? (b.band > 0 ? ' · won last' : ' · lost last') : ''}
+              <span className="mono muted" style={{ textAlign: 'right' }}>
+                {fmtBalance(b.balance)}
+                {b.band ? (b.band > 0 ? ' · won last set' : ' · lost last set') : ''}
               </span>
             </li>
           ))}
         </ul>
-        {p.snapshot.fallback && <p className="banner warn">Strict fallback: the tolerance pool was too small, so the next most-owed players were used.</p>}
+        <p className="muted">“Behind” and “ahead” compare the sets a player has had with their fair share for the time they have been available.{remaining !== null ? ` This court is booked for ${remaining} more minutes.` : ''}</p>
+        {p.snapshot.fallback && <p className="banner">Few ready players had a similar amount of play, so the players furthest behind were picked in order.</p>}
       </details>
-      {p.tradeoff && <div className="banner warn">{p.tradeoff}</div>}
+      {p.tradeoff && <div className="banner">{p.tradeoff}</div>}
       {p.kind === 'coach' && (
         <>
-          <button
-            className="btn small"
-            disabled={busy}
-            onClick={() => run(async () => setTradeoff(await api.post(`/api/sessions/${data.session.id}/coach-tradeoff`, { court: p.court, players: p.players })))}
-          >
-            Compare projected ranked output
+          <button className="btn small" disabled={busy} onClick={() => run(async () => setTradeoff(await api.post(`/api/sessions/${data.session.id}/coach-tradeoff`, { court: p.court, players: p.players })))}>
+            Compare with and without this coach set
           </button>
           {tradeoff && (
             <p className="explain">
-              Projected further ranked sets today: <strong>{tradeoff.without.mean?.toFixed(1)}</strong> without this coach set vs <strong>{tradeoff.with.mean?.toFixed(1)}</strong> with it ({tradeoff.difference !== null ? (tradeoff.difference >= 0 ? '+' : '') + tradeoff.difference.toFixed(1) : '—'}). Same simulated scenarios; not a guarantee.
+              Expected ranked sets for the rest of today: <strong>{tradeoff.without.mean?.toFixed(1)}</strong> without this coach set, <strong>{tradeoff.with.mean?.toFixed(1)}</strong> with it. This is an estimate, not a promise.
             </p>
           )}
           <label className="check">
             <input type="checkbox" checked={coachOk} onChange={(e) => setCoachOk(e.target.checked)} />
-            <span>I choose to use the coach and this court for unranked development play.</span>
+            <span>Use the coach and this court for a practice set that does not count.</span>
           </label>
         </>
       )}
-      {p.holdAdvice && <div className="banner info">{p.holdAdvice.reason}</div>}
+      {p.holdAdvice && <div className="banner">{p.holdAdvice.reason}</div>}
       <div className="row">
-        <button
-          className="btn primary"
-          style={{ flex: 1 }}
-          disabled={busy || (p.kind === 'coach' && !coachOk)}
-          onClick={() =>
-            run(async () => {
-              const r = await sendCommand(data.session.id, { type: 'reserve', kind: p.kind, court: p.court, players: p.players, teams: p.teams, basisVersion: data.recommendations.basisVersion }, key);
-              onDone();
-              return r;
-            }, `Court ${p.court} reserved. Start when players are on court.`).catch(() => {}).finally(onDone)
-          }
-        >
-          Reserve Court {p.court}
-        </button>
+        {inlineReserve && (
+          <button
+            className={lead ? 'btn primary' : 'btn'}
+            style={{ flex: 1 }}
+            disabled={busy || (p.kind === 'coach' && !coachOk)}
+            onClick={() =>
+              run(async () => {
+                try {
+                  return await sendCommand(data.session.id, { type: 'reserve', kind: p.kind, court: p.court, players: p.players, teams: p.teams, basisVersion: data.recommendations.basisVersion }, key);
+                } finally {
+                  onDone();
+                }
+              }, `Court ${p.court} reserved. Start when players are on court.`)
+            }
+          >
+            Reserve Court {p.court}
+          </button>
+        )}
         {p.holdAdvice && (
           <button className="btn" disabled={busy} onClick={() => run(async () => { const r = await sendCommand(data.session.id, { type: 'hold', court: p.court }); onDone(); return r; })}>
             Hold {p.holdAdvice.minutes} min
           </button>
         )}
         {p.kind === 'ranked' && (
-          <button className="btn ghost" onClick={onOverride}>
-            Choose manually
+          <button className="btn quiet" onClick={onOverride}>
+            Choose other players
           </button>
         )}
       </div>
@@ -262,19 +457,15 @@ function CourtCard({ c, m, data, org, onAction, onDone }: { c: LiveData['courts'
   const tz = data.league.timezone;
   const startKey = useMemo(uuid, [m?.id]);
   const { busy, run } = useAction();
-  const stateIcon: Record<string, string> = { open: '○', occupied: '▶', reserved: '◆', attention: '⚠', closed: '✕', provisional: '?', closing: '◔', withdrawn: '⊘', held: '❚❚' };
-  const cls: Record<string, string> = { open: 'ok', occupied: 'info', reserved: 'info', attention: 'bad', closed: 'neutral', provisional: 'warn', closing: 'warn', withdrawn: 'bad', held: 'warn' };
+  const cls: Record<string, string> = { open: '', occupied: 'info', reserved: 'info', attention: 'bad', closed: 'neutral', provisional: 'warn', closing: 'neutral', withdrawn: 'neutral', held: 'neutral' };
   return (
     <div className={`card ${c.state === 'attention' ? 'urgent' : ''}`}>
       <div className="court-head">
         <span className="court-no">Court {c.no}</span>
-        <span className={`pill ${cls[c.state] ?? 'neutral'}`}>
-          <span aria-hidden>{stateIcon[c.state]}</span> {c.label}
-        </span>
+        <span className={`pill ${cls[c.state] ?? 'neutral'}`}>{c.label}</span>
       </div>
-      <p className="muted" style={{ fontSize: '0.88rem', margin: '4px 0' }}>
-        {c.windows.length ? c.windows.map((w) => `${fmtClock(w.start, tz)}–${fmtClock(w.end, tz)}${w.status === 'provisional' ? ' (provisional)' : ''}${w.purpose === 'development' ? ' (dev)' : ''}`).join(', ') : 'No windows today'}
-        {c.windowEnd && ` · boundary ${fmtClock(c.windowEnd, tz)}`}
+      <p className="muted" style={{ fontSize: '0.9rem', margin: '4px 0' }}>
+        {c.windows.length ? `Booked ${c.windows.map((w) => `${fmtClock(w.start, tz)}–${fmtClock(w.end, tz)}${w.status === 'provisional' ? ' (not confirmed)' : ''}${w.purpose === 'development' ? ' (coaching)' : ''}`).join(', ')}` : 'Not booked today'}
       </p>
       {m && (
         <>
@@ -282,13 +473,13 @@ function CourtCard({ c, m, data, org, onAction, onDone }: { c: LiveData['courts'
           {m.status === 'reserved' && (
             <>
               <p className="muted">
-                Reserved {fmtClock(m.reservedAt, tz)} · expires <strong>{fmtClock(m.expiresAt, tz)}</strong>
-                {m.snapshot.override && ` · override: ${m.snapshot.override.reason}`}
+                Held until <strong>{fmtClock(m.expiresAt, tz)}</strong>
+                {m.snapshot.override && `. Players chosen by you: ${m.snapshot.override.reason}`}
               </p>
               {org && (
                 <div className="row">
                   <button
-                    className="btn primary"
+                    className="btn"
                     style={{ flex: 1 }}
                     disabled={busy}
                     onClick={() =>
@@ -298,12 +489,12 @@ function CourtCard({ c, m, data, org, onAction, onDone }: { c: LiveData['courts'
                         } finally {
                           onDone();
                         }
-                      }, 'Started. Results count only when the full set is completed and entered.')
+                      }, `Court ${m.court} started. Record the score when the set ends.`)
                     }
                   >
-                    ▶ Start
+                    Start
                   </button>
-                  <button className="btn" disabled={busy} onClick={() => run(async () => { const r = await sendCommand(data.session.id, { type: 'cancel', matchId: m.id, reason: 'Cancelled by organizer before start' }); onDone(); return r; }, 'Reservation cancelled.')}>
+                  <button className="btn ghost" disabled={busy} onClick={() => run(async () => { const r = await sendCommand(data.session.id, { type: 'cancel', matchId: m.id, reason: 'Cancelled by organizer before start' }); onDone(); return r; }, 'Reservation cancelled. The players are back in the queue.')}>
                     Cancel
                   </button>
                 </div>
@@ -313,20 +504,20 @@ function CourtCard({ c, m, data, org, onAction, onDone }: { c: LiveData['courts'
           {m.status === 'in_progress' && (
             <>
               <p>
-                <span className="mono">{Math.floor(m.elapsedMinutes ?? 0)} min</span> elapsed · started {fmtClock(m.startedAt, tz)} · authorized until <strong>{fmtClock(m.authorizedEnd, tz)}</strong>
-                {m.extension && ` (extension: ${m.extension.venueConfirmation})`}
+                <span className="mono">{Math.floor(m.elapsedMinutes ?? 0)} min</span> played · started {fmtClock(m.startedAt, tz)} · court booked until <strong>{fmtClock(m.authorizedEnd, tz)}</strong>
+                {m.extension && ` (extra time approved by ${m.extension.venueConfirmation})`}
               </p>
-              {m.boundary === 'approaching' && <div className="banner warn">Boundary in {Math.ceil(((m.authorizedEnd ?? 0) - data.now) / 60000)} min.</div>}
-              {m.boundary === 'attention' && <div className="banner bad">Boundary attention: confirm physical state. Players stay locked until you record what happened.</div>}
-              {m.segments.length > 1 && <p className="muted">Relocated from Court {m.segments[0].court}.</p>}
+              {m.boundary === 'approaching' && <div className="banner">The booking ends in {Math.ceil(((m.authorizedEnd ?? 0) - data.now) / 60000)} min.</div>}
+              {m.boundary === 'attention' && <div className="banner attn">The booking time has passed. These players stay on this match until you record what happened.</div>}
+              {m.segments.length > 1 && <p className="muted">Moved here from Court {m.segments[0].court}.</p>}
               {org && (
                 <div className="row">
-                  <button className="btn primary" style={{ flex: 1 }} onClick={() => onAction('result')}>
+                  <button className="btn" style={{ flex: 1 }} onClick={() => onAction('result')}>
                     Set finished
                   </button>
-                  <button className="btn" onClick={() => onAction('interrupt')}>Stop</button>
-                  <button className="btn" onClick={() => onAction('relocate')}>Relocate</button>
-                  <button className="btn ghost" onClick={() => onAction('extend')}>Extension</button>
+                  <button className="btn danger" onClick={() => onAction('interrupt')}>Stop</button>
+                  <button className="btn ghost" onClick={() => onAction('relocate')}>Move court</button>
+                  <button className="btn ghost" onClick={() => onAction('extend')}>Extra time</button>
                 </div>
               )}
             </>
@@ -334,8 +525,8 @@ function CourtCard({ c, m, data, org, onAction, onDone }: { c: LiveData['courts'
         </>
       )}
       {org && (c.state === 'open' || c.state === 'closing' || c.state === 'occupied' || c.state === 'attention' || c.state === 'reserved' || c.state === 'held') && !c.withdrawnAt && (
-        <button className="btn small ghost" onClick={() => onAction('withdraw')} style={{ marginTop: 6 }}>
-          Court withdrawn by venue…
+        <button className="btn quiet" onClick={() => onAction('withdraw')} style={{ marginTop: 6 }}>
+          The venue took this court back
         </button>
       )}
     </div>
@@ -353,12 +544,11 @@ function PlayersPanel({ data, org, onPlayer, onDone }: { data: LiveData; org: bo
     absent: data.players.filter((p) => p.status === 'absent' && !p.archived).sort((a, b) => (a.rsvp?.status === 'yes' ? 0 : 1) - (b.rsvp?.status === 'yes' ? 0 : 1) || a.name.localeCompare(b.name)),
     left: data.players.filter((p) => p.status === 'left'),
   };
-  const labels = { ready: 'Ready', busy: 'On court', resting: 'Resting', absent: 'Not here', left: 'Left' };
+  const labels = { ready: 'Waiting', busy: 'On court', resting: 'Resting', absent: 'Not here', left: 'Left' };
   const cmd = (c: Record<string, unknown>, msg?: string) => run(async () => { try { return await sendCommand(data.session.id, c); } finally { onDone(); } }, msg);
   const expected = groups.absent.filter((p) => p.rsvp?.status === 'yes' && (p.rsvp.expectedArrival ?? 0) <= data.now);
   return (
     <>
-      <h2>Players</h2>
       <div className="seg" role="tablist" aria-label="Player groups" style={{ marginBottom: 8 }}>
         {(Object.keys(groups) as (keyof typeof groups)[]).map((k) => (
           <button key={k} role="tab" aria-selected={tab === k} className={tab === k ? 'on' : ''} onClick={() => setTab(k)}>
@@ -366,31 +556,8 @@ function PlayersPanel({ data, org, onPlayer, onDone }: { data: LiveData; org: bo
           </button>
         ))}
       </div>
-      {tab === 'absent' && org && expected.length > 1 && (
-        <button
-          className="btn block"
-          disabled={busy}
-          onClick={() =>
-            run(async () => {
-              let n = 0;
-              for (const p of expected) {
-                try {
-                  await sendCommand(data.session.id, { type: 'checkIn', playerId: p.id });
-                  n++;
-                } catch (e) {
-                  if (!(e instanceof ApiError)) throw e;
-                }
-              }
-              onDone();
-              return { warnings: [] as string[], n };
-            }, (r) => `${r.n} players checked in.`)
-          }
-        >
-          Check in all {expected.length} expected by now
-        </button>
-      )}
       <div className="card">
-        {groups[tab].length === 0 && <p className="muted">Nobody here.</p>}
+        {groups[tab].length === 0 && <p className="muted">{tab === 'ready' ? 'Nobody is waiting to play. Players appear here when they check in or finish a set.' : tab === 'busy' ? 'Nobody is on court.' : tab === 'resting' ? 'Nobody is taking a break.' : tab === 'absent' ? 'Everyone on the list has checked in.' : 'Nobody has left yet.'}</p>}
         <ul className="list">
           {groups[tab].map((p) => (
             <li key={p.id}>
@@ -398,10 +565,10 @@ function PlayersPanel({ data, org, onPlayer, onDone }: { data: LiveData; org: bo
                 <span style={{ minWidth: 0 }}>
                   <strong>{p.name}</strong>
                   <small className="muted">
-                    {p.status === 'ready' && `waiting ${Math.floor(p.waitMinutes ?? 0)} min · ${fmtBalance(p.balance)} · ${p.setsToday} today`}
-                    {(p.status === 'reserved' || p.status === 'playing') && `${p.status} · ${p.setsToday} today`}
-                    {p.status === 'resting' && `resting since ${fmtClock(p.restingSince, tz)} · no penalty`}
-                    {p.status === 'absent' && (p.rsvp?.status === 'yes' ? `expected ${fmtClock(p.rsvp.expectedArrival, tz)}` : p.rsvp?.status === 'maybe' ? 'maybe' : 'no RSVP')}
+                    {p.status === 'ready' && `waiting ${Math.floor(p.waitMinutes ?? 0)} min · ${p.setsToday} ${p.setsToday === 1 ? 'set' : 'sets'} today · ${fmtBalance(p.balance)}`}
+                    {(p.status === 'reserved' || p.status === 'playing') && `${p.status === 'playing' ? 'playing' : 'about to play'} · ${p.setsToday} ${p.setsToday === 1 ? 'set' : 'sets'} today`}
+                    {p.status === 'resting' && `resting since ${fmtClock(p.restingSince, tz)}`}
+                    {p.status === 'absent' && (p.rsvp?.status === 'yes' ? `expected ${fmtClock(p.rsvp.expectedArrival, tz)}` : p.rsvp?.status === 'maybe' ? 'might come' : 'not expected')}
                     {p.status === 'left' && `${p.setsToday} sets today`}
                     {p.plannedDeparture && p.status !== 'left' ? ` · leaves ${fmtClock(p.plannedDeparture, tz)}` : ''}
                   </small>
@@ -410,7 +577,7 @@ function PlayersPanel({ data, org, onPlayer, onDone }: { data: LiveData; org: bo
               <span className="hide-narrow"><StatusPill status={p.status} /></span>
               {org && (
                 <span className="actions">
-                  {p.status === 'absent' && <button className="btn small primary" disabled={busy} onClick={() => cmd({ type: 'checkIn', playerId: p.id }, `${p.name} checked in.`)}>Check in</button>}
+                  {p.status === 'absent' && <button className="btn small" disabled={busy} onClick={() => cmd({ type: 'checkIn', playerId: p.id }, `${p.name} checked in.`)}>Check in</button>}
                   {p.status === 'left' && <button className="btn small" disabled={busy} onClick={() => cmd({ type: 'checkIn', playerId: p.id }, `${p.name} is back.`)}>Re-check in</button>}
                   {p.status === 'ready' && <button className="btn small" disabled={busy} onClick={() => cmd({ type: 'startRest', playerId: p.id }, `${p.name} is resting (no penalty).`)}>Rest</button>}
                   {p.status === 'resting' && <button className="btn small primary" disabled={busy} onClick={() => cmd({ type: 'endRest', playerId: p.id }, `${p.name} is ready.`)}>Return</button>}
@@ -455,7 +622,7 @@ function ResultSheet({ m, data, onClose, onDone, mode }: { m: MatchData; data: L
         </>
       ) : (
         <>
-          <p className="muted">Only a completed full set creates a ranked result. Pick the final score.</p>
+          <p className="muted">Pick the final score. Only a finished set counts in the standings.</p>
           <h3>{tA} won</h3>
           <div className="score-grid">
             {opts.map(([a, b]) => (
@@ -599,7 +766,7 @@ function WithdrawSheet({ court, data, onClose, onDone }: { court: number; data: 
   return (
     <Sheet title={`Court ${court} withdrawn`} onClose={onClose}>
       <p>No new matches will start on Court {court}. Pending reservations there are cancelled.</p>
-      {m?.status === 'in_progress' && <div className="banner bad">A set is in progress. After this, record what physically happens: stop, relocate, or a venue-approved finish.</div>}
+      {m?.status === 'in_progress' && <div className="banner attn">A set is in progress. After this, record what physically happens: stop, relocate, or a venue-approved finish.</div>}
       <label className="field">Reason<input value={reason} onChange={(e) => setReason(e.target.value)} placeholder="e.g. Private booking moved earlier" /></label>
       <button className="btn danger block" disabled={busy || !reason.trim()} onClick={() => run(async () => { const r = await sendCommand(data.session.id, { type: 'withdrawCourt', court, reason }, key); onDone(); return r; }, `Court ${court} withdrawn.`)}>
         Withdraw Court {court}

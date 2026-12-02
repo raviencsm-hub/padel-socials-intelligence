@@ -12,7 +12,7 @@ const js = [...html.matchAll(/<script type="module"[^>]*src="([^"]+)"[^>]*><\/sc
 const safeJs = js.replace(/<\/script/gi, '<\\/script');
 const page = `<title>MMC League</title>
 <meta name="claude:viewport-fit-sides" content="cover">
-<meta name="theme-color" content="#0f5132">
+<meta name="theme-color" content="#ffffff">
 <style>${css}</style>
 <div id="root"></div>
 <script type="module">${safeJs}</script>

@@ -37,7 +37,7 @@ export function LoginPage() {
             Password
             <input type="password" autoComplete="current-password" value={password} onChange={(e) => setPassword(e.target.value)} required />
           </label>
-          {error && <div className="banner bad" role="alert">{error}</div>}
+          {error && <div className="banner" role="alert">{error}</div>}
           <button className="btn primary block" type="submit" disabled={busy}>
             {busy ? 'Signing in…' : 'Sign in'}
           </button>

@@ -116,14 +116,14 @@ export function courtAvailability(eng: SessionEngine, court: CourtNo, now: Insta
   const w = windowAt(c, now, { purpose: 'any' });
   if (!w) {
     const prov = c.windows.find((x) => x.status === 'provisional' && x.start <= now && now < x.end);
-    if (prov) return { ...base, reason: `Court ${court} is only provisional; confirm it with ProSmash first.` };
+    if (prov) return { ...base, reason: `Court ${court} is not confirmed by the venue yet (provisional).` };
     const next = c.windows.filter((x) => x.status === 'confirmed' && x.start > now).sort((a, b) => a.start - b.start)[0];
     if (c.withdrawnAt !== null && c.withdrawnAt <= now) return { ...base, reason: `Court ${court} was withdrawn.` };
     return { ...base, reason: next ? `Court ${court} opens at ${fmtTime(next.start)}.` : `Court ${court} has no confirmed window now.` };
   }
   const remaining = (w.end - now) / MINUTE;
   if (remaining < buffer)
-    return { ...base, windowEnd: w.end, development: w.purpose === 'development', reason: `Only ${Math.floor(remaining)} min before Court ${court}'s boundary; the start buffer is ${buffer} min.` };
+    return { ...base, windowEnd: w.end, development: w.purpose === 'development', reason: `Court ${court} has ${Math.floor(remaining)} minutes left on its booking. A new set needs ${buffer}.` };
   return {
     court,
     canStartRanked: w.purpose === 'league',
@@ -165,28 +165,19 @@ function listNames(names: string[]): string {
   return `${names.slice(0, -1).join(', ')} and ${names[names.length - 1]}`;
 }
 
-export function explainRanked(eng: SessionEngine, sel: NonNullable<ReturnType<typeof selectFour>>, teams: TeamChoice, tolerance: number): string {
+/** Why these four, in plain words. Built only from the fields that actually drove the choice. */
+export function explainRanked(eng: SessionEngine, sel: NonNullable<ReturnType<typeof selectFour>>, teams: TeamChoice, _tolerance: number): string {
   const n = (id: PlayerId) => eng.name(id);
   const others = sel.four.filter((p) => p.id !== sel.anchor.id).map((p) => n(p.id));
   const parts: string[] = [];
-  parts.push(`${n(sel.anchor.id)} is most behind in ranked opportunities (${fmtBal(sel.anchor.balance)} sets).`);
-  if (sel.fallback)
-    parts.push(
-      `Only ${sel.poolSize} other ready player${sel.poolSize === 1 ? ' was' : 's were'} within ${tolerance.toFixed(1)} of that balance, so the next most-owed players were chosen in strict order: ${listNames(others)}.`,
-    );
-  else parts.push(`${listNames(others)} have similar opportunity balances (within ${tolerance.toFixed(1)}).`);
-  if (sel.sameBand) parts.push(sel.four[0].band === 1 ? 'All four won their last set today, forming a winners group.' : 'All four lost their last set today, forming a regroup.');
-  else if (sel.four.every((p) => p.band === 0)) parts.push('No one in this group has a result yet today.');
-  else parts.push('Their latest results today are mixed.');
-  parts.push(sel.partnerRepeats === 0 ? 'No one repeats a past partner.' : `${sel.partnerRepeats} repeat partnership${sel.partnerRepeats === 1 ? ' was' : 's were'} unavoidable in the best split.`);
-  const [[a, b], [c, d]] = teams.teams;
-  let split = `Teams: ${n(a)} & ${n(b)} vs ${n(c)} & ${n(d)}`;
-  const why: string[] = [];
-  if (teams.immediateRepeats === 0 && sel.four.some((p) => p.lastPartner && sel.four.some((q) => q.id === p.lastPartner))) why.push('splits today’s former partners');
-  if (teams.bandImbalance === 0 && sel.four.some((p) => p.band === 1) && sel.four.some((p) => p.band === -1)) why.push('pairs a recent winner with a recent loser on each side');
-  if (teams.opponentRepeats === 0) why.push('no repeat opponents');
-  if (why.length) split += ` (${why.join('; ')})`;
-  parts.push(split + '.');
+  parts.push(`${n(sel.anchor.id)} has had the least play for the time spent here, so plays next.`);
+  parts.push(sel.fallback ? `${listNames(others)} are next in line.` : `${listNames(others)} are close behind.`);
+  if (sel.sameBand) parts.push(sel.four[0].band === 1 ? 'All four won their last set today.' : 'All four lost their last set today.');
+  else if (sel.four.every((p) => p.band === 0)) parts.push('None of them has finished a set yet today.');
+  else parts.push('They are a mix of winners and losers from their last sets.');
+  parts.push(sel.partnerRepeats === 0 ? 'Nobody is paired with a past partner.' : `${sel.partnerRepeats} pairing${sel.partnerRepeats === 1 ? '' : 's'} could not avoid a past partner.`);
+  if (teams.immediateRepeats === 0 && sel.four.some((p) => p.lastPartner && sel.four.some((q) => q.id === p.lastPartner))) parts.push('Today’s partners are on opposite sides.');
+  if (teams.bandImbalance === 0 && sel.four.some((p) => p.band === 1) && sel.four.some((p) => p.band === -1)) parts.push('Each side has one recent winner and one recent loser.');
   return parts.join(' ');
 }
 
@@ -222,7 +213,7 @@ export function recommend(eng: SessionEngine, now: Instant, form: Record<PlayerI
   const idle: { court: CourtNo; reason: string }[] = [];
   const notes: string[] = [];
   const nearDeparture = allReady - pool.length;
-  if (nearDeparture > 0) notes.push(`${nearDeparture} ready player${nearDeparture === 1 ? ' is' : 's are'} too close to their planned departure for a ${rules.startBufferMinutes}-min start buffer.`);
+  if (nearDeparture > 0) notes.push(`${nearDeparture} waiting ${nearDeparture === 1 ? 'player is' : 'players are'} leaving within ${rules.startBufferMinutes} minutes, so will not be put into a new set.`);
   if (s.status !== 'live') return { proposals, idle, readyCount: allReady, eligibleCount: pool.length, notes: ['Session is not live.'], basisVersion, generatedAt: now };
   const devCourts: CourtNo[] = [];
   const coachCourts: CourtNo[] = [];
@@ -292,10 +283,10 @@ export function recommend(eng: SessionEngine, now: Instant, form: Record<PlayerI
       proposals.push(coachProposal(eng, court, pool.map((p) => p.id), now, basisVersion, false));
       pool = [];
     } else {
-      let reason = `Only ${pool.length} ready player${pool.length === 1 ? '' : 's'} can start; a ranked set needs four.`;
+      let reason = pool.length === 0 ? `Court ${court} is free, but nobody is waiting to play.` : `Court ${court} is free, but only ${pool.length} ${pool.length === 1 ? 'player is' : 'players are'} waiting. A set needs four.`;
       if (pool.length === 3 && s.coachingEnabled) {
         if (coachReason) reason += ` ${coachReason}`;
-        else if (!pool.every((p) => s.players[p.id].consent)) reason += ' Not all three have consented to coach play.';
+        else if (!pool.every((p) => s.players[p.id].consent)) reason += ' Not all three have said yes to a practice set with the coach.';
       }
       idle.push({ court, reason });
     }
@@ -314,11 +305,11 @@ function coachAvailableAt(eng: SessionEngine, now: Instant): boolean {
 function coachProposal(eng: SessionEngine, court: CourtNo, players: PlayerId[], now: Instant, basisVersion: number, development: boolean): Proposal {
   const names = listNames(players.map((id) => eng.name(id)));
   const summary = development
-    ? `Development court ${court}: ${names} have consented to coach-assisted play. This court is deducted from ranked capacity.`
-    : `Standby coaching: exactly three ready players (${names}) have consented and no ranked foursome can start. Unranked: no wins, losses or result bands.`;
+    ? `${names} can have a practice set with the coach on Court ${court}, which is kept for coaching.`
+    : `Only three players are waiting (${names}), so no league set can start. They said yes to a practice set with the coach. It does not count in the standings.`;
   const tradeoff = development
-    ? 'A development reservation uses a full court that could otherwise host ranked sets.'
-    : 'If another court finishes during this coach set, these three cannot join a ranked foursome until it ends. Compare the projected ranked output before starting.';
+    ? 'This court is kept for coaching, so it is not available for ranked league sets.'
+    : 'While this practice set is on, these three cannot join a ranked league set, even if a fourth player becomes free.';
   return {
     kind: 'coach',
     court,

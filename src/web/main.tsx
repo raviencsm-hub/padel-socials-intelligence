@@ -5,7 +5,7 @@ import { LOCAL } from './mode';
 import { LocalGate, DataPage } from './pages/Personal';
 import './styles.css';
 import { api, auth } from './api';
-import { ErrorBox, Loading, ToastProvider, useAction, useApi } from './ui';
+import { ErrorBox, Loading, ThemeToggle, ToastProvider, applyTheme, currentTheme, useAction, useApi } from './ui';
 import { fmtDate, fmtClock } from '../shared/time';
 import { LoginPage } from './pages/Login';
 import { SeasonPage } from './pages/Season';
@@ -45,16 +45,15 @@ function DemoBar({ info, reload }: { info: LeagueInfo; reload: () => void }) {
       window.dispatchEvent(new Event('mmc:clock'));
     });
   return (
-    <div className="demo-bar" role="note">
-      <strong>DEMO CLOCK</strong>
+    <div className="demo-bar" role="note" aria-label="Demo clock: simulated time, not a real session">
+      <strong>DEMO</strong>
       <span className="mono">
         {fmtDate(info.league.now, info.league.timezone)} {fmtClock(info.league.now, info.league.timezone)}
       </span>
-      <span className="muted">Simulated time for demonstration; not a real session.</span>
       {info.role === 'organizer' && (
         <span className="row" style={{ gap: 4 }}>
-          {[1, 5, 15, 45].map((m) => (
-            <button key={m} className="btn small" disabled={busy} onClick={() => adv(m)}>
+          {[5, 15, 45].map((m) => (
+            <button key={m} className="btn small ghost" disabled={busy} onClick={() => adv(m)} aria-label={`Move the demo clock forward ${m} minutes`}>
               +{m} min
             </button>
           ))}
@@ -79,11 +78,80 @@ function Shell({ me, children }: { me: Me; children: ReactNode }) {
   return (
     <LeagueCtx.Provider value={{ info: data, reload }}>
       <header className="topbar">
-        <Link to="/">{data.league.name}</Link>
-        <div className="right">
-          {!LOCAL && <span className="pill neutral" title="Your role">{data.role === 'organizer' ? 'Organizer' : 'Read-only'}</span>}
-          {LOCAL ? <Link to="/data" className="pill neutral" style={{ textDecoration: 'none' }}>Your data</Link> : <button
-            className="btn small"
+        <Link className="brand" to="/">{data.league.name}</Link>
+        <div className="right">{!LOCAL && data.role !== 'organizer' && <span className="pill neutral">View only</span>}</div>
+      </header>
+      <DemoBar info={data} reload={reload} />
+      {children}
+      <AppTabs seasonId={data.seasons[0]?.id} />
+    </LeagueCtx.Provider>
+  );
+}
+
+/** Kept for the pages that used the old pill row; navigation now lives in the bottom tab bar. */
+export function SeasonNav(_props: { seasonId: string }) {
+  return null;
+}
+
+/** App sections in a bottom bar within thumb reach. Hidden while a session is being set up or run. */
+function AppTabs({ seasonId }: { seasonId?: string }) {
+  const { pathname } = useLocation();
+  if (!seasonId || pathname.startsWith('/session/')) return null;
+  const base = `/s/${seasonId}`;
+  const more = ['/more', '/rules', '/review', '/audit', '/data'].some((x) => pathname.endsWith(x)) || pathname === '/data';
+  const tab = (to: string, label: string, active: boolean) => (
+    <Link to={to} aria-current={active ? 'page' : undefined}>
+      <span className="mark" />
+      {label}
+    </Link>
+  );
+  return (
+    <nav className="tabbar" aria-label="Sections">
+      {tab(base, 'Home', pathname === base)}
+      {tab(`${base}/standings`, 'Standings', pathname.endsWith('/standings'))}
+      {tab(`${base}/players`, 'Players', pathname.includes('/players'))}
+      {tab(`${base}/more`, 'More', more)}
+    </nav>
+  );
+}
+
+function MorePage() {
+  const { seasonId } = useParams();
+  const { info } = useLeague();
+  const nav = useNavigate();
+  const base = `/s/${seasonId}`;
+  return (
+    <div className="wrap">
+      <h1>More</h1>
+      <div className="menu" style={{ marginTop: 16 }}>
+        <Link to={`${base}/rules`}>
+          <strong>Rules</strong>
+          <span>How matches are picked and how the standings work</span>
+        </Link>
+        <Link to={`${base}/review`}>
+          <strong>Fairness review</strong>
+          <span>Who played how much, waits and repeat partners</span>
+        </Link>
+        {info.role === 'organizer' && (
+          <Link to={`${base}/audit`}>
+            <strong>History and corrections</strong>
+            <span>Everything that was recorded, fix a score or a time, download files</span>
+          </Link>
+        )}
+        {LOCAL && (
+          <Link to={`${base}/data`}>
+            <strong>Your data</strong>
+            <span>Where it is saved, account backup, start over</span>
+          </Link>
+        )}
+      </div>
+      <h2>Appearance</h2>
+      <ThemeToggle />
+      {!LOCAL && (
+        <>
+          <h2>Account</h2>
+          <button
+            className="btn ghost"
             onClick={async () => {
               await auth.signOut().catch(() => {});
               nav('/login');
@@ -91,33 +159,10 @@ function Shell({ me, children }: { me: Me; children: ReactNode }) {
             }}
           >
             Sign out
-          </button>}
-        </div>
-      </header>
-      <DemoBar info={data} reload={reload} />
-      {children}
-    </LeagueCtx.Provider>
-  );
-}
-
-export function SeasonNav({ seasonId }: { seasonId: string }) {
-  const links: [string, string][] = [
-    ['', 'Overview'],
-    ['/standings', 'Standings'],
-    ['/players', 'Players'],
-    ['/rules', 'Rules'],
-    ['/review', 'Fairness review'],
-    ['/audit', 'Audit & corrections'],
-  ];
-  if (LOCAL) links.push(['/data', 'Your data']);
-  return (
-    <nav className="nav" aria-label="Season">
-      {links.map(([p, l]) => (
-        <NavLink key={p} end to={`/s/${seasonId}${p}`} className={({ isActive }) => (isActive ? 'active' : '')}>
-          {l}
-        </NavLink>
-      ))}
-    </nav>
+          </button>
+        </>
+      )}
+    </div>
   );
 }
 
@@ -197,6 +242,7 @@ function Authed() {
         <Route path="/session/:id/setup" element={<SessionRoute page="setup" />} />
         <Route path="/session/:id/live" element={<SessionRoute page="live" />} />
         <Route path="/s/:seasonId/data" element={<DataPage />} />
+        <Route path="/s/:seasonId/more" element={<MorePage />} />
         <Route path="/data" element={<DataPage />} />
         <Route path="*" element={<div className="wrap"><div className="card">Page not found. <Link to="/">Go home</Link></div></div>} />
       </Routes>
@@ -250,6 +296,8 @@ function App() {
     </BrowserRouter>
   );
 }
+
+applyTheme(currentTheme(), false);
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>

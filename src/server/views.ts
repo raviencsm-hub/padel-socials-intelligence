@@ -58,27 +58,27 @@ function courtView(eng: SessionEngine, court: number, now: number) {
   if (m) {
     const mv = matchView(eng, m, now);
     state = mv.boundary === 'attention' ? 'attention' : m.status === 'reserved' ? 'reserved' : 'occupied';
-    label = mv.boundary === 'attention' ? 'Boundary attention: confirm physical state' : m.status === 'reserved' ? 'Reserved' : m.kind === 'coach' ? 'Coach set in progress' : 'Ranked set in progress';
+    label = mv.boundary === 'attention' ? 'Booking time passed' : m.status === 'reserved' ? 'Reserved' : m.kind === 'coach' ? 'Coach set in progress' : 'Set in progress';
   } else if (c.withdrawnAt !== null && c.withdrawnAt <= now && !w) {
     state = 'withdrawn';
-    label = `Withdrawn: ${c.withdrawReason}`;
+    label = 'Taken back by the venue';
   } else if (w) {
     if (c.holdUntil !== null && c.holdUntil > now) {
       state = 'held';
-      label = 'Held (experimental)';
+      label = 'On hold';
     } else if (w.end - now < buffer) {
       state = 'closing';
-      label = 'Open, too late for a new full set';
+      label = 'Open, too late to start a set';
     } else {
       state = 'open';
-      label = w.purpose === 'development' ? 'Open (development)' : 'Open';
+      label = w.purpose === 'development' ? 'Free (coaching)' : 'Free';
     }
   } else if (provisionalNow) {
     state = 'provisional';
-    label = 'Provisional — not confirmed';
+    label = 'Not confirmed yet';
   } else {
     state = 'closed';
-    label = nextConfirmed ? 'Closed until later' : 'Closed';
+    label = nextConfirmed ? 'Opens later' : 'Closed';
   }
   return {
     no: court,
@@ -103,20 +103,20 @@ function exceptions(eng: SessionEngine, now: number, recs: Recommendations) {
     const mv = matchView(eng, m, now);
     const c = st.courts[m.court];
     if (mv.boundary === 'attention')
-      out.push({ severity: 'urgent', text: `Court ${m.court}: booking boundary passed. Confirm what physically happened (finished, stopped or relocated). Players stay locked until you do.`, matchId: m.id, court: m.court });
-    else if (mv.boundary === 'approaching') out.push({ severity: 'warning', text: `Court ${m.court}: booking boundary in ${Math.ceil((mv.authorizedEnd! - now) / MINUTE)} min.`, matchId: m.id, court: m.court });
+      out.push({ severity: 'urgent', text: `Court ${m.court}: the booking time has passed. Record what happened (finished, stopped or moved). These players stay on this match until you do.`, matchId: m.id, court: m.court });
+    else if (mv.boundary === 'approaching') out.push({ severity: 'warning', text: `Court ${m.court}: the booking ends in ${Math.ceil((mv.authorizedEnd! - now) / MINUTE)} min.`, matchId: m.id, court: m.court });
     if (m.status === 'in_progress' && c.withdrawnAt !== null && c.withdrawnAt <= now && mv.boundary === 'attention')
-      out.push({ severity: 'urgent', text: `Court ${m.court} was withdrawn during play: interrupt, relocate or record a venue-approved finish.`, matchId: m.id, court: m.court });
+      out.push({ severity: 'urgent', text: `Court ${m.court} was taken back during a set.`, matchId: m.id, court: m.court });
     if (m.status === 'reserved' && m.expiresAt - now <= 3 * MINUTE)
-      out.push({ severity: 'warning', text: `Court ${m.court} reservation expires in ${Math.max(0, Math.ceil((m.expiresAt - now) / MINUTE))} min. Start it or let it lapse.`, matchId: m.id, court: m.court });
+      out.push({ severity: 'warning', text: `Court ${m.court} is held for ${Math.max(0, Math.ceil((m.expiresAt - now) / MINUTE))} more min. Start it, or the players go back in the queue.`, matchId: m.id, court: m.court });
   }
   for (const id of st.matchOrder) {
     const m = st.matches[id];
-    if (m.kind === 'ranked' && m.status === 'completed' && resultStatus(m) === 'pending') out.push({ severity: 'warning', text: `Result missing for the set that finished on Court ${m.court}.`, matchId: m.id });
+    if (m.kind === 'ranked' && m.status === 'completed' && resultStatus(m) === 'pending') out.push({ severity: 'warning', text: `The set that finished on Court ${m.court} has no score yet.`, matchId: m.id });
     if (m.completion === 'overrun' && m.endedAt !== null && now - m.endedAt < 30 * MINUTE)
-      out.push({ severity: 'info', text: `Court ${m.court} overrun recorded as an incident (no ranked result).`, matchId: m.id });
+      out.push({ severity: 'info', text: `Court ${m.court}: a set ran past its booking. It is on record but does not count in the standings.`, matchId: m.id });
   }
-  for (const c of Object.values(st.courts)) if (c.windows.some((w) => w.status === 'provisional' && w.end > now)) out.push({ severity: 'info', text: `Court ${c.no} has provisional time that cannot be used until confirmed.`, court: c.no });
+  for (const c of Object.values(st.courts)) if (c.windows.some((w) => w.status === 'provisional' && w.end > now)) out.push({ severity: 'info', text: `Court ${c.no} has time that is not confirmed yet, so it cannot be used.`, court: c.no });
   for (const note of recs.notes) out.push({ severity: 'info', text: note });
   return out;
 }

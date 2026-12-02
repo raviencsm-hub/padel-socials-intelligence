@@ -22,10 +22,12 @@ async function phone(){ const ctx=await b.newContext({viewport:{width:390,height
   return {ctx,p}; }
 const R=[]; const ok=(n,c,d='')=>{R.push(!!c); console.log(c?'PASS':'FAIL',n,d);};
 const A=await phone(); const p=A.p; const errs=[]; p.on('pageerror',e=>errs.push(e.message));
-await p.goto(URL); await p.getByRole('button',{name:'Start my league'}).click(); await p.getByRole('heading',{name:'Mondays'}).waitFor();
-await p.getByRole('link',{name:'Players'}).click(); for(const n of ['Ana','Ben']){ await p.getByPlaceholder('Display name').fill(n); await p.getByRole('button',{name:'Add',exact:true}).click(); await p.getByText(n,{exact:true}).waitFor(); }
+const tabOf=(pg,name)=>pg.locator('nav.tabbar').getByRole('link',{name,exact:true});
+const toData=async(pg)=>{ await tabOf(pg,'More').click(); await pg.getByRole('link',{name:/Your data/}).click(); };
+await p.goto(URL); await p.getByRole('button',{name:'Start my league'}).click(); await p.getByText('No session planned').waitFor();
+await tabOf(p,'Players').click(); for(const n of ['Ana','Ben']){ await p.getByPlaceholder('Display name').fill(n); await p.getByRole('button',{name:'Add',exact:true}).click(); await p.getByText(n,{exact:true}).waitFor(); }
 ok('no account traffic while signed out', db.hits.length===0, String(db.hits.length));
-await p.getByRole('link',{name:'Your data'}).first().click(); await p.getByRole('heading',{name:'Back up to your account'}).waitFor();
+await toData(p); await p.getByRole('heading',{name:'Back up to your account'}).waitFor();
 await p.locator('#acct-email').fill('me@example.com'); await p.locator('#acct-password').fill('wrong one'); await p.getByRole('button',{name:'Sign in',exact:true}).click();
 ok('wrong password explained', await p.getByText('Email or password is incorrect.').waitFor({timeout:5000}).then(()=>true,()=>false));
 await p.locator('#acct-password').fill('correct horse'); await p.getByRole('button',{name:'Sign in',exact:true}).click();
@@ -35,20 +37,20 @@ await p.getByRole('button',{name:'Sign in',exact:true}).click();
 ok('signed in and backed up', await p.locator('.pill', {hasText:'Backed up'}).waitFor({timeout:8000}).then(()=>true,()=>false), db.row?.summary);
 ok('phone width', (await p.evaluate(()=>document.documentElement.scrollWidth))<=390);
 // a change is uploaded automatically after the pause
-await p.getByRole('link',{name:'← Back'}).click(); await p.getByPlaceholder('Display name').fill('Cy'); await p.getByRole('button',{name:'Add',exact:true}).click(); await p.getByText('Cy',{exact:true}).waitFor();
+await tabOf(p,'Players').click(); await p.getByPlaceholder('Display name').fill('Cy'); await p.getByRole('button',{name:'Add',exact:true}).click(); await p.getByText('Cy',{exact:true}).waitFor();
 await p.waitForTimeout(4500);
 ok('later change uploaded automatically', db.row.data.players.length===3, db.row.summary);
 // new phone restores
 const B=await phone(); const q=B.p; await q.goto(URL); await q.getByRole('heading',{name:'Restore from your account'}).waitFor();
 await q.locator('#acct-email').fill('me@example.com'); await q.locator('#acct-password').fill('correct horse'); await q.getByRole('button',{name:'Sign in',exact:true}).click();
-await q.getByRole('heading',{name:'Mondays'}).waitFor({timeout:10000}); await q.getByRole('link',{name:'Players'}).click(); await q.getByText('Ana',{exact:true}).waitFor({timeout:8000}).catch(()=>{});
+await q.getByText('No session planned').waitFor({timeout:10000}); await tabOf(q,'Players').click(); await q.getByText('Ana',{exact:true}).waitFor({timeout:8000}).catch(()=>{});
 ok('new phone: sign in restores the league', (await q.getByText('Cy',{exact:true}).count())>0 && (await q.getByText('Ana',{exact:true}).count())>0);
 // old phone now pauses instead of overwriting
 await q.getByPlaceholder('Display name').fill('Dee'); await q.getByRole('button',{name:'Add',exact:true}).click(); await q.getByText('Dee',{exact:true}).waitFor(); await q.waitForTimeout(4500);
 await p.getByPlaceholder('Display name').fill('Stale'); await p.getByRole('button',{name:'Add',exact:true}).click(); await p.getByText('Stale',{exact:true}).waitFor(); await p.waitForTimeout(4500);
 const names=db.row.data.players.map(x=>x.displayName);
 ok('old phone did not overwrite the newer copy', names.includes('Dee') && !names.includes('Stale'), names.join(','));
-await p.getByRole('link',{name:'Your data'}).first().click();
+await toData(p);
 ok('old phone explains and offers "Use this device"', await p.getByText(/Another device is now saving/).waitFor({timeout:5000}).then(()=>true,()=>false) && (await p.getByRole('button',{name:'Use this device from now on'}).count())>0);
 ok('no page errors', errs.length===0, errs.join('|'));
 await b.close(); srv.close();

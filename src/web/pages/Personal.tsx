@@ -139,9 +139,9 @@ export function DataPage() {
   }, []);
   return (
     <div className="wrap">
-      <nav className="nav">
-        <a href="#" onClick={(e) => { e.preventDefault(); nav(-1); }}>← Back</a>
-      </nav>
+      <button className="btn quiet" onClick={() => nav(-1)}>
+        Back
+      </button>
       <h1>Your data</h1>
       <div className="card">
         <h3>Where it is saved</h3>

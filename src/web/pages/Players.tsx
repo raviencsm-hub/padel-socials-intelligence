@@ -165,7 +165,7 @@ export function PlayerHistoryPage() {
                 <div className="kpi"><div className="v">{fmtMin(s.minutes.rest)}</div><div className="l">Voluntary rest</div></div>
               </div>
               <p className="muted" style={{ fontSize: '0.85rem' }}>
-                {s.reconciles ? '✓ Time buckets reconcile to attendance (±0.01 min).' : '✗ Time buckets do not reconcile — please report.'} Longest wait: {fmtMin(Math.max(0, ...s.waitSpells.map((w) => w.minutes)))}
+                {s.reconciles ? 'These minutes add up to the time attended.' : 'These minutes do not add up to the time attended. Please tell the organizer.'} Longest wait: {fmtMin(Math.max(0, ...s.waitSpells.map((w) => w.minutes)))}
                 {s.waitSpells.some((w) => w.terminal) ? ' (includes final wait before leaving)' : ''}.
               </p>
             </>
