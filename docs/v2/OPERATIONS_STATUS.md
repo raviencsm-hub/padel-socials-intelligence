@@ -33,9 +33,9 @@ Date: 3 December 2026. Source: `design/operations-addendum/` (addendum, PDF, six
 | 9. Pilot and official kept apart | Seasons carry `phase: pilot`; the cleaned league is a pilot season. | `cleanup.test.ts` |
 | 10. Regression and deployed validation | See section 6. | — |
 
-### Not done, needs the owner
+### Account version history
 
-- **Three demo copies remain in the account's version history** (ids 3, 4, 5). They can no longer be restored into the live app. One of them contains a session created by the organizer inside the demo, so they were not deleted without approval.
+On the owner's instruction (3 December 2026) the three demo copies (ids 3, 4, 5) were deleted from `mmc_backup_versions`. The delete was restricted to rows whose league was in demo mode. Remaining: the current real copy (16 players, 2 sessions) and two earlier real versions (ids 6, 7). No demo data remains in the account.
 
 ## 2. Attendance lifecycle on the deployed legacy engine
 

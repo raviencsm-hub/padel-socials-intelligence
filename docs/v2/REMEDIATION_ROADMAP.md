@@ -78,4 +78,4 @@ Source: `design/operations-addendum/`. Detail: `docs/v2/OPERATIONS_STATUS.md`.
 
 ### Owner decision outstanding
 
-Delete the three demo copies in the account's version history (ids 3, 4, 5)? They cannot be restored into the live app any more. One contains a session created inside the demo.
+None. The three demo copies in the account's version history were deleted on the owner's instruction on 3 December 2026.
