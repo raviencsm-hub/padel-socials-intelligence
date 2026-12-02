@@ -150,10 +150,10 @@ See "Remaining issues" in `docs/mmc/IMPLEMENTATION.md`. Nothing has been deploye
 
 ## Design
 
-The interface follows one brief: one job per screen, the best option first, and one main action at the bottom of the screen.
+The look follows the UI/UX Design Reference V2.0 in `design/`. Plan, component map, roadmap and open decisions: `docs/mmc/DESIGN_SYSTEM.md`.
 
-- Bottom tabs: Home, Standings, Players, More. A live session has its own tabs: Now, Courts, Players, More.
-- One accent colour (yellow fill, dark text). Red appears only on delete and stop actions.
+- Colours, radii and spacing come from `design/design-tokens.json`. `npm run tokens` regenerates `src/web/tokens.css` and checks contrast for every pair; `npm run tokens:check` runs on every deploy.
+- Obsidian, chalk and volt. Volt is a fill with dark ink; green marks live, confirmed and won; red marks lost, stale and delete, always with a label.
 - Light and dark themes (More → Appearance); the choice is remembered on the device.
 - Works down to 320px wide, every control is at least 44px tall, and text contrast is 4.5:1 or better in both themes.
 - `npm run audit:personal` checks these in a real browser on every deploy.

@@ -1,0 +1,57 @@
+{
+  "note": "Proposed UI tokens; verify actual color combinations and accessibility before production. Not a change to competition or algorithm configuration.",
+  "brand": {
+    "obsidian": "#101512",
+    "volt": "#D5FA53",
+    "chalk": "#F4F5F0",
+    "courtGreen": "#278D68"
+  },
+  "light": {
+    "background": "#F4F5F0",
+    "surface": "#FFFFFF",
+    "border": "#D5DCD4",
+    "text": "#101512",
+    "muted": "#526258",
+    "accentText": "#216649",
+    "primaryButton": "#D5FA53",
+    "primaryButtonText": "#101512",
+    "positiveText": "#1B6241",
+    "positiveSurface": "#E2F3E7",
+    "negativeText": "#9E3333",
+    "negativeSurface": "#FBE8E8"
+  },
+  "dark": {
+    "background": "#101512",
+    "surface": "#1C251F",
+    "border": "#34473A",
+    "text": "#F4F5F0",
+    "muted": "#A9B6AB",
+    "accentText": "#D5FA53",
+    "primaryButton": "#D5FA53",
+    "primaryButtonText": "#101512",
+    "positiveText": "#9BE1B1",
+    "positiveSurface": "#244B36",
+    "negativeText": "#F2AAAA",
+    "negativeSurface": "#492C2C"
+  },
+  "spacingPx": [
+    4,
+    8,
+    12,
+    16,
+    24,
+    32,
+    48
+  ],
+  "radiusPx": {
+    "control": 8,
+    "card": 12,
+    "panel": 16
+  },
+  "minTouchPx": 44,
+  "typography": {
+    "ui": "Inter or Manrope, system sans-serif fallback",
+    "display": "Condensed athletic sans-serif, subject to font licensing",
+    "numeric": "tabular-nums"
+  }
+}

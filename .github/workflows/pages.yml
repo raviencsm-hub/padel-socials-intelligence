@@ -27,6 +27,7 @@ jobs:
           node-version-file: .node-version
           cache: npm
       - run: npm ci
+      - run: npm run tokens:check
       - run: npm run typecheck
       - run: npm run test:domain
       - run: npm run test:personal
