@@ -120,6 +120,20 @@ try {
   rec('A5 one primary action; the second court is offered behind "1 more court can start"', (await p.locator('.btn.primary:visible').count()) === 1 && (await p.getByText('1 more court can start').count()) === 1);
   await sweep('live now');
 
+  // W. A walk-in who is not on the list is added and checked in from the live Players tab.
+  await tab('Players').click();
+  await p.getByText('Add someone new').click();
+  await p.locator('#new-player-name').fill('ana');
+  const dupBlocked = (await p.getByRole('button', { name: 'Add and check in' }).isDisabled()) && (await p.getByText(/Ana is already on the list/).count()) === 1;
+  await p.locator('#new-player-name').fill('Walk In');
+  await sweep('live add player');
+  await p.getByRole('button', { name: 'Add and check in' }).click();
+  await p.getByText('Walk In added and checked in.').waitFor();
+  await p.getByRole('tab', { name: /^Waiting/ }).click();
+  rec('W1 a new player can be added mid-session and is waiting to play; a name already on the list is refused', dupBlocked && (await p.getByText('Walk In', { exact: true }).count()) >= 1);
+  await tab('Now').click();
+  await p.getByRole('button', { name: 'Reserve Court 1' }).waitFor({ timeout: 10000 });
+
   // B. A reservation is held until it is started or cancelled; there is no timer.
   await p.getByRole('button', { name: 'Reserve Court 1' }).click();
   await p.getByRole('button', { name: 'Start Court 1' }).waitFor();

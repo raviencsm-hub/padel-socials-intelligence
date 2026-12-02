@@ -541,6 +541,49 @@ function CourtCard({ c, m, data, org, onAction, onDone }: { c: LiveData['courts'
   );
 }
 
+/** Someone turns up who is not on the list: add them to the league and check them in, in one step. */
+function AddNewPlayer({ data, onDone }: { data: LiveData; onDone: () => void }) {
+  const [name, setName] = useState('');
+  const { busy, run } = useAction();
+  const clean = name.replace(/\s+/g, ' ').trim();
+  const existing = clean ? data.players.find((p) => p.name.toLowerCase() === clean.toLowerCase()) : undefined;
+  const where: Record<string, string> = { absent: 'Not here', ready: 'Waiting', reserved: 'On court', playing: 'On court', resting: 'Resting', left: 'Left' };
+  return (
+    <details className="card" style={{ marginBottom: 8 }}>
+      <summary>
+        <strong>Add someone new</strong>
+      </summary>
+      <p className="muted">For a player who is not on your list yet. They join the league and are checked in now. Their turns start counting from this moment.</p>
+      <label className="field">
+        Name
+        <input id="new-player-name" value={name} maxLength={60} autoComplete="off" onChange={(e) => setName(e.target.value)} />
+      </label>
+      {existing && (
+        <p>
+          {existing.name} is already on the list, under “{where[existing.status] ?? existing.status}”.
+        </p>
+      )}
+      <button
+        className="btn"
+        disabled={busy || !clean || !!existing}
+        onClick={() =>
+          run(async () => {
+            try {
+              const { id } = await api.post<{ id: string }>(`/api/seasons/${data.season.id}/players`, { displayName: clean });
+              await sendCommand(data.session.id, { type: 'checkIn', playerId: id });
+              setName('');
+            } finally {
+              onDone();
+            }
+          }, `${clean} added and checked in.`)
+        }
+      >
+        Add and check in
+      </button>
+    </details>
+  );
+}
+
 function PlayersPanel({ data, org, onPlayer, onDone }: { data: LiveData; org: boolean; onPlayer: (p: Player) => void; onDone: () => void }) {
   const tz = data.league.timezone;
   const [tab, setTab] = useState<'ready' | 'busy' | 'resting' | 'absent' | 'left'>('ready');
@@ -557,6 +600,7 @@ function PlayersPanel({ data, org, onPlayer, onDone }: { data: LiveData; org: bo
   const expected = groups.absent.filter((p) => p.rsvp?.status === 'yes' && (p.rsvp.expectedArrival ?? 0) <= data.now);
   return (
     <>
+      {org && data.session.status === 'live' && <AddNewPlayer data={data} onDone={onDone} />}
       <div className="seg" role="tablist" aria-label="Player groups" style={{ marginBottom: 8 }}>
         {(Object.keys(groups) as (keyof typeof groups)[]).map((k) => (
           <button key={k} role="tab" aria-selected={tab === k} className={tab === k ? 'on' : ''} onClick={() => setTab(k)}>

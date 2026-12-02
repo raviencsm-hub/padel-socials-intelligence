@@ -153,6 +153,22 @@ describe('personal mode backend', () => {
     expect(v.active[0].status).toBe('in_progress');
   });
 
+  it('a walk-in can be added during a live session, is checked in, and earns turns only from then on', async () => {
+    const { season, session } = await liveLeague(8);
+    vi.setSystemTime(Date.now() + 30 * 60_000);
+    const { id } = await call<{ id: string }>('POST', `/api/seasons/${season}/players`, { displayName: 'Walk In' });
+    let v = await call('GET', `/api/sessions/${session}/live`);
+    expect(v.players.find((p: any) => p.id === id)).toMatchObject({ name: 'Walk In', status: 'absent' });
+    await cmd(session, { type: 'checkIn', playerId: id });
+    v = await call('GET', `/api/sessions/${session}/live`);
+    const walkIn = v.players.find((p: any) => p.id === id);
+    const early = v.players.find((p: any) => p.id !== id);
+    expect(walkIn.status).toBe('ready');
+    expect(Math.abs(walkIn.balance)).toBeLessThan(1e-9); // nothing owed for the half hour before arriving
+    expect(early.balance).toBeLessThan(walkIn.balance); // those here from the start are further behind
+    expect(v.players).toHaveLength(9);
+  });
+
   it('saves to browser storage and a fresh page load shows the same state', async () => {
     const { session } = await liveLeague(4);
     const r = await reserveTop(session);
