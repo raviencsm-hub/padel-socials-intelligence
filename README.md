@@ -8,10 +8,16 @@ A phone-first organizer app for a four-Monday rotating-partner padel doubles lea
 
 This is the app running entirely in the page for **one organizer on one device**: the same rules engine and screens, no server and no accounts. Data stays in that browser (use *Your data → Download backup*). It works offline once opened. Choose *Open the demo season* to explore, or *Start my league* for real use. It is published automatically from `main` by `.github/workflows/pages.yml` after the domain tests, the personal-mode tests and a browser audit pass.
 
+### Account backup (optional)
+
+*Your data → Back up to your account*: sign in with email and password and every change is also saved to your account in Supabase, so a new or wiped phone gets the league back (*Restore from your account* on the start screen). It uses the same Supabase project and sign-in as Padel OS, with its own tables. It is a backup, not live sync: one device saves at a time, and a second device pauses rather than overwrite newer data until you choose *Use this device*.
+
+One-time setup: run [`supabase/mmc-setup.sql`](supabase/mmc-setup.sql) in the Supabase dashboard (SQL Editor → paste → Run). It only creates `mmc_backups` and `mmc_backup_versions` with row-level security; other tables are untouched. Until it is run, signing in shows "Account backups are not set up yet" and the app keeps working on the device. The project URL and publishable key in `src/web/local/config.ts` are public by design.
+
 | | Personal app (published) | Server app (in this repo, not deployed) |
 |---|---|---|
 | Who | one organizer, one device | several organizers at once, viewers, public standings link |
-| Data | that browser's storage + backup file | PostgreSQL |
+| Data | that browser's storage, optional account backup, backup file | PostgreSQL |
 | Needs | nothing | Node server + database, see [`docs/DEPLOY.md`](docs/DEPLOY.md) |
 
 The PRRD asks for a shared, persisted backend with authentication for the pilot; the personal app is a deliberate simpler step for single-organizer use. Moving to the server app later means deploying it and re-entering or importing the league.
@@ -120,12 +126,12 @@ npm run e2e              # Playwright, 390 px; builds the app and resets/seeds E
 npm run sim              # quick seeded stress suite on the app engine (~7 s)
 npm run sim:full         # reference-scale: 32 scenarios × 500 seasons (~4–5 min)
 npm run typecheck
-npm run build:pages && npm run audit:personal   # build the published personal app and audit it in a phone-sized browser (15 checks)
+npm run build:pages && npm run audit:personal && npm run audit:account   # build the published app and audit it in a phone-sized browser (15 + 10 checks)
 ```
 
 Results observed on 2026-11-08 in the build container:
 
-- `npm test`: **80/80 passed** (60 domain, 7 personal-mode, 13 integration against PostgreSQL 16).
+- `npm test`: **87/87 passed** (60 domain, 14 personal-mode including account backup against a stand-in Supabase, 13 integration against PostgreSQL 16).
 - `npm run e2e`: **5/5 passed**. The run covers the full organizer journey on a phone, a two-device stale conflict, corrections, the public link and the read-only viewer. No page scrolls horizontally at 390 px.
 - `npm run sim:full`: 16,000 seasons, **all invariants passed** (no player, court or coach overlap; wins = 2 × validated sets; appearances = 4 × validated sets; no dangling provisional debits; time buckets reconcile per player). It took 251 s. Results are in `docs/mmc/sim-results-full.json` and summarized in `docs/mmc/IMPLEMENTATION.md`.
 - Forecast performance: 200 trajectories in about 0.3–0.9 s. The work runs in chunks of 5 that yield to the event loop, so live commands are not blocked.

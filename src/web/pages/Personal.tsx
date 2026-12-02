@@ -2,13 +2,14 @@ import { useEffect, useState, type ReactNode } from 'react';
 import { useNavigate } from 'react-router';
 import { Loading, useAction, useToast } from '../ui';
 import { saveFile } from '../local/files';
+import { AccountCard } from './Account';
 
 type Backend = typeof import('../local/backend');
 const load = () => import('../local/backend');
 
 const STORAGE_LABEL: Record<string, string> = {
   account: 'Saved privately to your Claude account. It is there on any device where you open this page.',
-  browser: 'Saved in this browser only. Use “Download backup” regularly.',
+  browser: 'Saved on this device, in this browser. Sign in below to also back it up to your account, or use “Download backup”.',
   memory: 'Not saved: storage is unavailable here. Download a backup before closing.',
 };
 
@@ -97,6 +98,7 @@ function Welcome({ storage, onDone }: { storage: string; onDone: () => void }) {
           {busy === 'mine' ? 'Creating…' : 'Start my league'}
         </button>
       </div>
+      <AccountCard hasLeague={false} onRestored={onDone} />
       <RestoreCard onDone={onDone} />
     </div>
   );
@@ -146,6 +148,7 @@ export function DataPage() {
         <p>{STORAGE_LABEL[kind]}</p>
         <p className="muted" style={{ fontSize: '0.9rem' }}>Only you can open it. Changes save as you go.</p>
       </div>
+      <AccountCard hasLeague onRestored={() => window.location.reload()} />
       <div className="card stack">
         <h3>Backup</h3>
         <p className="muted">A single file with everything: players, Mondays, every check-in, match and correction.</p>

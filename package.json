@@ -24,7 +24,8 @@
     "build:personal": "node scripts/build-personal.mjs",
     "build:pages": "node scripts/build-pages.mjs",
     "test:personal": "vitest run tests/personal",
-    "audit:personal": "node scripts/audit-personal.mjs"
+    "audit:personal": "node scripts/audit-personal.mjs",
+    "audit:account": "node scripts/audit-account.mjs"
   },
   "dependencies": {
     "@hono/node-server": "^2.1.6",

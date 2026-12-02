@@ -12,6 +12,7 @@ import { auditView, liveView, playerHistory, reviewView, standingsView } from '.
 import type { SeasonData } from '../../server/service';
 import { describeEvent } from '../../shared/describe';
 import { zonedToInstant } from '../../shared/time';
+import * as account from './account';
 import { openPersistence, REV_KEY, StaleTabError, type LocalSeason, type Persistence, type StoreState } from './store';
 
 export class LocalError extends Error {
@@ -49,6 +50,12 @@ export async function initLocal(): Promise<{ hasLeague: boolean; storage: Persis
   state = await persistence.load().catch(() => null);
   saveStatus = { ...saveStatus, kind: persistence.kind };
   emit();
+  // Account backups need network access to Supabase; inside claude.ai the page already saves to the Claude account.
+  account.configure({ snapshot: () => (state ? { data: state, summary: summarize(state) } : null) });
+  if (accountBackupsAvailable()) {
+    account.load();
+    if (account.status().on && state) void account.save();
+  }
   try {
     // Another tab of this browser saved: show its changes here straight away.
     globalThis.addEventListener?.('storage', (e) => {
@@ -68,6 +75,7 @@ async function persist(dirty: Set<string> | 'all') {
   try {
     await persistence.save(state, dirty);
     saveStatus = { ...saveStatus, saving: false, error: null, savedAt: Date.now() };
+    account.markChanged(); // signed in: back this change up to the account shortly
   } catch (e) {
     if (e instanceof StaleTabError) {
       // Another tab saved first: drop this tab's unsaved change and show the latest.
@@ -135,6 +143,19 @@ export async function resetAll() {
   if (persistence) await persistence.clear().catch(() => {});
   state = null;
   cache.clear();
+}
+
+export const accountBackupsAvailable = () => account.available() && persistence?.kind !== 'account';
+
+export function summarize(st: StoreState): string {
+  const events = Object.values(st.events).reduce((n, e) => n + e.length, 0);
+  return `${st.league.name} · ${st.players.length} players · ${st.sessions.length} Mondays · ${events} entries`;
+}
+
+/** Replace this device's league with a copy from the account, then make this device the one that saves. */
+export async function restoreFromAccount(data: unknown) {
+  await importBackup(JSON.stringify(data));
+  await account.adoptRestored();
 }
 
 export function exportBackup(): string {
