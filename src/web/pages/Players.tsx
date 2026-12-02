@@ -13,10 +13,22 @@ export function PlayersPage() {
   const [filter, setFilter] = useState('');
   const [editing, setEditing] = useState<string | null>(null);
   const [newName, setNewName] = useState('');
+  const [bulk, setBulk] = useState('');
   const { busy, run } = useAction();
   if (error) return <div className="wrap"><ErrorBox error={error} retry={reload} /></div>;
   if (!data) return <div className="wrap"><Loading /></div>;
   const org = data.role === 'organizer';
+  // Parse the pasted list: split on new lines or commas, trim, drop blanks and names already present.
+  const existing = new Set(data.roster.map((p) => p.name.trim().toLowerCase()));
+  const seen = new Set<string>();
+  const typed = bulk.split(/[\n,]+/).map((x) => x.replace(/\s+/g, ' ').trim()).filter(Boolean);
+  const bulkNames = typed.filter((n) => {
+    const k = n.toLowerCase();
+    if (existing.has(k) || seen.has(k)) return false;
+    seen.add(k);
+    return true;
+  }).map((n) => n.slice(0, 60));
+  const bulkSkipped = typed.length - bulkNames.length;
   const rows = data.roster.filter((p) => p.name.toLowerCase().includes(filter.toLowerCase()));
   return (
     <div className="wrap">
@@ -36,6 +48,27 @@ export function PlayersPage() {
               Add
             </button>
           </div>
+          <details style={{ marginTop: 10 }}>
+            <summary>Add several at once</summary>
+            <p className="muted">One name per line (or separated by commas). Names already on the list are skipped.</p>
+            <textarea id="bulk-names" aria-label="Names, one per line" rows={6} value={bulk} onChange={(e) => setBulk(e.target.value)} placeholder={'Ana Reyes\nBen Cruz\nCarla Santos'} style={{ width: '100%' }} />
+            <button
+              className="btn primary block"
+              style={{ marginTop: 6 }}
+              disabled={busy || bulkNames.length === 0}
+              onClick={() =>
+                run(async () => {
+                  for (const n of bulkNames) await api.post(`/api/seasons/${seasonId}/players`, { displayName: n });
+                  setBulk('');
+                  reload();
+                  return { n: bulkNames.length };
+                }, (r) => `${r.n} player${r.n === 1 ? '' : 's'} added.`)
+              }
+            >
+              {bulkNames.length ? `Add ${bulkNames.length} player${bulkNames.length === 1 ? '' : 's'}` : 'Add players'}
+            </button>
+            {bulkSkipped > 0 && <p className="muted">{bulkSkipped} duplicate{bulkSkipped === 1 ? '' : 's'} will be skipped.</p>}
+          </details>
         </div>
       )}
       <input aria-label="Filter players" placeholder="Filter…" value={filter} onChange={(e) => setFilter(e.target.value)} style={{ width: '100%' }} />

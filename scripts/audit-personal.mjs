@@ -23,6 +23,12 @@ rec('A1 start own league (real clock, no demo bar)', !(await p.getByText('DEMO C
 await p.getByRole('link',{name:'Players'}).click();
 for (const n of ['Ana','Ben','Cy','Dee','Eli','Fay','Gus','Hal','Ivy']) { await p.getByPlaceholder('Display name').fill(n); await p.getByRole('button',{name:'Add',exact:true}).click(); await p.getByText(n,{exact:true}).waitFor(); }
 rec('A2 add 9 players', true);
+await p.getByText('Add several at once').click();
+await p.locator('#bulk-names').fill('Jay Cruz\nKay Lim, ana\n\n  Ivy  \nJay Cruz');
+const bulkLabel = await p.getByRole('button',{name:/^Add \d+ players?$/}).innerText();
+await p.getByRole('button',{name:/^Add \d+ players?$/}).click();
+await p.getByText('Kay Lim',{exact:true}).waitFor();
+rec('A2b paste a list: new names added, duplicates and blanks skipped', bulkLabel==='Add 2 players' && (await p.getByText('Jay Cruz',{exact:true}).count())===1, bulkLabel);
 await p.getByRole('link',{name:'Rules'}).click();
 await p.getByRole('button',{name:'Confirm standings rules'}).click(); await p.getByText(/Confirmed\. It freezes/).waitFor();
 await p.getByRole('link',{name:'Overview'}).click();
