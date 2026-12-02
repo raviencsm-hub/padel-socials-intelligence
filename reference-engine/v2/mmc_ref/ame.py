@@ -340,11 +340,20 @@ def propose(sess: Session, t: int, skills: Skills | None = None, hist: History |
             del runners[20:]
         return False
 
+    timed_out = False
     if exact:
         for extra in itertools.combinations(pool, r):
             for groups in partitions([*mandatory, *extra]):
                 consider(groups)
-    else:
+                if evaluated % 256 == 0 and time.perf_counter() >= deadline:
+                    timed_out = True
+                    break
+            if timed_out:
+                break
+        if timed_out:  # the budget applies to the exhaustive pass too: keep the best found and say so
+            exact = False
+            approx_reason = f"exhaustive search stopped at the {p.solver_budget_ms} ms budget after {evaluated} of {total} assignments"
+    if not exact and not timed_out:
         # Bounded search. Start from the fairness-first choice (winners released by the triggering court
         # preferred inside the boundary tier), then improve by exchanges that keep objectives 1-3 fixed.
         approx_reason = f"{total} candidate assignments exceed the exhaustive limit of {p.exhaustive_limit}; bounded exchange search used"

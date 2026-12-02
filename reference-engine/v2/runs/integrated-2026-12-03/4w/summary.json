@@ -1,0 +1,2212 @@
+{
+ "weeks": 4,
+ "seeds": "11,12,13,14,15,16",
+ "wall_seconds": 15,
+ "scenarios": {
+  "12_on_3": {
+   "random": {
+    "usable_util": 0.8550591458083097,
+    "booked_util": 0.7825028303416119,
+    "start_spread": 1.75,
+    "completed_spread": 1.625,
+    "zero_starts": 0.0,
+    "max_wait": 67.25058402777778,
+    "mean_feasible_wait": 39.749530364138174,
+    "max_skips": 1.6666666666666667,
+    "protected_at_end": 0.7916666666666666,
+    "abs_time_debt": 16.916749985749423,
+    "completed": 13.458333333333334,
+    "interrupted": 0.7083333333333334,
+    "cutoff_starts": 0.0,
+    "worst_wait": 115.91861666666667,
+    "worst_skips": 3,
+    "sessions": 24,
+    "close_rate": 0.29721362229102166,
+    "balanced_true_rate": 0.18529411764705883,
+    "repeat_partner_rate": 0.2514705882352941,
+    "winning_split_rate": 0.7168674698795181,
+    "winning_split_cases": 166,
+    "balanced_pred_rate": null,
+    "latency_p50_ms": 0.004131999958190136,
+    "latency_p95_ms": 0.008549299877813594,
+    "latency_max_ms": 0.17435999984627415,
+    "exact_share": null,
+    "violations": 0,
+    "points_ok": true,
+    "rating_failures": 0,
+    "rating_runs": 0,
+    "final_rank_corr": null,
+    "correction": [
+     {
+      "standings_revised": true,
+      "original_kept": true
+     },
+     {
+      "standings_revised": true,
+      "original_kept": true
+     },
+     {
+      "standings_revised": true,
+      "original_kept": true
+     },
+     {
+      "standings_revised": true,
+      "original_kept": true
+     },
+     {
+      "standings_revised": true,
+      "original_kept": true
+     },
+     {
+      "standings_revised": true,
+      "original_kept": true
+     }
+    ]
+   },
+   "winner_first": {
+    "usable_util": 0.8430552574544773,
+    "booked_util": 0.76823831608866,
+    "start_spread": 1.9166666666666667,
+    "completed_spread": 1.9583333333333333,
+    "zero_starts": 0.0,
+    "max_wait": 65.38850347222223,
+    "mean_feasible_wait": 42.198519822827635,
+    "max_skips": 1.2083333333333333,
+    "protected_at_end": 0.5416666666666666,
+    "abs_time_debt": 17.72217761217512,
+    "completed": 13.333333333333334,
+    "interrupted": 0.5833333333333334,
+    "cutoff_starts": 0.0,
+    "worst_wait": 117.03783333333334,
+    "worst_skips": 2,
+    "sessions": 24,
+    "close_rate": 0.309375,
+    "balanced_true_rate": 0.2215568862275449,
+    "repeat_partner_rate": 0.19610778443113772,
+    "winning_split_rate": 0.9917695473251029,
+    "winning_split_cases": 243,
+    "balanced_pred_rate": null,
+    "latency_p50_ms": 0.004778499942403869,
+    "latency_p95_ms": 0.008236250016580009,
+    "latency_max_ms": 0.029261000008773408,
+    "exact_share": null,
+    "violations": 0,
+    "points_ok": true,
+    "rating_failures": 0,
+    "rating_runs": 0,
+    "final_rank_corr": null,
+    "correction": [
+     {
+      "standings_revised": true,
+      "original_kept": true
+     },
+     {
+      "standings_revised": true,
+      "original_kept": true
+     },
+     {
+      "standings_revised": true,
+      "original_kept": true
+     },
+     {
+      "standings_revised": true,
+      "original_kept": true
+     },
+     {
+      "standings_revised": true,
+      "original_kept": true
+     },
+     {
+      "standings_revised": true,
+      "original_kept": true
+     }
+    ]
+   },
+   "fair_random": {
+    "usable_util": 0.8494902095320799,
+    "booked_util": 0.7632544593601395,
+    "start_spread": 1.2083333333333333,
+    "completed_spread": 1.3333333333333333,
+    "zero_starts": 0.0,
+    "max_wait": 62.95392916666666,
+    "mean_feasible_wait": 38.31948833689459,
+    "max_skips": 1.2916666666666667,
+    "protected_at_end": 0.5,
+    "abs_time_debt": 13.48172716351217,
+    "completed": 13.416666666666666,
+    "interrupted": 0.5416666666666666,
+    "cutoff_starts": 0.0,
+    "worst_wait": 119.27948333333333,
+    "worst_skips": 2,
+    "sessions": 24,
+    "close_rate": 0.2888198757763975,
+    "balanced_true_rate": 0.20597014925373133,
+    "repeat_partner_rate": 0.2955223880597015,
+    "winning_split_rate": 0.6648351648351648,
+    "winning_split_cases": 182,
+    "balanced_pred_rate": null,
+    "latency_p50_ms": 0.10410100003355183,
+    "latency_p95_ms": 0.2020847999119724,
+    "latency_max_ms": 1.1590369999794348,
+    "exact_share": null,
+    "violations": 0,
+    "points_ok": true,
+    "rating_failures": 0,
+    "rating_runs": 0,
+    "final_rank_corr": null,
+    "correction": [
+     {
+      "standings_revised": true,
+      "original_kept": true
+     },
+     {
+      "standings_revised": true,
+      "original_kept": true
+     },
+     {
+      "standings_revised": true,
+      "original_kept": true
+     },
+     {
+      "standings_revised": true,
+      "original_kept": true
+     },
+     {
+      "standings_revised": true,
+      "original_kept": true
+     },
+     {
+      "standings_revised": true,
+      "original_kept": true
+     }
+    ]
+   },
+   "fre_fallback": {
+    "usable_util": 0.8611831711849719,
+    "booked_util": 0.7768991174832266,
+    "start_spread": 1.0,
+    "completed_spread": 0.9583333333333334,
+    "zero_starts": 0.0,
+    "max_wait": 61.062046527777774,
+    "mean_feasible_wait": 40.25321955128205,
+    "max_skips": 1.1666666666666667,
+    "protected_at_end": 0.5,
+    "abs_time_debt": 12.116249332361397,
+    "completed": 13.625,
+    "interrupted": 0.16666666666666666,
+    "cutoff_starts": 0.0,
+    "worst_wait": 117.25155,
+    "worst_skips": 2,
+    "sessions": 24,
+    "close_rate": 0.2874617737003058,
+    "balanced_true_rate": 0.2084592145015106,
+    "repeat_partner_rate": 0.2990936555891239,
+    "winning_split_rate": 1.0,
+    "winning_split_cases": 184,
+    "balanced_pred_rate": null,
+    "latency_p50_ms": 0.24380799982282042,
+    "latency_p95_ms": 0.4651865000369071,
+    "latency_max_ms": 0.6164820001686167,
+    "exact_share": null,
+    "violations": 0,
+    "points_ok": true,
+    "rating_failures": 0,
+    "rating_runs": 0,
+    "final_rank_corr": null,
+    "correction": [
+     {
+      "standings_revised": true,
+      "original_kept": true
+     },
+     {
+      "standings_revised": true,
+      "original_kept": true
+     },
+     {
+      "standings_revised": true,
+      "original_kept": true
+     },
+     {
+      "standings_revised": true,
+      "original_kept": true
+     },
+     {
+      "standings_revised": true,
+      "original_kept": true
+     },
+     {
+      "standings_revised": true,
+      "original_kept": true
+     }
+    ]
+   },
+   "v2_full": {
+    "usable_util": 0.8458145920964193,
+    "booked_util": 0.7697006545103636,
+    "start_spread": 1.0416666666666667,
+    "completed_spread": 1.125,
+    "zero_starts": 0.0,
+    "max_wait": 56.463920833333326,
+    "mean_feasible_wait": 41.142789302884616,
+    "max_skips": 1.0416666666666667,
+    "protected_at_end": 0.375,
+    "abs_time_debt": 12.72535049670575,
+    "completed": 13.458333333333334,
+    "interrupted": 0.375,
+    "cutoff_starts": 0.0,
+    "worst_wait": 116.9464,
+    "worst_skips": 2,
+    "sessions": 24,
+    "close_rate": 0.29411764705882354,
+    "balanced_true_rate": 0.21084337349397592,
+    "repeat_partner_rate": 0.15060240963855423,
+    "winning_split_rate": 1.0,
+    "winning_split_cases": 188,
+    "balanced_pred_rate": 0.7018072289156626,
+    "latency_p50_ms": 0.6453029999420323,
+    "latency_p95_ms": 4.158475100018677,
+    "latency_max_ms": 300.1414810000824,
+    "exact_share": 1.0,
+    "violations": 0,
+    "points_ok": true,
+    "rating_failures": 0,
+    "rating_runs": 24,
+    "final_rank_corr": 0.7615012269072335,
+    "correction": [
+     {
+      "standings_revised": true,
+      "original_kept": true,
+      "stale_run_refused": true,
+      "rerun_published": true,
+      "earlier_snapshots_kept": true
+     },
+     {
+      "standings_revised": true,
+      "original_kept": true,
+      "stale_run_refused": true,
+      "rerun_published": true,
+      "earlier_snapshots_kept": true
+     },
+     {
+      "standings_revised": true,
+      "original_kept": true,
+      "stale_run_refused": true,
+      "rerun_published": true,
+      "earlier_snapshots_kept": true
+     },
+     {
+      "standings_revised": true,
+      "original_kept": true,
+      "stale_run_refused": true,
+      "rerun_published": true,
+      "earlier_snapshots_kept": true
+     },
+     {
+      "standings_revised": true,
+      "original_kept": true,
+      "stale_run_refused": true,
+      "rerun_published": true,
+      "earlier_snapshots_kept": true
+     },
+     {
+      "standings_revised": true,
+      "original_kept": true,
+      "stale_run_refused": true,
+      "rerun_published": true,
+      "earlier_snapshots_kept": true
+     }
+    ]
+   }
+  },
+  "13_on_3": {
+   "random": {
+    "usable_util": 0.9189756235965852,
+    "booked_util": 0.8410622460317061,
+    "start_spread": 2.2083333333333335,
+    "completed_spread": 2.25,
+    "zero_starts": 0.0,
+    "max_wait": 54.994612499999995,
+    "mean_feasible_wait": 40.15262967032967,
+    "max_skips": 1.2083333333333333,
+    "protected_at_end": 0.5833333333333334,
+    "abs_time_debt": 17.24830428302549,
+    "completed": 15.333333333333334,
+    "interrupted": 0.75,
+    "cutoff_starts": 0.0,
+    "worst_wait": 95.76088333333334,
+    "worst_skips": 4,
+    "sessions": 24,
+    "close_rate": 0.266304347826087,
+    "balanced_true_rate": 0.19170984455958548,
+    "repeat_partner_rate": 0.21373056994818654,
+    "winning_split_rate": 0.6936416184971098,
+    "winning_split_cases": 173,
+    "balanced_pred_rate": null,
+    "latency_p50_ms": 0.004069999931743951,
+    "latency_p95_ms": 0.006471999995483202,
+    "latency_max_ms": 0.0752959999772429,
+    "exact_share": null,
+    "violations": 0,
+    "points_ok": true,
+    "rating_failures": 0,
+    "rating_runs": 0,
+    "final_rank_corr": null,
+    "correction": [
+     {
+      "standings_revised": true,
+      "original_kept": true
+     },
+     {
+      "standings_revised": true,
+      "original_kept": true
+     },
+     {
+      "standings_revised": true,
+      "original_kept": true
+     },
+     {
+      "standings_revised": true,
+      "original_kept": true
+     },
+     {
+      "standings_revised": true,
+      "original_kept": true
+     },
+     {
+      "standings_revised": true,
+      "original_kept": true
+     }
+    ]
+   },
+   "winner_first": {
+    "usable_util": 0.9117543781552487,
+    "booked_util": 0.8291522291524647,
+    "start_spread": 2.0833333333333335,
+    "completed_spread": 2.0,
+    "zero_starts": 0.0,
+    "max_wait": 50.14656111111111,
+    "mean_feasible_wait": 37.708287446581195,
+    "max_skips": 0.9583333333333334,
+    "protected_at_end": 0.5833333333333334,
+    "abs_time_debt": 14.483685945099575,
+    "completed": 15.458333333333334,
+    "interrupted": 0.75,
+    "cutoff_starts": 0.0,
+    "worst_wait": 79.7361,
+    "worst_skips": 3,
+    "sessions": 24,
+    "close_rate": 0.25336927223719674,
+    "balanced_true_rate": 0.18508997429305912,
+    "repeat_partner_rate": 0.13239074550128535,
+    "winning_split_rate": 1.0,
+    "winning_split_cases": 264,
+    "balanced_pred_rate": null,
+    "latency_p50_ms": 0.0046265000719358795,
+    "latency_p95_ms": 0.007055149933421489,
+    "latency_max_ms": 1.2278910000986798,
+    "exact_share": null,
+    "violations": 0,
+    "points_ok": true,
+    "rating_failures": 0,
+    "rating_runs": 0,
+    "final_rank_corr": null,
+    "correction": [
+     {
+      "standings_revised": true,
+      "original_kept": true
+     },
+     {
+      "standings_revised": true,
+      "original_kept": true
+     },
+     {
+      "standings_revised": true,
+      "original_kept": true
+     },
+     {
+      "standings_revised": true,
+      "original_kept": true
+     },
+     {
+      "standings_revised": true,
+      "original_kept": true
+     },
+     {
+      "standings_revised": true,
+      "original_kept": true
+     }
+    ]
+   },
+   "fair_random": {
+    "usable_util": 0.9149377012864571,
+    "booked_util": 0.8346068903933426,
+    "start_spread": 1.4583333333333333,
+    "completed_spread": 1.5,
+    "zero_starts": 0.0,
+    "max_wait": 50.69421249999999,
+    "mean_feasible_wait": 37.76466763202075,
+    "max_skips": 0.9166666666666666,
+    "protected_at_end": 0.2916666666666667,
+    "abs_time_debt": 12.75355741283128,
+    "completed": 15.375,
+    "interrupted": 0.6666666666666666,
+    "cutoff_starts": 0.0,
+    "worst_wait": 76.89175,
+    "worst_skips": 2,
+    "sessions": 24,
+    "close_rate": 0.2899728997289973,
+    "balanced_true_rate": 0.22077922077922077,
+    "repeat_partner_rate": 0.2623376623376623,
+    "winning_split_rate": 0.5949367088607594,
+    "winning_split_cases": 158,
+    "balanced_pred_rate": null,
+    "latency_p50_ms": 0.11648849999801314,
+    "latency_p95_ms": 0.20915149999609642,
+    "latency_max_ms": 0.8922429999529413,
+    "exact_share": null,
+    "violations": 0,
+    "points_ok": true,
+    "rating_failures": 0,
+    "rating_runs": 0,
+    "final_rank_corr": null,
+    "correction": [
+     {
+      "standings_revised": true,
+      "original_kept": true
+     },
+     {
+      "standings_revised": true,
+      "original_kept": true
+     },
+     {
+      "standings_revised": true,
+      "original_kept": true
+     },
+     {
+      "standings_revised": true,
+      "original_kept": true
+     },
+     {
+      "standings_revised": true,
+      "original_kept": true
+     },
+     {
+      "standings_revised": true,
+      "original_kept": true
+     }
+    ]
+   },
+   "fre_fallback": {
+    "usable_util": 0.9120789421014205,
+    "booked_util": 0.8359418187135877,
+    "start_spread": 1.4166666666666667,
+    "completed_spread": 1.5416666666666667,
+    "zero_starts": 0.0,
+    "max_wait": 51.67396111111111,
+    "mean_feasible_wait": 39.880444093406595,
+    "max_skips": 1.0,
+    "protected_at_end": 0.4166666666666667,
+    "abs_time_debt": 14.515847123236066,
+    "completed": 14.958333333333334,
+    "interrupted": 0.8333333333333334,
+    "cutoff_starts": 0.0,
+    "worst_wait": 80.80045,
+    "worst_skips": 2,
+    "sessions": 24,
+    "close_rate": 0.2924791086350975,
+    "balanced_true_rate": 0.21372031662269128,
+    "repeat_partner_rate": 0.17678100263852242,
+    "winning_split_rate": 1.0,
+    "winning_split_cases": 171,
+    "balanced_pred_rate": null,
+    "latency_p50_ms": 0.26192199993602117,
+    "latency_p95_ms": 0.4206021999834774,
+    "latency_max_ms": 2.4303640000198357,
+    "exact_share": null,
+    "violations": 0,
+    "points_ok": true,
+    "rating_failures": 0,
+    "rating_runs": 0,
+    "final_rank_corr": null,
+    "correction": [
+     {
+      "standings_revised": true,
+      "original_kept": true
+     },
+     {
+      "standings_revised": true,
+      "original_kept": true
+     },
+     {
+      "standings_revised": true,
+      "original_kept": true
+     },
+     {
+      "standings_revised": true,
+      "original_kept": true
+     },
+     {
+      "standings_revised": true,
+      "original_kept": true
+     },
+     {
+      "standings_revised": true,
+      "original_kept": true
+     }
+    ]
+   },
+   "v2_full": {
+    "usable_util": 0.9174319135219163,
+    "booked_util": 0.8385286511266908,
+    "start_spread": 1.5,
+    "completed_spread": 1.6666666666666667,
+    "zero_starts": 0.0,
+    "max_wait": 47.893437500000005,
+    "mean_feasible_wait": 38.71321371336997,
+    "max_skips": 0.9583333333333334,
+    "protected_at_end": 0.375,
+    "abs_time_debt": 12.449813579981237,
+    "completed": 15.166666666666666,
+    "interrupted": 0.9166666666666666,
+    "cutoff_starts": 0.0,
+    "worst_wait": 74.49601666666666,
+    "worst_skips": 2,
+    "sessions": 24,
+    "close_rate": 0.28846153846153844,
+    "balanced_true_rate": 0.22797927461139897,
+    "repeat_partner_rate": 0.12305699481865284,
+    "winning_split_rate": 1.0,
+    "winning_split_cases": 194,
+    "balanced_pred_rate": 0.7253886010362695,
+    "latency_p50_ms": 0.6693039999845496,
+    "latency_p95_ms": 2.1526450000237674,
+    "latency_max_ms": 38.08725399994728,
+    "exact_share": 1.0,
+    "violations": 0,
+    "points_ok": true,
+    "rating_failures": 0,
+    "rating_runs": 24,
+    "final_rank_corr": 0.7401624902242419,
+    "correction": [
+     {
+      "standings_revised": true,
+      "original_kept": true,
+      "stale_run_refused": true,
+      "rerun_published": true,
+      "earlier_snapshots_kept": true
+     },
+     {
+      "standings_revised": true,
+      "original_kept": true,
+      "stale_run_refused": true,
+      "rerun_published": true,
+      "earlier_snapshots_kept": true
+     },
+     {
+      "standings_revised": true,
+      "original_kept": true,
+      "stale_run_refused": true,
+      "rerun_published": true,
+      "earlier_snapshots_kept": true
+     },
+     {
+      "standings_revised": true,
+      "original_kept": true,
+      "stale_run_refused": true,
+      "rerun_published": true,
+      "earlier_snapshots_kept": true
+     },
+     {
+      "standings_revised": true,
+      "original_kept": true,
+      "stale_run_refused": true,
+      "rerun_published": true,
+      "earlier_snapshots_kept": true
+     },
+     {
+      "standings_revised": true,
+      "original_kept": true,
+      "stale_run_refused": true,
+      "rerun_published": true,
+      "earlier_snapshots_kept": true
+     }
+    ]
+   }
+  },
+  "18_on_3": {
+   "random": {
+    "usable_util": 0.9666094902995006,
+    "booked_util": 0.8849722743876253,
+    "start_spread": 3.0,
+    "completed_spread": 2.9166666666666665,
+    "zero_starts": 0.0,
+    "max_wait": 114.97013611111112,
+    "mean_feasible_wait": 82.70188617202729,
+    "max_skips": 4.833333333333333,
+    "protected_at_end": 3.875,
+    "abs_time_debt": 26.696895140713405,
+    "completed": 16.041666666666668,
+    "interrupted": 0.5416666666666666,
+    "cutoff_starts": 0.0,
+    "worst_wait": 177.10745,
+    "worst_skips": 9,
+    "sessions": 24,
+    "close_rate": 0.2753246753246753,
+    "balanced_true_rate": 0.1708542713567839,
+    "repeat_partner_rate": 0.09296482412060302,
+    "winning_split_rate": 0.625,
+    "winning_split_cases": 56,
+    "balanced_pred_rate": null,
+    "latency_p50_ms": 0.0039930000639287755,
+    "latency_p95_ms": 0.006312000004982109,
+    "latency_max_ms": 0.03486799982965749,
+    "exact_share": null,
+    "violations": 0,
+    "points_ok": true,
+    "rating_failures": 0,
+    "rating_runs": 0,
+    "final_rank_corr": null,
+    "correction": [
+     {
+      "standings_revised": true,
+      "original_kept": true
+     },
+     {
+      "standings_revised": true,
+      "original_kept": true
+     },
+     {
+      "standings_revised": true,
+      "original_kept": true
+     },
+     {
+      "standings_revised": true,
+      "original_kept": true
+     },
+     {
+      "standings_revised": true,
+      "original_kept": true
+     },
+     {
+      "standings_revised": true,
+      "original_kept": true
+     }
+    ]
+   },
+   "winner_first": {
+    "usable_util": 0.9657073715263378,
+    "booked_util": 0.8786411609395467,
+    "start_spread": 2.5833333333333335,
+    "completed_spread": 2.5833333333333335,
+    "zero_starts": 0.0,
+    "max_wait": 86.7404125,
+    "mean_feasible_wait": 80.0578175255848,
+    "max_skips": 3.2916666666666665,
+    "protected_at_end": 4.041666666666667,
+    "abs_time_debt": 24.44321603326888,
+    "completed": 16.291666666666668,
+    "interrupted": 0.5,
+    "cutoff_starts": 0.0,
+    "worst_wait": 128.7914,
+    "worst_skips": 5,
+    "sessions": 24,
+    "close_rate": 0.2608695652173913,
+    "balanced_true_rate": 0.1662531017369727,
+    "repeat_partner_rate": 0.04094292803970223,
+    "winning_split_rate": 1.0,
+    "winning_split_cases": 275,
+    "balanced_pred_rate": null,
+    "latency_p50_ms": 0.006267999992815021,
+    "latency_p95_ms": 0.00963845012620368,
+    "latency_max_ms": 0.05822499997520936,
+    "exact_share": null,
+    "violations": 0,
+    "points_ok": true,
+    "rating_failures": 0,
+    "rating_runs": 0,
+    "final_rank_corr": null,
+    "correction": [
+     {
+      "standings_revised": true,
+      "original_kept": true
+     },
+     {
+      "standings_revised": true,
+      "original_kept": true
+     },
+     {
+      "standings_revised": true,
+      "original_kept": true
+     },
+     {
+      "standings_revised": true,
+      "original_kept": true
+     },
+     {
+      "standings_revised": true,
+      "original_kept": true
+     },
+     {
+      "standings_revised": true,
+      "original_kept": true
+     }
+    ]
+   },
+   "fair_random": {
+    "usable_util": 0.9651189440427439,
+    "booked_util": 0.8981694939257793,
+    "start_spread": 0.9583333333333334,
+    "completed_spread": 1.0416666666666667,
+    "zero_starts": 0.0,
+    "max_wait": 70.80095833333333,
+    "mean_feasible_wait": 83.02055761046134,
+    "max_skips": 2.25,
+    "protected_at_end": 3.3333333333333335,
+    "abs_time_debt": 13.874809451377795,
+    "completed": 16.083333333333332,
+    "interrupted": 0.7916666666666666,
+    "cutoff_starts": 0.0,
+    "worst_wait": 98.20203333333333,
+    "worst_skips": 3,
+    "sessions": 24,
+    "close_rate": 0.23834196891191708,
+    "balanced_true_rate": 0.18024691358024691,
+    "repeat_partner_rate": 0.14444444444444443,
+    "winning_split_rate": 0.624,
+    "winning_split_cases": 125,
+    "balanced_pred_rate": null,
+    "latency_p50_ms": 0.19102600015230564,
+    "latency_p95_ms": 0.3165892500192057,
+    "latency_max_ms": 0.4323139999087289,
+    "exact_share": null,
+    "violations": 0,
+    "points_ok": true,
+    "rating_failures": 0,
+    "rating_runs": 0,
+    "final_rank_corr": null,
+    "correction": [
+     {
+      "standings_revised": true,
+      "original_kept": true
+     },
+     {
+      "standings_revised": true,
+      "original_kept": true
+     },
+     {
+      "standings_revised": true,
+      "original_kept": true
+     },
+     {
+      "standings_revised": true,
+      "original_kept": true
+     },
+     {
+      "standings_revised": true,
+      "original_kept": true
+     },
+     {
+      "standings_revised": true,
+      "original_kept": true
+     }
+    ]
+   },
+   "fre_fallback": {
+    "usable_util": 0.965461087675272,
+    "booked_util": 0.8884084158950216,
+    "start_spread": 1.25,
+    "completed_spread": 1.375,
+    "zero_starts": 0.0,
+    "max_wait": 68.15113819444444,
+    "mean_feasible_wait": 81.34655372603964,
+    "max_skips": 2.2083333333333335,
+    "protected_at_end": 2.7083333333333335,
+    "abs_time_debt": 12.448523107674317,
+    "completed": 15.875,
+    "interrupted": 0.7083333333333334,
+    "cutoff_starts": 0.0,
+    "worst_wait": 100.41463333333333,
+    "worst_skips": 3,
+    "sessions": 24,
+    "close_rate": 0.29133858267716534,
+    "balanced_true_rate": 0.16331658291457288,
+    "repeat_partner_rate": 0.08542713567839195,
+    "winning_split_rate": 1.0,
+    "winning_split_cases": 95,
+    "balanced_pred_rate": null,
+    "latency_p50_ms": 0.45832699993297865,
+    "latency_p95_ms": 0.7000755999797548,
+    "latency_max_ms": 2.023232000055941,
+    "exact_share": null,
+    "violations": 0,
+    "points_ok": true,
+    "rating_failures": 0,
+    "rating_runs": 0,
+    "final_rank_corr": null,
+    "correction": [
+     {
+      "standings_revised": true,
+      "original_kept": true
+     },
+     {
+      "standings_revised": true,
+      "original_kept": true
+     },
+     {
+      "standings_revised": true,
+      "original_kept": true
+     },
+     {
+      "standings_revised": true,
+      "original_kept": true
+     },
+     {
+      "standings_revised": true,
+      "original_kept": true
+     },
+     {
+      "standings_revised": true,
+      "original_kept": true
+     }
+    ]
+   },
+   "v2_full": {
+    "usable_util": 0.9663310420490232,
+    "booked_util": 0.8889745476083027,
+    "start_spread": 1.0,
+    "completed_spread": 1.25,
+    "zero_starts": 0.0,
+    "max_wait": 72.52436041666667,
+    "mean_feasible_wait": 80.64518680555555,
+    "max_skips": 2.1666666666666665,
+    "protected_at_end": 2.9583333333333335,
+    "abs_time_debt": 14.19362389605354,
+    "completed": 15.666666666666666,
+    "interrupted": 0.9166666666666666,
+    "cutoff_starts": 0.0,
+    "worst_wait": 102.35276666666667,
+    "worst_skips": 3,
+    "sessions": 24,
+    "close_rate": 0.27393617021276595,
+    "balanced_true_rate": 0.2537688442211055,
+    "repeat_partner_rate": 0.02386934673366834,
+    "winning_split_rate": 1.0,
+    "winning_split_cases": 112,
+    "balanced_pred_rate": 0.7914572864321608,
+    "latency_p50_ms": 1.0998309999195044,
+    "latency_p95_ms": 19.643203200121118,
+    "latency_max_ms": 409.35114700005215,
+    "exact_share": 0.9840848806366048,
+    "violations": 0,
+    "points_ok": true,
+    "rating_failures": 0,
+    "rating_runs": 24,
+    "final_rank_corr": 0.7728535353535353,
+    "correction": [
+     {
+      "standings_revised": true,
+      "original_kept": true,
+      "stale_run_refused": true,
+      "rerun_published": true,
+      "earlier_snapshots_kept": true
+     },
+     {
+      "standings_revised": true,
+      "original_kept": true,
+      "stale_run_refused": true,
+      "rerun_published": true,
+      "earlier_snapshots_kept": true
+     },
+     {
+      "standings_revised": true,
+      "original_kept": true,
+      "stale_run_refused": true,
+      "rerun_published": true,
+      "earlier_snapshots_kept": true
+     },
+     {
+      "standings_revised": true,
+      "original_kept": true,
+      "stale_run_refused": true,
+      "rerun_published": true,
+      "earlier_snapshots_kept": true
+     },
+     {
+      "standings_revised": true,
+      "original_kept": true,
+      "stale_run_refused": true,
+      "rerun_published": true,
+      "earlier_snapshots_kept": true
+     },
+     {
+      "standings_revised": true,
+      "original_kept": true,
+      "stale_run_refused": true,
+      "rerun_published": true,
+      "earlier_snapshots_kept": true
+     }
+    ]
+   }
+  },
+  "20_on_3": {
+   "random": {
+    "usable_util": 0.9697291632842235,
+    "booked_util": 0.8961392286166928,
+    "start_spread": 3.2916666666666665,
+    "completed_spread": 3.2916666666666665,
+    "zero_starts": 0.041666666666666664,
+    "max_wait": 143.76323402777777,
+    "mean_feasible_wait": 96.68088548776454,
+    "max_skips": 7.333333333333333,
+    "protected_at_end": 5.375,
+    "abs_time_debt": 30.691804471543822,
+    "completed": 15.583333333333334,
+    "interrupted": 1.0416666666666667,
+    "cutoff_starts": 0.0,
+    "worst_wait": 240.0,
+    "worst_skips": 18,
+    "sessions": 24,
+    "close_rate": 0.30213903743315507,
+    "balanced_true_rate": 0.19548872180451127,
+    "repeat_partner_rate": 0.06390977443609022,
+    "winning_split_rate": 0.7058823529411765,
+    "winning_split_cases": 51,
+    "balanced_pred_rate": null,
+    "latency_p50_ms": 0.005686500117008109,
+    "latency_p95_ms": 0.009193249979944085,
+    "latency_max_ms": 0.04671099986808258,
+    "exact_share": null,
+    "violations": 0,
+    "points_ok": true,
+    "rating_failures": 0,
+    "rating_runs": 0,
+    "final_rank_corr": null,
+    "correction": [
+     {
+      "standings_revised": true,
+      "original_kept": true
+     },
+     {
+      "standings_revised": true,
+      "original_kept": true
+     },
+     {
+      "standings_revised": true,
+      "original_kept": true
+     },
+     {
+      "standings_revised": true,
+      "original_kept": true
+     },
+     {
+      "standings_revised": true,
+      "original_kept": true
+     },
+     {
+      "standings_revised": true,
+      "original_kept": true
+     }
+    ]
+   },
+   "winner_first": {
+    "usable_util": 0.9688872533920888,
+    "booked_util": 0.8799037548461945,
+    "start_spread": 2.875,
+    "completed_spread": 3.0416666666666665,
+    "zero_starts": 0.0,
+    "max_wait": 96.34772569444443,
+    "mean_feasible_wait": 95.64954434027777,
+    "max_skips": 4.0,
+    "protected_at_end": 5.958333333333333,
+    "abs_time_debt": 24.59569704169969,
+    "completed": 16.0,
+    "interrupted": 0.875,
+    "cutoff_starts": 0.0,
+    "worst_wait": 161.26783333333333,
+    "worst_skips": 6,
+    "sessions": 24,
+    "close_rate": 0.23958333333333334,
+    "balanced_true_rate": 0.1580246913580247,
+    "repeat_partner_rate": 0.03209876543209877,
+    "winning_split_rate": 1.0,
+    "winning_split_cases": 261,
+    "balanced_pred_rate": null,
+    "latency_p50_ms": 0.008139000101436977,
+    "latency_p95_ms": 0.013804850129872646,
+    "latency_max_ms": 0.04617299987330625,
+    "exact_share": null,
+    "violations": 0,
+    "points_ok": true,
+    "rating_failures": 0,
+    "rating_runs": 0,
+    "final_rank_corr": null,
+    "correction": [
+     {
+      "standings_revised": true,
+      "original_kept": true
+     },
+     {
+      "standings_revised": true,
+      "original_kept": true
+     },
+     {
+      "standings_revised": true,
+      "original_kept": true
+     },
+     {
+      "standings_revised": true,
+      "original_kept": true
+     },
+     {
+      "standings_revised": true,
+      "original_kept": true
+     },
+     {
+      "standings_revised": true,
+      "original_kept": true
+     }
+    ]
+   },
+   "fair_random": {
+    "usable_util": 0.9688202450087537,
+    "booked_util": 0.8921434333006504,
+    "start_spread": 1.3333333333333333,
+    "completed_spread": 1.5,
+    "zero_starts": 0.0,
+    "max_wait": 71.7796236111111,
+    "mean_feasible_wait": 96.11014406084655,
+    "max_skips": 2.25,
+    "protected_at_end": 4.375,
+    "abs_time_debt": 12.908208679244717,
+    "completed": 16.25,
+    "interrupted": 0.5833333333333334,
+    "cutoff_starts": 0.0,
+    "worst_wait": 118.08435,
+    "worst_skips": 4,
+    "sessions": 24,
+    "close_rate": 0.2717948717948718,
+    "balanced_true_rate": 0.19801980198019803,
+    "repeat_partner_rate": 0.17202970297029702,
+    "winning_split_rate": 0.6645962732919255,
+    "winning_split_cases": 161,
+    "balanced_pred_rate": null,
+    "latency_p50_ms": 0.2589250000255561,
+    "latency_p95_ms": 0.38419399993472325,
+    "latency_max_ms": 0.7377249999080959,
+    "exact_share": null,
+    "violations": 0,
+    "points_ok": true,
+    "rating_failures": 0,
+    "rating_runs": 0,
+    "final_rank_corr": null,
+    "correction": [
+     {
+      "standings_revised": true,
+      "original_kept": true
+     },
+     {
+      "standings_revised": true,
+      "original_kept": true
+     },
+     {
+      "standings_revised": true,
+      "original_kept": true
+     },
+     {
+      "standings_revised": true,
+      "original_kept": true
+     },
+     {
+      "standings_revised": true,
+      "original_kept": true
+     },
+     {
+      "standings_revised": true,
+      "original_kept": true
+     }
+    ]
+   },
+   "fre_fallback": {
+    "usable_util": 0.9691895673560174,
+    "booked_util": 0.8930939598016358,
+    "start_spread": 1.2916666666666667,
+    "completed_spread": 1.4166666666666667,
+    "zero_starts": 0.0,
+    "max_wait": 71.37086597222222,
+    "mean_feasible_wait": 95.67427940476192,
+    "max_skips": 2.2916666666666665,
+    "protected_at_end": 4.583333333333333,
+    "abs_time_debt": 14.182751409190343,
+    "completed": 16.125,
+    "interrupted": 0.7916666666666666,
+    "cutoff_starts": 0.0,
+    "worst_wait": 124.08443333333334,
+    "worst_skips": 3,
+    "sessions": 24,
+    "close_rate": 0.268733850129199,
+    "balanced_true_rate": 0.14532019704433496,
+    "repeat_partner_rate": 0.12192118226600986,
+    "winning_split_rate": 1.0,
+    "winning_split_cases": 171,
+    "balanced_pred_rate": null,
+    "latency_p50_ms": 0.5578469999818481,
+    "latency_p95_ms": 0.7775309999715319,
+    "latency_max_ms": 1.4655919999313483,
+    "exact_share": null,
+    "violations": 0,
+    "points_ok": true,
+    "rating_failures": 0,
+    "rating_runs": 0,
+    "final_rank_corr": null,
+    "correction": [
+     {
+      "standings_revised": true,
+      "original_kept": true
+     },
+     {
+      "standings_revised": true,
+      "original_kept": true
+     },
+     {
+      "standings_revised": true,
+      "original_kept": true
+     },
+     {
+      "standings_revised": true,
+      "original_kept": true
+     },
+     {
+      "standings_revised": true,
+      "original_kept": true
+     },
+     {
+      "standings_revised": true,
+      "original_kept": true
+     }
+    ]
+   },
+   "v2_full": {
+    "usable_util": 0.968715082742782,
+    "booked_util": 0.8880005512170072,
+    "start_spread": 1.2083333333333333,
+    "completed_spread": 1.25,
+    "zero_starts": 0.0,
+    "max_wait": 72.25258194444444,
+    "mean_feasible_wait": 94.88393350363758,
+    "max_skips": 2.3333333333333335,
+    "protected_at_end": 4.416666666666667,
+    "abs_time_debt": 14.6731852894104,
+    "completed": 16.208333333333332,
+    "interrupted": 0.4583333333333333,
+    "cutoff_starts": 0.0,
+    "worst_wait": 120.41936666666666,
+    "worst_skips": 3,
+    "sessions": 24,
+    "close_rate": 0.2750642673521851,
+    "balanced_true_rate": 0.2075,
+    "repeat_partner_rate": 0.055,
+    "winning_split_rate": 1.0,
+    "winning_split_cases": 169,
+    "balanced_pred_rate": 0.75,
+    "latency_p50_ms": 1.056946000062453,
+    "latency_p95_ms": 115.975445200091,
+    "latency_max_ms": 423.27219100002367,
+    "exact_share": 0.9602122015915119,
+    "violations": 0,
+    "points_ok": true,
+    "rating_failures": 0,
+    "rating_runs": 24,
+    "final_rank_corr": 0.7735216593968967,
+    "correction": [
+     {
+      "standings_revised": true,
+      "original_kept": true,
+      "stale_run_refused": true,
+      "rerun_published": true,
+      "earlier_snapshots_kept": true
+     },
+     {
+      "standings_revised": true,
+      "original_kept": true,
+      "stale_run_refused": true,
+      "rerun_published": true,
+      "earlier_snapshots_kept": true
+     },
+     {
+      "standings_revised": true,
+      "original_kept": true,
+      "stale_run_refused": true,
+      "rerun_published": true,
+      "earlier_snapshots_kept": true
+     },
+     {
+      "standings_revised": true,
+      "original_kept": true,
+      "stale_run_refused": true,
+      "rerun_published": true,
+      "earlier_snapshots_kept": true
+     },
+     {
+      "standings_revised": true,
+      "original_kept": true,
+      "stale_run_refused": true,
+      "rerun_published": true,
+      "earlier_snapshots_kept": true
+     },
+     {
+      "standings_revised": true,
+      "original_kept": true,
+      "stale_run_refused": true,
+      "rerun_published": true,
+      "earlier_snapshots_kept": true
+     }
+    ]
+   }
+  },
+  "24_on_4": {
+   "random": {
+    "usable_util": 0.9682749544622989,
+    "booked_util": 0.8827127605496395,
+    "start_spread": 3.125,
+    "completed_spread": 3.1666666666666665,
+    "zero_starts": 0.0,
+    "max_wait": 119.84412152777777,
+    "mean_feasible_wait": 86.25495904166667,
+    "max_skips": 6.916666666666667,
+    "protected_at_end": 6.875,
+    "abs_time_debt": 26.096769823305337,
+    "completed": 21.166666666666668,
+    "interrupted": 0.7083333333333334,
+    "cutoff_starts": 0.0,
+    "worst_wait": 186.92556666666667,
+    "worst_skips": 12,
+    "sessions": 24,
+    "close_rate": 0.2755905511811024,
+    "balanced_true_rate": 0.18095238095238095,
+    "repeat_partner_rate": 0.06571428571428571,
+    "winning_split_rate": 0.6610169491525424,
+    "winning_split_cases": 59,
+    "balanced_pred_rate": null,
+    "latency_p50_ms": 0.004166499934399326,
+    "latency_p95_ms": 0.007102500035216508,
+    "latency_max_ms": 0.08601100012128882,
+    "exact_share": null,
+    "violations": 0,
+    "points_ok": true,
+    "rating_failures": 0,
+    "rating_runs": 0,
+    "final_rank_corr": null,
+    "correction": [
+     {
+      "standings_revised": true,
+      "original_kept": true
+     },
+     {
+      "standings_revised": true,
+      "original_kept": true
+     },
+     {
+      "standings_revised": true,
+      "original_kept": true
+     },
+     {
+      "standings_revised": true,
+      "original_kept": true
+     },
+     {
+      "standings_revised": true,
+      "original_kept": true
+     },
+     {
+      "standings_revised": true,
+      "original_kept": true
+     }
+    ]
+   },
+   "winner_first": {
+    "usable_util": 0.9682329134302964,
+    "booked_util": 0.8850033112736834,
+    "start_spread": 2.9583333333333335,
+    "completed_spread": 3.0416666666666665,
+    "zero_starts": 0.0,
+    "max_wait": 92.52766805555557,
+    "mean_feasible_wait": 83.84249074768518,
+    "max_skips": 4.666666666666667,
+    "protected_at_end": 7.0,
+    "abs_time_debt": 25.549924571632374,
+    "completed": 20.75,
+    "interrupted": 0.9166666666666666,
+    "cutoff_starts": 0.0,
+    "worst_wait": 126.97208333333333,
+    "worst_skips": 7,
+    "sessions": 24,
+    "close_rate": 0.2991967871485944,
+    "balanced_true_rate": 0.18653846153846154,
+    "repeat_partner_rate": 0.028846153846153848,
+    "winning_split_rate": 0.9913294797687862,
+    "winning_split_cases": 346,
+    "balanced_pred_rate": null,
+    "latency_p50_ms": 0.007154000059017562,
+    "latency_p95_ms": 0.012150000020483274,
+    "latency_max_ms": 0.06963900000300782,
+    "exact_share": null,
+    "violations": 0,
+    "points_ok": true,
+    "rating_failures": 0,
+    "rating_runs": 0,
+    "final_rank_corr": null,
+    "correction": [
+     {
+      "standings_revised": true,
+      "original_kept": true
+     },
+     {
+      "standings_revised": true,
+      "original_kept": true
+     },
+     {
+      "standings_revised": true,
+      "original_kept": true
+     },
+     {
+      "standings_revised": true,
+      "original_kept": true
+     },
+     {
+      "standings_revised": true,
+      "original_kept": true
+     },
+     {
+      "standings_revised": true,
+      "original_kept": true
+     }
+    ]
+   },
+   "fair_random": {
+    "usable_util": 0.9695303064166657,
+    "booked_util": 0.8977089944196156,
+    "start_spread": 1.1666666666666667,
+    "completed_spread": 1.375,
+    "zero_starts": 0.0,
+    "max_wait": 66.97823472222223,
+    "mean_feasible_wait": 86.8448419386574,
+    "max_skips": 2.7916666666666665,
+    "protected_at_end": 5.5,
+    "abs_time_debt": 13.636639089830316,
+    "completed": 21.208333333333332,
+    "interrupted": 0.9583333333333334,
+    "cutoff_starts": 0.0,
+    "worst_wait": 88.79473333333334,
+    "worst_skips": 4,
+    "sessions": 24,
+    "close_rate": 0.2868369351669941,
+    "balanced_true_rate": 0.15225563909774437,
+    "repeat_partner_rate": 0.20112781954887218,
+    "winning_split_rate": 0.683982683982684,
+    "winning_split_cases": 231,
+    "balanced_pred_rate": null,
+    "latency_p50_ms": 0.23333199987973785,
+    "latency_p95_ms": 0.3791810001075646,
+    "latency_max_ms": 0.5421700000169949,
+    "exact_share": null,
+    "violations": 0,
+    "points_ok": true,
+    "rating_failures": 0,
+    "rating_runs": 0,
+    "final_rank_corr": null,
+    "correction": [
+     {
+      "standings_revised": true,
+      "original_kept": true
+     },
+     {
+      "standings_revised": true,
+      "original_kept": true
+     },
+     {
+      "standings_revised": true,
+      "original_kept": true
+     },
+     {
+      "standings_revised": true,
+      "original_kept": true
+     },
+     {
+      "standings_revised": true,
+      "original_kept": true
+     },
+     {
+      "standings_revised": true,
+      "original_kept": true
+     }
+    ]
+   },
+   "fre_fallback": {
+    "usable_util": 0.968596954393386,
+    "booked_util": 0.8875152082210706,
+    "start_spread": 1.0416666666666667,
+    "completed_spread": 1.2083333333333333,
+    "zero_starts": 0.0,
+    "max_wait": 67.14419027777778,
+    "mean_feasible_wait": 83.47275073611111,
+    "max_skips": 2.3333333333333335,
+    "protected_at_end": 4.375,
+    "abs_time_debt": 13.18481077136463,
+    "completed": 21.125,
+    "interrupted": 0.7916666666666666,
+    "cutoff_starts": 0.0,
+    "worst_wait": 83.39398333333334,
+    "worst_skips": 3,
+    "sessions": 24,
+    "close_rate": 0.2465483234714004,
+    "balanced_true_rate": 0.17110266159695817,
+    "repeat_partner_rate": 0.11787072243346007,
+    "winning_split_rate": 1.0,
+    "winning_split_cases": 214,
+    "balanced_pred_rate": null,
+    "latency_p50_ms": 0.6192934999944555,
+    "latency_p95_ms": 0.9595167999918884,
+    "latency_max_ms": 7.603039000059653,
+    "exact_share": null,
+    "violations": 0,
+    "points_ok": true,
+    "rating_failures": 0,
+    "rating_runs": 0,
+    "final_rank_corr": null,
+    "correction": [
+     {
+      "standings_revised": true,
+      "original_kept": true
+     },
+     {
+      "standings_revised": true,
+      "original_kept": true
+     },
+     {
+      "standings_revised": true,
+      "original_kept": true
+     },
+     {
+      "standings_revised": true,
+      "original_kept": true
+     },
+     {
+      "standings_revised": true,
+      "original_kept": true
+     },
+     {
+      "standings_revised": true,
+      "original_kept": true
+     }
+    ]
+   },
+   "v2_full": {
+    "usable_util": 0.9688260784608144,
+    "booked_util": 0.8885266798526793,
+    "start_spread": 1.2083333333333333,
+    "completed_spread": 1.4166666666666667,
+    "zero_starts": 0.0,
+    "max_wait": 65.36761458333334,
+    "mean_feasible_wait": 85.05432865046295,
+    "max_skips": 2.5833333333333335,
+    "protected_at_end": 5.541666666666667,
+    "abs_time_debt": 13.651457257026896,
+    "completed": 20.625,
+    "interrupted": 1.0416666666666667,
+    "cutoff_starts": 0.0,
+    "worst_wait": 87.80503333333333,
+    "worst_skips": 3,
+    "sessions": 24,
+    "close_rate": 0.3090909090909091,
+    "balanced_true_rate": 0.2230769230769231,
+    "repeat_partner_rate": 0.05096153846153846,
+    "winning_split_rate": 1.0,
+    "winning_split_cases": 198,
+    "balanced_pred_rate": 0.7461538461538462,
+    "latency_p50_ms": 1.0870459999523518,
+    "latency_p95_ms": 137.27150670007194,
+    "latency_max_ms": 416.81906100006927,
+    "exact_share": 0.9576271186440678,
+    "violations": 0,
+    "points_ok": true,
+    "rating_failures": 0,
+    "rating_runs": 24,
+    "final_rank_corr": 0.7825396825396825,
+    "correction": [
+     {
+      "standings_revised": true,
+      "original_kept": true,
+      "stale_run_refused": true,
+      "rerun_published": true,
+      "earlier_snapshots_kept": true
+     },
+     {
+      "standings_revised": true,
+      "original_kept": true,
+      "stale_run_refused": true,
+      "rerun_published": true,
+      "earlier_snapshots_kept": true
+     },
+     {
+      "standings_revised": true,
+      "original_kept": true,
+      "stale_run_refused": true,
+      "rerun_published": true,
+      "earlier_snapshots_kept": true
+     },
+     {
+      "standings_revised": true,
+      "original_kept": true,
+      "stale_run_refused": true,
+      "rerun_published": true,
+      "earlier_snapshots_kept": true
+     },
+     {
+      "standings_revised": true,
+      "original_kept": true,
+      "stale_run_refused": true,
+      "rerun_published": true,
+      "earlier_snapshots_kept": true
+     },
+     {
+      "standings_revised": true,
+      "original_kept": true,
+      "stale_run_refused": true,
+      "rerun_published": true,
+      "earlier_snapshots_kept": true
+     }
+    ]
+   }
+  },
+  "30_on_5": {
+   "random": {
+    "usable_util": 0.9676970655627238,
+    "booked_util": 0.8893442333537965,
+    "start_spread": 3.2083333333333335,
+    "completed_spread": 3.3333333333333335,
+    "zero_starts": 0.0,
+    "max_wait": 120.70266805555555,
+    "mean_feasible_wait": 87.07595179435482,
+    "max_skips": 8.666666666666666,
+    "protected_at_end": 8.791666666666666,
+    "abs_time_debt": 25.150727616961706,
+    "completed": 26.25,
+    "interrupted": 1.0416666666666667,
+    "cutoff_starts": 0.0,
+    "worst_wait": 179.85801666666666,
+    "worst_skips": 17,
+    "sessions": 24,
+    "close_rate": 0.26825396825396824,
+    "balanced_true_rate": 0.22137404580152673,
+    "repeat_partner_rate": 0.05419847328244275,
+    "winning_split_rate": 0.6964285714285714,
+    "winning_split_cases": 56,
+    "balanced_pred_rate": null,
+    "latency_p50_ms": 0.004038000042783096,
+    "latency_p95_ms": 0.007403200129374454,
+    "latency_max_ms": 0.02818699999806995,
+    "exact_share": null,
+    "violations": 0,
+    "points_ok": true,
+    "rating_failures": 0,
+    "rating_runs": 0,
+    "final_rank_corr": null,
+    "correction": [
+     {
+      "standings_revised": true,
+      "original_kept": true
+     },
+     {
+      "standings_revised": true,
+      "original_kept": true
+     },
+     {
+      "standings_revised": true,
+      "original_kept": true
+     },
+     {
+      "standings_revised": true,
+      "original_kept": true
+     },
+     {
+      "standings_revised": true,
+      "original_kept": true
+     },
+     {
+      "standings_revised": true,
+      "original_kept": true
+     }
+    ]
+   },
+   "winner_first": {
+    "usable_util": 0.9670849181282922,
+    "booked_util": 0.8913720697893889,
+    "start_spread": 3.0,
+    "completed_spread": 3.0833333333333335,
+    "zero_starts": 0.0,
+    "max_wait": 94.44372777777778,
+    "mean_feasible_wait": 91.07852552270013,
+    "max_skips": 5.75,
+    "protected_at_end": 9.833333333333334,
+    "abs_time_debt": 25.17152016694884,
+    "completed": 25.833333333333332,
+    "interrupted": 1.0416666666666667,
+    "cutoff_starts": 0.0,
+    "worst_wait": 136.10025,
+    "worst_skips": 10,
+    "sessions": 24,
+    "close_rate": 0.2806451612903226,
+    "balanced_true_rate": 0.1875968992248062,
+    "repeat_partner_rate": 0.021705426356589147,
+    "winning_split_rate": 1.0,
+    "winning_split_cases": 445,
+    "balanced_pred_rate": null,
+    "latency_p50_ms": 0.007571999958599918,
+    "latency_p95_ms": 0.0110407500187648,
+    "latency_max_ms": 0.037836000046809204,
+    "exact_share": null,
+    "violations": 0,
+    "points_ok": true,
+    "rating_failures": 0,
+    "rating_runs": 0,
+    "final_rank_corr": null,
+    "correction": [
+     {
+      "standings_revised": true,
+      "original_kept": true
+     },
+     {
+      "standings_revised": true,
+      "original_kept": true
+     },
+     {
+      "standings_revised": true,
+      "original_kept": true
+     },
+     {
+      "standings_revised": true,
+      "original_kept": true
+     },
+     {
+      "standings_revised": true,
+      "original_kept": true
+     },
+     {
+      "standings_revised": true,
+      "original_kept": true
+     }
+    ]
+   },
+   "fair_random": {
+    "usable_util": 0.9668503553807368,
+    "booked_util": 0.8882744557586365,
+    "start_spread": 1.5833333333333333,
+    "completed_spread": 1.75,
+    "zero_starts": 0.0,
+    "max_wait": 70.17290138888889,
+    "mean_feasible_wait": 89.13388041517324,
+    "max_skips": 3.0416666666666665,
+    "protected_at_end": 8.375,
+    "abs_time_debt": 12.175813834612635,
+    "completed": 25.625,
+    "interrupted": 1.4166666666666667,
+    "cutoff_starts": 0.0,
+    "worst_wait": 106.00395,
+    "worst_skips": 4,
+    "sessions": 24,
+    "close_rate": 0.2764227642276423,
+    "balanced_true_rate": 0.18952234206471494,
+    "repeat_partner_rate": 0.1263482280431433,
+    "winning_split_rate": 0.6889952153110048,
+    "winning_split_cases": 209,
+    "balanced_pred_rate": null,
+    "latency_p50_ms": 0.2727930000219203,
+    "latency_p95_ms": 0.4036201999269901,
+    "latency_max_ms": 0.6641080001372757,
+    "exact_share": null,
+    "violations": 0,
+    "points_ok": true,
+    "rating_failures": 0,
+    "rating_runs": 0,
+    "final_rank_corr": null,
+    "correction": [
+     {
+      "standings_revised": true,
+      "original_kept": true
+     },
+     {
+      "standings_revised": true,
+      "original_kept": true
+     },
+     {
+      "standings_revised": true,
+      "original_kept": true
+     },
+     {
+      "standings_revised": true,
+      "original_kept": true
+     },
+     {
+      "standings_revised": true,
+      "original_kept": true
+     },
+     {
+      "standings_revised": true,
+      "original_kept": true
+     }
+    ]
+   },
+   "fre_fallback": {
+    "usable_util": 0.9674878763871776,
+    "booked_util": 0.8899161703705477,
+    "start_spread": 1.4166666666666667,
+    "completed_spread": 1.6666666666666667,
+    "zero_starts": 0.0,
+    "max_wait": 70.72353472222223,
+    "mean_feasible_wait": 88.55587053539428,
+    "max_skips": 3.0,
+    "protected_at_end": 8.125,
+    "abs_time_debt": 14.692236526052364,
+    "completed": 25.916666666666668,
+    "interrupted": 1.3333333333333333,
+    "cutoff_starts": 0.0,
+    "worst_wait": 94.78358333333334,
+    "worst_skips": 4,
+    "sessions": 24,
+    "close_rate": 0.2845659163987138,
+    "balanced_true_rate": 0.1559633027522936,
+    "repeat_partner_rate": 0.07033639143730887,
+    "winning_split_rate": 1.0,
+    "winning_split_cases": 188,
+    "balanced_pred_rate": null,
+    "latency_p50_ms": 0.6841939998594171,
+    "latency_p95_ms": 1.0249219999423076,
+    "latency_max_ms": 1.5771220000715402,
+    "exact_share": null,
+    "violations": 0,
+    "points_ok": true,
+    "rating_failures": 0,
+    "rating_runs": 0,
+    "final_rank_corr": null,
+    "correction": [
+     {
+      "standings_revised": true,
+      "original_kept": true
+     },
+     {
+      "standings_revised": true,
+      "original_kept": true
+     },
+     {
+      "standings_revised": true,
+      "original_kept": true
+     },
+     {
+      "standings_revised": true,
+      "original_kept": true
+     },
+     {
+      "standings_revised": true,
+      "original_kept": true
+     },
+     {
+      "standings_revised": true,
+      "original_kept": true
+     }
+    ]
+   },
+   "v2_full": {
+    "usable_util": 0.9676967899980724,
+    "booked_util": 0.8852273131569506,
+    "start_spread": 1.3333333333333333,
+    "completed_spread": 1.5,
+    "zero_starts": 0.0,
+    "max_wait": 74.2283625,
+    "mean_feasible_wait": 87.56422893966548,
+    "max_skips": 3.25,
+    "protected_at_end": 8.083333333333334,
+    "abs_time_debt": 13.20166570758696,
+    "completed": 25.541666666666668,
+    "interrupted": 1.0833333333333333,
+    "cutoff_starts": 0.0,
+    "worst_wait": 110.94888333333333,
+    "worst_skips": 5,
+    "sessions": 24,
+    "close_rate": 0.3066884176182708,
+    "balanced_true_rate": 0.2378716744913928,
+    "repeat_partner_rate": 0.024256651017214397,
+    "winning_split_rate": 1.0,
+    "winning_split_cases": 187,
+    "balanced_pred_rate": 0.7965571205007824,
+    "latency_p50_ms": 1.4191339998887997,
+    "latency_p95_ms": 16.461423249893414,
+    "latency_max_ms": 411.8988130001071,
+    "exact_share": 0.9558303886925795,
+    "violations": 0,
+    "points_ok": true,
+    "rating_failures": 0,
+    "rating_runs": 24,
+    "final_rank_corr": 0.8749287102228281,
+    "correction": [
+     {
+      "standings_revised": true,
+      "original_kept": true,
+      "stale_run_refused": true,
+      "rerun_published": true,
+      "earlier_snapshots_kept": true
+     },
+     {
+      "standings_revised": true,
+      "original_kept": true,
+      "stale_run_refused": true,
+      "rerun_published": true,
+      "earlier_snapshots_kept": true
+     },
+     {
+      "standings_revised": true,
+      "original_kept": true,
+      "stale_run_refused": true,
+      "rerun_published": true,
+      "earlier_snapshots_kept": true
+     },
+     {
+      "standings_revised": true,
+      "original_kept": true,
+      "stale_run_refused": true,
+      "rerun_published": true,
+      "earlier_snapshots_kept": true
+     },
+     {
+      "standings_revised": true,
+      "original_kept": true,
+      "stale_run_refused": true,
+      "rerun_published": true,
+      "earlier_snapshots_kept": true
+     },
+     {
+      "standings_revised": true,
+      "original_kept": true,
+      "stale_run_refused": true,
+      "rerun_published": true,
+      "earlier_snapshots_kept": true
+     }
+    ]
+   }
+  },
+  "mixed": {
+   "random": {
+    "usable_util": 0.9218438642499492,
+    "booked_util": 0.8481549626436807,
+    "start_spread": 2.625,
+    "completed_spread": 2.5833333333333335,
+    "zero_starts": 0.0,
+    "max_wait": 104.77365833333333,
+    "mean_feasible_wait": 65.55183923643689,
+    "max_skips": 4.375,
+    "protected_at_end": 2.875,
+    "abs_time_debt": 24.43421521498432,
+    "completed": 15.666666666666666,
+    "interrupted": 0.5416666666666666,
+    "cutoff_starts": 0.0,
+    "worst_wait": 201.94985,
+    "worst_skips": 12,
+    "sessions": 24,
+    "close_rate": 0.2765957446808511,
+    "balanced_true_rate": 0.17223650385604114,
+    "repeat_partner_rate": 0.16066838046272494,
+    "winning_split_rate": 0.7327586206896551,
+    "winning_split_cases": 116,
+    "balanced_pred_rate": null,
+    "latency_p50_ms": 0.006798999947932316,
+    "latency_p95_ms": 0.009508999983154354,
+    "latency_max_ms": 0.052870999979859334,
+    "exact_share": null,
+    "violations": 0,
+    "points_ok": true,
+    "rating_failures": 0,
+    "rating_runs": 0,
+    "final_rank_corr": null,
+    "correction": [
+     {
+      "standings_revised": true,
+      "original_kept": true
+     },
+     {
+      "standings_revised": true,
+      "original_kept": true
+     },
+     {
+      "standings_revised": true,
+      "original_kept": true
+     },
+     {
+      "standings_revised": true,
+      "original_kept": true
+     },
+     {
+      "standings_revised": true,
+      "original_kept": true
+     },
+     {
+      "standings_revised": true,
+      "original_kept": true
+     }
+    ]
+   },
+   "winner_first": {
+    "usable_util": 0.9201487499937357,
+    "booked_util": 0.8338211047197,
+    "start_spread": 2.4166666666666665,
+    "completed_spread": 2.5416666666666665,
+    "zero_starts": 0.0,
+    "max_wait": 73.73799652777778,
+    "mean_feasible_wait": 63.871815912890305,
+    "max_skips": 2.5833333333333335,
+    "protected_at_end": 3.0,
+    "abs_time_debt": 21.86723850372555,
+    "completed": 15.708333333333334,
+    "interrupted": 0.375,
+    "cutoff_starts": 0.0,
+    "worst_wait": 166.81236666666666,
+    "worst_skips": 6,
+    "sessions": 24,
+    "close_rate": 0.2493368700265252,
+    "balanced_true_rate": 0.13471502590673576,
+    "repeat_partner_rate": 0.09585492227979274,
+    "winning_split_rate": 1.0,
+    "winning_split_cases": 260,
+    "balanced_pred_rate": null,
+    "latency_p50_ms": 0.006930500035196019,
+    "latency_p95_ms": 0.01274839994493959,
+    "latency_max_ms": 0.03478799999356852,
+    "exact_share": null,
+    "violations": 0,
+    "points_ok": true,
+    "rating_failures": 0,
+    "rating_runs": 0,
+    "final_rank_corr": null,
+    "correction": [
+     {
+      "standings_revised": true,
+      "original_kept": true
+     },
+     {
+      "standings_revised": true,
+      "original_kept": true
+     },
+     {
+      "standings_revised": true,
+      "original_kept": true
+     },
+     {
+      "standings_revised": true,
+      "original_kept": true
+     },
+     {
+      "standings_revised": true,
+      "original_kept": true
+     },
+     {
+      "standings_revised": true,
+      "original_kept": true
+     }
+    ]
+   },
+   "fair_random": {
+    "usable_util": 0.918391436496099,
+    "booked_util": 0.8335504537822317,
+    "start_spread": 1.2083333333333333,
+    "completed_spread": 1.375,
+    "zero_starts": 0.0,
+    "max_wait": 64.00427708333333,
+    "mean_feasible_wait": 63.573470876329445,
+    "max_skips": 1.7916666666666667,
+    "protected_at_end": 2.4583333333333335,
+    "abs_time_debt": 12.423102249856735,
+    "completed": 15.625,
+    "interrupted": 0.4166666666666667,
+    "cutoff_starts": 0.0,
+    "worst_wait": 116.15608333333333,
+    "worst_skips": 3,
+    "sessions": 24,
+    "close_rate": 0.25333333333333335,
+    "balanced_true_rate": 0.16623376623376623,
+    "repeat_partner_rate": 0.1961038961038961,
+    "winning_split_rate": 0.6643835616438356,
+    "winning_split_cases": 146,
+    "balanced_pred_rate": null,
+    "latency_p50_ms": 0.15875599979153776,
+    "latency_p95_ms": 0.3382307999800105,
+    "latency_max_ms": 0.967238999919573,
+    "exact_share": null,
+    "violations": 0,
+    "points_ok": true,
+    "rating_failures": 0,
+    "rating_runs": 0,
+    "final_rank_corr": null,
+    "correction": [
+     {
+      "standings_revised": true,
+      "original_kept": true
+     },
+     {
+      "standings_revised": true,
+      "original_kept": true
+     },
+     {
+      "standings_revised": true,
+      "original_kept": true
+     },
+     {
+      "standings_revised": true,
+      "original_kept": true
+     },
+     {
+      "standings_revised": true,
+      "original_kept": true
+     },
+     {
+      "standings_revised": true,
+      "original_kept": true
+     }
+    ]
+   },
+   "fre_fallback": {
+    "usable_util": 0.9237510570831325,
+    "booked_util": 0.8460461439344932,
+    "start_spread": 1.3333333333333333,
+    "completed_spread": 1.5416666666666667,
+    "zero_starts": 0.0,
+    "max_wait": 57.44753680555555,
+    "mean_feasible_wait": 64.79245749650569,
+    "max_skips": 1.5416666666666667,
+    "protected_at_end": 2.25,
+    "abs_time_debt": 14.177663175286876,
+    "completed": 15.666666666666666,
+    "interrupted": 0.625,
+    "cutoff_starts": 0.0,
+    "worst_wait": 118.05248333333333,
+    "worst_skips": 3,
+    "sessions": 24,
+    "close_rate": 0.2553191489361702,
+    "balanced_true_rate": 0.18414322250639387,
+    "repeat_partner_rate": 0.17263427109974425,
+    "winning_split_rate": 1.0,
+    "winning_split_cases": 161,
+    "balanced_pred_rate": null,
+    "latency_p50_ms": 0.3806199999871751,
+    "latency_p95_ms": 0.7839465000643029,
+    "latency_max_ms": 1.5174810000644356,
+    "exact_share": null,
+    "violations": 0,
+    "points_ok": true,
+    "rating_failures": 0,
+    "rating_runs": 0,
+    "final_rank_corr": null,
+    "correction": [
+     {
+      "standings_revised": true,
+      "original_kept": true
+     },
+     {
+      "standings_revised": true,
+      "original_kept": true
+     },
+     {
+      "standings_revised": true,
+      "original_kept": true
+     },
+     {
+      "standings_revised": true,
+      "original_kept": true
+     },
+     {
+      "standings_revised": true,
+      "original_kept": true
+     },
+     {
+      "standings_revised": true,
+      "original_kept": true
+     }
+    ]
+   },
+   "v2_full": {
+    "usable_util": 0.9207729744463259,
+    "booked_util": 0.8434679784636443,
+    "start_spread": 1.2083333333333333,
+    "completed_spread": 1.2083333333333333,
+    "zero_starts": 0.0,
+    "max_wait": 61.46165763888889,
+    "mean_feasible_wait": 64.05714582228809,
+    "max_skips": 1.5833333333333333,
+    "protected_at_end": 2.125,
+    "abs_time_debt": 13.65409552651883,
+    "completed": 15.541666666666666,
+    "interrupted": 0.5,
+    "cutoff_starts": 0.0,
+    "worst_wait": 106.44051666666667,
+    "worst_skips": 3,
+    "sessions": 24,
+    "close_rate": 0.2868632707774799,
+    "balanced_true_rate": 0.18961038961038962,
+    "repeat_partner_rate": 0.08441558441558442,
+    "winning_split_rate": 1.0,
+    "winning_split_cases": 169,
+    "balanced_pred_rate": 0.7168831168831169,
+    "latency_p50_ms": 0.8703785001671349,
+    "latency_p95_ms": 6.965830449928456,
+    "latency_max_ms": 410.9042089999093,
+    "exact_share": 0.9838709677419355,
+    "violations": 0,
+    "points_ok": true,
+    "rating_failures": 0,
+    "rating_runs": 24,
+    "final_rank_corr": 0.78809845659368,
+    "correction": [
+     {
+      "standings_revised": true,
+      "original_kept": true,
+      "stale_run_refused": true,
+      "rerun_published": true,
+      "earlier_snapshots_kept": true
+     },
+     {
+      "standings_revised": true,
+      "original_kept": true,
+      "stale_run_refused": true,
+      "rerun_published": true,
+      "earlier_snapshots_kept": true
+     },
+     {
+      "standings_revised": true,
+      "original_kept": true,
+      "stale_run_refused": true,
+      "rerun_published": true,
+      "earlier_snapshots_kept": true
+     },
+     {
+      "standings_revised": true,
+      "original_kept": true,
+      "stale_run_refused": true,
+      "rerun_published": true,
+      "earlier_snapshots_kept": true
+     },
+     {
+      "standings_revised": true,
+      "original_kept": true,
+      "stale_run_refused": true,
+      "rerun_published": true,
+      "earlier_snapshots_kept": true
+     },
+     {
+      "standings_revised": true,
+      "original_kept": true,
+      "stale_run_refused": true,
+      "rerun_published": true,
+      "earlier_snapshots_kept": true
+     }
+    ]
+   }
+  }
+ }
+}
