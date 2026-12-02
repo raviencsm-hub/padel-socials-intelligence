@@ -7,7 +7,7 @@ const URL='http://localhost:8830/app/';
 const db={row:null, missing:true, hits:[]};
 const b=await chromium.launch();
 async function phone(){ const ctx=await b.newContext({viewport:{width:390,height:844}}); const p=await ctx.newPage();
-  await ctx.route('https://shxlfpjnhllkarbeniuu.supabase.co/**', async (route)=>{ const req=route.request(); const u=new globalThis.URL(req.url()); const m=req.method(); db.hits.push(m+' '+u.pathname);
+  await ctx.route('https://*.supabase.co/**', async (route)=>{ const req=route.request(); const u=new globalThis.URL(req.url()); const m=req.method(); db.hits.push(m+' '+u.pathname);
     const cors={'access-control-allow-origin':'*','access-control-allow-headers':'*','access-control-allow-methods':'*'};
     const J=(s,o)=>route.fulfill({status:s,headers:{...cors,'content-type':'application/json'},body:JSON.stringify(o)});
     if(m==='OPTIONS') return route.fulfill({status:204,headers:cors});

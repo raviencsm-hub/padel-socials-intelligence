@@ -1,5 +1,6 @@
 -- MMC League: account backup tables. Run once in Supabase → SQL Editor → New query → Run.
--- Safe to run again. Touches only objects whose names start with "mmc_"; Padel OS tables are not changed.
+-- Safe to run again. Touches only objects whose names start with "mmc_".
+-- Already applied to the mmc-league project (migrations mmc_account_backups, mmc_backups_touch_not_callable).
 --
 -- What it creates
 --   mmc_backups          one row per account: the latest copy of that person's league
@@ -64,3 +65,6 @@ end $$;
 drop trigger if exists mmc_backups_touch on public.mmc_backups;
 create trigger mmc_backups_touch before insert or update on public.mmc_backups
 for each row execute function public.mmc_backups_touch();
+
+-- The trigger function is internal: nobody calls it through the API. Triggers still fire without EXECUTE.
+revoke execute on function public.mmc_backups_touch() from public, anon, authenticated;

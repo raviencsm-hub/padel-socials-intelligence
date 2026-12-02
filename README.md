@@ -10,9 +10,9 @@ This is the app running entirely in the page for **one organizer on one device**
 
 ### Account backup (optional)
 
-*Your data → Back up to your account*: sign in with email and password and every change is also saved to your account in Supabase, so a new or wiped phone gets the league back (*Restore from your account* on the start screen). It uses the same Supabase project and sign-in as Padel OS, with its own tables. It is a backup, not live sync: one device saves at a time, and a second device pauses rather than overwrite newer data until you choose *Use this device*.
+*Your data → Back up to your account*: sign in with email and password and every change is also saved to your account in Supabase, so a new or wiped phone gets the league back (*Restore from your account* on the start screen). It uses its own Supabase project (`mmc-league`). It is a backup, not live sync: one device saves at a time, and a second device pauses rather than overwrite newer data until you choose *Use this device*.
 
-One-time setup: run [`supabase/mmc-setup.sql`](supabase/mmc-setup.sql) in the Supabase dashboard (SQL Editor → paste → Run). It only creates `mmc_backups` and `mmc_backup_versions` with row-level security; other tables are untouched. Until it is run, signing in shows "Account backups are not set up yet" and the app keeps working on the device. The project URL and publishable key in `src/web/local/config.ts` are public by design.
+The tables come from [`supabase/mmc-setup.sql`](supabase/mmc-setup.sql), already applied to that project: `mmc_backups` and `mmc_backup_versions`, with row-level security so an account reaches only its own rows. To use a different project, run the script there and change the two values in `src/web/local/config.ts`. The project URL and publishable key in `src/web/local/config.ts` are public by design.
 
 | | Personal app (published) | Server app (in this repo, not deployed) |
 |---|---|---|

@@ -137,7 +137,7 @@ function SignedOut({ hasLeague, onRestored }: { hasLeague: boolean; onRestored: 
         void run(async () => {
           if (mode === 'signin') await finish(await account.connect(email, password));
           else if (mode === 'create') await finish(await account.connect(email, password, { create: true }));
-          else if (mode === 'verify') await finish(await account.verifySignup(email, code));
+          else if (mode === 'verify') await finish(code.trim() ? await account.verifySignup(email, code) : await account.connect(email, password));
           else if (mode === 'reset') {
             const r = await account.sendReset(email);
             if (r.ok) {
@@ -151,7 +151,7 @@ function SignedOut({ hasLeague, onRestored }: { hasLeague: boolean; onRestored: 
     >
       <p className="muted">
         {hasLeague
-          ? 'Optional. Sign in and every change is also saved to your account, so a new or wiped phone gets the league back. The same sign-in as your other apps works here.'
+          ? 'Optional. Create an account (or sign in) and every change is also saved to it, so a new or wiped phone gets the league back.'
           : 'Already backed up a league? Sign in to bring it to this device.'}
       </p>
       <label className="field">
@@ -164,15 +164,20 @@ function SignedOut({ hasLeague, onRestored }: { hasLeague: boolean; onRestored: 
           <input id="acct-password" type="password" autoComplete={mode === 'signin' ? 'current-password' : 'new-password'} value={password} onChange={(e) => setPassword(e.target.value)} required minLength={8} />
         </label>
       )}
+      {mode === 'verify' && (
+        <div className="banner info">
+          We sent a confirmation email to <strong>{email}</strong>. If it has a <strong>link</strong>, tap it, then come back here and press “I confirmed — sign in”. If it has a <strong>code</strong>, enter it below.
+        </div>
+      )}
       {(mode === 'verify' || mode === 'resetcode') && (
         <label className="field">
-          Code from the email
-          <input id="acct-code" inputMode="numeric" autoComplete="one-time-code" value={code} onChange={(e) => setCode(e.target.value)} required />
+          {mode === 'verify' ? 'Code from the email (if it has one)' : 'Code from the email'}
+          <input id="acct-code" inputMode="numeric" autoComplete="one-time-code" value={code} onChange={(e) => setCode(e.target.value)} required={mode === 'resetcode'} />
         </label>
       )}
       {error && <div className="banner bad" role="alert">{error}</div>}
       <button className="btn primary block" type="submit" disabled={busy}>
-        {busy ? 'Working…' : mode === 'signin' ? 'Sign in' : mode === 'create' ? 'Create account' : mode === 'verify' ? 'Confirm code' : mode === 'reset' ? 'Email me a reset code' : 'Set new password and sign in'}
+        {busy ? 'Working…' : mode === 'signin' ? 'Sign in' : mode === 'create' ? 'Create account' : mode === 'verify' ? (code.trim() ? 'Confirm code' : 'I confirmed — sign in') : mode === 'reset' ? 'Email me a reset code' : 'Set new password and sign in'}
       </button>
       <div className="row">
         {mode !== 'signin' && <button type="button" className="btn small ghost" onClick={() => { setMode('signin'); setError(null); }}>Sign in instead</button>}
@@ -257,7 +262,7 @@ function SignedIn({ onRestored }: { onRestored: () => void }) {
       )}
       <details>
         <summary>Remove my league from the account</summary>
-        <p className="muted">Deletes this app’s saved copies from your account. The league on this device and your sign-in (shared with your other apps) are not touched.</p>
+        <p className="muted">Deletes the saved copies from your account. The league on this device and your sign-in are not touched.</p>
         <ConfirmButton
           disabled={busy}
           label="Delete account copies"
