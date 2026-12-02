@@ -6,6 +6,8 @@ import {
   AVAILABILITY_CHANGED,
   DomainError,
   MINUTE,
+  NO_EXPIRY_MS,
+  blockingBufferMinutes,
   type BoundaryPolicy,
   type CourtNo,
   type CourtWindow,
@@ -107,7 +109,7 @@ export interface CourtAvailability {
 export function courtAvailability(eng: SessionEngine, court: CourtNo, now: Instant, external: ExternalBusy = NO_EXTERNAL, opts: { ignoreHold?: boolean } = {}): CourtAvailability {
   messageTz = eng.ctx.timezone ?? messageTz;
   const c = eng.state.courts[court];
-  const buffer = eng.rules(now).startBufferMinutes;
+  const buffer = blockingBufferMinutes(eng.rules(now));
   const base = { court, canStartRanked: false, canStartCoach: false, development: false, windowEnd: null as Instant | null };
   if (!c) return { ...base, reason: 'Courts are numbered 1 to 5.' };
   if (c.matchId) return { ...base, reason: `Court ${court} is already assigned.` };
@@ -135,7 +137,7 @@ export function courtAvailability(eng: SessionEngine, court: CourtNo, now: Insta
 }
 
 export function readyCandidates(eng: SessionEngine, now: Instant, form: Record<PlayerId, { w: number; m: number }> = {}, external: ExternalBusy = NO_EXTERNAL): Candidate[] {
-  const buffer = eng.rules(now).startBufferMinutes;
+  const buffer = blockingBufferMinutes(eng.rules(now));
   const out: Candidate[] = [];
   for (const p of Object.values(eng.state.players)) {
     if (!p.present || p.status !== 'ready' || p.readySince === null) continue;
@@ -190,6 +192,8 @@ export interface Proposal {
   snapshot: ProposalSnapshot;
   holdAdvice: { minutes: number; reason: string } | null;
   tradeoff: string | null;
+  /** Set when the court has less than the start buffer left: the set may not finish before the booking ends. */
+  lateStart?: { minutesLeft: number; windowEnd: Instant } | null;
 }
 
 export interface Recommendations {
@@ -213,7 +217,7 @@ export function recommend(eng: SessionEngine, now: Instant, form: Record<PlayerI
   const idle: { court: CourtNo; reason: string }[] = [];
   const notes: string[] = [];
   const nearDeparture = allReady - pool.length;
-  if (nearDeparture > 0) notes.push(`${nearDeparture} waiting ${nearDeparture === 1 ? 'player is' : 'players are'} leaving within ${rules.startBufferMinutes} minutes, so will not be put into a new set.`);
+  if (nearDeparture > 0) notes.push(`${nearDeparture} waiting ${nearDeparture === 1 ? 'player is' : 'players are'} leaving within ${blockingBufferMinutes(rules)} minutes, so will not be put into a new set.`);
   if (s.status !== 'live') return { proposals, idle, readyCount: allReady, eligibleCount: pool.length, notes: ['Session is not live.'], basisVersion, generatedAt: now };
   const devCourts: CourtNo[] = [];
   const coachCourts: CourtNo[] = [];
@@ -240,7 +244,7 @@ export function recommend(eng: SessionEngine, now: Instant, form: Record<PlayerI
     if (rules.holdingMinutes > 0 && !sel.sameBand && sel.four.some((p) => p.band !== 0) && !s.courts[court].holdUsed) {
       const otherRanked = eng.activeMatches().some((m) => m.kind === 'ranked' && m.status === 'in_progress');
       const remaining = av.windowEnd !== null ? (av.windowEnd - now) / MINUTE : 0;
-      if (otherRanked && remaining >= rules.startBufferMinutes + rules.holdingMinutes)
+      if (otherRanked && remaining >= blockingBufferMinutes(rules) + rules.holdingMinutes)
         holdAdvice = { minutes: rules.holdingMinutes, reason: `Experimental holding policy: wait up to ${rules.holdingMinutes} min for another court to finish so a same-result group may form. Holding costs court time.` };
     }
     proposals.push({
@@ -290,6 +294,11 @@ export function recommend(eng: SessionEngine, now: Instant, form: Record<PlayerI
       }
       idle.push({ court, reason });
     }
+  }
+  for (const p of proposals) {
+    const w = windowAt(s.courts[p.court], now, { purpose: 'any' });
+    const left = w ? Math.floor((w.end - now) / MINUTE) : null;
+    p.lateStart = w && left !== null && left < rules.startBufferMinutes ? { minutesLeft: left, windowEnd: w.end } : null;
   }
   return { proposals, idle, readyCount: allReady, eligibleCount: readyCandidates(eng, now, form, external).length, notes, basisVersion, generatedAt: now };
 }
@@ -406,7 +415,7 @@ export function decide(cmd: Command, input: DecideInput): Decision {
         const m = s.courts[cmd.court].matchId ? s.matches[s.courts[cmd.court].matchId!] : null;
         if (m && m.status === 'reserved') {
           const w = cmd.windows.find((x) => x.status === 'confirmed' && x.start <= now && now < x.end);
-          if (!w || w.end - now < rules.startBufferMinutes * MINUTE)
+          if (!w || w.end - now < blockingBufferMinutes(rules) * MINUTE)
             return {
               events: [ev({ type: 'match.cancelled', matchId: m.id, reason: 'Court window changed; reservation no longer valid', expired: false }), ev({ type: 'court.windows_set', court: cmd.court, windows: cmd.windows, reason: cmd.reason })],
               warnings: ['A pending reservation on this court was cancelled.'],
@@ -534,12 +543,12 @@ export function decide(cmd: Command, input: DecideInput): Decision {
       const c = s.courts[m.court];
       const w = windowAt(c, now, { purpose: m.kind === 'ranked' ? 'league' : 'any' });
       if (!w) err(AVAILABILITY_CHANGED, `Court ${m.court} is no longer confirmed open. ${av.reason ?? ''}`.trim());
-      if (w.end - now < rules.startBufferMinutes * MINUTE)
-        err(AVAILABILITY_CHANGED, `Only ${Math.floor((w.end - now) / MINUTE)} min remain before Court ${m.court}'s boundary; the start buffer is ${rules.startBufferMinutes} min.`);
+      if (w.end - now < blockingBufferMinutes(rules) * MINUTE)
+        err(AVAILABILITY_CHANGED, `Only ${Math.floor((w.end - now) / MINUTE)} min remain before Court ${m.court}'s boundary; the start buffer is ${blockingBufferMinutes(rules)} min.`);
       for (const id of m.players) {
         const p = eng.player(id);
         if (p.matchId !== m.id || p.status !== 'reserved') err(AVAILABILITY_CHANGED, `${eng.name(id)} is no longer reserved for this match.`);
-        if (!departureOk(p, now, rules.startBufferMinutes)) err(AVAILABILITY_CHANGED, `${eng.name(id)} plans to leave within the ${rules.startBufferMinutes}-min buffer.`);
+        if (!departureOk(p, now, blockingBufferMinutes(rules))) err(AVAILABILITY_CHANGED, `${eng.name(id)} plans to leave within the ${blockingBufferMinutes(rules)}-min buffer.`);
       }
       if (m.kind === 'coach' && !coachAvailableAt(eng, now)) err(AVAILABILITY_CHANGED, 'The coach is no longer available.');
       return { events: [ev({ type: 'match.started', matchId: m.id })], matchId: m.id, warnings };
@@ -681,7 +690,7 @@ function decideReserve(cmd: Extract<Command, { type: 'reserve' }>, input: Decide
     const p = eng.player(id);
     if (!p.present || p.status !== 'ready') err(AVAILABILITY_CHANGED, `${eng.name(id)} is no longer ready (${p.status}). Refresh for a new suggestion.`);
     if (external.players.has(id)) err(AVAILABILITY_CHANGED, `${eng.name(id)} is assigned in another session.`);
-    if (!departureOk(p, now, rules.startBufferMinutes)) err(AVAILABILITY_CHANGED, `${eng.name(id)} plans to leave within the ${rules.startBufferMinutes}-min start buffer.`);
+    if (!departureOk(p, now, blockingBufferMinutes(rules))) err(AVAILABILITY_CHANGED, `${eng.name(id)} plans to leave within the ${blockingBufferMinutes(rules)}-min start buffer.`);
   }
   const form = input.form ?? {};
   const recs = recommend(eng, now, form, external);
@@ -746,7 +755,7 @@ function decideReserve(cmd: Extract<Command, { type: 'reserve' }>, input: Decide
     }
   }
   const matchId = newId();
-  const expiresAt = now + rules.reservationTtlMinutes * MINUTE;
+  const expiresAt = now + (rules.reservationTtlMinutes > 0 ? rules.reservationTtlMinutes * MINUTE : NO_EXPIRY_MS);
   return {
     events: [{ type: 'match.reserved', matchId, kind: cmd.kind, court: cmd.court, players: [...cmd.players], teams, expiresAt, snapshot, occurredAt: now }],
     matchId,

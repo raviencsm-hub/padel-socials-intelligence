@@ -32,7 +32,10 @@ export function RulesPage() {
           <strong>Resting is never penalized.</strong> You simply do not earn opportunity credit while resting. Declining coach play is not a refusal.
         </p>
         <p>
-          <strong>Booking boundaries:</strong> a new set starts only if at least {r.startBufferMinutes} minutes remain before the court’s confirmed boundary and before each player’s planned departure. This buffer reduces risk; it does not guarantee a set finishes.
+          <strong>Booking boundaries:</strong>{' '}
+          {r.bufferMode === 'warn'
+            ? `you are warned before starting a set with under ${r.startBufferMinutes} minutes left on the court. You can still start it; a set that does not finish does not count.`
+            : `a new set starts only if at least ${r.startBufferMinutes} minutes remain before the court’s confirmed boundary and before each player’s planned departure. This buffer reduces risk; it does not guarantee a set finishes.`}
         </p>
       </div>
 

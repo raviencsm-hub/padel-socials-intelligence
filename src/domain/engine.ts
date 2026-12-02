@@ -19,6 +19,7 @@ import {
   type SetScore,
   type Teams,
   DEFAULT_OPERATIONAL_RULES,
+  blockingBufferMinutes,
   DEFAULT_SCORING_RULES,
 } from './types';
 import { validateSetScore } from './scoring';
@@ -362,7 +363,7 @@ export class SessionEngine {
 
   /** Number of courts contributing ranked supply at instant x (before the player cap). */
   usableCourtsAt(x: Instant): number {
-    const buffer = this.rules(x).startBufferMinutes * MINUTE;
+    const buffer = blockingBufferMinutes(this.rules(x)) * MINUTE;
     let n = 0;
     for (const c of Object.values(this.state.courts)) {
       const m = c.matchId ? this.state.matches[c.matchId] : null;
@@ -388,8 +389,8 @@ export class SessionEngine {
 
   private breakpoints(from: Instant, to: Instant): Instant[] {
     const pts = new Set<number>();
-    const buffers = new Set(this.ctx.ruleVersions.map((v) => v.rules.startBufferMinutes));
-    if (!buffers.size) buffers.add(DEFAULT_OPERATIONAL_RULES.startBufferMinutes);
+    const buffers = new Set(this.ctx.ruleVersions.map((v) => blockingBufferMinutes(v.rules)));
+    if (!buffers.size) buffers.add(blockingBufferMinutes(DEFAULT_OPERATIONAL_RULES));
     const add = (t: number) => {
       if (t > from && t < to) pts.add(t);
     };

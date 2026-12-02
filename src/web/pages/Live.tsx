@@ -9,6 +9,9 @@ const uuid = () => (crypto.randomUUID ? crypto.randomUUID() : `k-${Date.now()}-$
 type Proposal = LiveData['recommendations']['proposals'][number];
 type Player = LiveData['players'][number];
 
+/** A reservation with a real time limit (not the 'held until started' kind). */
+const timed = (expiresAt: number, now: number) => expiresAt - now < 24 * 60 * 60_000;
+
 export function LivePage({ sessionId }: { sessionId: string }) {
   const { data, error, reload } = useApi<LiveData>(`/api/sessions/${sessionId}/live`, { poll: 4000 });
   useEffect(() => {
@@ -66,7 +69,7 @@ function Live({ data, reload, stale }: { data: LiveData; reload: () => void; sta
           <div className="eyebrow">Ready to start · Court {reserved.court}</div>
           <Teams teams={reserved.teams} players={reserved.players} />
           <p className="muted">
-            {reserved.kind === 'coach' ? 'Coach set, not ranked. ' : ''}Held for these players until {fmtClock(reserved.expiresAt, tz)}. Start when they are on court.
+            {reserved.kind === 'coach' ? 'Coach set, not ranked. ' : ''}{timed(reserved.expiresAt, data.now) ? `Held for these players until ${fmtClock(reserved.expiresAt, tz)}. ` : 'Held for these players. '}Start when they are on court.
           </p>
           <button className="btn quiet" disabled={busy} onClick={() => run(async () => { const r = await sendCommand(s.id, { type: 'cancel', matchId: reserved.id, reason: 'Cancelled by organizer before start' }); reload(); return r; }, 'Reservation cancelled. The players are back in the queue.')}>
             Cancel this reservation
@@ -195,7 +198,7 @@ function Live({ data, reload, stale }: { data: LiveData; reload: () => void; sta
         <p>
           {data.creditRate.eligible} players are available and {data.creditRate.cappedCourts} court{data.creditRate.cappedCourts === 1 ? '' : 's'} can be filled (four players each). Everyone available is earning {data.creditRate.perHour.toFixed(2)} turns per hour. Players who are resting, away or in a coach set earn none, and are never penalised for it.
         </p>
-        <p className="muted">New sets need {data.rules.startBufferMinutes} minutes before a court's booking ends. That lowers the risk of a cut-off; it cannot guarantee a set finishes.</p>
+        <p className="muted">{data.rules.bufferMode === 'warn' ? `You are warned before starting a set with under ${data.rules.startBufferMinutes} minutes left on a court. It may not finish in time.` : `New sets need ${data.rules.startBufferMinutes} minutes before a court's booking ends. That lowers the risk of a cut-off; it cannot guarantee a set finishes.`}</p>
       </details>
       {org && <CloseSession data={data} onDone={reload} />}
     </>
@@ -206,7 +209,7 @@ function Live({ data, reload, stale }: { data: LiveData; reload: () => void; sta
       <div className="row between">
         <div>
           <div className="eyebrow">
-            {s.label} · <span className="mono">{fmtClock(data.now, tz)}</span>
+            {s.label} · <span className="mono">{fmtClock(s.scheduledStart, tz)}–{fmtClock(s.scheduledEnd, tz)}</span>
           </div>
           <h1>{tab === 'now' ? 'Next up' : tab === 'courts' ? 'Courts' : tab === 'players' ? 'Players' : 'More'}</h1>
         </div>
@@ -277,7 +280,7 @@ function Live({ data, reload, stale }: { data: LiveData; reload: () => void; sta
               }, `Court ${lead.court} reserved. Start when players are on court.`)
             }
           >
-            Reserve Court {lead.court}
+            Reserve Court {lead.court}{lead.lateStart ? ' anyway' : ''}
           </button>
         </ActionBar>
       )}
@@ -418,6 +421,11 @@ function SuggestionCard({ p, data, onDone, onOverride, lead = false }: { p: Prop
           </label>
         </>
       )}
+      {p.lateStart && (
+        <div className="banner attn">
+          Court {p.court} closes at {fmtClock(p.lateStart.windowEnd, data.league.timezone)}, in {p.lateStart.minutesLeft} min. A set started now may not finish, and an unfinished set does not count.
+        </div>
+      )}
       {p.holdAdvice && <div className="banner">{p.holdAdvice.reason}</div>}
       <div className="row">
         {inlineReserve && (
@@ -435,7 +443,7 @@ function SuggestionCard({ p, data, onDone, onOverride, lead = false }: { p: Prop
               }, `Court ${p.court} reserved. Start when players are on court.`)
             }
           >
-            Reserve Court {p.court}
+            Reserve Court {p.court}{p.lateStart ? ' anyway' : ''}
           </button>
         )}
         {p.holdAdvice && (
@@ -473,7 +481,7 @@ function CourtCard({ c, m, data, org, onAction, onDone }: { c: LiveData['courts'
           {m.status === 'reserved' && (
             <>
               <p className="muted">
-                Held until <strong>{fmtClock(m.expiresAt, tz)}</strong>
+                {timed(m.expiresAt, data.now) ? <>Held until <strong>{fmtClock(m.expiresAt, tz)}</strong></> : 'Reserved, not started yet'}
                 {m.snapshot.override && `. Players chosen by you: ${m.snapshot.override.reason}`}
               </p>
               {org && (
@@ -816,7 +824,7 @@ function PlayerSheet({ p, data, org, onClose, onDone }: { p: Player; data: LiveD
                   Save
                 </button>
               </div>
-              <p className="muted">New sets need {data.rules.startBufferMinutes} min before a planned departure.</p>
+              {data.rules.bufferMode !== 'warn' && <p className="muted">New sets need {data.rules.startBufferMinutes} min before a planned departure.</p>}
             </div>
           )}
           {p.present && p.status !== 'playing' && (

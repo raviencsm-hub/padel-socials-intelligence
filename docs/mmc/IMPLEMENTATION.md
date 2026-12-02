@@ -133,3 +133,17 @@ The complete table is in the console output and in `docs/mmc/sim-results-full.js
 - **Server timestamps** come from the API host clock; there is no NTP check.
 - **Read-only offline display** is not implemented. Offline writes fail visibly; there is no queued sync, per the PRRD's v1 exclusion.
 - **Demo clock** moves forward only; reset it by reseeding.
+
+## Simple time rules (personal app)
+
+Decided by the organizer to keep courtside use simple. They apply to the personal (on-device) app; the multi-organizer server keeps the PRRD pilot defaults. Both are operational rules the PRRD marks as adjustable, and they are versioned: leagues created earlier switch from the moment the app is next opened, and history is not rewritten.
+
+| Rule | PRRD pilot default | Personal app |
+|---|---|---|
+| Start buffer (65 min) | No new set inside the buffer | Warns ("may not finish, and an unfinished set does not count"); the organizer can start anyway (`bufferMode: 'warn'`) |
+| Reservation | Released after 10 minutes | Held until started or cancelled (`reservationTtlMinutes: 0`) |
+| Court times | Entered per court | Every court open for the whole session; the organizer picks how many. Per-court times remain under Go live, More options |
+| Booking-end rule | Confirmed per session before going live | "Stop the set, no result" preset and confirmed; changeable under More options |
+| Standings rule | Confirmed before ranked play | "Most wins, ties share a place" preset for a new league; changeable under Rules until the first ranked set |
+
+Unchanged: fair-turn credit by time available, one full set per match, and what happens when a booking ends mid-set (the app asks what happened). Setup is three steps: When, Who is coming, Go live.

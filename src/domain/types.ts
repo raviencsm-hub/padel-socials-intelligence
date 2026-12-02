@@ -48,6 +48,9 @@ export interface OperationalRules {
   flexTolerance: number;
   maxAlternatives: number;
   startBufferMinutes: number;
+  /** 'block' (default): no new set inside the start buffer. 'warn': allowed, with a warning to the organizer. */
+  bufferMode?: 'block' | 'warn';
+  /** Minutes a reservation is held before it releases itself. 0 = held until started or cancelled. */
   reservationTtlMinutes: number;
   holdingMinutes: number; // 0 = holding off
   boundaryWarningMinutes: number;
@@ -75,6 +78,15 @@ export const DEFAULT_OPERATIONAL_RULES: OperationalRules = {
   holdingMinutes: 0,
   boundaryWarningMinutes: 15,
 };
+
+/** Minutes inside which a new set is refused outright. Zero when the buffer only warns. */
+export const blockingBufferMinutes = (r: OperationalRules): number => (r.bufferMode === 'warn' ? 0 : r.startBufferMinutes);
+
+/** Simplified time rules for a single organizer: the buffer warns instead of blocking, reservations do not time out. */
+export const SIMPLE_TIME_RULES: Pick<OperationalRules, 'bufferMode' | 'reservationTtlMinutes'> = { bufferMode: 'warn', reservationTtlMinutes: 0 };
+
+/** Stand-in expiry for a reservation that never times out. */
+export const NO_EXPIRY_MS = 3650 * 24 * 60 * 60_000;
 
 export const DEFAULT_SCORING_RULES: ScoringRules = {
   standings: 'total_wins',

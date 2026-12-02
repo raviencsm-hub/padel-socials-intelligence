@@ -81,43 +81,28 @@ try {
   await sweep('players');
   await appTab('More').click();
   await sweep('more');
-  await p.getByRole('link', { name: /^Rules/ }).click();
-  await p.getByRole('button', { name: 'Confirm standings rules' }).click();
-  await p.getByText(/Confirmed\. It freezes/).waitFor();
   await appTab('Home').click();
   await p.getByRole('button', { name: 'Add a session date' }).click();
   await p.locator('#session-label').fill('Monday 1');
   await p.locator('#session-date').fill(manila);
   await p.locator('#session-start').fill('00:00');
   await p.locator('#session-end').fill('23:59');
+  await p.locator('#session-courts').selectOption('2');
   await p.getByRole('button', { name: 'Add session' }).click();
-  await p.getByRole('link', { name: 'Set up session' }).click();
-  await p.getByRole('heading', { name: 'Which courts do you have?' }).waitFor();
-  rec('A3a setup opens on the first unfinished step (courts)', true);
-  await p.getByRole('button', { name: 'Add a time' }).first().click();
-  const blocked = await p.getByRole('button', { name: 'Continue' }).isDisabled();
-  await p.getByRole('button', { name: 'Save Court 1' }).click();
-  await p.getByText('Court 1 saved.').waitFor();
-  await p.getByRole('button', { name: 'Add a time' }).first().click();
-  await p.getByRole('button', { name: 'Save Court 2' }).click();
-  await p.getByText('Court 2 saved.').waitFor();
-  rec('A3b cannot continue past an unsaved court', blocked);
-  await sweep('setup courts');
-  await p.getByRole('button', { name: 'Continue' }).click(); // → if time runs out
-  await p.getByRole('heading', { name: /still going when the court booking ends/ }).waitFor();
-  await p.getByRole('button', { name: 'Continue' }).click(); // → who is coming
-  await p.getByRole('button', { name: 'Continue' }).click(); // → coach
+  await p.getByRole('link', { name: /Set up session|Review and go live/ }).click();
+  await p.getByRole('heading', { name: 'Who is coming?' }).waitFor();
+  rec('A3a setup is three steps and opens on "Who is coming" (times and courts are already set)', (await p.getByText(/step 2 of 3/i).count()) === 1);
+  await sweep('setup who');
   await p.getByRole('button', { name: 'Continue' }).click(); // → go live
-  await p.getByRole('heading', { name: 'Almost ready' }).waitFor();
-  const goBlocked = await p.getByRole('button', { name: 'Go live' }).isDisabled();
-  await p.getByRole('button', { name: 'Finish this' }).click();
-  await p.locator('#policy-confirmed').check();
-  await p.getByRole('button', { name: 'Save and continue' }).click();
-  await p.getByText('Saved.').waitFor();
-  await p.getByRole('button', { name: 'Continue' }).click();
-  await p.getByRole('button', { name: 'Continue' }).click();
   await p.getByRole('heading', { name: 'Ready to go live' }).waitFor();
-  rec('A3c "Go live" is disabled, with the reason, until the venue rule is agreed', goBlocked && !(await p.getByRole('button', { name: 'Go live' }).isDisabled()));
+  rec('A3b a new session is ready to go live without visiting courts or venue rules', !(await p.getByRole('button', { name: 'Go live' }).isDisabled()) && (await p.getByRole('button', { name: 'Finish this' }).count()) === 0);
+  await p.getByText('More options').click();
+  await p.getByRole('button', { name: 'Court times' }).click();
+  await p.getByRole('heading', { name: 'Which courts do you have?' }).waitFor();
+  await sweep('setup courts');
+  await p.getByRole('button', { name: 'Back' }).click();
+  await p.getByRole('heading', { name: 'Ready to go live' }).waitFor();
+  rec('A3c court times, the booking-end rule and the coach are optional extras', true);
   await sweep('setup go live');
   await p.getByRole('button', { name: 'Go live' }).click();
   await p.getByRole('heading', { name: 'Next up', level: 1 }).waitFor();
@@ -135,19 +120,17 @@ try {
   rec('A5 one primary action; the second court is offered behind "1 more court can start"', (await p.locator('.btn.primary:visible').count()) === 1 && (await p.getByText('1 more court can start').count()) === 1);
   await sweep('live now');
 
-  // B. A reservation nobody starts releases itself.
+  // B. A reservation is held until it is started or cancelled; there is no timer.
   await p.getByRole('button', { name: 'Reserve Court 1' }).click();
   await p.getByRole('button', { name: 'Start Court 1' }).waitFor();
   rec('B0 after reserving, the one primary action becomes "Start Court 1"', (await p.locator('.btn.primary:visible').count()) === 1);
-  await p.clock.fastForward('12:00');
+  await p.clock.fastForward('30:00');
   await p.waitForTimeout(500);
   await live();
-  await p.getByRole('button', { name: /^(Reserve|Start) Court 1$/ }).first().waitFor({ timeout: 15000 }).catch(() => {});
-  await p.waitForTimeout(300);
-  rec('B1 reservation released by itself 12 min later, and a refresh returns to the live screen', (await p.getByRole('button', { name: 'Start Court 1' }).count()) === 0 && (await p.getByRole('button', { name: 'Reserve Court 1' }).count()) === 1);
+  await p.getByRole('button', { name: 'Start Court 1' }).waitFor({ timeout: 15000 });
+  rec('B1 a reservation is still held 30 min later, with no "held until" timer, and a refresh returns to the live screen', (await p.getByText(/Held for these players\. Start when/).count()) === 1 && (await p.getByText(/until \d\d:\d\d/).count()) === 0);
 
   // C. Play a set.
-  await p.getByRole('button', { name: 'Reserve Court 1' }).click();
   await p.getByRole('button', { name: 'Start Court 1' }).click();
   await p.getByRole('button', { name: 'Set finished' }).first().waitFor();
   await p.clock.fastForward('40:00');

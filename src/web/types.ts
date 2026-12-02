@@ -31,6 +31,7 @@ export interface SeasonData {
     flexTolerance: number;
     maxAlternatives: number;
     startBufferMinutes: number;
+    bufferMode?: 'block' | 'warn';
     reservationTtlMinutes: number;
     holdingMinutes: number;
     boundaryWarningMinutes: number;

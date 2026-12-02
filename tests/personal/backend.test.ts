@@ -91,15 +91,50 @@ describe('personal mode backend', () => {
     expect((await call('GET', `/api/sessions/${session}/live`)).active).toHaveLength(1);
   });
 
-  it('an expired reservation releases itself when the live screen is next read', async () => {
+  it('a reservation is held until it is started or cancelled: it does not time out', async () => {
     const { session } = await liveLeague(4);
     await reserveTop(session);
-    vi.useFakeTimers({ toFake: ['Date'] });
-    vi.setSystemTime(Date.now() + 12 * 60_000);
-    const v = await call('GET', `/api/sessions/${session}/live`);
-    expect(v.active).toHaveLength(0);
-    expect(v.players.filter((p: any) => p.status === 'ready')).toHaveLength(4);
-    expect(v.recommendations.proposals.length).toBeGreaterThan(0);
+    vi.setSystemTime(Date.now() + 45 * 60_000);
+    let v = await call('GET', `/api/sessions/${session}/live`);
+    expect(v.active).toHaveLength(1);
+    expect(v.active[0].status).toBe('reserved');
+    await cmd(session, { type: 'start', matchId: v.active[0].id });
+    v = await call('GET', `/api/sessions/${session}/live`);
+    expect(v.active[0].status).toBe('in_progress');
+  });
+
+  it('a new session is ready in one step: three courts open all session, nothing left on the checklist', async () => {
+    const st = b.emptyState('Test league', 'real');
+    const season = b.newSeason(st, 'Season 1', { confirmed: true });
+    await b.replaceState(st);
+    const today = new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Manila' }).format(new Date());
+    const { id } = await call<{ id: string }>('POST', `/api/seasons/${season.id}/sessions`, { label: 'Monday 1', localDate: today, startTime: '11:00', endTime: '14:00' });
+    const v = await call('GET', `/api/sessions/${id}/live`);
+    const open = v.courts.filter((c: any) => c.windows.length === 1 && c.windows[0].start === v.session.scheduledStart && c.windows[0].end === v.session.scheduledEnd);
+    expect(open.map((c: any) => c.no)).toEqual([1, 2, 3]);
+    expect(v.checklist.every((c: any) => c.ok)).toBe(true);
+    expect(v.rules.bufferMode).toBe('warn');
+  });
+
+  it('late in the session a set is still offered, with a warning, and can be reserved and started', async () => {
+    const st = b.emptyState('Test league', 'real');
+    const season = b.newSeason(st, 'Season 1', { confirmed: true });
+    await b.replaceState(st);
+    for (let i = 0; i < 4; i++) await call('POST', `/api/seasons/${season.id}/players`, { displayName: `Player ${i + 1}` });
+    const today = new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Manila' }).format(new Date());
+    // The test clock is 10:00; the session ends at 10:40, well inside the 65-minute buffer.
+    const { id } = await call<{ id: string }>('POST', `/api/seasons/${season.id}/sessions`, { label: 'Monday 1', localDate: today, startTime: '09:00', endTime: '10:40', courts: 1 });
+    await cmd(id, { type: 'activate' });
+    let v = await call('GET', `/api/sessions/${id}/live`);
+    for (const p of v.players) await cmd(id, { type: 'checkIn', playerId: p.id });
+    v = await call('GET', `/api/sessions/${id}/live`);
+    expect(v.recommendations.proposals).toHaveLength(1);
+    expect(v.recommendations.proposals[0].lateStart.minutesLeft).toBe(40);
+    await reserveTop(id);
+    v = await call('GET', `/api/sessions/${id}/live`);
+    await cmd(id, { type: 'start', matchId: v.active[0].id });
+    v = await call('GET', `/api/sessions/${id}/live`);
+    expect(v.active[0].status).toBe('in_progress');
   });
 
   it('saves to browser storage and a fresh page load shows the same state', async () => {

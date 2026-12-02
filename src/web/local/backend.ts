@@ -7,7 +7,7 @@ import { formFor, replaySeason, type SeasonReplay, type SessionLog } from '../..
 import { type SeasonContext, type SessionEngine } from '../../domain/engine';
 import { coachWhatIf, prepareForecast, runForecastChunk, summarizeForecast, type TrajectoryBatch } from '../../domain/forecast';
 import { computeMetrics } from '../../domain/metrics';
-import { AVAILABILITY_CHANGED, DEFAULT_OPERATIONAL_RULES, DEFAULT_SCORING_RULES, DomainError, lognormalMean, type DomainEvent, type OperationalRules } from '../../domain/types';
+import { AVAILABILITY_CHANGED, DEFAULT_OPERATIONAL_RULES, DEFAULT_SCORING_RULES, DomainError, SIMPLE_TIME_RULES, lognormalMean, type CourtNo, type DomainEvent, type OperationalRules } from '../../domain/types';
 import { auditView, liveView, playerHistory, reviewView, standingsView } from '../../server/views';
 import type { SeasonData } from '../../server/service';
 import { describeEvent } from '../../shared/describe';
@@ -51,6 +51,20 @@ export async function initLocal(): Promise<{ hasLeague: boolean; storage: Persis
   // A league set aside for the demo is never left stranded: with nothing else here, it comes back.
   if (!state && parked()) {
     await useRealLeague('');
+  }
+  // Leagues created before the simple time rules: switch them over from now on (history is not rewritten).
+  if (state) {
+    let changed = false;
+    for (const season of state.seasons) {
+      const cur = season.ruleVersions.at(-1);
+      if (!cur || cur.settings.bufferMode === 'warn') continue;
+      const t = Date.now() + (state.league.clockMode === 'demo' ? state.league.demoOffsetMs : 0);
+      const next = { ...cur.settings, ...SIMPLE_TIME_RULES, version: season.ruleVersions.length + 1 };
+      season.ruleVersions.push({ version: next.version, effectiveAt: t, settings: next, reason: 'Simple time rules: late starts warn instead of block; reservations do not time out', author: 'me', createdAt: t });
+      season.version++;
+      changed = true;
+    }
+    if (changed) await persist('all').catch(() => {});
   }
   saveStatus = { ...saveStatus, kind: persistence.kind };
   emit();
@@ -198,7 +212,7 @@ export async function useRealLeague(name: string): Promise<'restored' | 'new'> {
     return 'restored';
   }
   const st = emptyState(name.trim() || 'Monday Morning Crew', 'real');
-  newSeason(st, 'Season 1');
+  newSeason(st, 'Season 1', { confirmed: true });
   await replaceState(st);
   return 'new';
 }
@@ -243,7 +257,7 @@ export function newSeason(st: StoreState, name: string, opts: { demo?: boolean; 
     version: 1,
     createdAt: Date.now(),
     enrolled: [],
-    ruleVersions: [{ version: 1, effectiveAt: 0, settings: DEFAULT_OPERATIONAL_RULES, reason: 'Pilot defaults', author: 'me', createdAt: Date.now() }],
+    ruleVersions: [{ version: 1, effectiveAt: 0, settings: { ...DEFAULT_OPERATIONAL_RULES, ...SIMPLE_TIME_RULES }, reason: 'Pilot defaults with simple time rules', author: 'me', createdAt: Date.now() }],
   };
   st.seasons.unshift(s);
   return s;
@@ -563,7 +577,11 @@ export async function handle(method: string, path: string, body: Body = {}): Pro
       if (!(end > start)) throw new LocalError(422, 'invalid_time', 'The session must end after it starts.');
       const id = uuid();
       st.sessions.push({ id, seasonId: season.id, label: String(body.label || 'Monday'), localDate: body.localDate, timezone: tz, scheduledStart: start, scheduledEnd: end, version: 1 });
-      st.events[id] = [{ id: uuid(), seq: 1, sessionId: id, occurredAt: t, recordedAt: t, actor: 'me', type: 'session.configured', scheduledStart: start, scheduledEnd: end, boundaryPolicy: 'interrupt', boundaryPolicyConfirmed: false, demoAssumptions: season.demoAssumptions } as DomainEvent];
+      st.events[id] = [{ id: uuid(), seq: 1, sessionId: id, occurredAt: t, recordedAt: t, actor: 'me', type: 'session.configured', scheduledStart: start, scheduledEnd: end, boundaryPolicy: 'interrupt', boundaryPolicyConfirmed: true, demoAssumptions: season.demoAssumptions } as DomainEvent];
+      // Every court is open for the whole session unless the organizer says otherwise.
+      const courts = Math.max(0, Math.min(5, Math.round(Number(body.courts ?? 3))));
+      for (let c = 1; c <= courts; c++)
+        st.events[id].push({ id: uuid(), seq: c + 1, sessionId: id, occurredAt: t, recordedAt: t, actor: 'me', type: 'court.windows_set', court: c as CourtNo, windows: [{ start, end, status: 'confirmed', purpose: 'league' }], reason: 'Open for the whole session' } as DomainEvent);
       void persist(new Set([id])).catch(() => {});
       return { id };
     });

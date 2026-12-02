@@ -7,23 +7,26 @@ import { fmtClock, fmtDate, zonedToInstant } from '../../shared/time';
 import { POLICY_LABEL } from './Season';
 
 type Win = { start: string; end: string; status: 'confirmed' | 'provisional'; purpose: 'league' | 'development' };
-const STEPS = ['When', 'Courts', 'If time runs out', 'Who is coming', 'Coach', 'Go live'] as const;
+const STEPS = ['When', 'Who is coming', 'Go live'] as const;
+type Extra = 'courts' | 'policy' | 'coach';
+const EXTRA_TITLE: Record<Extra, string> = { courts: 'Court times', policy: 'If time runs out', coach: 'Coach' };
 
-/** Session setup as short steps: one decision per screen, one primary action at the bottom. */
+/** Session setup in three short steps. Court times, the booking-end rule and the coach are optional extras. */
 export function SetupPage({ sessionId }: { sessionId: string }) {
   const { data, error, reload } = useApi<LiveData>(`/api/sessions/${sessionId}/live`);
   const [step, setStep] = useState(0);
+  const [extra, setExtra] = useState<Extra | null>(null);
   const [started, setStarted] = useState(false);
   useEffect(() => {
     // Open on the first thing that still needs doing.
     if (!data || started) return;
     setStarted(true);
     const c = data.checklist;
-    if (data.session.status === 'live') setStep(1);
-    else if (c.every((x) => x.ok)) setStep(5);
-    else if (!c[1]?.ok) setStep(data.session.scheduledStart ? 1 : 0);
-    else if (!c[2]?.ok) setStep(2);
-    else setStep(5);
+    const anyRsvp = data.players.some((p) => p.rsvp);
+    if (data.session.status === 'live') setStep(2);
+    else if (!c[0]?.ok) setStep(0);
+    else if (c.every((x) => x.ok) && anyRsvp) setStep(2);
+    else setStep(1);
   }, [data, started]);
   if (error) return <div className="wrap"><ErrorBox error={error} retry={reload} /></div>;
   if (!data) return <div className="wrap"><Loading /></div>;
@@ -31,10 +34,15 @@ export function SetupPage({ sessionId }: { sessionId: string }) {
   const s = data.session;
   const editable = data.role === 'organizer' && s.status !== 'closed';
   const go = (n: number) => {
+    setExtra(null);
     setStep(Math.max(0, Math.min(STEPS.length - 1, n)));
     window.scrollTo(0, 0);
   };
-  const nav = { step, next: () => go(step + 1), back: step > 0 ? () => go(step - 1) : undefined };
+  const open = (x: Extra) => {
+    setExtra(x);
+    window.scrollTo(0, 0);
+  };
+  const nav: Nav = extra ? { step: 2, title: EXTRA_TITLE[extra], next: () => go(2), back: () => go(2) } : { step, next: () => go(step + 1), back: step > 0 ? () => go(step - 1) : undefined };
   return (
     <div className="wrap">
       <div className="row between">
@@ -44,7 +52,7 @@ export function SetupPage({ sessionId }: { sessionId: string }) {
         <SessionStatus status={s.displayStatus} />
       </div>
       <div className="eyebrow" style={{ marginTop: 8 }}>
-        {s.label} · {fmtDate(s.scheduledStart ?? data.now, tz)} · step {step + 1} of {STEPS.length}
+        {s.label} · {fmtDate(s.scheduledStart ?? data.now, tz)} · {extra ? 'more options' : `step ${step + 1} of ${STEPS.length}`}
       </div>
       <div className="steps" aria-hidden>
         {STEPS.map((x, i) => (
@@ -52,22 +60,22 @@ export function SetupPage({ sessionId }: { sessionId: string }) {
         ))}
       </div>
       {!editable && <div className="banner">This session is finished, so its setup can no longer be changed.</div>}
-      {step === 0 && <TimesStep data={data} editable={editable} onDone={reload} nav={nav} />}
-      {step === 1 && <CourtsStep data={data} editable={editable} onDone={reload} nav={nav} />}
-      {step === 2 && <PolicyStep data={data} editable={editable} onDone={reload} nav={nav} />}
-      {step === 3 && <RsvpStep data={data} editable={editable} onDone={reload} nav={nav} />}
-      {step === 4 && <CoachStep data={data} editable={editable} onDone={reload} nav={nav} />}
-      {step === 5 && <GoLiveStep data={data} onDone={reload} nav={nav} goTo={go} />}
+      {extra === 'courts' && <CourtsStep data={data} editable={editable} onDone={reload} nav={nav} />}
+      {extra === 'policy' && <PolicyStep data={data} editable={editable} onDone={reload} nav={nav} />}
+      {extra === 'coach' && <CoachStep data={data} editable={editable} onDone={reload} nav={nav} />}
+      {!extra && step === 0 && <TimesStep data={data} editable={editable} onDone={reload} nav={nav} />}
+      {!extra && step === 1 && <RsvpStep data={data} editable={editable} onDone={reload} nav={nav} />}
+      {!extra && step === 2 && <GoLiveStep data={data} onDone={reload} nav={nav} goTo={go} open={open} />}
     </div>
   );
 }
 
-type Nav = { step: number; next: () => void; back?: () => void };
+type Nav = { step: number; title?: string; next: () => void; back?: () => void };
 type StepProps = { data: LiveData; editable: boolean; onDone: () => void; nav: Nav };
 
 function StepBar({ nav, label, onPrimary, disabled, detail, children }: { nav: Nav; label: string; onPrimary: () => void; disabled?: boolean; detail?: ReactNode; children?: ReactNode }) {
   return (
-    <ActionBar tabs={false} title={STEPS[nav.step]} detail={detail ?? (nav.step + 1 < STEPS.length ? `Next: ${STEPS[nav.step + 1]}` : undefined)}>
+    <ActionBar tabs={false} title={nav.title ?? STEPS[nav.step]} detail={detail ?? (nav.title ? 'Then back to Go live' : nav.step + 1 < STEPS.length ? `Next: ${STEPS[nav.step + 1]}` : undefined)}>
       {nav.back && (
         <button className="btn ghost" onClick={nav.back}>
           Back
@@ -82,13 +90,30 @@ function StepBar({ nav, label, onPrimary, disabled, detail, children }: { nav: N
   );
 }
 
+/** Courts that are simply open for the whole session (the default). Null when any court has its own times. */
+function wholeSessionCourts(data: LiveData): number | null {
+  const s = data.session;
+  let n = 0;
+  for (const c of data.courts) {
+    if (!c.windows.length) continue;
+    const w = c.windows[0];
+    if (c.windows.length !== 1 || w.status !== 'confirmed' || w.purpose !== 'league' || w.start !== s.scheduledStart || w.end !== s.scheduledEnd || c.no !== n + 1) return null;
+    n++;
+  }
+  return n;
+}
+
 function TimesStep({ data, editable, onDone, nav }: StepProps) {
   const tz = data.league.timezone;
   const s = data.session;
+  const simple = wholeSessionCourts(data);
+  const canSetCourts = simple !== null && s.status !== 'live' && s.status !== 'closed';
   const [start, setStart] = useState(fmtClock(s.scheduledStart, tz));
   const [end, setEnd] = useState(fmtClock(s.scheduledEnd, tz));
+  const [courts, setCourts] = useState(simple ?? 0);
   const { busy, run } = useAction();
-  const changed = start !== fmtClock(s.scheduledStart, tz) || end !== fmtClock(s.scheduledEnd, tz);
+  const timesChanged = start !== fmtClock(s.scheduledStart, tz) || end !== fmtClock(s.scheduledEnd, tz);
+  const changed = timesChanged || (canSetCourts && courts !== simple);
   const bad = !(start && end && start < end);
   return (
     <>
@@ -106,20 +131,46 @@ function TimesStep({ data, editable, onDone, nav }: StepProps) {
           </label>
         </div>
         {bad && <p>The end has to be after the start.</p>}
+        {canSetCourts ? (
+          <label className="field">
+            Courts
+            <select id="setup-courts" value={courts} disabled={!editable} onChange={(e) => setCourts(+e.target.value)}>
+              {[1, 2, 3, 4, 5].map((n) => (
+                <option key={n} value={n}>
+                  {n} {n === 1 ? 'court' : 'courts'}
+                </option>
+              ))}
+            </select>
+          </label>
+        ) : (
+          <p className="muted">{s.status === 'live' ? 'Courts are changed on the Courts tab while the session is live.' : 'Your courts have their own times. Change them under Go live, More options.'}</p>
+        )}
+        {canSetCourts && <p className="muted">Every court is open for the whole session. If the venue takes one back on the day, say so on the Courts tab.</p>}
       </div>
       <StepBar
         nav={nav}
         label={changed && editable ? 'Save and continue' : 'Continue'}
-        disabled={busy || bad}
+        disabled={busy || bad || (canSetCourts && courts < 1)}
         onPrimary={() => {
           if (!changed || !editable) return nav.next();
           void run(async () => {
             const date = s.localDate;
-            const r = await sendCommand(s.id, { type: 'configure', scheduledStart: zonedToInstant(date, start, tz), scheduledEnd: zonedToInstant(date, end, tz), boundaryPolicy: s.boundaryPolicy, boundaryPolicyConfirmed: s.boundaryPolicyConfirmed, demoAssumptions: s.demoAssumptions });
+            const from = zonedToInstant(date, start, tz);
+            const to = zonedToInstant(date, end, tz);
+            let r: unknown;
+            if (timesChanged) r = await sendCommand(s.id, { type: 'configure', scheduledStart: from, scheduledEnd: to, boundaryPolicy: s.boundaryPolicy, boundaryPolicyConfirmed: s.boundaryPolicyConfirmed, demoAssumptions: s.demoAssumptions });
+            if (canSetCourts)
+              for (const c of data.courts) {
+                const want = c.no <= courts;
+                const has = c.windows.length > 0;
+                if (!want && !has) continue;
+                if (want && has && !timesChanged) continue;
+                r = await sendCommand(s.id, { type: 'setWindows', court: c.no, windows: want ? [{ start: from, end: to, status: 'confirmed', purpose: 'league' }] : [], reason: 'Open for the whole session' });
+              }
             onDone();
             nav.next();
             return r;
-          }, 'Times saved.');
+          }, 'Saved.');
         }}
       />
     </>
@@ -249,7 +300,7 @@ function PolicyStep({ data, editable, onDone, nav }: StepProps) {
   return (
     <>
       <h1>If a set is still going when the court booking ends</h1>
-      <p className="muted">Agree this with the venue. New sets only start with {data.rules.startBufferMinutes} minutes left on the court, which makes a cut-off unlikely but cannot rule it out.</p>
+      <p className="muted">Choose what you do when the booking ends mid-set. You are warned before starting a set with under {data.rules.startBufferMinutes} minutes left on the court.</p>
       <div role="radiogroup" aria-label="What happens when the booking ends">
         {(['interrupt', 'relocate', 'grace'] as const).map((p) => (
           <label className="choice" key={p}>
@@ -401,14 +452,13 @@ function CoachStep({ data, editable, onDone, nav }: StepProps) {
   );
 }
 
-function GoLiveStep({ data, onDone, nav, goTo }: { data: LiveData; onDone: () => void; nav: Nav; goTo: (n: number) => void }) {
+function GoLiveStep({ data, onDone, nav, goTo, open }: { data: LiveData; onDone: () => void; nav: Nav; goTo: (n: number) => void; open: (x: Extra) => void }) {
   const { busy, run } = useAction();
   const s = data.session;
   const tz = data.league.timezone;
   const navTo = useNavigate();
   const missing = data.checklist.filter((c) => !c.ok);
-  const stepFor = [0, 1, 2];
-  const plain = ['Session times are set', 'At least one court is confirmed by the venue', 'You agreed what happens if time runs out', 'The standings rule is confirmed'];
+  const plain = ['Session times are set', 'At least one court is open', 'You chose what happens if time runs out', 'The standings rule is confirmed'];
   const canEdit = data.role === 'organizer';
   return (
     <>
@@ -428,7 +478,7 @@ function GoLiveStep({ data, onDone, nav, goTo }: { data: LiveData; onDone: () =>
                   Confirm
                 </Link>
               ) : (
-                <button className="btn small" onClick={() => goTo(stepFor[i] ?? 0)}>
+                <button className="btn small" onClick={() => (i === 1 ? open('courts') : i === 2 ? open('policy') : goTo(0))}>
                   Finish this
                 </button>
               )}
@@ -437,6 +487,23 @@ function GoLiveStep({ data, onDone, nav, goTo }: { data: LiveData; onDone: () =>
         </ul>
       </div>
       <ForecastPanel sessionId={s.id} tz={tz} live={s.status === 'live'} />
+      <details className="card">
+        <summary>
+          <strong>More options</strong>
+        </summary>
+        <p className="muted">You only need these if something is different from the usual.</p>
+        <div className="stack">
+          <button className="btn" onClick={() => open('courts')}>
+            Court times
+          </button>
+          <button className="btn" onClick={() => open('policy')}>
+            If time runs out
+          </button>
+          <button className="btn" onClick={() => open('coach')}>
+            Coach
+          </button>
+        </div>
+      </details>
       {s.status === 'live' ? (
         <StepBar nav={nav} label="Open session" onPrimary={() => navTo(`/session/${s.id}/live`)} detail="Session in progress" />
       ) : (

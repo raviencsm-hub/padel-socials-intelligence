@@ -5,7 +5,7 @@ import { countsInStandings, currentResult, resultStatus, windowAt, type MatchSta
 import { computeMetrics } from '../domain/metrics';
 import { formFor } from '../domain/replay';
 import { computeStandings } from '../domain/scoring';
-import { MINUTE, type DomainEvent } from '../domain/types';
+import { MINUTE, blockingBufferMinutes, type DomainEvent } from '../domain/types';
 import { describeEvent } from '../shared/describe';
 import type { SeasonData } from './service';
 
@@ -48,7 +48,7 @@ export function matchView(eng: SessionEngine, m: MatchState, now: number) {
 
 function courtView(eng: SessionEngine, court: number, now: number) {
   const c = eng.state.courts[court];
-  const buffer = eng.rules(now).startBufferMinutes * MINUTE;
+  const buffer = blockingBufferMinutes(eng.rules(now)) * MINUTE;
   const m = c.matchId ? eng.state.matches[c.matchId] : null;
   const w = windowAt(c, now, { purpose: 'any' });
   const nextConfirmed = c.windows.filter((x) => x.status === 'confirmed' && x.start > now).sort((a, b) => a.start - b.start)[0] ?? null;
@@ -191,7 +191,7 @@ export function liveView(data: SeasonData, eng: SessionEngine, now: number, exte
       activatedAt: st.activatedAt,
       closedAt: st.closedAt,
     },
-    rules: { version: rules.version, startBufferMinutes: rules.startBufferMinutes, flexTolerance: rules.flexTolerance, meanSetMinutes: rules.meanSetMinutes, reservationTtlMinutes: rules.reservationTtlMinutes, holdingMinutes: rules.holdingMinutes, durationModel: rules.durationModel },
+    rules: { version: rules.version, startBufferMinutes: rules.startBufferMinutes, bufferMode: rules.bufferMode ?? 'block', flexTolerance: rules.flexTolerance, meanSetMinutes: rules.meanSetMinutes, reservationTtlMinutes: rules.reservationTtlMinutes, holdingMinutes: rules.holdingMinutes, durationModel: rules.durationModel },
     creditRate: { perHour: rate.rate * 60, eligible: rate.n, usableCourts: rate.usable, cappedCourts: rate.capped },
     courts: [1, 2, 3, 4, 5].map((c) => courtView(eng, c, now)),
     active,

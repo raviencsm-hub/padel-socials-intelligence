@@ -89,7 +89,7 @@ function Welcome({ storage, onDone }: { storage: string; onDone: () => void }) {
           onClick={() =>
             run(async (b) => {
               const st = b.emptyState(name.trim(), 'real');
-              const season = b.newSeason(st, 'Season 1');
+              const season = b.newSeason(st, 'Season 1', { confirmed: true });
               void season;
               await b.replaceState(st);
             }, 'mine')
