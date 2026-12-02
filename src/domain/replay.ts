@@ -3,7 +3,7 @@
 // effective-time changes so the whole affected timeline is re-integrated.
 
 import { countsInStandings, currentResult, SessionEngine, type LedgerEntry, type SeasonContext } from './engine';
-import type { DomainEvent, Instant, PlayerId } from './types';
+import type { DomainEvent, Instant, PlayerId, Teams } from './types';
 
 export interface SessionLog {
   sessionId: string;
@@ -91,9 +91,11 @@ export function seasonForm(engines: SessionEngine[]): Record<PlayerId, { w: numb
 export function replaySeason(ctx: SeasonContext, logs: SessionLog[], opts: { now?: Instant } = {}): SeasonReplay {
   const ledger: Record<PlayerId, LedgerEntry> = {};
   const engines: Record<string, SessionEngine> = {};
+  const prior: { at: Instant; teams: Teams }[] = [];
   const sorted = [...logs].sort((a, b) => a.scheduledStart - b.scheduledStart || (a.sessionId < b.sessionId ? -1 : 1));
   for (const log of sorted) {
     const eng = SessionEngine.create(log.sessionId, ctx, ledger);
+    eng.priorPairs = [...prior]; // ranked sets of earlier sessions, for the V2 matchmaking diversity terms
     const items = buildTimeline(log.events);
     const subsByMatch = new Map<string, { outPlayer: PlayerId; inPlayer: PlayerId; reason: string }[]>();
     for (const e of log.events)
@@ -110,6 +112,10 @@ export function replaySeason(ctx: SeasonContext, logs: SessionLog[], opts: { now
     if (opts.now !== undefined && (eng.state.status === 'live' || eng.state.status === 'reopened') && opts.now > eng.state.clock)
       eng.advanceTo(opts.now);
     engines[log.sessionId] = eng;
+    for (const id of eng.state.matchOrder) {
+      const m = eng.state.matches[id];
+      if (m.kind === 'ranked' && m.teams && m.startedAt !== null) prior.push({ at: m.startedAt, teams: m.teams });
+    }
   }
   return { ledger, engines, order: sorted.map((l) => l.sessionId) };
 }
@@ -123,3 +129,4 @@ export function formFor(replay: SeasonReplay, upToSessionId: string): Record<Pla
   }
   return seasonForm(list);
 }
+

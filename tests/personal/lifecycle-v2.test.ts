@@ -80,7 +80,7 @@ describe('the switch', () => {
     const { session } = await league(9, [1, 2]);
     const v = await liveView(session);
     expect(v.rules).toMatchObject({ rotationEngine: 'v2', bufferMode: 'block', startBufferMinutes: 38, reservationTtlMinutes: 2 });
-    expect(v.recommendations.proposals[0].snapshot.engine).toBe('v2-fre');
+    expect(v.recommendations.proposals[0].snapshot.engine).toBe('v2-ame');
     expect(v.v2.cutoffMin).toBe(38);
   });
 

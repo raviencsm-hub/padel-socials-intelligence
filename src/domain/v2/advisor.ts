@@ -1,14 +1,17 @@
-// V2 rotation in the app: a fairness-first recommendation taken from the V2 Fair Rotation Engine ledger
-// that shadows every recorded event of the session (SessionEngine.v2).
+// V2 rotation and matchmaking in the app, taken from the V2 Fair Rotation Engine ledger that shadows every
+// recorded event of the session (SessionEngine.v2).
 //
-// This is Milestone 01: who plays next is decided by V2 fairness tiers (protected first, then bands of match
-// debt, time debt and waiting), and teams are formed by the deterministic fallback rule (split the last
-// winning partners, then the last losing partners, then a seeded tie). Match-quality optimisation is the
-// Adaptive Matchmaking Engine (Milestone 02) and is not part of this file.
+// Who plays next is bounded by V2 fairness tiers (protected first, then bands of match debt, time debt and
+// waiting). Inside those bounds the Adaptive Matchmaking Engine (./ame, Milestone 02) chooses quartets and
+// teams jointly for all startable courts: split the last winning partners, winner continuation only at equal
+// fairness, split the last losing partners, then match quality. No skill estimate is supplied while official
+// ACR is unreleased, so quality separates candidates only by partner and opponent variety. If the engine
+// fails, the deterministic fallback below is used (priority order, split winners, then losers, seeded tie).
 
 import type { SessionEngine } from '../engine';
 import type { Proposal, Recommendations } from '../decide';
 import type { CourtNo, Instant, PlayerId, Teams } from '../types';
+import { DEFAULT_AME_PARAMS, NO_SKILLS, freezePrediction, propose, type AmeParams, type History, type MatchQuality, type Proposal as AmeProposal } from './ame';
 import { hash53 } from './det';
 import { MIN, type FreSession } from './fre';
 
@@ -62,6 +65,57 @@ export function explainFairness(eng: SessionEngine, fre: FreSession, group: stri
   return { summary: lines.join(' '), lines };
 }
 
+/**
+ * Matchmaking settings used inside the app. The mathematical parameters are the reference defaults; only the
+ * search limits differ, because the app computes on the organizer's phone: up to 20,000 assignments are
+ * enumerated exactly, larger problems use the seeded exchange search, and both stop at 300 ms.
+ */
+export const APP_AME_PARAMS: AmeParams = { ...DEFAULT_AME_PARAMS, exhaustiveLimit: 20_000, solverBudgetMs: 300 };
+
+/** Partner and opponent history as ages in days: earlier sessions of the season plus this session, before `now`. */
+export function pairHistory(eng: SessionEngine, now: Instant): History {
+  const h: History = { partners: {}, opponents: {}, sidePref: {} };
+  const add = (t: Record<string, number[]>, a: string, b: string, age: number) => {
+    const k = a <= b ? `${a}|${b}` : `${b}|${a}`;
+    (t[k] ??= []).push(age);
+  };
+  const one = (at: Instant, teams: Teams) => {
+    if (at >= now) return;
+    const age = (now - at) / 86_400_000;
+    add(h.partners, teams[0][0], teams[0][1], age);
+    add(h.partners, teams[1][0], teams[1][1], age);
+    for (const x of teams[0]) for (const y of teams[1]) add(h.opponents, x, y, age);
+  };
+  for (const p of eng.priorPairs) one(p.at, p.teams);
+  for (const id of eng.state.matchOrder) {
+    const m = eng.state.matches[id];
+    if (m.kind === 'ranked' && m.teams && m.startedAt !== null) one(m.startedAt, m.teams);
+  }
+  return h;
+}
+
+// One proposal is kept per session state, so repeated reads of the live screen do not repeat the search.
+let memo: { key: string; prop: AmeProposal } | null = null;
+
+/**
+ * The Adaptive Matchmaking Engine's joint proposal for the courts that can start now (Milestone 02).
+ * No skill estimate is supplied: official ACR is not released, so every player is treated identically and the
+ * quality score separates candidates only by partner and opponent variety. Returns null if the engine fails,
+ * in which case the caller uses the deterministic fairness-first fallback.
+ */
+export function ameProposal(eng: SessionEngine, fre: FreSession, now: Instant): AmeProposal | null {
+  try {
+    const order = fre.priorityOrder(now);
+    const key = [eng.state.sessionId, eng.state.lastSeq, fre.startableCourts(now).join(','), order.map((q) => `${q}:${fre.fairnessTier(q, now).join('/')}`).join(','), eng.priorPairs.length].join('#');
+    if (memo?.key === key) return memo.prop;
+    const prop = propose(fre, now, NO_SKILLS, pairHistory(eng, now), APP_AME_PARAMS);
+    memo = { key, prop };
+    return prop;
+  } catch {
+    return null;
+  }
+}
+
 /** Recommendations from the V2 ledger, in the same shape the legacy recommender returns. Changes no state. */
 export function recommendV2(eng: SessionEngine, at: Instant): Recommendations | null {
   if (!eng.v2 || eng.v2Error) return null;
@@ -74,12 +128,25 @@ export function recommendV2(eng: SessionEngine, at: Instant): Recommendations | 
   const allReady = Object.values(s.players).filter((p) => p.present && p.status === 'ready').length;
   const empty = (notes: string[]): Recommendations => ({ proposals: [], idle: [], readyCount: allReady, eligibleCount: fre.assignable(now).length, notes, basisVersion, generatedAt: now });
   if (s.status !== 'live') return empty(['Session is not live.']);
-  const pick = fre.selectFair(now);
+  const ame = ameProposal(eng, fre, now);
+  const useAme = ame !== null && ame.assignments.length > 0;
+  const pick = useAme
+    ? { courts: ame.assignments.map((a) => a.court), groups: ame.assignments.map((a) => [...a.team_a, ...a.team_b]), protected_unserved: ame.protected_unserved }
+    : fre.selectFair(now);
   const proposals: Proposal[] = [];
   pick.groups.forEach((group, i) => {
     const court = Number(pick.courts[i]) as CourtNo;
-    const pairing = fallbackTeams(fre, group);
+    const a = useAme ? ame.assignments[i] : null;
+    const pairing = a
+      ? { teams: [a.team_a, a.team_b] as Teams, winnersTogether: ame!.relaxations.filter((r) => r.type === 'winning_pair_not_split' && group.includes(r.pair[0])).length, losersTogether: 0 }
+      : fallbackTeams(fre, group);
     const why = explainFairness(eng, fre, group, now, pairing);
+    if (a) {
+      const q = a.quality as MatchQuality;
+      if (q.terms.P < 0.999 || q.terms.V < 0.999) why.lines.push('Teams were chosen to mix partners and opponents as much as these four allow.');
+      else why.lines.push('None of these pairs has played together recently.');
+      why.summary = why.lines.join(' ');
+    }
     proposals.push({
       kind: 'ranked',
       court,
@@ -100,7 +167,8 @@ export function recommendV2(eng: SessionEngine, at: Instant): Recommendations | 
           return { playerId: q, credit: p.eStarts.toNumber(), assigned: p.starts, balance: p.starts - p.eStarts.toNumber() };
         }),
         fallback: false,
-        engine: 'v2-fre',
+        engine: a ? 'v2-ame' : 'v2-fre',
+        ame: a ? { ...freezePrediction(ame!, a), exact: ame!.exact, approximate_reason: ame!.approximate_reason, evaluated: ame!.evaluated } : null,
       },
     });
   });

@@ -124,7 +124,9 @@ export interface ProposalSnapshot {
   fallback: boolean;
   override?: { reason: string; fairnessEffect: string } | null;
   /** Which rotation engine produced the recommendation. Absent means the legacy engine. */
-  engine?: 'v2-fre';
+  engine?: 'v2-fre' | 'v2-ame';
+  /** V2 matchmaking record frozen when the proposal was made (docs/16). Organizer-side evidence; never shown publicly. */
+  ame?: Record<string, unknown> | null;
 }
 
 export type ExplanationReason =

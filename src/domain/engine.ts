@@ -307,6 +307,8 @@ export class SessionEngine {
    */
   v2: FreSession | null;
   v2Error: string | null = null;
+  /** Ranked sets played in earlier sessions of the season (start time and teams). Read-only; set by the season replay. */
+  priorPairs: { at: Instant; teams: Teams }[] = [];
 
   constructor(
     public state: SessionState,
@@ -324,6 +326,7 @@ export class SessionEngine {
   clone(): SessionEngine {
     const c = new SessionEngine(structuredClone(this.state), structuredClone(this.ledger), this.ctx, this.v2 ? this.v2.clone() : null);
     c.v2Error = this.v2Error;
+    c.priorPairs = this.priorPairs;
     return c;
   }
 

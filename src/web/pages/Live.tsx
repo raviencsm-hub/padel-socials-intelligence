@@ -403,6 +403,7 @@ function SuggestionCard({ p, data, onDone, onOverride, lead = false }: { p: Prop
         </ul>
         <p className="muted">“Behind” and “ahead” compare the sets a player has had with their fair share for the time they have been available.{remaining !== null ? ` This court is booked for ${remaining} more minutes.` : ''}</p>
         {p.snapshot.engine === 'v2-fre' && <p className="muted">Chosen by V2 fair rotation (preview): fairness only, no ratings.</p>}
+        {p.snapshot.engine === 'v2-ame' && <p className="muted">Chosen by V2 fair rotation and matchmaking (preview): fairness first, then mixed partners and opponents. No ratings are used.</p>}
         {p.snapshot.fallback && <p className="banner">Few ready players had a similar amount of play, so the players furthest behind were picked in order.</p>}
       </details>
       {p.tradeoff && <div className="banner">{p.tradeoff}</div>}

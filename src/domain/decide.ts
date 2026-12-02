@@ -757,7 +757,8 @@ function decideReserve(cmd: Extract<Command, { type: 'reserve' }>, input: Decide
       if (teams) {
         const key = (t: Teams) => t.map((x) => [...x].sort().join('&')).sort().join(' v ');
         if (key(teams) !== key(recommended.teams!)) {
-          snapshot = { ...snapshot, summary: `${snapshot.summary} Teams adjusted by organizer.` };
+          // the engine's frozen record describes the teams it proposed; mark that the organizer played different ones
+          snapshot = { ...snapshot, summary: `${snapshot.summary} Teams adjusted by organizer.`, ...(snapshot.ame ? { ame: { ...snapshot.ame, teams_adjusted_by_organizer: true } } : {}) };
         }
       } else teams = recommended.teams;
     }
