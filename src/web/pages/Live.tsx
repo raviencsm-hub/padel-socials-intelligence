@@ -2,7 +2,7 @@ import { useEffect, useMemo, useState } from 'react';
 import { Link } from 'react-router';
 import { api, sendCommand, ApiError } from '../api';
 import type { LiveData, MatchData } from '../types';
-import { ActionBar, ConfirmButton, ErrorBox, Loading, SessionStatus, Sheet, StatusPill, Teams, fmtBalance, useAction, useApi } from '../ui';
+import { ActionBar, ConfirmButton, ErrorBox, Loading, SessionStatus, Sheet, StatusPill, Teams, fmtBalance, useAction, useApi, useSettled } from '../ui';
 import { fmtClock, zonedToInstant } from '../../shared/time';
 
 const uuid = () => (crypto.randomUUID ? crypto.randomUUID() : `k-${Date.now()}-${Math.random()}`);
@@ -54,6 +54,7 @@ function Live({ data, reload, stale }: { data: LiveData; reload: () => void; sta
   // One key per intended action, so a double tap or a retry can never do it twice.
   const reserveKey = useMemo(uuid, [lead?.court, lead?.players.join(), data.recommendations.basisVersion]);
   const startKey = useMemo(uuid, [reserved?.id]);
+  const startSettled = useSettled(reserved?.id);
   const teamLine = (t: { name: string }[][] | null, ps: { name: string }[]) => (t ? `${t[0].map((x) => x.name).join(' & ')} vs ${t[1].map((x) => x.name).join(' & ')}` : ps.map((x) => x.name).join(', '));
   // Pairs the players chose for the lead suggestion; forgotten as soon as the suggestion changes.
   const leadKey = lead ? `${lead.court}-${lead.players.join()}-${data.recommendations.basisVersion}` : '';
@@ -256,7 +257,7 @@ function Live({ data, reload, stale }: { data: LiveData; reload: () => void; sta
         <ActionBar title={`Court ${reserved.court} is reserved`} detail={teamLine(reserved.teams, reserved.players)}>
           <button
             className="btn primary"
-            disabled={busy}
+            disabled={busy || !startSettled}
             onClick={() =>
               run(async () => {
                 try {
@@ -478,6 +479,7 @@ function SuggestionCard({ p, data, onDone, onOverride, lead = false, pairs, onPa
 function CourtCard({ c, m, data, org, onAction, onDone }: { c: LiveData['courts'][number]; m?: MatchData; data: LiveData; org: boolean; onAction: (k: string) => void; onDone: () => void }) {
   const tz = data.league.timezone;
   const startKey = useMemo(uuid, [m?.id]);
+  const startSettled = useSettled(m?.id);
   const { busy, run } = useAction();
   const cls: Record<string, string> = { open: '', occupied: 'info', reserved: 'info', attention: 'bad', closed: 'neutral', provisional: 'warn', closing: 'neutral', withdrawn: 'neutral', held: 'neutral' };
   return (
@@ -503,7 +505,7 @@ function CourtCard({ c, m, data, org, onAction, onDone }: { c: LiveData['courts'
                   <button
                     className="btn"
                     style={{ flex: 1 }}
-                    disabled={busy}
+                    disabled={busy || !startSettled}
                     onClick={() =>
                       run(async () => {
                         try {

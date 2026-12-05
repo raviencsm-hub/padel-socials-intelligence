@@ -39,6 +39,7 @@ jobs:
           npx playwright install --with-deps chromium
           npm run audit:personal
           npm run audit:account
+          npm run audit:regressions
       - uses: actions/upload-pages-artifact@v3
         with:
           path: site
