@@ -40,21 +40,45 @@ export function useApi<T>(path: string | null, opts: { poll?: number } = {}) {
   return { data, error, loading, reload: load };
 }
 
+/**
+ * True once `id` has been on screen for `ms`. Used for a button that appears where another one just was
+ * (Reserve turns into Start): the second tap of a double tap must not trigger it.
+ */
+export function useSettled(id: string | null | undefined, ms = 900): boolean {
+  const [settled, setSettled] = useState<string | null>(null);
+  useEffect(() => {
+    if (!id) return;
+    const t = window.setTimeout(() => setSettled(id), ms);
+    return () => window.clearTimeout(t);
+  }, [id, ms]);
+  return !!id && settled === id;
+}
+
 // ------------------------------------------------------------- toasts
-const ToastCtx = createContext<(msg: string, kind?: 'ok' | 'error') => void>(() => {});
+export type ToastKind = 'ok' | 'refused' | 'error';
+const ToastCtx = createContext<(msg: string, kind?: ToastKind) => void>(() => {});
 export function ToastProvider({ children }: { children: ReactNode }) {
-  const [toast, setToast] = useState<{ msg: string; kind: 'ok' | 'error' } | null>(null);
+  const [toast, setToast] = useState<{ msg: string; kind: ToastKind } | null>(null);
   const timer = useRef<number | undefined>(undefined);
-  const show = useCallback((msg: string, kind: 'ok' | 'error' = 'ok') => {
+  const show = useCallback((msg: string, kind: ToastKind = 'ok') => {
     setToast({ msg, kind });
     window.clearTimeout(timer.current);
-    timer.current = window.setTimeout(() => setToast(null), kind === 'error' ? 7000 : 3500);
+    // A refusal or a fault stays long enough to be read courtside; a confirmation clears quickly. Tap dismisses any of them.
+    timer.current = window.setTimeout(() => setToast(null), kind === 'ok' ? 3500 : 10000);
   }, []);
+  // The message never blocks a control underneath it: taps pass through, and any tap anywhere dismisses it.
+  useEffect(() => {
+    if (!toast) return;
+    const dismiss = () => setToast(null);
+    document.addEventListener('pointerdown', dismiss, true);
+    return () => document.removeEventListener('pointerdown', dismiss, true);
+  }, [toast]);
   return (
     <ToastCtx.Provider value={show}>
       {children}
       {toast && (
-        <div className={`toast ${toast.kind === 'error' ? 'error' : ''}`} role="status" aria-live="polite" onClick={() => setToast(null)}>
+        <div className={`toast ${toast.kind === 'ok' ? '' : toast.kind}`} data-kind={toast.kind} role={toast.kind === 'ok' ? 'status' : 'alert'} aria-live={toast.kind === 'ok' ? 'polite' : 'assertive'}>
+          {toast.kind !== 'ok' && <strong className="toast-label">{toast.kind === 'refused' ? 'Not done' : 'Problem'}</strong>}
           {toast.msg}
         </div>
       )}
@@ -82,7 +106,7 @@ export function useAction() {
         const err = e as ApiError;
         const fault = !(e instanceof ApiError) || err.status >= 500;
         const prefix = fault ? 'Something went wrong. ' : err.code === 'availability_changed' ? 'This changed while you were looking. ' : '';
-        toast(prefix + (err.message ?? 'Please try again.'), fault ? 'error' : 'ok');
+        toast(prefix + (err.message ?? 'Please try again.'), fault ? 'error' : 'refused');
         return undefined;
       } finally {
         setBusy(false);

@@ -73,7 +73,8 @@ function newKey(): string {
 
 /** Send a session command. Safe to retry: the same idempotency key is reused. */
 export async function sendCommand(sessionId: string, command: Record<string, unknown>, key = newKey()): Promise<CommandResult> {
-  if (typeof navigator !== 'undefined' && navigator.onLine === false) throw new ApiError(0, 'offline', 'You are offline. This change was not sent.');
+  // Only the server version needs a connection. On-device (LOCAL) commands are recorded in the page and must work offline.
+  if (!LOCAL && typeof navigator !== 'undefined' && navigator.onLine === false) throw new ApiError(0, 'offline', 'You are offline. This change was not sent.');
   let last: unknown;
   for (let attempt = 0; attempt < 3; attempt++) {
     try {

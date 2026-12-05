@@ -133,7 +133,9 @@ function Corrections({ season, onDone }: { season: SeasonData; onDone: () => voi
   const [reason, setReason] = useState('');
   const [reopenReason, setReopenReason] = useState('');
   const [preview, setPreview] = useState<Preview | null>(null);
-  const key = useMemo(() => crypto.randomUUID(), [kind, matchId, playerId, sessionId]);
+  // One key per correction: retries of the same correction reuse it, the next correction (even of the same set) gets a new one.
+  const [saved, setSaved] = useState(0);
+  const key = useMemo(() => crypto.randomUUID(), [kind, matchId, playerId, sessionId, saved]);
   const { busy, run } = useAction();
   const s = season.sessions.find((x) => x.id === sessionId);
   const d = live.data;
@@ -260,7 +262,7 @@ function Corrections({ season, onDone }: { season: SeasonData; onDone: () => voi
             <button
               className="btn primary"
               disabled={busy || !cmd || !preview}
-              onClick={() => run(async () => { const r = await sendCommand(sessionId, cmd!, key); setPreview(null); setReason(''); onDone(); live.reload(); return r; }, 'Correction saved. Balances and standings were rebuilt by replay.')}
+              onClick={() => run(async () => { const r = await sendCommand(sessionId, cmd!, key); setSaved((n) => n + 1); setPreview(null); setReason(''); onDone(); live.reload(); return r; }, 'Correction saved. Balances and standings were rebuilt by replay.')}
             >
               Commit correction
             </button>

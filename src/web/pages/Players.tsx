@@ -198,7 +198,7 @@ export function PlayerHistoryPage() {
             {data.corrections.map((c) => (
               <li key={c.id}>
                 <span className="who">
-                  <strong>{c.text}</strong>
+                  <strong className="wrap">{c.text}</strong>
                   <small>{fmtDate(c.at, tz)} {fmtClock(c.at, tz)}</small>
                 </span>
               </li>

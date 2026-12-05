@@ -2,6 +2,21 @@
 
 Dates are Manila time. "Live" means deployed from `main`. "Branch" means on `v2-integration`, tested, not deployed.
 
+## Hotfix `hotfix/audit-a01-a06` (prepared 5 Dec 2026; NOT deployed, awaiting owner approval)
+
+Fixes for the six live-app defects found by the independent audit (`audit/2026-12-05-independent/AUDIT_REPORT.md` on branch `v2-integration`). Independent of the V2 rotation, which stays off.
+
+| ID | Before | After | Changed |
+|---|---|---|---|
+| A01 | Offline, every action was refused although the data is on the phone | On-device commands are recorded offline; the server version still refuses | `src/web/api.ts` |
+| A02 | A double tap on Reserve started the set | A Start button that has just appeared is inactive for 0.9 s | `src/web/ui.tsx` (`useSettled`), `src/web/pages/Live.tsx` |
+| A03 | A second correction of the same set was refused ("request key was already used") | Each saved correction gets a new request key | `src/web/pages/Audit.tsx` |
+| A04 | A long correction reason widened the player page and pushed the tab bar off screen | The reason wraps | `src/web/pages/Players.tsx`, `src/web/styles.css` |
+| A05 | Refusals looked like confirmations | Refusals have their own colour, a "Not done" label, alert role and stay 10 s; messages no longer cover buttons and any tap dismisses them | `src/web/ui.tsx`, `src/web/styles.css` |
+| A06 | Player pages showed scores from team A's side ("Won 5–7") | The player's own games come first | `src/server/views.ts` |
+
+Regression test: `npm run audit:regressions` (`tests/browser/hotfix-regressions.mjs`, 21 checks, added to both CI workflows). Results on this branch: regressions 21/21, `audit:personal` 33/33, `audit:account` 10/10, isolation 11/11, vitest 400/400, Python reference 134/134, e2e 5/5, typecheck clean. On the unfixed code the regression script fails at its first check (A02); the before-behaviour of the other five is recorded by the auditor's own run (`app/FINDINGS.md` section 11).
+
 ## Branch `v2-integration` (merged to `main` and published 5 Dec 2026 at `3edc875`; V2 rotation off by default)
 
 ### Milestone 01: Fair Rotation Engine V2

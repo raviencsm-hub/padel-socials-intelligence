@@ -339,7 +339,8 @@ export function playerHistory(data: SeasonData, playerId: string) {
         partner: m.teams && team !== null ? eng.name(m.teams[team].find((x) => x !== playerId)!) : null,
         opponents: m.teams && team !== null ? m.teams[1 - team].map((x) => eng.name(x)) : m.players.filter((x) => x !== playerId).map((x) => eng.name(x)),
         outcome,
-        score: r?.score ? `${r.score.gamesA}–${r.score.gamesB}` : null,
+        // The player's own games first, so a team B winner reads "Won 7–5", not "Won 5–7".
+        score: r?.score ? (team === 1 ? `${r.score.gamesB}–${r.score.gamesA}` : `${r.score.gamesA}–${r.score.gamesB}`) : null,
         startedAt: m.startedAt,
         minutes: m.playerMinutes[playerId] ?? 0,
       });

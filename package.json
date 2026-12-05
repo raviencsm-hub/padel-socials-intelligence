@@ -26,6 +26,7 @@
     "test:personal": "vitest run tests/personal",
     "audit:personal": "node scripts/audit-personal.mjs",
     "audit:account": "node scripts/audit-account.mjs",
+    "audit:regressions": "node tests/browser/hotfix-regressions.mjs",
     "tokens": "node scripts/build-tokens.mjs",
     "tokens:check": "node scripts/build-tokens.mjs --check",
     "check:isolation": "node scripts/check-isolation.mjs",
