@@ -59,6 +59,26 @@ export interface StoreState {
    * and again as a revision whenever a later correction changes that session's board. Entries are never edited.
    */
   publications?: StandingsPublication[];
+  /**
+   * Sessions the organizer deleted. The session's own events are removed, so this entry is the lasting,
+   * visible record that it existed, what it held and why it was removed (no hidden deletion).
+   */
+  deletions?: SessionDeletion[];
+}
+
+export interface SessionDeletion {
+  id: string;
+  sessionId: string;
+  seasonId: string;
+  label: string;
+  localDate: string;
+  status: string;
+  attendance: number;
+  setsFinished: number;
+  setsStarted: number;
+  events: number;
+  reason: string;
+  at: number;
 }
 
 const CHUNK = 80;
@@ -133,6 +153,12 @@ async function accountPersistence(): Promise<Persistence | null> {
           savedChunks[sid] = n;
         }
         await db.doc(`${base}/meta`).set(meta(state));
+        // A deleted session: its event documents are no longer listed in meta, so remove them.
+        for (const sid of Object.keys(savedChunks)) {
+          if (sid in state.events) continue;
+          for (let i = 0; i < savedChunks[sid]; i++) await db.doc(`${base}/ev~${sid}~${i}`).delete();
+          delete savedChunks[sid];
+        }
       });
       return queue;
     },

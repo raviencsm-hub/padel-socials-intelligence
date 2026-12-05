@@ -116,6 +116,7 @@ export function SeasonPage() {
           <h2>Plan ahead</h2>
           {adding ? <NewSession seasonId={s.id} tz={tz} onDone={() => { setAdding(false); reload(); }} onCancel={() => setAdding(false)} /> : <button className="btn ghost" onClick={() => setAdding(true)}>Add a session date</button>}
           {!LOCAL && <PublicLink />}
+          {LOCAL && data.sessions.length > 0 && <DeleteSession sessions={data.sessions} tz={tz} onDone={reload} />}
         </>
       )}
 
@@ -133,6 +134,59 @@ export function SeasonPage() {
           </Link>
         </ActionBar>
       )}
+    </div>
+  );
+}
+
+/** Remove a session that should never have counted (a trial run, a wrong date). The deletion stays listed in History. */
+function DeleteSession({ sessions, tz, onDone }: { sessions: SeasonData['sessions']; tz: string; onDone: () => void }) {
+  const [open, setOpen] = useState(false);
+  const [id, setId] = useState('');
+  const [reason, setReason] = useState('');
+  const [sure, setSure] = useState(false);
+  const { busy, run } = useAction();
+  const pick = sessions.find((x) => x.id === id);
+  const played = !!pick && (pick.rankedCompleted > 0 || pick.status === 'closed' || pick.status === 'reopened' || pick.status === 'live');
+  const close = () => { setOpen(false); setId(''); setReason(''); setSure(false); };
+  if (!open) return <button className="btn ghost" onClick={() => setOpen(true)}>Delete a session</button>;
+  return (
+    <div className="card">
+      <h3>Delete a session</h3>
+      <p className="muted">For a trial run or a wrong date. Everything recorded in that session is removed and its points leave the standings. To fix one wrong score, use a correction in History instead.</p>
+      <label className="field">
+        Session
+        <select id="delete-session" value={id} onChange={(e) => { setId(e.target.value); setSure(false); }}>
+          <option value="">Choose…</option>
+          {sessions.map((x) => (
+            <option key={x.id} value={x.id}>
+              {x.label} · {fmtDate(x.scheduledStart, tz)} · {x.attendance} checked in, {x.rankedCompleted} sets
+            </option>
+          ))}
+        </select>
+      </label>
+      {pick && (
+        <label className="field">
+          Why is it being deleted?{played ? '' : ' (optional)'}
+          <input id="delete-reason" value={reason} onChange={(e) => setReason(e.target.value)} placeholder="e.g. Trial run, not a real session" />
+        </label>
+      )}
+      <div className="row">
+        <button
+          className={sure ? 'btn danger' : 'btn'}
+          disabled={busy || !pick || (played && reason.trim().length < 3)}
+          onClick={() => {
+            if (!sure) return setSure(true);
+            void run(async () => {
+              await api.post(`/api/sessions/${id}/delete`, { reason });
+              close();
+              onDone();
+            }, 'Session deleted. It is listed in History.');
+          }}
+        >
+          {sure ? `Yes, delete ${pick?.label ?? ''} for good` : 'Delete session'}
+        </button>
+        <button className="btn ghost" disabled={busy} onClick={close}>Cancel</button>
+      </div>
     </div>
   );
 }

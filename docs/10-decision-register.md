@@ -34,5 +34,6 @@ Status: LOCKED = explicitly agreed or core agreed constitution; DEFAULT = recomm
 | D28 | EXPERIMENTAL | Exact optimizer priority and candidate information gain per 11; benchmark before release. |
 | D29 | OPEN | Privacy/consent, owner budget, launch date, real pilot, deployment provider approval. |
 | D30 | OPEN | V2 integration (ADR-005): promotion of branch `v2-integration` to the live app; first real session with V2 switched on; matchmaking runs without skill input until ACR release; app search limits 20,000 exact / 300 ms. |
+| D31 | OPEN | Delete-session function (ADR-005 no. 15): built with a visible deletion record, a required reason for played sessions, and no deletion of played sessions in an official season. Owner to confirm these limits. | Owner |
 
 Locked changes require explicit owner approval. Defaults may be configured within constitution. Experimental values require benchmark and versioning. Open items must be resolved at relevant gate.

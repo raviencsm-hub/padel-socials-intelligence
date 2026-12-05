@@ -18,7 +18,7 @@ import { zonedToInstant } from '../../shared/time';
 import * as account from './account';
 import { PRACTICE, STORAGE_PREFIX } from '../mode';
 import { containsDemo, removeDemo, scanForDemo, type DemoScan } from './cleanup';
-import { openPersistence, REV_KEY, StaleTabError, type LocalSeason, type Persistence, type StoreState } from './store';
+import { openPersistence, REV_KEY, StaleTabError, type LocalSeason, type Persistence, type SessionDeletion, type StoreState } from './store';
 
 export class LocalError extends Error {
   constructor(
@@ -456,6 +456,67 @@ async function seasonChange<T>(seasonId: string, fn: (season: LocalSeason, t: nu
   return out;
 }
 
+// ------------------------------------------------------------------ deleting a session
+/**
+ * Remove a session and everything recorded in it. This is for sessions that should never have counted
+ * (a trial, a wrong date); a mistake inside a real session is fixed by a correction instead.
+ * Guards: nothing may be on court; a session with started sets needs a written reason; an official season
+ * keeps its played sessions; and the rest of the season must still replay cleanly without it.
+ * The deletion itself stays on record in `deletions` and is shown in History.
+ */
+async function deleteSession(sessionId: string, reason: string) {
+  const st = S();
+  const session = sessionOf(sessionId);
+  const season = seasonOf(session.seasonId);
+  const data = seasonData(season.id);
+  const x = data.replay.engines[sessionId].state;
+  const matches = x.matchOrder.map((id) => x.matches[id]);
+  if (matches.some((m) => m.status === 'reserved' || m.status === 'in_progress'))
+    throw new LocalError(409, 'session_in_play', 'A set is on court or called. Finish or cancel it before deleting the session.');
+  const setsStarted = matches.filter((m) => m.startedAt != null).length;
+  const setsFinished = matches.filter((m) => m.status === 'completed').length;
+  if (setsStarted > 0 && (season.phase ?? 'pilot') === 'official')
+    throw new LocalError(409, 'official_history', 'This session has played sets in an official season, so it cannot be deleted. Fix mistakes with a correction instead.');
+  if (setsStarted > 0 && reason.length < 3) throw new LocalError(422, 'reason_required', 'This session has played sets. Say why it is being deleted.');
+
+  // The remaining sessions must stand on their own (later sessions read earlier ones).
+  const rest: StoreState = { ...st, sessions: st.sessions.filter((s) => s.id !== sessionId), events: Object.fromEntries(Object.entries(st.events).filter(([sid]) => sid !== sessionId)) };
+  let after: SeasonData;
+  try {
+    after = seasonData(season.id, rest);
+  } catch (e) {
+    throw new LocalError(409, 'later_sessions_depend', `Deleting this session would break a later one (${(e as Error).message}). Nothing was deleted.`);
+  }
+
+  const t = now();
+  const entry: SessionDeletion = {
+    id: uuid(),
+    sessionId,
+    seasonId: season.id,
+    label: session.label,
+    localDate: session.localDate,
+    status: x.status,
+    attendance: Object.values(x.players).filter((p) => p.intervals.length > 0).length,
+    setsFinished,
+    setsStarted,
+    events: (st.events[sessionId] ?? []).length,
+    reason: reason || 'Nothing was played',
+    at: t,
+  };
+  st.sessions = rest.sessions;
+  delete st.events[sessionId];
+  st.forecasts = st.forecasts.filter((f) => f.sessionId !== sessionId);
+  if (st.publications) st.publications = st.publications.filter((p) => p.sessionId !== sessionId);
+  (st.deletions ??= []).push(entry);
+  // Scoring rules are frozen once ranked play starts; if no ranked set is left, they are open again.
+  const rankedLeft = after.replay.order.some((sid) => Object.values(after.replay.engines[sid].state.matches).some((m) => m.kind === 'ranked' && m.startedAt != null));
+  if (!rankedLeft) season.scoringFrozenAt = null;
+  season.version++;
+  cache.delete(season.id);
+  await persist(new Set());
+  return { ok: true, deletion: entry };
+}
+
 // ------------------------------------------------------------------ forecasts
 const forecastGen = new Map<string, number>();
 async function runForecast(sessionId: string, opts: Record<string, unknown>, whatIf?: Parameters<typeof prepareForecast>[0]['whatIf'], store = true) {
@@ -674,6 +735,7 @@ export async function handle(method: string, path: string, body: Body = {}): Pro
       void persist(new Set([id])).catch(() => {});
       return { id };
     });
+  if (is('POST', 'sessions', ':id', 'delete')) return deleteSession(r[1], String(body.reason ?? '').trim());
   if (is('GET', 'seasons', ':id', 'public')) return publicView(seasonData(r[1]), now());
   if (is('GET', 'seasons', ':id', 'standings')) {
     const sids = new Set(st.sessions.filter((x) => x.seasonId === r[1]).map((x) => x.id));
@@ -684,7 +746,8 @@ export async function handle(method: string, path: string, body: Body = {}): Pro
     if (!(r[3] in data.ctx.names)) throw new LocalError(404, 'not_found', 'Player not found in this season.');
     return { timezone: st.league.timezone, ...playerHistory(data, r[3]) };
   }
-  if (is('GET', 'seasons', ':id', 'audit')) return { timezone: st.league.timezone, ...auditView(seasonData(r[1])) };
+  if (is('GET', 'seasons', ':id', 'audit'))
+    return { timezone: st.league.timezone, ...auditView(seasonData(r[1])), deletions: (st.deletions ?? []).filter((d) => d.seasonId === r[1]).sort((a, b) => b.at - a.at) };
   if (is('GET', 'seasons', ':id', 'review')) return reviewView(seasonData(r[1]), st.forecasts as never);
   if (is('GET', 'sessions', ':id', 'live')) {
     await sweepExpired(r[1]);

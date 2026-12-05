@@ -354,6 +354,21 @@ try {
   await appTab('Home').click();
   const home = await p.locator('.kpis').first().innerText();
   rec('P4 clean production home: real counts only (0 sessions, 0 sets, 0 victories) and a clear way to create a session', /0\s*Sessions/.test(home) && /0\s*Sets counted/.test(home) && /0\s*Victories/.test(home) && (await p.getByRole('button', { name: 'Add a session date' }).count()) === 1, home.replace(/\n/g, ' '));
+  // X. A session added by mistake is deleted from Home with two taps; the deletion stays on record.
+  await p.getByRole('button', { name: 'Add a session date' }).click();
+  await p.locator('#session-label').fill('Wrong date');
+  await p.getByRole('button', { name: /^Add session|^Save|^Add$/ }).first().click();
+  await p.getByRole('button', { name: 'Delete a session' }).waitFor({ timeout: 10000 });
+  await p.getByRole('button', { name: 'Delete a session' }).click();
+  const delOpt = await p.locator('#delete-session option', { hasText: 'Wrong date' }).getAttribute('value');
+  await p.locator('#delete-session').selectOption(delOpt);
+  await sweep('delete session');
+  await p.getByRole('button', { name: 'Delete session', exact: true }).click();
+  const stillThere = JSON.parse(await p.evaluate(() => localStorage.getItem('mmc-league-personal-v1'))).sessions.length === 1;
+  await p.getByRole('button', { name: /Yes, delete Wrong date for good/ }).click();
+  await p.getByText('Session deleted. It is listed in History.').waitFor();
+  const afterDel = JSON.parse(await p.evaluate(() => localStorage.getItem('mmc-league-personal-v1')));
+  rec('X1 delete a session: asks twice, removes it, and keeps a record of the deletion', stillThere && afterDel.sessions.length === 0 && afterDel.deletions?.length === 1 && afterDel.deletions[0].label === 'Wrong date', JSON.stringify({ stillThere, sessions: afterDel.sessions.length, deletions: afterDel.deletions?.length }));
   rec('H1 every button, tab, link-button and field is at least 44 px tall', small.size === 0, [...small].slice(0, 6).join(' | '));
   rec('Z no page errors', errs.length === 0, errs.slice(0, 3).join(' | '));
 } catch (e) {

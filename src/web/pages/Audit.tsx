@@ -72,6 +72,27 @@ export function AuditPage() {
           )}
         </div>
       )}
+      {(audit.data.deletions?.length ?? 0) > 0 && (
+        <>
+          <h2>Deleted sessions</h2>
+          <div className="card">
+            <ul className="list">
+              {audit.data.deletions!.map((d) => (
+                <li key={d.id}>
+                  <span className="who">
+                    <strong style={{ whiteSpace: 'normal' }}>
+                      {d.label} ({d.localDate}) deleted: {d.reason}
+                    </strong>
+                    <span className="muted" style={{ display: 'block' }}>
+                      {fmtDate(d.at, tz)} {fmtClock(d.at, tz)} · {d.attendance} checked in, {d.setsFinished} {d.setsFinished === 1 ? 'set' : 'sets'} finished, {d.events} entries removed
+                    </span>
+                  </span>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </>
+      )}
       <h2>Timeline ({audit.data.events.length} entries)</h2>
       <input aria-label="Filter timeline" placeholder="Filter (player, court, session…)" value={filter} onChange={(e) => setFilter(e.target.value)} style={{ width: '100%' }} />
       <div className="card">

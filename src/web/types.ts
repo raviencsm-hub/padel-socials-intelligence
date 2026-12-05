@@ -6,7 +6,7 @@ export type LiveData = ReturnType<typeof liveView> & { role: 'organizer' | 'view
 export type MatchData = ReturnType<typeof matchView>;
 export type StandingsData = ReturnType<typeof standingsView> & { publications?: import('./local/store').StandingsPublication[] };
 export type HistoryData = ReturnType<typeof playerHistory> & { timezone: string };
-export type AuditData = ReturnType<typeof auditView> & { timezone: string };
+export type AuditData = ReturnType<typeof auditView> & { timezone: string; deletions?: import('./local/store').SessionDeletion[] };
 export type ReviewData = ReturnType<typeof reviewView>;
 export type Forecast = Omit<ForecastResult, 'perPlayer'> & { perPlayer: (ForecastResult['perPlayer'][number] & { name: string })[] };
 
