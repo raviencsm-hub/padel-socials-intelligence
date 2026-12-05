@@ -13,3 +13,4 @@
 - **Player view is not yet on the internet.** It runs on the organizer's device. The TV live layout was checked by tests and by a non-live screenshot; a live session on a real TV has not been tried.
 - **Not measured:** consecutive-set limit, behaviour on a real phone under load, concurrent organizer devices under V2 (the server path has a stale-suggestion test; the phone app is single-device).
 - **Not built:** see ADR-004 and ADR-005 ("Not done, and why").
+- **Deleting a session removes its entries from the device.** Only the deletion record remains (plus any earlier backup). Not available in server mode. Not tried on a real phone.

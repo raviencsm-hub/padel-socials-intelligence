@@ -31,6 +31,11 @@ Dates are Manila time. "Live" means deployed from `main`. "Branch" means on `v2-
 - "Change pairs" on a suggestion: the three ways the four can pair up. Free to choose; only partners who just won together need a reason to stay together.
 - A reservation whose players were corrected now takes effect when those players were actually free, so a player who walked on straight after finishing elsewhere can be recorded. A swap that cannot have happened is refused and nothing changes.
 
+### Delete a session (owner request, 5 Dec)
+- Home, "Delete a session": pick the session, confirm twice. A session with played sets needs a reason. Refused while a set is on court, and for played sessions in an official season.
+- Its points, published board and forecasts go with it; every deletion is listed under "Deleted sessions" in History.
+- Tests: `tests/personal/delete-session.test.ts` (5), browser check X1.
+
 ### Validation
 - Integrated simulation of all engines together (`reference-engine/v2/runs/integrated-2026-12-03`), plus a regression run after the tie-comparison change.
 
