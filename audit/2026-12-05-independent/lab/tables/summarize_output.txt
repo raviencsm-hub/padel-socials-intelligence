@@ -1,0 +1,212 @@
+
+== engine comparison [dev]
+                                                                                 legacy         v2
+sessions                                                                            400        400
+attendance                                                                       15.255     15.255
+sets finalized / session                                                         15.515    15.5025
+sets interrupted / session                                                         2.72     0.5075
+court-min spent on interrupted sets / session                                 56.714826  23.472849
+booked utilization (any play)                                                  0.929815     0.8717
+productive utilization (finalized sets only)                                   0.851044   0.839099
+called, not started (court-min)                                                18.29523     16.085
+idle before cutoff, <4 present-ready (court-min)                              14.600332   15.24778
+idle before cutoff, >=4 present-ready, all able to finish 38 min (court-min)   2.727045        0.0
+idle before cutoff, >=4 present-ready, some leaving <38 min (court-min)        6.337019   3.709123
+idle in last 38 min (court-min)                                                8.573548  57.334103
+  of which with >=4 present-ready (court-min)                                  0.152193   49.40674
+start gap, full-window no-rest (mean)                                             1.425     0.7975
+sessions with start gap >=2 (lab def)                                               174         26
+start gap, full-window incl. resters (mean)                                      1.8075     1.3175
+sessions with start gap >=2 (incl. resters)                                         277        135
+finalized-set gap, full-window no-rest (mean)                                    1.3725     0.9525
+court-minute gap, full-window (mean)                                          56.864643  36.959372
+wait per player incl. call time (min)                                         45.317771  56.207919
+  of which after last-start cutoff (min)                                       1.579816  17.431913
+wait per player, p95 (min)                                                    90.029073  90.757446
+longest single wait before a start, mean of session max (min)                 46.004748   37.58023
+court-min per player-hour present, sd across players                           7.802523   6.187069
+dispatches with a strictly dominated waiting player                            0.181216   0.062293
+dispatches where a waiter of >=10 min more and no more starts was skipped      0.236303   0.099008
+same-group share (>=3 of 4 shared previous set)                                0.365827   0.445062
+  of which straight back on (<=3 min)                                          0.277712   0.255855
+identical four as previous set                                                  0.11543   0.123477
+sessions where two players shared >=5 sets                                        0.565     0.5275
+partner repeats within session / partnerships                                  0.061283   0.050906
+opponent pairs repeated within session                                         0.330231   0.343278
+winning pairs kept together next set                                                  0          0
+winning pairs both in next set, opposed                                            3032       2381
+sessions with shared title by victories only                                       0.46     0.4825
+median finalized set (min)                                                     38.02677  37.654621
+planned set length p10/p50/p90 (min)                                           28/38/54   28/38/53
+share of planned sets <= 38 min                                                0.482177   0.499063
+blowouts 6-0/6-1 (finalized)                                                   0.356752   0.377197
+
+== champions [dev]
+        sessions  shared_by_wins  shared_after_winrate  shared_after_gamediff  decided_by_fewer_sets
+engine                                                                                              
+legacy       400          0.4600                0.2575                   0.04                  0.295
+v2           400          0.4825                0.3000                   0.03                  0.285
+
+== repetition by attendance [dev]
+engine  attendance  sessions  same3  straight  pair5  gap2    util
+legacy          12        18  0.595     0.428  1.000 0.333 534.617
+legacy          13        23  0.630     0.505  0.783 0.304 594.530
+legacy          14        67  0.542     0.458  0.776 0.284 650.116
+legacy          15        78  0.400     0.326  0.667 0.385 674.258
+legacy          16       168  0.264     0.172  0.411 0.476 692.275
+legacy          17        37  0.222     0.159  0.432 0.676 696.319
+legacy          18         9  0.128     0.100  0.111 0.778 697.051
+    v2          12        18  0.579     0.396  0.833 0.056 518.864
+    v2          13        23  0.667     0.540  0.783 0.087 571.858
+    v2          14        67  0.447     0.391  0.731 0.075 612.205
+    v2          15        78  0.361     0.243  0.526 0.051 633.314
+    v2          16       168  0.439     0.187  0.452 0.065 644.881
+    v2          17        37  0.478     0.158  0.270 0.054 647.673
+    v2          18         9  0.292     0.045  0.222 0.111 648.566
+[dev/v2] courts with free tail: 0.886; mean tail 23.5 min; tails with >=4 present-ready at start: 0.812, mean 21.2 min; expected share of those where one more set would have finished: 0.095; expected extra finished sets/session 0.23, extra interrupted 2.21; tails >=25 min: 0.349
+[dev/legacy] courts with free tail: 0.093; mean tail 48.3 min; tails with >=4 present-ready at start: 0.028, mean 91.3 min; expected share of those where one more set would have finished: 0.957; expected extra finished sets/session 0.08, extra interrupted 0.00; tails >=25 min: 0.970
+[dev] legacy sets by minutes left at start:
+           sets  finalized
+bucket                    
+(0, 20]     562      0.000
+(20, 30]    269      0.048
+(30, 38]    215      0.335
+(38, 45]    183      0.623
+(45, 55]    269      0.855
+(55, 65]    276      0.942
+(65, 240]  5520      0.999
+[dev] v2 sessions with gap>=2: 26; by attendance {12: 1, 13: 2, 14: 5, 15: 4, 16: 11, 17: 2, 18: 1}
+
+== engine comparison [heldout]
+                                                                                 legacy         v2
+sessions                                                                            400        400
+attendance                                                                      15.2775    15.2775
+sets finalized / session                                                        15.5875    15.4425
+sets interrupted / session                                                       2.6975     0.5025
+court-min spent on interrupted sets / session                                 57.570306  22.940628
+booked utilization (any play)                                                  0.928994    0.87081
+productive utilization (finalized sets only)                                   0.849035   0.838948
+called, not started (court-min)                                               18.352841     16.045
+idle before cutoff, <4 present-ready (court-min)                              14.527318  14.420785
+idle before cutoff, >=4 present-ready, all able to finish 38 min (court-min)    2.74239        0.0
+idle before cutoff, >=4 present-ready, some leaving <38 min (court-min)        6.552441   4.389161
+idle in last 38 min (court-min)                                                8.949321  58.161567
+  of which with >=4 present-ready (court-min)                                   0.18144  49.734652
+start gap, full-window no-rest (mean)                                            1.3825        0.8
+sessions with start gap >=2 (lab def)                                               160         32
+start gap, full-window incl. resters (mean)                                      1.7925      1.285
+sessions with start gap >=2 (incl. resters)                                         274        121
+finalized-set gap, full-window no-rest (mean)                                     1.415       0.92
+court-minute gap, full-window (mean)                                          56.645338  37.336714
+wait per player incl. call time (min)                                         45.480676  56.401162
+  of which after last-start cutoff (min)                                       1.538318   17.29331
+wait per player, p95 (min)                                                    90.828485  90.708345
+longest single wait before a start, mean of session max (min)                 45.477436  37.469268
+court-min per player-hour present, sd across players                           7.909154   6.176506
+dispatches with a strictly dominated waiting player                            0.192198   0.061987
+dispatches where a waiter of >=10 min more and no more starts was skipped       0.23991   0.104068
+same-group share (>=3 of 4 shared previous set)                                0.383725   0.456798
+  of which straight back on (<=3 min)                                          0.297644   0.266677
+identical four as previous set                                                 0.121436   0.129378
+sessions where two players shared >=5 sets                                       0.5775       0.56
+partner repeats within session / partnerships                                  0.066448   0.053073
+opponent pairs repeated within session                                          0.32887    0.34354
+winning pairs kept together next set                                                  0          0
+winning pairs both in next set, opposed                                            3097       2358
+sessions with shared title by victories only                                     0.4425     0.5075
+median finalized set (min)                                                    37.881727  37.645937
+planned set length p10/p50/p90 (min)                                           28/38/53   28/38/53
+share of planned sets <= 38 min                                                0.485097   0.499373
+blowouts 6-0/6-1 (finalized)                                                   0.356055   0.357779
+
+== champions [heldout]
+        sessions  shared_by_wins  shared_after_winrate  shared_after_gamediff  decided_by_fewer_sets
+engine                                                                                              
+legacy       400          0.4425                0.2275                 0.0275                  0.285
+v2           400          0.5075                0.3200                 0.0375                  0.275
+
+== repetition by attendance [heldout]
+engine  attendance  sessions  same3  straight  pair5  gap2    util
+legacy          12        19  0.504     0.340  0.895 0.105 544.091
+legacy          13        42  0.648     0.554  0.929 0.214 613.138
+legacy          14        43  0.512     0.429  0.860 0.279 650.757
+legacy          15        63  0.445     0.380  0.683 0.540 676.358
+legacy          16       185  0.307     0.214  0.476 0.395 688.817
+legacy          17        34  0.204     0.160  0.176 0.618 695.105
+legacy          18        14  0.207     0.131  0.071 0.643 700.207
+    v2          12        19  0.588     0.361  0.842 0.000 517.766
+    v2          13        42  0.712     0.602  0.810 0.095 586.444
+    v2          14        43  0.404     0.352  0.744 0.163 611.801
+    v2          15        63  0.379     0.248  0.524 0.095 634.477
+    v2          16       185  0.446     0.202  0.562 0.070 643.929
+    v2          17        34  0.420     0.158  0.147 0.000 638.704
+    v2          18        14  0.256     0.069  0.000 0.143 657.343
+[heldout/v2] courts with free tail: 0.883; mean tail 23.8 min; tails with >=4 present-ready at start: 0.802, mean 21.6 min; expected share of those where one more set would have finished: 0.103; expected extra finished sets/session 0.25, extra interrupted 2.16; tails >=25 min: 0.373
+[heldout/legacy] courts with free tail: 0.102; mean tail 44.5 min; tails with >=4 present-ready at start: 0.037, mean 80.2 min; expected share of those where one more set would have finished: 0.899; expected extra finished sets/session 0.10, extra interrupted 0.01; tails >=25 min: 0.932
+[heldout] legacy sets by minutes left at start:
+           sets  finalized
+bucket                    
+(0, 20]     531      0.000
+(20, 30]    277      0.043
+(30, 38]    238      0.319
+(38, 45]    163      0.626
+(45, 55]    265      0.842
+(55, 65]    266      0.940
+(65, 240]  5574      1.000
+[heldout] v2 sessions with gap>=2: 32; by attendance {13: 4, 14: 7, 15: 6, 16: 13, 18: 2}
+
+== cutoff experiment (v2, dev seeds)
+ cutoff_min  sessions  finalized  interrupted  interrupted_share_of_started  booked_util  productive_util  idle_tail   wait  start_gap  gap2_sessions  completed_gap  courtmin_gap  same3
+         20       400     15.382        1.980                         0.114        0.920            0.831     19.957 47.092      0.785             31          1.085        32.036  0.460
+         25       400     15.438        1.552                         0.091        0.910            0.833     27.787 48.981      0.785             32          1.000        34.578  0.461
+         30       400     15.532        1.038                         0.063        0.896            0.839     39.164 51.699      0.780             32          0.968        35.634  0.458
+         34       400     15.550        0.745                         0.046        0.884            0.840     47.731 53.798      0.778             28          1.000        36.604  0.449
+         38       400     15.502        0.507                         0.032        0.872            0.839     57.334 56.208      0.798             26          0.952        36.959  0.445
+         45       400     15.135        0.230                         0.015        0.845            0.829     76.989 61.296      0.762             14          0.820        38.250  0.438
+
+== eight sessions, first vs second half
+                         attendance  finalized  interrupted  booked_util  productive_util  idle_tail  idle_noplayers  idle_avoid  start_gap   gap2  courtmin_gap  same3  pair5  partner_repeat_share     wait  wait_p95  kept
+scenario    engine half                                                                                                                                                                                                      
+w8-2courts  legacy w1-4      15.094     10.762        1.981        0.972            0.885      0.067           0.312       0.190      1.325  0.350        64.489  0.087  0.006                 0.006   98.639   143.947   0.0
+                   w5-8      15.150     10.800        1.944        0.972            0.885      0.302           0.102       0.472      1.525  0.531        70.775  0.083  0.006                 0.018   99.891   147.889   0.0
+            v2     w1-4      15.094     10.731        0.262        0.897            0.872     37.819           0.320       0.108      0.694  0.025        39.437  0.393  0.025                 0.010  108.245   146.109   0.0
+                   w5-8      15.150     10.556        0.344        0.899            0.866     37.641           0.045       0.030      0.662  0.006        39.875  0.395  0.012                 0.015  109.145   149.368   0.0
+w8-baseline legacy w1-4      15.094     15.362        2.706        0.922            0.844      9.685          18.443      10.010      1.344  0.400        55.674  0.358  0.556                 0.055   44.610    88.801   0.0
+                   w5-8      15.150     15.469        2.650        0.920            0.845     10.407          18.460      10.431      1.513  0.513        63.150  0.411  0.612                 0.087   45.978    94.715   0.0
+            v2     w1-4      15.094     15.338        0.512        0.867            0.834     56.263          19.498       4.334      0.800  0.056        35.953  0.446  0.550                 0.052   55.052    89.876   0.0
+                   w5-8      15.150     15.331        0.569        0.863            0.827     59.596          19.327       4.072      0.788  0.062        38.181  0.449  0.544                 0.064   56.882    92.665   0.0
+w8-early40  legacy w1-4      15.094     13.388        1.762        0.792            0.737     46.466          35.321      52.583      1.107  0.262        46.012  0.399  0.538                 0.049   53.027    96.213   0.0
+                   w5-8      15.150     13.544        1.744        0.796            0.741     46.508          34.027      50.652      1.312  0.400        51.455  0.428  0.544                 0.083   53.518   102.178   0.0
+            v2     w1-4      15.094     13.800        0.700        0.786            0.742     79.992          36.197      23.030      0.684  0.062        30.892  0.421  0.350                 0.033   53.819    88.181   0.0
+                   w5-8      15.150     14.062        0.562        0.790            0.754     78.615          34.558      23.120      0.679  0.031        30.942  0.430  0.362                 0.049   54.471    89.650   0.0
+w8-late50   legacy w1-4      15.094     14.756        2.750        0.886            0.800      8.736          45.988       9.873      1.069  0.238        40.846  0.385  0.544                 0.064   43.021    86.117   0.0
+                   w5-8      15.150     14.606        2.694        0.883            0.802      9.923          46.977      10.310      1.202  0.312        47.951  0.402  0.519                 0.082   44.280    90.433   0.0
+            v2     w1-4      15.094     14.456        0.494        0.820            0.789     62.698          46.927       4.641      0.531  0.025        23.353  0.439  0.481                 0.043   55.549    90.641   0.0
+                   w5-8      15.150     14.462        0.450        0.820            0.791     63.180          46.622       4.644      0.443  0.031        25.526  0.443  0.456                 0.056   56.124    91.950   0.0
+w8-rest30   legacy w1-4      15.094     14.638        2.581        0.884            0.807     14.982          38.482      13.081      0.628  0.131        25.004  0.343  0.412                 0.045   39.097    80.246   0.0
+                   w5-8      15.150     14.938        2.525        0.878            0.808     16.851          39.532      13.960      0.607  0.138        25.829  0.347  0.425                 0.069   40.777    80.825   0.0
+            v2     w1-4      15.094     14.644        0.506        0.831            0.799     61.083          39.436       5.729      0.323  0.006        17.061  0.327  0.250                 0.026   48.779    82.399   0.0
+                   w5-8      15.150     14.531        0.494        0.822            0.791     64.996          41.497       6.177      0.318  0.019        16.545  0.342  0.250                 0.041   51.404    86.579   0.0
+w8-roster10 legacy w1-4      11.250     11.788        1.962        0.687            0.629     37.959         158.555      14.944      1.206  0.319        45.562  0.479  0.712                 0.102   44.301    86.914   0.0
+                   w5-8      12.000     12.975        2.031        0.750            0.687     34.072         105.506      25.637      1.275  0.344        48.003  0.564  0.844                 0.173   40.476    83.733   0.0
+            v2     w1-4      11.250     11.738        0.331        0.647            0.625     76.860         158.891       6.607      0.644  0.044        31.654  0.486  0.550                 0.097   54.743    86.642   0.0
+                   w5-8      12.000     13.081        0.344        0.719            0.697     71.939         106.708      10.085      0.819  0.119        32.323  0.607  0.800                 0.150   47.747    80.462   0.0
+w8-roster13 legacy w1-4      12.844     13.925        2.262        0.819            0.756     26.577          63.100      24.465      1.106  0.262        44.591  0.570  0.812                 0.112   36.393    78.890   0.0
+                   w5-8      13.031     14.012        2.275        0.826            0.758     26.254          60.077      22.873      1.331  0.419        50.081  0.567  0.869                 0.149   37.557    79.895   0.0
+            v2     w1-4      12.844     14.025        0.381        0.779            0.755     69.087          65.319      10.395      0.800  0.106        29.415  0.603  0.738                 0.102   45.221    76.881   0.0
+                   w5-8      13.031     14.056        0.375        0.785            0.762     69.632          61.386       9.360      0.756  0.062        34.231  0.581  0.756                 0.115   46.438    78.518   0.0
+w8-roster22 legacy w1-4      20.381     15.994        2.931        0.972            0.888      0.059           0.512       0.579      1.519  0.494        70.346  0.077  0.031                 0.007   84.476   128.670   0.0
+                   w5-8      20.400     16.081        2.925        0.972            0.889      0.299           0.401       0.545      1.719  0.625        78.969  0.055  0.025                 0.014   85.507   133.694   0.0
+            v2     w1-4      20.381     15.738        0.550        0.899            0.864     55.746           0.551       0.151      0.875  0.069        44.229  0.361  0.056                 0.014   94.824   131.595   0.0
+                   w5-8      20.400     15.775        0.600        0.902            0.864     53.371           0.468       0.029      0.925  0.081        45.364  0.396  0.044                 0.022   95.347   131.485   0.0
+problems in stress recount: {'w8-2courts': 0, 'w8-baseline': 0, 'w8-early40': 0, 'w8-late50': 0, 'w8-rest30': 0, 'w8-roster10': 0, 'w8-roster13': 0, 'w8-roster22': 0}
+engine  legacy     v2
+week                 
+1        0.000  0.000
+2        0.105  0.085
+3        0.208  0.189
+4        0.391  0.306
+5        0.556  0.445
+6        0.709  0.597
+7        0.799  0.722
+8        0.879  0.792

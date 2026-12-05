@@ -1,0 +1,92 @@
+{
+  "sessions": [
+    {
+      "sessionId": "db4a71d4-caeb-4f46-989d-82897df30902",
+      "attendance": 17,
+      "rankedCompleted": 19,
+      "validatedResults": 18,
+      "appearances": 72,
+      "coachSets": 0,
+      "interrupted": 3,
+      "interruptedMinutes": 96.95176666666666,
+      "interruptionReasons": {
+        "Player injury (audit)": 1,
+        "Stopped at the booking boundary": 2
+      },
+      "overruns": 0,
+      "cancelled": 0,
+      "expired": 0,
+      "cohortSize": 0,
+      "cohortGap": null,
+      "waitP50": 5.021766666666666,
+      "waitP90": 32.181358333333336,
+      "waitMax": 58.01526666666667,
+      "completedDurations": [
+        33.43573333333333,
+        33.41415,
+        28.4102,
+        30.9851,
+        26.4887,
+        37.96211666666667,
+        23.972816666666667,
+        32.98683333333334,
+        27.98281666666667,
+        29.978733333333334,
+        25.980066666666666,
+        34.965666666666664,
+        24.980783333333335,
+        28.94105,
+        36.97735,
+        23.65138333333333,
+        30.31715,
+        27.9837,
+        26.98755
+      ]
+    }
+  ],
+  "definitions": {
+    "cohortGap": "Daily comparable gap: max − min completed ranked sets among players present from session start (within 5 min) to close in one continuous interval, with no rest, coach play or refusals. Fewer than two such players → unavailable.",
+    "gini": "Gini of completed ranked sets per rank-eligible hour (ready, reserved or playing ranked; excludes rest and coach play) across players with eligible time. 0 = perfectly equal.",
+    "waits": "Ready-waiting spells while checked in, unreserved, not playing and not resting, including terminal waits up to departure/close. Pooled across all spells (not an average of per-session quantiles).",
+    "repeatPartner": "Share of ranked partnerships (two per started set, including later-interrupted sets) where the pair had partnered before this season.",
+    "sameResult": "Share of ranked starts where all four had the same non-empty most recent result that Monday. “Eligible” denominator counts only starts where every player already had a result that day (first matches cannot qualify).",
+    "returnAttendance": "Players attending one Monday who also attended the next. Descriptive only; not a ranking input."
+  },
+  "totals": {
+    "rankedCompleted": 19,
+    "validatedResults": 18,
+    "wins": 36,
+    "appearances": 72,
+    "coachSets": 0,
+    "interrupted": 3,
+    "reconciles": true
+  },
+  "giniPerEligibleHour": 0.07751432449751608,
+  "giniSample": 17,
+  "waitP50": 5.021766666666666,
+  "waitP90": 32.181358333333336,
+  "waitMax": 58.01526666666667,
+  "waitSpells": 106,
+  "partnerships": 44,
+  "repeatPartnerships": 4,
+  "repeatPartnerRate": 0.09090909090909091,
+  "rankedStarts": 22,
+  "sameResultStarts": 0,
+  "sameResultEligibleStarts": 0,
+  "sameResultRate": 0,
+  "sameResultRateEligible": null,
+  "returnAttendance": [],
+  "seasonCohortSize": 0,
+  "seasonCohortGap": null,
+  "meanCompletedDuration": 29.810626315789477,
+  "completedDurationSamples": 19,
+  "minutes": {
+    "eligible": 3844.5708833333338,
+    "readyWait": 1190.8658166666667,
+    "reservedWait": 0.2904,
+    "rest": 35.97746666666667,
+    "ranked": 2265.6076,
+    "coach": 0,
+    "partial": 387.8070666666667
+  }
+}

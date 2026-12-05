@@ -1,0 +1,21 @@
+seedset,engine,week,model,sets,logloss
+heldout,both,1,acr,3185,0.6931471805599452
+heldout,both,2,acr,3015,0.6931848872975513
+heldout,both,3,acr,3100,0.668289998733395
+heldout,both,4,acr,3112,0.6420473638868497
+heldout,both,1,eloScore_labK0.02,3185,0.6931471805599452
+heldout,both,2,eloScore_labK0.02,3015,0.6581320849106296
+heldout,both,3,eloScore_labK0.02,3100,0.6376771984845454
+heldout,both,4,eloScore_labK0.02,3112,0.6173280584765646
+heldout,both,1,eloWin_labK0.1,3185,0.6931471805599452
+heldout,both,2,eloWin_labK0.1,3015,0.6627944071577876
+heldout,both,3,eloWin_labK0.1,3100,0.6468084576529551
+heldout,both,4,eloWin_labK0.1,3112,0.6261602028831634
+heldout,both,1,oracle(hidden d),3185,0.4285788010897834
+heldout,both,2,oracle(hidden d),3015,0.45392157987495846
+heldout,both,3,oracle(hidden d),3100,0.4217379709666581
+heldout,both,4,oracle(hidden d),3112,0.4367049599877187
+heldout,both,1,coin,3185,0.6931471805599452
+heldout,both,2,coin,3015,0.6931471805599453
+heldout,both,3,coin,3100,0.6931471805599452
+heldout,both,4,coin,3112,0.6931471805599452

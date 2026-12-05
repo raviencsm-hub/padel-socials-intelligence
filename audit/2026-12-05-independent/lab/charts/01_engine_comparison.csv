@@ -1,0 +1,7 @@
+measure,v2,legacy
+"Court use, any play (% of booked)",87.08103997569444,92.899401275
+"Court use, finished sets only (%)",83.89484170555556,84.90352550381945
+Sets cut off per session,0.5025,2.6975
+"Gap in sets started, full-session players",0.8,1.3825
+"Gap in court minutes, same players",37.3367142825,56.6453377
+Waiting per player (min),56.40116210554737,45.48067595876288

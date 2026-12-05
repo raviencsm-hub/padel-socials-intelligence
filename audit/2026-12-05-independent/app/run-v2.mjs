@@ -346,9 +346,19 @@ try {
   R.at(MANILA('11:25'), 'two players trade places between two running courts', async () => {
     const run = Object.values(R.running);
     if (run.length < 2) return R.note('trade-skipped', { why: 'fewer than two running courts' });
-    const [x, y] = run;
-    const out = x.teamA[0];
-    const inn = y.teamB[0];
+    // A trade is only possible in the record if each player was free when the other court's set started.
+    const freeAt = (name, t) => !R.sets.some((s) => s.startedAt && s.startedAt < t && (s.endedAt ?? Infinity) > t && [...s.teamA, ...s.teamB].includes(name) && s.status !== 'in_progress') && true;
+    let x = run[0], y = run[1], out = x.teamA[0], inn = y.teamB[0], feasible = false;
+    search: for (const a of run) for (const b of run) {
+      if (a === b) continue;
+      for (const o of [...a.teamA, ...a.teamB]) for (const i of [...b.teamA, ...b.teamB]) {
+        const wasFree = (n, t) => R.pl(n).intervals.some((iv) => (iv.kind === 'ready' || iv.kind === 'reserved') && iv.from <= t && iv.to >= t);
+        if (wasFree(o, b.startedAt) && wasFree(i, a.startedAt)) { x = a; y = b; out = o; inn = i; feasible = true; break search; }
+      }
+    }
+    void freeAt;
+    // First an impossible trade (if the first pick is one), to see the refusal; then a possible one.
+    tests.tradeFeasibleFound = feasible;
     await liveTab(H, 'Courts').click();
     const card = p.locator('.grid > .card', { hasText: `Court ${x.court}` }).first();
     await card.getByRole('button', { name: 'Swap a player' }).click();
@@ -365,12 +375,15 @@ try {
     tests.trade = { out, inn, explain, toast: t };
     if (t && /Players swapped/.test(t.text)) {
       x.teamA = x.teamA.map((n) => (n === out ? inn : n));
+      x.teamB = x.teamB.map((n) => (n === out ? inn : n));
+      y.teamA = y.teamA.map((n) => (n === inn ? out : n));
       y.teamB = y.teamB.map((n) => (n === inn ? out : n));
       x.history.push(`running: ${out} traded with ${inn} (court ${y.court})`);
       y.history.push(`running: ${inn} traded with ${out} (court ${x.court})`);
       const now = await R.readNow();
       tests.trade.shownAfter = now.playing.map((m) => `${m.head}: ${m.teams}`);
     }
+    await R.recover();
   });
   R.at(MANILA('11:30'), 'a waiting player leaves early', async () => {
     const at = await pnow(H);
@@ -536,9 +549,18 @@ try {
       for (const n of [...s2.teamA, ...s2.teamB]) if (R.pl(n).lastSetId === s2.id) R.pl(n).lastResult = (s2.teamA.includes(n) === flip[0] > flip[1]) ? 'W' : 'L';
     }
     // the same correction committed twice (double submission of a correction)
-    const r3 = await correct(s2, flip, 'audit: same correction again', {});
+    // A second correction of the SAME set straight away (the organizer mistyped the first one).
+    const again = flip[0] > flip[1] ? [7, 5] : [5, 7];
+    const r3 = await correct(s2, again, 'audit: second correction of the same set', { shotName: 'history-second-correction-same-set' });
     tests.correctionRepeat = r3;
-    if (r3.committed && /Correction saved/.test(r3.committed.text)) s2.history.push('identical correction accepted a second time');
+    if (r3.committed && /Correction saved/.test(r3.committed.text)) { s2.history.push(`corrected again -> ${again.join('-')}`); s2.score = again; }
+    else {
+      // work-around: pick another match, come back, try again
+      await pickMatch(s1);
+      const r4 = await correct(s2, again, 'audit: second correction of the same set (after re-selecting)', {});
+      tests.correctionRepeatAfterReselect = r4;
+      if (r4.committed && /Correction saved/.test(r4.committed.text)) { s2.history.push(`corrected again -> ${again.join('-')} (needed re-select)`); s2.score = again; }
+    }
     R.note('corrections', { at: await pnow(H), r1: r1.committed, r2: r2.committed, r3: r3.committed ?? r3.previewToast });
     // delete the live session: must be refused while sets are on court
     await appTab(H, 'Home').click();
@@ -636,6 +658,19 @@ try {
       await p.getByRole('link', { name: 'Leave TV screen' }).click();
     }
     await p.getByRole('link', { name: 'Back to organizer screens' }).click();
+    await p.getByRole('button', { name: 'Dark mode' }).click();
+    await toLive();
+    await shot(H, 'dark-live-now', true);
+    await liveTab(H, 'Courts').click();
+    await shot(H, 'dark-live-courts', true);
+    await liveTab(H, 'Players').click();
+    await shot(H, 'dark-live-players', true);
+    const run1 = Object.values(R.running)[0];
+    if (run1) { await R.openResult(run1); await shot(H, 'dark-result-sheet'); await R.recover(); }
+    await liveTab(H, 'More').click();
+    await p.getByRole('link', { name: /Back to home/ }).click();
+    await appTab(H, 'More').click();
+    await p.getByRole('button', { name: 'Light mode' }).click();
     await toLive();
   });
   R.at(MANILA('12:23'), 'start cutoff on court 4 (booked until 13:00)', async () => {
@@ -787,6 +822,228 @@ try {
     sessionReached = 'closed';
   }
   R.save();
+
+
+  // ------------------------------------------------------------ after the session
+  const texts = {};
+  const grab = async (name) => (texts[name] = await bodyText(H));
+  const scrapeBoard = () =>
+    p.evaluate(() => [...document.querySelectorAll('ol.list > li.card')].map((li) => ({ rank: li.querySelector('.big').innerText.trim(), name: li.querySelector('strong').innerText.trim(), detail: li.querySelector('small').innerText.trim(), points: li.querySelectorAll('.big')[1].innerText.trim() })));
+  const scrapeStandings = async () => {
+    await appTab(H, 'Standings').click();
+    await p.getByRole('heading', { name: 'Standings', level: 1 }).waitFor();
+    await p.waitForTimeout(300);
+    const out = { lead: await p.locator('.card.lead').first().innerText() };
+    out.session = await scrapeBoard();
+    await p.getByRole('tab', { name: 'Season' }).click();
+    out.season = await scrapeBoard();
+    out.seasonText = await bodyText(H);
+    await p.getByRole('tab', { name: 'This month' }).click();
+    out.month = await scrapeBoard();
+    await p.getByRole('tab', { name: 'Win rate' }).click();
+    out.rateText = await bodyText(H);
+    await p.getByRole('tab', { name: 'Session' }).click();
+    await p.getByText('Full table').click();
+    out.table = await p.evaluate(() => [...document.querySelectorAll('table tbody tr')].map((tr) => [...tr.children].map((td) => td.innerText.trim())));
+    await p.getByText('How the standings work').click();
+    out.check = (await bodyText(H)).match(/Check: [^\n]*/)?.[0];
+    return out;
+  };
+  const leaveLive = async () => {
+    if (await liveTab(H, 'More').count()) { await liveTab(H, 'More').click(); await p.getByRole('link', { name: /Back to home/ }).click(); }
+  };
+  const scraped = {};
+  await leaveLive();
+  await p.waitForTimeout(300);
+  await shot(H, 'home-after-close', true);
+  scraped.homeAfterClose = await grab('home-after-close');
+  scraped.standingsAtClose = await scrapeStandings();
+  await shot(H, 'standings-at-close', true);
+  await grab('standings-at-close');
+
+  // Reopen, flip a winner, try a second correction, close again.
+  await step('reopen-and-correct', async () => {
+    await appTab(H, 'More').click();
+    await p.getByRole('link', { name: /History and corrections/ }).click();
+    await p.getByRole('heading', { name: 'History and corrections' }).waitFor();
+    await p.waitForTimeout(300);
+    tests.closedCorrectionCard = await p.locator('.card', { hasText: 'Make a correction' }).first().innerText();
+    await shot(H, 'history-closed-session-needs-reopen', true);
+    const reopenBtn = p.getByRole('button', { name: 'Reopen for corrections' });
+    tests.reopenDisabledWithoutReason = await reopenBtn.isDisabled();
+    await p.getByLabel('Reopen reason').fill('audit: wrong winner found after closing');
+    await reopenBtn.click();
+    tests.reopenToast = await toast(H, 3000);
+    await p.waitForTimeout(400);
+    const target = R.sets.filter((x) => x.status === 'completed' && x.score).at(-2);
+    const flip = [target.score[1], target.score[0]];
+    const r = await correct(target, flip, 'audit: winner was the other pair', { shotName: 'history-reopened-correction-preview' });
+    tests.reopenCorrection = r;
+    if (r.committed && /Correction saved/.test(r.committed.text)) { target.history.push(`after close: winner flipped ${target.score.join('-')} -> ${flip.join('-')}`); target.score = flip; }
+    // void a result (an interrupted-looking set that was scored by mistake)
+    const voidTarget = R.sets.filter((x) => x.status === 'completed' && x.score).at(-4);
+    await p.getByLabel('Correction').selectOption('voidResult');
+    await pickMatch(voidTarget);
+    await p.getByLabel('Reason (required)').fill('audit: this set was not finished, score entered by mistake');
+    await p.getByRole('button', { name: 'Preview impact' }).click();
+    await p.waitForTimeout(300);
+    await shot(H, 'history-void-result-preview', true);
+    await p.getByRole('button', { name: 'Commit correction' }).click();
+    const tv = await toast(H, 3000);
+    tests.voidResult = { toast: tv };
+    if (tv && /Correction saved/.test(tv.text)) { voidTarget.history.push(`after close: result voided (was ${voidTarget.score.join('-')})`); voidTarget.status = 'voided'; voidTarget.voidedScore = voidTarget.score; voidTarget.score = null; }
+    await p.getByRole('button', { name: 'Close again' }).click();
+    tests.closeAgainToast = await toast(H, 3000);
+    await p.waitForTimeout(400);
+    await shot(H, 'history-after-reclose', true);
+  });
+  R.save();
+
+  // Final numbers on every screen.
+  scraped.standings = await scrapeStandings();
+  await shot(H, 'standings-final-full-table', true);
+  await grab('standings-final');
+  await sweep('standings-final');
+  // each player's history page
+  scraped.players = {};
+  await step('player-pages', async () => {
+    for (const name of Object.keys(R.players).concat(['Tester 17 New']).filter((v, i, a) => a.indexOf(v) === i)) {
+      await appTab(H, 'Standings').click();
+      await p.getByRole('heading', { name: 'Standings', level: 1 }).waitFor();
+      const link = p.locator('ol.list a', { hasText: name }).first();
+      if (await link.count()) await link.click();
+      else {
+        await p.getByText('Full table').click();
+        await p.locator('table tbody tr a', { hasText: name }).first().click({ force: true });
+      }
+      await p.getByRole('heading', { name, level: 1 }).waitFor();
+      await p.waitForTimeout(150);
+      scraped.players[name] = await p.evaluate(() => ({
+        kpis: Object.fromEntries([...document.querySelectorAll('.kpi')].map((k) => [k.querySelector('.l').innerText.trim() + (k.closest('.card') ? '' : ' (top)'), k.querySelector('.v').innerText.trim()])),
+        results: [...document.querySelectorAll('.card ul.list li')].map((li) => li.innerText.trim().replace(/\n+/g, ' | ')),
+        text: document.body.innerText,
+      }));
+      texts[`player-${name}`] = scraped.players[name].text;
+      if (name === 'Tester 01') { await shot(H, 'player-history-page', true); await sweep('player-history'); }
+    }
+  });
+  await step('review-and-exports', async () => {
+    await appTab(H, 'More').click();
+    await p.getByRole('link', { name: /Fairness review/ }).click();
+    await p.waitForTimeout(500);
+    scraped.review = await grab('fairness-review');
+    await shot(H, 'fairness-review', true);
+    await sweep('review');
+    await appTab(H, 'More').click();
+    await p.getByRole('link', { name: /History and corrections/ }).click();
+    await p.getByRole('heading', { name: 'History and corrections' }).waitFor();
+    await p.waitForTimeout(300);
+    scraped.history = await grab('history-final');
+    await shot(H, 'history-final-timeline', true);
+    fs.mkdirSync(path.join(OUT, 'exports-v2'), { recursive: true });
+    scraped.exports = {};
+    for (const label of ['Events CSV', 'Matches CSV', 'Players CSV', 'Pilot metrics JSON', 'V2 rating check JSON (no ratings)']) {
+      const dl = p.waitForEvent('download', { timeout: 8000 }).catch(() => null);
+      await p.getByRole('button', { name: label, exact: true }).click();
+      const d = await dl;
+      const t = await toast(H, 1500);
+      if (d) { const f = path.join(OUT, 'exports-v2', d.suggestedFilename()); await d.saveAs(f); scraped.exports[label] = path.basename(f); }
+      else scraped.exports[label] = `no download (${t?.text})`;
+    }
+  });
+  await step('player-view-after-close', async () => {
+    await appTab(H, 'More').click();
+    await p.getByRole('link', { name: /Player view/ }).click();
+    await p.waitForTimeout(600);
+    await grab('player-view-after-close');
+    await shot(H, 'player-view-after-close', true);
+    for (const tb of await p.getByRole('tab').all()) { const n = (await tb.innerText()).trim(); await tb.click(); await p.waitForTimeout(200); await grab(`player-view-tab-${n}`); await shot(H, `player-view-after-close-${n.toLowerCase().replace(/\W+/g, '-')}`, true); }
+    const who = p.locator('button.linklike').first();
+    if (await who.count()) { await who.click(); await p.waitForTimeout(200); await grab('player-view-player-page'); await shot(H, 'player-view-player-page', true); }
+    const tv = p.getByRole('link', { name: 'Open TV screen' });
+    if (await tv.count()) { await tv.click(); await p.waitForTimeout(600); await grab('tv-after-close'); await shot(H, 'tv-screen-after-close-phone', true); await p.getByRole('link', { name: 'Leave TV screen' }).click(); }
+    await p.getByRole('link', { name: 'Back to organizer screens' }).click();
+  });
+  await step('dark-mode', async () => {
+    await appTab(H, 'More').click();
+    await p.getByRole('button', { name: 'Dark mode' }).click();
+    await shot(H, 'dark-more', true);
+    await appTab(H, 'Standings').click();
+    await p.waitForTimeout(300);
+    await shot(H, 'dark-standings', true);
+    await appTab(H, 'Home').click();
+    await p.waitForTimeout(300);
+    await shot(H, 'dark-home', true);
+    await appTab(H, 'More').click();
+    await p.getByRole('button', { name: 'Light mode' }).click();
+  });
+  await step('your-data', async () => {
+    await appTab(H, 'More').click();
+    await p.getByRole('link', { name: /Your data/ }).click();
+    await p.waitForTimeout(400);
+    await grab('your-data');
+    await shot(H, 'your-data-page', true);
+  });
+  const finalState = await stored(H);
+  fs.writeFileSync(path.join(OUT, 'exports-v2', 'stored-state-before-delete.json'), JSON.stringify(finalState));
+  scraped.publications = (finalState.publications ?? []).map((x) => ({ version: x.version, status: x.status, at: hm(x.at), supersedes: x.supersedes, champions: x.champions, rows: x.rows.map((r) => `${r.rank} ${r.name} ${r.points}`) }));
+  scraped.texts = texts;
+  fs.writeFileSync(path.join(OUT, 'scraped-v2.json'), JSON.stringify(scraped, null, 1));
+  R.save();
+
+  // ------------------------------------------------------------ delete-session safeguards (last: it removes the data)
+  await step('delete-session', async () => {
+    await appTab(H, 'Home').click();
+    // a trial session with nothing played: deletable without a reason
+    await p.getByRole('button', { name: 'Add a session date' }).click();
+    await p.locator('#session-label').fill('Trial');
+    await p.locator('#session-date').fill('2026-12-14');
+    await p.getByRole('button', { name: 'Add session' }).click();
+    await toast(H);
+    await p.getByRole('button', { name: 'Delete a session' }).click();
+    const sel = p.locator('#delete-session');
+    tests.deleteOptions = await sel.locator('option').allInnerTexts();
+    await sel.selectOption(await sel.locator('option', { hasText: 'Trial' }).getAttribute('value'));
+    const del = p.getByRole('button', { name: 'Delete session', exact: true });
+    tests.deleteTrial = { enabledWithoutReason: !(await del.isDisabled()) };
+    await del.click();
+    await p.getByRole('button', { name: /Yes, delete Trial for good/ }).click();
+    tests.deleteTrial.toast = await toast(H, 3000);
+    // the played session: reason required, two taps, cancel keeps it
+    await p.getByRole('button', { name: 'Delete a session' }).click();
+    await sel.selectOption(await sel.locator('option', { hasText: 'Audit Monday' }).getAttribute('value'));
+    tests.deletePlayed = { disabledWithoutReason: await del.isDisabled() };
+    await p.locator('#delete-reason').fill('ab');
+    tests.deletePlayed.disabledWithTwoLetters = await del.isDisabled();
+    await p.locator('#delete-reason').fill('audit: end of test, remove the session');
+    await del.click();
+    await shot(H, 'delete-played-session-confirm', true);
+    await p.getByRole('button', { name: 'Cancel' }).click();
+    tests.deletePlayed.sessionsAfterCancel = (await stored(H)).sessions.length;
+    await p.getByRole('button', { name: 'Delete a session' }).click();
+    await sel.selectOption(await sel.locator('option', { hasText: 'Audit Monday' }).getAttribute('value'));
+    await p.locator('#delete-reason').fill('audit: end of test, remove the session');
+    startCount(H, 'delete-session');
+    await tap(H, del);
+    await tap(H, p.getByRole('button', { name: /Yes, delete Audit Monday for good/ }));
+    endCount(H);
+    tests.deletePlayed.toast = await toast(H, 3000);
+    await p.waitForTimeout(500);
+    await shot(H, 'home-after-delete', true);
+    tests.deletePlayed.home = await bodyText(H);
+    const st = await stored(H);
+    tests.deletePlayed.stored = { sessions: st.sessions.length, eventKeys: Object.keys(st.events).length, deletions: st.deletions, publications: (st.publications ?? []).length, forecasts: st.forecasts.length, scoringFrozenAt: st.seasons[0].scoringFrozenAt };
+    await appTab(H, 'Standings').click();
+    await p.waitForTimeout(300);
+    tests.deletePlayed.standings = await bodyText(H);
+    await shot(H, 'standings-after-delete', true);
+    await appTab(H, 'More').click();
+    await p.getByRole('link', { name: /History and corrections/ }).click();
+    await p.waitForTimeout(400);
+    tests.deletePlayed.history = (await bodyText(H)).slice(0, 1500);
+    await shot(H, 'history-after-delete', true);
+  });
+  sessionReached = 'deleted';
 
 } catch (e) {
   if (String(e).includes('STOP')) console.log('stopped at', STOP_AT);

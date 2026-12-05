@@ -1,12 +1,12 @@
 [
  {
   "kind": "clock",
-  "at": 1796607000401,
+  "at": 1796607000656,
   "note": "page clock installed with page.clock.install at 09:30 Manila, Monday 7 Dec 2026"
  },
  {
   "kind": "checkIn",
-  "at": 1796608202705,
+  "at": 1796608201622,
   "name": "Tester 01",
   "toast": {
    "text": "Tester 01 checked in.",
@@ -16,7 +16,7 @@
  },
  {
   "kind": "checkIn",
-  "at": 1796608203045,
+  "at": 1796608201889,
   "name": "Tester 02",
   "toast": {
    "text": "Tester 02 checked in.",
@@ -26,7 +26,7 @@
  },
  {
   "kind": "check-in-all",
-  "at": 1796608203605,
+  "at": 1796608202220,
   "bar": "10 players are due\nCheck them in together\nCheck in all 10",
   "toast": {
    "text": "10 players checked in.",
@@ -42,25 +42,25 @@
  },
  {
   "kind": "suggestion-vs-reload",
-  "at": 1796608835248,
+  "at": 1796608834029,
   "before": [
    [
     "Tester 07",
-    "Tester 12"
+    "Tester 08"
    ],
    [
-    "Tester 03",
-    "Tester 04"
+    "Tester 10",
+    "Tester 12"
    ]
   ],
   "after": [
    [
     "Tester 07",
-    "Tester 06"
+    "Tester 01"
    ],
    [
-    "Tester 10",
-    "Tester 12"
+    "Tester 06",
+    "Tester 10"
    ]
   ],
   "same": false,
@@ -69,25 +69,25 @@
  },
  {
   "kind": "start",
-  "at": 1796608836081,
+  "at": 1796608834744,
   "set": 1,
   "court": 3,
-  "teams": "Tester 07 & Tester 06 vs Tester 10 & Tester 12",
+  "teams": "Tester 07 & Tester 01 vs Tester 06 & Tester 10",
   "plannedEnd": "10:34",
   "toast": "Court 3 started. Record the score when the set ends."
  },
  {
   "kind": "start",
-  "at": 1796608837226,
+  "at": 1796608835676,
   "set": 2,
   "court": 1,
-  "teams": "Tester 11 & Tester 04 vs Tester 02 & Tester 01",
+  "teams": "Tester 03 & Tester 11 vs Tester 02 & Tester 09",
   "plannedEnd": "10:34",
   "toast": "Court 1 started. Record the score when the set ends."
  },
  {
   "kind": "double-tap-reserve",
-  "at": 1796608837397,
+  "at": 1796608835823,
   "toast": {
    "text": "Court 2 started. Record the score when the set ends.",
    "error": false
@@ -97,7 +97,7 @@
  },
  {
   "kind": "no-suggestion",
-  "at": 1796608838253,
+  "at": 1796608836557,
   "reasons": [
    "Court 4 is outside its booking."
   ],
@@ -111,7 +111,7 @@
  },
  {
   "kind": "checkIn",
-  "at": 1796610000475,
+  "at": 1796610000455,
   "name": "Tester 13",
   "toast": {
    "text": "Tester 13 checked in.",
@@ -121,7 +121,7 @@
  },
  {
   "kind": "checkIn",
-  "at": 1796610000700,
+  "at": 1796610000653,
   "name": "Tester 14",
   "toast": {
    "text": "Tester 14 checked in.",
@@ -131,7 +131,7 @@
  },
  {
   "kind": "no-suggestion",
-  "at": 1796610000855,
+  "at": 1796610000802,
   "reasons": [
    "Court 4 is outside its booking."
   ],
@@ -140,12 +140,12 @@
  },
  {
   "kind": "step",
-  "at": 1796610240257,
+  "at": 1796610240255,
   "name": "walk-up 15 checks in with a planned departure at 12:30"
  },
  {
   "kind": "checkIn-with-departure",
-  "at": 1796610240775,
+  "at": 1796610240623,
   "toast": {
    "text": "Tester 15 checked in.",
    "error": false
@@ -153,7 +153,7 @@
  },
  {
   "kind": "no-suggestion",
-  "at": 1796610241149,
+  "at": 1796610240972,
   "reasons": [
    "Court 4 is outside its booking."
   ],
@@ -162,29 +162,29 @@
  },
  {
   "kind": "finish",
-  "at": 1796610540686,
+  "at": 1796610540589,
   "set": 3,
   "court": 2,
   "score": "7-5",
   "taps": null,
   "toast": "Set recorded.",
   "banner": [
-   "Tester 09 & Tester 03 win 7–5"
+   "Tester 08 & Tester 04 win 7–5"
   ],
   "label": "Set finished"
  },
  {
   "kind": "start",
-  "at": 1796610541585,
+  "at": 1796610541393,
   "set": 4,
   "court": 2,
-  "teams": "Tester 13 & Tester 14 vs Tester 15 & Tester 08",
+  "teams": "Tester 15 & Tester 08 vs Tester 13 & Tester 14",
   "plannedEnd": "11:00",
   "toast": "Court 2 started. Record the score when the set ends."
  },
  {
   "kind": "no-suggestion",
-  "at": 1796610541735,
+  "at": 1796610541537,
   "reasons": [
    "Court 4 is outside its booking."
   ],
@@ -198,7 +198,7 @@
  },
  {
   "kind": "no-suggestion",
-  "at": 1796610631119,
+  "at": 1796610630949,
   "reasons": [
    "Court 4 is free, but fewer than four players are waiting."
   ],
@@ -207,12 +207,12 @@
  },
  {
   "kind": "step",
-  "at": 1796610690254,
+  "at": 1796610690253,
   "name": "walk-up 16 checks in (fourth waiting player)"
  },
  {
   "kind": "checkIn",
-  "at": 1796610690487,
+  "at": 1796610690493,
   "name": "Tester 16",
   "toast": {
    "text": "Tester 16 checked in.",
@@ -222,16 +222,16 @@
  },
  {
   "kind": "start",
-  "at": 1796610691345,
+  "at": 1796610691310,
   "set": 5,
   "court": 4,
-  "teams": "Tester 09 & Tester 16 vs Tester 03 & Tester 05",
+  "teams": "Tester 04 & Tester 12 vs Tester 05 & Tester 16",
   "plannedEnd": "10:58",
   "toast": "Court 4 started. Record the score when the set ends."
  },
  {
   "kind": "no-suggestion",
-  "at": 1796610691493,
+  "at": 1796610691455,
   "reasons": [
    "Every open court is in use."
   ],
@@ -248,51 +248,51 @@
  },
  {
   "kind": "finish",
-  "at": 1796610840581,
+  "at": 1796610840523,
   "set": 2,
   "court": 1,
   "score": "4-6",
   "taps": null,
   "toast": "Set recorded.",
   "banner": [
-   "Tester 02 & Tester 01 win 6–4"
+   "Tester 02 & Tester 09 win 6–4"
   ],
   "label": "Set finished"
  },
  {
   "kind": "finish",
-  "at": 1796610841014,
+  "at": 1796610840875,
   "set": 1,
   "court": 3,
   "score": "6-3",
   "taps": null,
   "toast": "Set recorded.",
   "banner": [
-   "Tester 07 & Tester 06 win 6–3"
+   "Tester 07 & Tester 01 win 6–3"
   ],
   "label": "Set finished"
  },
  {
   "kind": "rest",
-  "at": 1796610842167,
-  "name": "Tester 11",
+  "at": 1796610841806,
+  "name": "Tester 03",
   "toast": {
-   "text": "Tester 11 is resting (no penalty).",
+   "text": "Tester 03 is resting (no penalty).",
    "error": false
   }
  },
  {
   "kind": "start",
-  "at": 1796610843222,
+  "at": 1796610842790,
   "set": 6,
   "court": 1,
-  "teams": "Tester 07 & Tester 10 vs Tester 04 & Tester 01",
+  "teams": "Tester 07 & Tester 06 vs Tester 11 & Tester 09",
   "plannedEnd": "11:12",
   "toast": "Court 1 started. Record the score when the set ends."
  },
  {
   "kind": "no-suggestion",
-  "at": 1796610843370,
+  "at": 1796610842935,
   "reasons": [
    "Court 3 is free, but fewer than four players are waiting."
   ],
@@ -301,18 +301,18 @@
  },
  {
   "kind": "step",
-  "at": 1796611800260,
+  "at": 1796611800251,
   "name": "reload the page mid-session"
  },
  {
   "kind": "reload",
-  "at": 1796611802622,
-  "same": false,
+  "at": 1796611802022,
+  "same": true,
   "landed": "NEXT UP"
  },
  {
   "kind": "no-suggestion",
-  "at": 1796611802763,
+  "at": 1796611802165,
   "reasons": [
    "Court 3 is free, but fewer than four players are waiting."
   ],
@@ -321,34 +321,34 @@
  },
  {
   "kind": "finish",
-  "at": 1796612281205,
+  "at": 1796612280934,
   "set": 5,
   "court": 4,
   "score": "6-7",
   "taps": 3,
   "toast": "Set recorded.",
   "banner": [
-   "Tester 03 & Tester 05 win 7–6"
+   "Tester 05 & Tester 16 win 7–6"
   ],
   "label": "Set finished"
  },
  {
   "kind": "special",
-  "at": 1796612281353,
+  "at": 1796612281083,
   "name": "manual override"
  },
  {
   "kind": "start",
-  "at": 1796612282724,
+  "at": 1796612282117,
   "set": 7,
   "court": 3,
-  "teams": "Tester 06 & Tester 16 vs Tester 12 & Tester 09",
+  "teams": "Tester 01 & Tester 10 vs Tester 02 & Tester 16",
   "plannedEnd": "11:22",
   "toast": "Court 3 started. Record the score when the set ends."
  },
  {
   "kind": "no-suggestion",
-  "at": 1796612282866,
+  "at": 1796612282261,
   "reasons": [
    "Court 4 is free, but fewer than four players are waiting."
   ],
@@ -357,29 +357,29 @@
  },
  {
   "kind": "finish",
-  "at": 1796612400536,
+  "at": 1796612400530,
   "set": 4,
   "court": 2,
   "score": "6-1",
   "taps": null,
   "toast": "Set recorded.",
   "banner": [
-   "Tester 13 & Tester 14 win 6–1"
+   "Tester 15 & Tester 08 win 6–1"
   ],
   "label": "Set finished"
  },
  {
   "kind": "start",
-  "at": 1796612401406,
+  "at": 1796612401313,
   "set": 8,
   "court": 2,
-  "teams": "Tester 13 & Tester 02 vs Tester 14 & Tester 05",
+  "teams": "Tester 13 & Tester 04 vs Tester 14 & Tester 12",
   "plannedEnd": "11:33",
   "toast": "Court 2 started. Record the score when the set ends."
  },
  {
   "kind": "no-suggestion",
-  "at": 1796612401551,
+  "at": 1796612401459,
   "reasons": [
    "Court 4 is free, but fewer than four players are waiting."
   ],
@@ -388,12 +388,12 @@
  },
  {
   "kind": "step",
-  "at": 1796612700254,
+  "at": 1796612700253,
   "name": "add a brand-new player mid-session"
  },
  {
   "kind": "new-player",
-  "at": 1796612700936,
+  "at": 1796612700771,
   "toast": {
    "text": "Tester 17 New added and checked in.",
    "error": false
@@ -401,16 +401,16 @@
  },
  {
   "kind": "start",
-  "at": 1796612702222,
+  "at": 1796612701921,
   "set": 9,
   "court": 4,
-  "teams": "Tester 17 New & Tester 15 vs Tester 03 & Tester 08",
+  "teams": "Tester 15 & Tester 17 New vs Tester 08 & Tester 05",
   "plannedEnd": "11:33",
   "toast": "Court 4 started. Record the score when the set ends."
  },
  {
   "kind": "no-suggestion",
-  "at": 1796612702366,
+  "at": 1796612702066,
   "reasons": [
    "Every open court is in use."
   ],
@@ -420,20 +420,20 @@
  {
   "kind": "step",
   "at": 1796613000252,
-  "name": "Tester 11 returns from rest"
+  "name": "Tester 03 returns from rest"
  },
  {
   "kind": "return",
-  "at": 1796613000517,
-  "name": "Tester 11",
+  "at": 1796613000455,
+  "name": "Tester 03",
   "toast": {
-   "text": "Tester 11 is ready.",
+   "text": "Tester 03 is ready.",
    "error": false
   }
  },
  {
   "kind": "no-suggestion",
-  "at": 1796613000679,
+  "at": 1796613000605,
   "reasons": [
    "Every open court is in use."
   ],
@@ -442,29 +442,29 @@
  },
  {
   "kind": "finish",
-  "at": 1796613120533,
+  "at": 1796613120520,
   "set": 6,
   "court": 1,
   "score": "2-6",
   "taps": null,
   "toast": "Set recorded.",
   "banner": [
-   "Tester 04 & Tester 01 win 6–2"
+   "Tester 11 & Tester 09 win 6–2"
   ],
   "label": "Set finished"
  },
  {
   "kind": "start",
-  "at": 1796613121419,
+  "at": 1796613121319,
   "set": 10,
   "court": 1,
-  "teams": "Tester 07 & Tester 11 vs Tester 10 & Tester 04",
+  "teams": "Tester 07 & Tester 11 vs Tester 03 & Tester 09",
   "plannedEnd": "11:48",
   "toast": "Court 1 started. Record the score when the set ends."
  },
  {
   "kind": "no-suggestion",
-  "at": 1796613121563,
+  "at": 1796613121465,
   "reasons": [
    "Every open court is in use."
   ],
@@ -473,45 +473,45 @@
  },
  {
   "kind": "finish",
-  "at": 1796613720559,
+  "at": 1796613720488,
   "set": 7,
   "court": 3,
   "score": "6-4",
   "taps": null,
   "toast": "Set recorded.",
   "banner": [
-   "Tester 06 & Tester 16 win 6–4"
+   "Tester 01 & Tester 10 win 6–4"
   ],
   "label": "Set finished"
  },
  {
   "kind": "special",
-  "at": 1796613720705,
+  "at": 1796613720634,
   "name": "swap a player on a reserved court before start"
  },
  {
   "kind": "swap-reserved",
-  "at": 1796613721266,
+  "at": 1796613721090,
   "set": 11,
-  "out": "Tester 12",
+  "out": "Tester 06",
   "inn": "Tester 16",
   "toast": {
-   "text": "Players swapped. Tester 06 and Tester 16 won their last set together and are now on the same side.",
+   "text": "Players swapped.",
    "error": false
   }
  },
  {
   "kind": "start",
-  "at": 1796613722228,
+  "at": 1796613721758,
   "set": 11,
   "court": 3,
-  "teams": "Tester 06 & Tester 16 vs Tester 09 & Tester 01",
+  "teams": "Tester 01 & Tester 16 vs Tester 02 & Tester 10",
   "plannedEnd": "11:52",
   "toast": "Court 3 started. Record the score when the set ends."
  },
  {
   "kind": "no-suggestion",
-  "at": 1796613722399,
+  "at": 1796613721904,
   "reasons": [
    "Every open court is in use."
   ],
@@ -520,46 +520,49 @@
  },
  {
   "kind": "step",
-  "at": 1796613900255,
+  "at": 1796613900253,
   "name": "two players trade places between two running courts"
  },
  {
   "kind": "trade",
-  "at": 1796613901043,
+  "at": 1796613900733,
   "x": 10,
   "y": 8,
-  "out": "Tester 07",
-  "inn": "Tester 14",
-  "explain": "Tester 07 and Tester 14 trade places: Tester 14 plays on Court 1, Tester 07 on Court 2.",
+  "out": "Tester 03",
+  "inn": "Tester 13",
+  "explain": "Tester 03 and Tester 13 trade places: Tester 13 plays on Court 1, Tester 03 on Court 2.",
   "toast": {
-   "text": "This change conflicts with recorded history: Tester 07 was not free when the set on Court 2 started, so cannot have played it.",
+   "text": "This change conflicts with recorded history: Tester 03 was not free when the set on Court 2 started, so cannot have played it.",
    "error": false
   }
  },
  {
-  "kind": "fill-error",
-  "at": 1796613931445,
-  "error": "TimeoutError: locator.click: Timeout 30000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('nav.tabbar').getByRole('tab', { name: /^Now/ })\u001b[22m\n\u001b[2m    - locator resolved to <button role=\"tab\" aria-selected=\"false\">…</button>\u001b[22m\n\u001b[2m  - attempting click action\u001b[22m\n\u001b[2m    2 × waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m      - element is visible, enabled and stable\u001b[22m\n\u001b[2m      - scrolling into view if needed\u001b[22m\n\u001b[2m      - done scrolling\u001b[22m\n\u001b[2m      - <button class=\"btn primary block\">Swap</button> from <div class=\"sheet-backdrop\">…</div> subtree intercepts poi",
-  "screenshot": "v2-32-FAILED-fill.png"
+  "kind": "no-suggestion",
+  "at": 1796613901101,
+  "reasons": [
+   "Every open court is in use."
+  ],
+  "myReady": 1,
+  "actionbar": ""
  },
  {
   "kind": "step",
-  "at": 1796614200259,
+  "at": 1796614200252,
   "name": "a waiting player leaves early"
  },
  {
   "kind": "leave",
-  "at": 1796614200674,
-  "name": "Tester 12",
+  "at": 1796614200537,
+  "name": "Tester 06",
   "toast": {
-   "text": "Tester 12 has left.",
+   "text": "Tester 06 has left.",
    "error": false
   },
-  "sheetText": "Tester 12\nClose\n\nReady 0.2 sets ahead (2 assigned vs 1.82 credit) · 2 completed today · lost last set\n\nFull history →\nPlanned departure\nSave\n\nA player is not suggested for a new set in the last 38 minutes before a planned departure.\n\nStart rest\nLeaving\nDeclined a ranked set"
+  "sheetText": "Tester 06\nClose\n\nReady 0.2 sets ahead (2 assigned vs 1.82 credit) · 2 completed today · lost last set\n\nFull history →\nPlanned departure\nSave\n\nA player is not suggested for a new set in the last 38 minutes before a planned departure.\n\nStart rest\nLeaving\nDeclined a ranked set"
  },
  {
   "kind": "no-suggestion",
-  "at": 1796614231164,
+  "at": 1796614230967,
   "reasons": [
    "Every open court is in use."
   ],
@@ -576,51 +579,51 @@
  },
  {
   "kind": "finish",
-  "at": 1796614380615,
+  "at": 1796614380542,
   "set": 8,
   "court": 2,
   "score": "7-6",
   "taps": null,
   "toast": "Set recorded.",
   "banner": [
-   "Tester 13 & Tester 02 win 7–6"
+   "Tester 13 & Tester 04 win 7–6"
   ],
   "label": "Set finished"
  },
  {
   "kind": "finish",
-  "at": 1796614380987,
+  "at": 1796614380908,
   "set": 9,
   "court": 4,
   "score": "0-6",
   "taps": null,
   "toast": "Set recorded.",
   "banner": [
-   "Tester 03 & Tester 08 win 6–0"
+   "Tester 08 & Tester 05 win 6–0"
   ],
   "label": "Set finished"
  },
  {
   "kind": "start",
-  "at": 1796614381990,
+  "at": 1796614381725,
   "set": 12,
-  "court": 2,
-  "teams": "Tester 17 New & Tester 05 vs Tester 14 & Tester 15",
-  "plannedEnd": "11:59",
-  "toast": "Court 2 started. Record the score when the set ends."
- },
- {
-  "kind": "start",
-  "at": 1796614382921,
-  "set": 13,
   "court": 4,
-  "teams": "Tester 13 & Tester 08 vs Tester 03 & Tester 02",
-  "plannedEnd": "12:08",
+  "teams": "Tester 15 & Tester 14 vs Tester 12 & Tester 17 New",
+  "plannedEnd": "11:59",
   "toast": "Court 4 started. Record the score when the set ends."
  },
  {
+  "kind": "start",
+  "at": 1796614382558,
+  "set": 13,
+  "court": 2,
+  "teams": "Tester 08 & Tester 13 vs Tester 04 & Tester 05",
+  "plannedEnd": "12:08",
+  "toast": "Court 2 started. Record the score when the set ends."
+ },
+ {
   "kind": "no-suggestion",
-  "at": 1796614383075,
+  "at": 1796614382705,
   "reasons": [
    "Every open court is in use."
   ],
@@ -629,7 +632,7 @@
  },
  {
   "kind": "interrupt",
-  "at": 1796615280904,
+  "at": 1796615280821,
   "set": 10,
   "toast": {
    "text": "Recorded as interrupted (no ranked result).",
@@ -640,16 +643,16 @@
  },
  {
   "kind": "start",
-  "at": 1796615281807,
+  "at": 1796615281671,
   "set": 14,
   "court": 1,
-  "teams": "Tester 07 & Tester 04 vs Tester 10 & Tester 11",
+  "teams": "Tester 07 & Tester 09 vs Tester 03 & Tester 11",
   "plannedEnd": "12:13",
   "toast": "Court 1 started. Record the score when the set ends."
  },
  {
   "kind": "no-suggestion",
-  "at": 1796615281959,
+  "at": 1796615281817,
   "reasons": [
    "Every open court is in use."
   ],
@@ -658,12 +661,12 @@
  },
  {
   "kind": "step",
-  "at": 1796615400253,
+  "at": 1796615400252,
   "name": "corrections during the live session"
  },
  {
   "kind": "corrections",
-  "at": 1796615412140,
+  "at": 1796615413173,
   "r1": {
    "text": "Correction saved. Balances and standings were rebuilt by replay.",
    "error": false
@@ -679,7 +682,7 @@
  },
  {
   "kind": "no-suggestion",
-  "at": 1796615413453,
+  "at": 1796615414168,
   "reasons": [
    "Every open court is in use."
   ],
@@ -688,7 +691,7 @@
  },
  {
   "kind": "finish",
-  "at": 1796615520556,
+  "at": 1796615520496,
   "set": 11,
   "court": 3,
   "score": "pending",
@@ -699,16 +702,16 @@
  },
  {
   "kind": "start",
-  "at": 1796615521411,
+  "at": 1796615521332,
   "set": 15,
   "court": 3,
-  "teams": "Tester 06 & Tester 09 vs Tester 16 & Tester 01",
+  "teams": "Tester 01 & Tester 02 vs Tester 10 & Tester 16",
   "plannedEnd": "12:24",
   "toast": "Court 3 started. Record the score when the set ends."
  },
  {
   "kind": "no-suggestion",
-  "at": 1796615521571,
+  "at": 1796615521478,
   "reasons": [
    "Every open court is in use."
   ],
@@ -717,12 +720,12 @@
  },
  {
   "kind": "step",
-  "at": 1796615700811,
+  "at": 1796615700752,
   "name": "enter the missing score of set 11 with a double tap"
  },
  {
   "kind": "late-score",
-  "at": 1796615702271,
+  "at": 1796615701339,
   "set": 11,
   "toast": {
    "text": "Result recorded.",
@@ -731,7 +734,7 @@
  },
  {
   "kind": "no-suggestion",
-  "at": 1796615702630,
+  "at": 1796615701693,
   "reasons": [
    "Every open court is in use."
   ],
@@ -740,34 +743,34 @@
  },
  {
   "kind": "finish",
-  "at": 1796615940550,
+  "at": 1796615940513,
   "set": 12,
-  "court": 2,
+  "court": 4,
   "score": "6-3",
   "taps": null,
   "toast": "Set recorded.",
   "banner": [
-   "Tester 17 New & Tester 05 win 6–3"
+   "Tester 15 & Tester 14 win 6–3"
   ],
   "label": "Set finished"
  },
  {
   "kind": "no-suggestion",
-  "at": 1796615940691,
+  "at": 1796615940659,
   "reasons": [
-   "Court 2 is free, but fewer than four players are waiting."
+   "Court 4 is free, but fewer than four players are waiting."
   ],
   "myReady": 4,
   "actionbar": ""
  },
  {
   "kind": "step",
-  "at": 1796616000254,
+  "at": 1796616000256,
   "name": "court 3 becomes unavailable"
  },
  {
   "kind": "withdraw-court-3",
-  "at": 1796616000760,
+  "at": 1796616000722,
   "toast": {
    "text": "Court 3 withdrawn. A set is in progress on Court 3. Record what physically happens: interrupt, relocate, or a venue-approved finish.",
    "error": false
@@ -776,7 +779,7 @@
  },
  {
   "kind": "withdraw-stop",
-  "at": 1796616003779,
+  "at": 1796616003125,
   "set": 15,
   "toast": {
    "text": "Recorded as interrupted (no ranked result).",
@@ -785,16 +788,16 @@
  },
  {
   "kind": "start",
-  "at": 1796616004725,
+  "at": 1796616004039,
   "set": 16,
-  "court": 2,
-  "teams": "Tester 06 & Tester 14 vs Tester 01 & Tester 05",
+  "court": 4,
+  "teams": "Tester 01 & Tester 10 vs Tester 02 & Tester 14",
   "plannedEnd": "12:29",
-  "toast": "Court 2 started. Record the score when the set ends."
+  "toast": "Court 4 started. Record the score when the set ends."
  },
  {
   "kind": "no-suggestion",
-  "at": 1796616004867,
+  "at": 1796616004185,
   "reasons": [
    "Court 3 is outside its booking."
   ],
@@ -803,7 +806,7 @@
  },
  {
   "kind": "finish-double-tap",
-  "at": 1796616480579,
+  "at": 1796616480503,
   "set": 13,
   "toast": {
    "text": "Set recorded.",
@@ -812,16 +815,16 @@
  },
  {
   "kind": "start",
-  "at": 1796616481680,
+  "at": 1796616481469,
   "set": 17,
-  "court": 4,
-  "teams": "Tester 13 & Tester 03 vs Tester 08 & Tester 02",
+  "court": 2,
+  "teams": "Tester 08 & Tester 12 vs Tester 13 & Tester 05",
   "plannedEnd": "12:45",
-  "toast": "Court 4 started. Record the score when the set ends."
+  "toast": "Court 2 started. Record the score when the set ends."
  },
  {
   "kind": "no-suggestion",
-  "at": 1796616481842,
+  "at": 1796616481619,
   "reasons": [
    "Court 3 is outside its booking."
   ],
@@ -830,12 +833,12 @@
  },
  {
   "kind": "step",
-  "at": 1796616600251,
+  "at": 1796616600252,
   "name": "what players see: player view and TV screen during play"
  },
  {
   "kind": "no-suggestion",
-  "at": 1796616605113,
+  "at": 1796616605849,
   "reasons": [
    "Court 3 is outside its booking."
   ],
@@ -844,33 +847,337 @@
  },
  {
   "kind": "finish",
-  "at": 1796616780588,
+  "at": 1796616780518,
   "set": 14,
   "court": 1,
   "score": "6-4",
   "taps": null,
   "toast": "Set recorded.",
   "banner": [
-   "Tester 07 & Tester 04 win 6–4"
+   "Tester 07 & Tester 09 win 6–4"
   ],
   "label": "Set finished"
  },
  {
   "kind": "start",
-  "at": 1796616781492,
+  "at": 1796616781303,
   "set": 18,
   "court": 1,
-  "teams": "Tester 07 & Tester 09 vs Tester 17 New & Tester 16",
+  "teams": "Tester 07 & Tester 17 New vs Tester 04 & Tester 16",
   "plannedEnd": "12:36",
   "toast": "Court 1 started. Record the score when the set ends."
  },
  {
   "kind": "no-suggestion",
-  "at": 1796616781634,
+  "at": 1796616781449,
   "reasons": [
    "Court 3 is outside its booking."
   ],
   "myReady": 4,
   "actionbar": ""
+ },
+ {
+  "kind": "step",
+  "at": 1796617380253,
+  "name": "start cutoff on court 4 (booked until 13:00)"
+ },
+ {
+  "kind": "no-suggestion",
+  "at": 1796617380919,
+  "reasons": [
+   "Court 3 is outside its booking."
+  ],
+  "myReady": 4,
+  "actionbar": ""
+ },
+ {
+  "kind": "finish",
+  "at": 1796617740506,
+  "set": 16,
+  "court": 4,
+  "score": "4-6",
+  "taps": null,
+  "toast": "Set recorded.",
+  "banner": [
+   "Tester 02 & Tester 14 win 6–4"
+  ],
+  "label": "Set finished"
+ },
+ {
+  "kind": "no-suggestion",
+  "at": 1796617740650,
+  "reasons": [
+   "Court 3 is outside its booking.",
+   "Court 4 is too close to the end of its booking for a full set (38 minutes are needed)."
+  ],
+  "myReady": 8,
+  "actionbar": ""
+ },
+ {
+  "kind": "step",
+  "at": 1796617800252,
+  "name": "offline for six minutes"
+ },
+ {
+  "kind": "offline",
+  "at": 1796618169524,
+  "banner": null,
+  "onLine": false,
+  "restToast": {
+   "text": "You are offline. This change was not sent.",
+   "error": false
+  },
+  "resultToast": {
+   "text": "You are offline. This change was not sent.",
+   "error": false
+  },
+  "eventsWrittenOffline": 0,
+  "reloadWorks": true,
+  "afterReload": "MONDAY MORNING CREW\nAUDIT MONDAY · 10:00–14:00\nNEXT UP\nLive now\nNEXT UP\nNo match can start right now\nCourt 3 is outside its booking.\nCourt 4 is too close to the end of its booking for a full set (38 minutes are needed).\n\nThe next suggestion appears here as soon as a court and four ready players are ",
+  "afterOnline": {
+   "onLine": true,
+   "banner": null,
+   "events": 101,
+   "eventsBefore": 101
+  }
+ },
+ {
+  "kind": "leave",
+  "at": 1796618169874,
+  "name": "Tester 15",
+  "toast": {
+   "text": "Tester 15 has left.",
+   "error": false
+  },
+  "sheetText": "Tester 15\nClose\n\nReady 0.4 sets ahead (3 assigned vs 2.58 credit) · 3 completed today · won last set\n\nFull history →\nPlanned departure\nSave\n\nA player is not suggested for a new set in the last 38 minutes before a planned departure.\n\nStart rest\nLeaving\nDeclined a ranked set"
+ },
+ {
+  "kind": "no-suggestion",
+  "at": 1796618200032,
+  "reasons": [
+   "Court 3 is outside its booking.",
+   "Court 4 is too close to the end of its booking for a full set (38 minutes are needed)."
+  ],
+  "myReady": 7,
+  "actionbar": ""
+ },
+ {
+  "kind": "finish",
+  "at": 1796618200689,
+  "set": 18,
+  "court": 1,
+  "score": "1-6",
+  "taps": null,
+  "toast": "Set recorded.",
+  "banner": [
+   "Tester 04 & Tester 16 win 6–1"
+  ],
+  "label": "Set finished"
+ },
+ {
+  "kind": "start",
+  "at": 1796618201475,
+  "set": 19,
+  "court": 1,
+  "teams": "Tester 03 & Tester 10 vs Tester 11 & Tester 09",
+  "plannedEnd": "13:07",
+  "toast": "Court 1 started. Record the score when the set ends."
+ },
+ {
+  "kind": "no-suggestion",
+  "at": 1796618201616,
+  "reasons": [
+   "Court 3 is outside its booking.",
+   "Court 4 is too close to the end of its booking for a full set (38 minutes are needed)."
+  ],
+  "myReady": 7,
+  "actionbar": ""
+ },
+ {
+  "kind": "finish",
+  "at": 1796619060695,
+  "set": 17,
+  "court": 2,
+  "score": "7-5",
+  "taps": null,
+  "toast": "Set recorded.",
+  "banner": [
+   "Tester 08 & Tester 12 win 7–5"
+  ],
+  "label": "Set finished"
+ },
+ {
+  "kind": "start",
+  "at": 1796619061478,
+  "set": 20,
+  "court": 2,
+  "teams": "Tester 01 & Tester 14 vs Tester 02 & Tester 04",
+  "plannedEnd": "13:19",
+  "toast": "Court 2 started. Record the score when the set ends."
+ },
+ {
+  "kind": "no-suggestion",
+  "at": 1796619061624,
+  "reasons": [
+   "Court 3 is outside its booking.",
+   "Court 4 is too close to the end of its booking for a full set (38 minutes are needed)."
+  ],
+  "myReady": 7,
+  "actionbar": ""
+ },
+ {
+  "kind": "finish",
+  "at": 1796620020504,
+  "set": 19,
+  "court": 1,
+  "score": "6-3",
+  "taps": null,
+  "toast": "Set recorded.",
+  "banner": [
+   "Tester 03 & Tester 10 win 6–3"
+  ],
+  "label": "Set finished"
+ },
+ {
+  "kind": "start",
+  "at": 1796620021304,
+  "set": 21,
+  "court": 1,
+  "teams": "Tester 07 & Tester 12 vs Tester 16 & Tester 17 New",
+  "plannedEnd": "14:02",
+  "toast": "Court 1 started. Record the score when the set ends."
+ },
+ {
+  "kind": "no-suggestion",
+  "at": 1796620021450,
+  "reasons": [
+   "Court 3 is outside its booking.",
+   "Court 4 is outside its booking."
+  ],
+  "myReady": 7,
+  "actionbar": ""
+ },
+ {
+  "kind": "finish",
+  "at": 1796620740539,
+  "set": 20,
+  "court": 2,
+  "score": "4-6",
+  "taps": null,
+  "toast": "Set recorded.",
+  "banner": [
+   "Tester 02 & Tester 04 win 6–4"
+  ],
+  "label": "Set finished"
+ },
+ {
+  "kind": "start",
+  "at": 1796620741337,
+  "set": 22,
+  "court": 2,
+  "teams": "Tester 03 & Tester 13 vs Tester 08 & Tester 05",
+  "plannedEnd": "13:46",
+  "toast": "Court 2 started. Record the score when the set ends."
+ },
+ {
+  "kind": "no-suggestion",
+  "at": 1796620741481,
+  "reasons": [
+   "Court 3 is outside its booking.",
+   "Court 4 is outside its booking."
+  ],
+  "myReady": 7,
+  "actionbar": ""
+ },
+ {
+  "kind": "step",
+  "at": 1796620980253,
+  "name": "start cutoff on courts 1 and 2 (booked until 14:00)"
+ },
+ {
+  "kind": "no-suggestion",
+  "at": 1796620981248,
+  "reasons": [
+   "Court 3 is outside its booking.",
+   "Court 4 is outside its booking."
+  ],
+  "myReady": 7,
+  "actionbar": ""
+ },
+ {
+  "kind": "step",
+  "at": 1796622300252,
+  "name": "try to close the session while a set is on court"
+ },
+ {
+  "kind": "close-while-playing",
+  "at": 1796622300805,
+  "running": [
+   "1",
+   "2"
+  ],
+  "toast": {
+   "text": "Resolve 2 match(es) in progress first (complete, interrupt or relocate).",
+   "error": false
+  },
+  "stillLive": true
+ },
+ {
+  "kind": "no-suggestion",
+  "at": 1796622300964,
+  "reasons": [
+   "Court 3 is outside its booking.",
+   "Court 4 is outside its booking."
+  ],
+  "myReady": 7,
+  "actionbar": ""
+ },
+ {
+  "kind": "finish",
+  "at": 1796622360579,
+  "set": 22,
+  "court": 2,
+  "score": "6-1",
+  "taps": null,
+  "toast": "Set recorded.",
+  "banner": [
+   "Tester 03 & Tester 13 win 6–1"
+  ],
+  "label": "Set finished"
+ },
+ {
+  "kind": "no-suggestion",
+  "at": 1796622360725,
+  "reasons": [
+   "Court 2 is too close to the end of its booking for a full set (38 minutes are needed).",
+   "Court 3 is outside its booking.",
+   "Court 4 is outside its booking."
+  ],
+  "myReady": 11,
+  "actionbar": ""
+ },
+ {
+  "kind": "boundary-stop",
+  "at": 1796623261981,
+  "set": 21,
+  "toast": {
+   "text": "Recorded as interrupted (no ranked result).",
+   "error": false
+  }
+ },
+ {
+  "kind": "close",
+  "at": 1796623501419,
+  "toast": {
+   "text": "Session closed.",
+   "error": false
+  }
+ },
+ {
+  "kind": "step-error",
+  "at": 1796623543447,
+  "name": "player-pages",
+  "error": "TimeoutError: locator.click: Timeout 30000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('table tbody tr a').filter({ hasText: 'Tester 01' }).first()\u001b[22m\n\u001b[2m    - locator resolved to <a data-discover=\"true\" href=\"/s/1a33ee2c-ffaa-4cc4-b1a6-446ab35ab0f1/players/1bac514c-b790-4105-8a35-988992d42aac\">Tester 01</a>\u001b[22m\n\u001b[2m  - attempting click action\u001b[22m\n\u001b[2m    2 × waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m      - element is not visible\u001b[22m\n\u001b[2m    - retrying click action\u001b[22m\n\u001b[2m    - waiting 20ms\u001b[22m\n\u001b[2m    2 × waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m      - element is not visible\u001b[22m\n\u001b[2m    - retrying click action\u001b[22m\n\u001b[2m      - wai",
+  "screenshot": "v2-80-FAILED-player-pages.png"
  }
 ]

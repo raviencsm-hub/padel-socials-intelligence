@@ -1,0 +1,18 @@
+[dev] v2 started sets 6404: snapshot engine {'v2-ame': 6404}, exact=False 0.0356, budget-hit reasons 0, max evaluated 17329.0
+   wall-clock latency (this machine, committed-run rerun): runs with slowest suggestion >300 ms: 0.160; >100 ms: 0.980; max 510 ms; p95 mean 86
+   cancelled reservations per session: {'legacy': 0.092, 'v2': 0.075}
+   score distribution by generator: {'independent': {'6-0': 0.121, '6-1': 0.193, '6-2': 0.205, '6-3': 0.187, '6-4': 0.166, '7-5': 0.069, '7-6': 0.06}, 'misspecified': {'6-0': 0.198, '6-1': 0.219, '6-2': 0.179, '6-3': 0.165, '6-4': 0.134, '7-5': 0.062, '7-6': 0.043}}
+   planned minutes mean 39.7 sd 9.9; log-sd 0.243; app model: lognormal median 42 logSd 0.32 mean 44.2; P(planned<=38)=0.490 vs app model 0.377; P(planned>53)=0.106
+   corr(planned minutes, margin) -0.745; |hidden d| mean 0.690; first-keyed != final: 0.0278; corrections that flipped the winner: 197 of 345
+   arrivals late 0.180 (mean lateness 27.6 min, max 50); planned early departure 0.122 (mean at minute 180); unplanned departures 0 by construction; rests per player-session 0.404, mean rest 19.5 min; attendance min 12 max 18
+   sets started per player-session v2: mean 4.20, min 1, share with <=2 starts 0.025; legacy share <=2: 0.059
+   lab calibration tables hold 12407 sets = all finalized sets 12407 (incl. 3200 week-1 sets at exactly 50%); first bin 4296, of which week-1 coin flips 3200
+[heldout] v2 started sets 6378: snapshot engine {'v2-ame': 6378}, exact=False 0.0359, budget-hit reasons 0, max evaluated 17325.0
+   wall-clock latency (this machine, committed-run rerun): runs with slowest suggestion >300 ms: 0.110; >100 ms: 1.000; max 667 ms; p95 mean 89
+   cancelled reservations per session: {'legacy': 0.105, 'v2': 0.1}
+   score distribution by generator: {'independent': {'6-0': 0.12, '6-1': 0.188, '6-2': 0.201, '6-3': 0.191, '6-4': 0.162, '7-5': 0.075, '7-6': 0.062}, 'misspecified': {'6-0': 0.195, '6-1': 0.209, '6-2': 0.189, '6-3': 0.162, '6-4': 0.139, '7-5': 0.066, '7-6': 0.041}}
+   planned minutes mean 39.6 sd 9.9; log-sd 0.243; app model: lognormal median 42 logSd 0.32 mean 44.2; P(planned<=38)=0.492 vs app model 0.377; P(planned>53)=0.105
+   corr(planned minutes, margin) -0.742; |hidden d| mean 0.681; first-keyed != final: 0.0328; corrections that flipped the winner: 225 of 407
+   arrivals late 0.175 (mean lateness 27.7 min, max 50); planned early departure 0.131 (mean at minute 180); unplanned departures 0 by construction; rests per player-session 0.403, mean rest 19.0 min; attendance min 12 max 18
+   sets started per player-session v2: mean 4.17, min 1, share with <=2 starts 0.028; legacy share <=2: 0.061
+   lab calibration tables hold 12412 sets = all finalized sets 12412 (incl. 3185 week-1 sets at exactly 50%); first bin 4307, of which week-1 coin flips 3185

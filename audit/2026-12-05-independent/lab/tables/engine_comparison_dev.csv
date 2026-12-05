@@ -1,0 +1,40 @@
+,legacy,v2
+sessions,400,400
+attendance,15.255,15.255
+sets finalized / session,15.515,15.5025
+sets interrupted / session,2.72,0.5075
+court-min spent on interrupted sets / session,56.71482623,23.4728494875
+booked utilization (any play),0.9298150352916665,0.8716999917222222
+productive utilization (finalized sets only),0.8510444433055556,0.8390988118784722
+"called, not started (court-min)",18.295230325,16.085
+"idle before cutoff, <4 present-ready (court-min)",14.6003320225,15.247780090000001
+"idle before cutoff, >=4 present-ready, all able to finish 38 min (court-min)",2.727045285,0.0
+"idle before cutoff, >=4 present-ready, some leaving <38 min (court-min)",6.337019455,3.709122755
+idle in last 38 min (court-min),8.573547505,57.3341031
+  of which with >=4 present-ready (court-min),0.1521925425,49.4067403775
+"start gap, full-window no-rest (mean)",1.425,0.7975
+sessions with start gap >=2 (lab def),174,26
+"start gap, full-window incl. resters (mean)",1.8075,1.3175
+sessions with start gap >=2 (incl. resters),277,135
+"finalized-set gap, full-window no-rest (mean)",1.3725,0.9525
+"court-minute gap, full-window (mean)",56.864643207499995,36.959372005
+wait per player incl. call time (min),45.31777132104227,56.20791888266142
+  of which after last-start cutoff (min),1.579815529498525,17.431913356112748
+"wait per player, p95 (min)",90.02907294999999,90.7574464
+"longest single wait before a start, mean of session max (min)",46.0047483775,37.5802298425
+"court-min per player-hour present, sd across players",7.802522966733365,6.187068947242393
+dispatches with a strictly dominated waiting player,0.18121613485851895,0.06229337045414999
+dispatches where a waiter of >=10 min more and no more starts was skipped,0.23630343166767007,0.09900817817991996
+same-group share (>=3 of 4 shared previous set),0.3658267275,0.44506184249999997
+  of which straight back on (<=3 min),0.277712115,0.25585525
+identical four as previous set,0.1154301675,0.12347673749999999
+sessions where two players shared >=5 sets,0.565,0.5275
+partner repeats within session / partnerships,0.06128324650397587,0.050905683947532795
+opponent pairs repeated within session,0.3302309548431575,0.3432776677045004
+winning pairs kept together next set,0,0
+"winning pairs both in next set, opposed",3032,2381
+sessions with shared title by victories only,0.46,0.4825
+median finalized set (min),38.02677000000001,37.654621000000006
+planned set length p10/p50/p90 (min),28/38/54,28/38/53
+share of planned sets <= 38 min,0.482177131889224,0.4990630855715178
+blowouts 6-0/6-1 (finalized),0.3567515307766677,0.37719722625383

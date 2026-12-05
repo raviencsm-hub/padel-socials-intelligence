@@ -1,0 +1,84 @@
+{
+  "notice": "Shadow evaluation of a candidate rating model. Not an official rating, not validated, not approved for release. It contains no rating for any player. Predictions were frozen before each session using earlier sessions only.",
+  "modelVersion": "acr-ts-2.0-candidate.1",
+  "parameters": {
+    "sigma0": 0.5,
+    "tau": 0.05,
+    "sigmaMatch": 0.25
+  },
+  "sessions": [
+    {
+      "date": "2026-12-07",
+      "sets": 18,
+      "evidenceSetsBefore": 0,
+      "converged": true,
+      "covarianceValid": false,
+      "scored": 18,
+      "meanLogLoss": 0.6931471805599453
+    }
+  ],
+  "scoredSets": 18,
+  "priorOnlySets": 18,
+  "meanLogLoss": 0.6931471805599453,
+  "coinFlipLogLoss": 0.6931471805599453,
+  "brier": 0.25,
+  "favouriteWinRate": null,
+  "informativeSets": 0,
+  "calibration": [
+    {
+      "from": 0.5,
+      "to": 0.55,
+      "sets": 18,
+      "meanPredicted": 0.5,
+      "observed": 0.5
+    },
+    {
+      "from": 0.55,
+      "to": 0.6,
+      "sets": 0,
+      "meanPredicted": null,
+      "observed": null
+    },
+    {
+      "from": 0.6,
+      "to": 0.65,
+      "sets": 0,
+      "meanPredicted": null,
+      "observed": null
+    },
+    {
+      "from": 0.65,
+      "to": 0.7,
+      "sets": 0,
+      "meanPredicted": null,
+      "observed": null
+    },
+    {
+      "from": 0.7,
+      "to": 0.8,
+      "sets": 0,
+      "meanPredicted": null,
+      "observed": null
+    },
+    {
+      "from": 0.8,
+      "to": 0.9,
+      "sets": 0,
+      "meanPredicted": null,
+      "observed": null
+    },
+    {
+      "from": 0.9,
+      "to": 1,
+      "sets": 0,
+      "meanPredicted": null,
+      "observed": null
+    }
+  ],
+  "evidenceClasses": {
+    "provisional": 17,
+    "developing": 0,
+    "established": 0
+  },
+  "enoughData": false
+}
