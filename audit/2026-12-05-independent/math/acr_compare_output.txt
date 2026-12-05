@@ -1,0 +1,141 @@
+empty_prior                      my-ts 1.11e-16 my-ref 2.22e-16 ts-ref 1.11e-16 conv=True cov=True
+first_6-4                        my-ts 4.44e-16 my-ref 2.22e-16 ts-ref 3.33e-16 conv=True cov=True
+blowout_6-0                      my-ts 2.96e-14 my-ref 2.92e-14 ts-ref 4.44e-16 conv=True cov=True
+narrow_7-6                       my-ts 5.87e-11 my-ref 5.87e-11 ts-ref 2.22e-16 conv=True cov=True
+narrow_loss_6-7                  my-ts 5.87e-11 my-ref 5.87e-11 ts-ref 1.11e-16 conv=True cov=True
+repeat_partners_x5               my-ts 6.66e-16 my-ref 4.02e-11 ts-ref 4.02e-11 conv=True cov=True
+repeat_partners_x12_weeks        my-ts 5.11e-14 my-ref 4.80e-15 ts-ref 5.48e-14 conv=True cov=True
+W3_crosspair                     my-ts 3.30e-10 my-ref 3.30e-10 ts-ref 3.33e-16 conv=True cov=True
+newcomer_pre                     my-ts 3.91e-10 my-ref 2.53e-10 ts-ref 1.39e-10 conv=True cov=True
+newcomer_post                    my-ts 5.06e-10 my-ref 4.86e-10 ts-ref 2.02e-11 conv=True cov=True
+disconnected_g1_only             my-ts 1.89e-15 my-ref 1.55e-15 ts-ref 1.55e-15 conv=True cov=True
+disconnected_g1_g2               my-ts 1.87e-11 my-ref 5.25e-10 ts-ref 5.25e-10 conv=True cov=True
+disconnected_g1_g2changed        my-ts 1.14e-11 my-ref 1.14e-11 ts-ref 3.89e-15 conv=True cov=True
+connected_later                  my-ts 2.26e-11 my-ref 3.62e-10 ts-ref 3.62e-10 conv=True cov=True
+correction_before                my-ts 3.51e-10 my-ref 6.14e-10 ts-ref 2.63e-10 conv=True cov=True
+correction_after                 my-ts 3.50e-10 my-ref 1.55e-15 ts-ref 3.50e-10 conv=True cov=True
+correction_fresh_equiv           my-ts 3.50e-10 my-ref 1.55e-15 ts-ref 3.50e-10 conv=True cov=True
+void_removed                     my-ts 3.19e-10 my-ref 3.56e-11 ts-ref 3.54e-10 conv=True cov=True
+inactivity_asof0                 my-ts 3.30e-10 my-ref 3.30e-10 ts-ref 3.33e-16 conv=True cov=True
+inactivity_asof1                 my-ts 3.19e-10 my-ref 3.56e-11 ts-ref 3.54e-10 conv=True cov=True
+inactivity_asof10                my-ts 8.45e-12 my-ref 8.45e-12 ts-ref 5.00e-16 conv=True cov=True
+inactivity_asof52                my-ts 6.73e-10 my-ref 3.25e-10 ts-ref 7.08e-10 conv=True cov=True
+inactivity_asof200               my-ts 3.17e-06 my-ref 3.17e-06 ts-ref 3.54e-10 conv=True cov=True
+inactive_indirect_wk1only        my-ts 2.94e-15 my-ref 3.89e-16 ts-ref 2.94e-15 conv=True cov=True
+inactive_indirect_both           my-ts 3.89e-15 my-ref 1.11e-15 ts-ref 3.94e-15 conv=True cov=True
+no_ceiling_40_blowouts           my-ts 1.02e-14 my-ref 4.77e-14 ts-ref 3.77e-14 conv=True cov=True
+same_week_multi_session          my-ts 8.46e-12 my-ref 8.46e-12 ts-ref 2.22e-16 conv=True cov=True
+dup_result_diff_id               my-ts 6.10e-11 my-ref 6.10e-11 ts-ref 4.44e-16 conv=True cov=True
+
+empty_prior
+   R   {'A': 1.0, 'B': 1.0, 'C': 1.0, 'D': 1.0}
+   sd  {'A': 0.5, 'B': 0.5, 'C': 0.5, 'D': 0.5}  weak []
+   pred [0.5] dvar [1]
+first_6-4
+   R   {'A': 1.072, 'B': 1.072, 'C': 0.933, 'D': 0.933}
+   sd  {'A': 0.456, 'B': 0.456, 'C': 0.456, 'D': 0.456}  weak ['A', 'B', 'C', 'D']
+   pred [0.629, 0.5] dvar [0.3227, 1.0]
+blowout_6-0
+   R   {'A': 1.371, 'B': 1.371, 'C': 0.73, 'D': 0.73}
+   sd  {'A': 0.469, 'B': 0.469, 'C': 0.469, 'D': 0.469}  weak ['A', 'B', 'C', 'D']
+   pred [0.9069] dvar [0.5184]
+narrow_7-6
+   R   {'A': 1.029, 'B': 1.029, 'C': 0.972, 'D': 0.972}
+   sd  {'A': 0.452, 'B': 0.452, 'C': 0.452, 'D': 0.452}  weak ['A', 'B', 'C', 'D']
+   pred [0.5555] dvar [0.2729]
+narrow_loss_6-7
+   R   {'A': 0.972, 'B': 0.972, 'C': 1.029, 'D': 1.029}
+   sd  {'A': 0.452, 'B': 0.452, 'C': 0.452, 'D': 0.452}  weak ['A', 'B', 'C', 'D']
+   pred [0.4445] dvar [0.2729]
+repeat_partners_x5
+   R   {'A': 1.171, 'B': 1.171, 'C': 0.854, 'D': 0.854}
+   sd  {'A': 0.44, 'B': 0.44, 'C': 0.44, 'D': 0.44}  weak ['A', 'B', 'C', 'D']
+   pred [0.8168, 0.5] dvar [0.1005, 1.0]
+repeat_partners_x12_weeks
+   R   {'A': 1.184, 'B': 1.184, 'C': 0.845, 'D': 0.845}
+   sd  {'A': 0.443, 'B': 0.443, 'C': 0.443, 'D': 0.443}  weak ['A', 'B', 'C', 'D']
+   pred [0.8451, 0.5] dvar [0.0535, 1.03]
+W3_crosspair
+   R   {'A': 1.665, 'B': 0.837, 'C': 0.953, 'D': 0.753}
+   sd  {'A': 0.369, 'B': 0.369, 'C': 0.369, 'D': 0.369}  weak []
+   pred [0.774, 0.7007] dvar [0.3875, 0.35]
+newcomer_pre
+   R   {'A': 1.457, 'B': 1.025, 'C': 0.938, 'D': 0.713}
+   sd  {'A': 0.323, 'B': 0.323, 'C': 0.323, 'D': 0.323}  weak []
+   pred [0.6736, 0.6793, 0.3567] dvar [0.4611, 0.45, 0.8054]
+newcomer_post
+   R   {'A': 1.458, 'B': 0.995, 'C': 0.912, 'D': 0.703, 'N': 1.073}
+   sd  {'A': 0.323, 'B': 0.305, 'C': 0.307, 'D': 0.319, 'N': 0.434}  weak []
+   pred [0.7523, 0.2248] dvar [0.2505, 0.359]
+disconnected_g1_only
+   R   {'A': 1.344, 'B': 1.036, 'C': 0.855, 'D': 0.84}
+   sd  {'A': 0.356, 'B': 0.356, 'C': 0.356, 'D': 0.356}  weak []
+   pred [0.7726] dvar [0.3975]
+disconnected_g1_g2
+   R   {'A': 1.344, 'B': 1.036, 'C': 0.855, 'D': 0.84, 'E': 1.412, 'F': 1.125, 'G': 0.889, 'H': 0.708}
+   sd  {'A': 0.356, 'B': 0.356, 'C': 0.356, 'D': 0.356, 'E': 0.42, 'F': 0.42, 'G': 0.42, 'H': 0.42}  weak ['E', 'F', 'G', 'H']
+   pred [0.7726, 0.4505, 0.8433] dvar [0.3975, 0.717, 0.4506]
+disconnected_g1_g2changed
+   R   {'A': 1.344, 'B': 1.036, 'C': 0.855, 'D': 0.84, 'E': 0.516, 'F': 1.221, 'G': 1.544, 'H': 1.028}
+   sd  {'A': 0.356, 'B': 0.356, 'C': 0.356, 'D': 0.356, 'E': 0.382, 'F': 0.382, 'G': 0.382, 'H': 0.382}  weak []
+   pred [0.7726, 0.7746] dvar [0.3975, 0.717]
+connected_later
+   R   {'A': 1.408, 'B': 0.989, 'C': 0.875, 'D': 0.82, 'E': 1.522, 'F': 1.043, 'G': 0.888, 'H': 0.71}
+   sd  {'A': 0.352, 'B': 0.352, 'C': 0.35, 'D': 0.35, 'E': 0.387, 'F': 0.387, 'G': 0.382, 'H': 0.382}  weak ['A', 'B', 'C', 'D', 'E', 'F', 'G', 'H']
+   pred [0.4508, 0.8781] dvar [0.727, 0.3675]
+correction_before
+   R   {'A': 1.619, 'B': 0.813, 'C': 0.981, 'D': 0.774}
+   sd  {'A': 0.357, 'B': 0.357, 'C': 0.357, 'D': 0.357}  weak []
+   pred [0.7602] dvar [0.2187]
+correction_after
+   R   {'A': 1.476, 'B': 0.741, 'C': 1.076, 'D': 0.849}
+   sd  {'A': 0.356, 'B': 0.356, 'C': 0.356, 'D': 0.356}  weak []
+   pred [0.5924] dvar [0.2089]
+correction_fresh_equiv
+   R   {'A': 1.476, 'B': 0.741, 'C': 1.076, 'D': 0.849}
+   sd  {'A': 0.356, 'B': 0.356, 'C': 0.356, 'D': 0.356}  weak []
+   pred [0.5924] dvar [0.2089]
+void_removed
+   R   {'A': 1.665, 'B': 0.837, 'C': 0.953, 'D': 0.753}
+   sd  {'A': 0.372, 'B': 0.372, 'C': 0.372, 'D': 0.372}  weak []
+   pred [0.7726] dvar [0.3975]
+inactivity_asof0
+   R   {'A': 1.665, 'B': 0.837, 'C': 0.953, 'D': 0.753}
+   sd  {'A': 0.369, 'B': 0.369, 'C': 0.369, 'D': 0.369}  weak []
+   pred [0.774, 0.7007] dvar [0.3875, 0.35]
+inactivity_asof1
+   R   {'A': 1.665, 'B': 0.837, 'C': 0.953, 'D': 0.753}
+   sd  {'A': 0.372, 'B': 0.372, 'C': 0.372, 'D': 0.372}  weak []
+   pred [0.7726, 0.6994] dvar [0.3975, 0.36]
+inactivity_asof10
+   R   {'A': 1.665, 'B': 0.837, 'C': 0.953, 'D': 0.753}
+   sd  {'A': 0.401, 'B': 0.401, 'C': 0.401, 'D': 0.401}  weak []
+   pred [0.7605, 0.6893] dvar [0.4875, 0.45]
+inactivity_asof52
+   R   {'A': 1.665, 'B': 0.837, 'C': 0.953, 'D': 0.753}
+   sd  {'A': 0.516, 'B': 0.516, 'C': 0.516, 'D': 0.516}  weak []
+   pred [0.7196, 0.6565] dvar [0.9075, 0.87]
+inactivity_asof200
+   R   {'A': 1.665, 'B': 0.837, 'C': 0.953, 'D': 0.753}
+   sd  {'A': 0.798, 'B': 0.798, 'C': 0.798, 'D': 0.798}  weak []
+   pred [0.6546, 0.6076] dvar [2.3875, 2.35]
+inactive_indirect_wk1only
+   R   {'A': 1.12, 'B': 1.12, 'C': 0.893, 'D': 0.893}
+   sd  {'A': 0.46, 'B': 0.46, 'C': 0.46, 'D': 0.46}  weak ['A', 'B', 'C', 'D']
+   pred [0.6994] dvar [0.36]
+inactive_indirect_both
+   R   {'A': 1.265, 'B': 1.265, 'C': 1.995, 'D': 0.665, 'E': 0.75, 'F': 0.633}
+   sd  {'A': 0.456, 'B': 0.456, 'C': 0.36, 'D': 0.36, 'E': 0.388, 'F': 0.388}  weak ['A', 'B']
+   pred [0.5872] dvar [0.3349]
+no_ceiling_40_blowouts
+   R   {'A': 6.036, 'B': 1.0, 'C': 1.0, 'D': 0.166}
+   sd  {'A': 0.412, 'B': 0.412, 'C': 0.412, 'D': 0.412}  weak ['A', 'B', 'C', 'D']
+   pred [1.0] dvar [0.2698]
+same_week_multi_session
+   R   {'A': 1.029, 'B': 1.354, 'C': 0.698, 'D': 1.029}
+   sd  {'A': 0.358, 'B': 0.358, 'C': 0.358, 'D': 0.358}  weak []
+   pred [0.774] dvar [0.3875]
+dup_result_diff_id
+   R   {'A': 1.229, 'B': 1.229, 'C': 0.814, 'D': 0.814}
+   sd  {'A': 0.451, 'B': 0.451, 'C': 0.451, 'D': 0.451}  weak ['A', 'B', 'C', 'D']
+   pred [0.849] dvar [0.249]

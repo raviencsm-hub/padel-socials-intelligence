@@ -1,0 +1,47 @@
+PASS  A1 completed ranked 6-3: each winner exactly 1, losers 0  :: {"p01":1,"p02":1,"p03":0,"p04":0}
+PASS  A2 interrupted/abandoned set: no points; result/correction refused  :: ERR(invalid_state) ERR(invalid_state)
+PASS  A3 pending result gives 0; recorded gives 2 total; duplicate record refused  :: 2 4 ERR(already_recorded)
+PASS  A4 illegal scores 6-5,7-4,6-6,8-6,5-3,-1-6,6.5-3 all refused  :: ERR(invalid_score) ERR(invalid_score) ERR(invalid_score) ERR(invalid_score) ERR(invalid_score) ERR(invalid_score) ERR(invalid_score)
+PASS  A4b completing the same match twice refused  :: ERR(already_completed)
+PASS  A5 winner flip moves the point, total unchanged  :: {"p02":2,"p05":1,"p06":1,"p08":1,"p01":1,"p07":0,"p03":0,"p04":0}
+PASS  A5b repeated identical / score-only corrections do not add points
+PASS  A6 void removes 2 points; double void no further change; correction after void restores exactly 2  :: 4 4 6
+      (A7 setup reserve on court ending at min 100 at min 146: ERR(availability_changed))
+PASS  A8 corrections refused while closed; 3 reopen/flip/close cycles keep total constant  :: ERR(session_closed) total 6 vs 6
+PASS  A9 replay of shuffled (reversed) log gives identical points
+PASS  A9b a duplicated match.completed / result.recorded event in the log is rejected, not double counted  :: ERR(invalid_state) ERR(invalid_state)
+PASS  A9c the very same event delivered twice (same id/seq) is rejected  :: ERR(invalid_state)
+      (A9d a duplicated result.corrected event is accepted as one more revision; total points 6)
+PASS  A10 completion exactly at boundary counts (2), in approved extension counts (2), 0.06 s past boundary = overrun, no points  :: 4 0 completion=overrun
+PASS  A10b an overrun set stays without points even after a correction is recorded  :: ok
+PASS  A10c independent recount agrees on boundary cases  :: 2 0
+PASS  A11 coach/unranked set: no competition match, result refused  :: ERR(invalid_state)
+PASS  A12 participation correction: point moves from the wrongly named player to the real one, total 2  :: ok {"p02":1,"p05":1,"p03":0,"p04":0}
+PASS  A12b recount agrees  :: {"p05":{"points":1,"played":1,"rank":1},"p02":{"points":1,"played":1,"rank":1},"p03":{"points":0,"played":1,"rank":3},"p04":{"points":0,"played":1,"rank":3}}
+PASS  B S1-legacy-12x3: app standings == independent recount (points, played, rank; per session and season; season = sum of sessions)  :: season points 74, champions p03, ties at rank1=1
+PASS  B S1-legacy-12x3: removing session 1 leaves no residue (0 of its sets, total 48 == 48); a session's board is independent of other sessions
+      S1-legacy-12x3-s1: events 74, ranked started 14, interrupted 0, counted sets app 13 / recount 13, points app 26 recount 26, v2Error=null
+      S1-legacy-12x3-s2: events 70, ranked started 14, interrupted 0, counted sets app 13 / recount 13, points app 26 recount 26, v2Error=null
+      S1-legacy-12x3-s3: events 72, ranked started 12, interrupted 0, counted sets app 11 / recount 11, points app 22 recount 22, v2Error=null
+PASS  B S2-v2-17x3: app standings == independent recount (points, played, rank; per session and season; season = sum of sessions)  :: season points 114, champions p17, ties at rank1=1
+PASS  B S2-v2-17x3: removing session 1 leaves no residue (0 of its sets, total 86 == 86); a session's board is independent of other sessions
+      S2-v2-17x3-s1: events 107, ranked started 15, interrupted 0, counted sets app 14 / recount 14, points app 28 recount 28, v2Error=null
+      S2-v2-17x3-s2: events 93, ranked started 14, interrupted 0, counted sets app 13 / recount 13, points app 26 recount 26, v2Error=null
+      S2-v2-17x3-s3: events 110, ranked started 16, interrupted 1, counted sets app 14 / recount 14, points app 28 recount 28, v2Error=null
+      S2-v2-17x3-s4: events 100, ranked started 17, interrupted 0, counted sets app 16 / recount 16, points app 32 recount 32, v2Error=null
+PASS  B S3-v2-9x2-loss: app standings == independent recount (points, played, rank; per session and season; season = sum of sessions)  :: season points 40, champions p08, ties at rank1=1
+PASS  B S3-v2-9x2-loss: removing session 1 leaves no residue (0 of its sets, total 22 == 22); a session's board is independent of other sessions
+      S3-v2-9x2-loss-s1: events 69, ranked started 10, interrupted 0, counted sets app 9 / recount 9, points app 18 recount 18, v2Error=null
+      S3-v2-9x2-loss-s2: events 51, ranked started 6, interrupted 1, counted sets app 4 / recount 4, points app 8 recount 8, v2Error=null
+      S3-v2-9x2-loss-s3: events 63, ranked started 10, interrupted 2, counted sets app 7 / recount 7, points app 14 recount 14, v2Error=null
+PASS  C1 W8: A (5 of 7) is champion over B (4 of 5, 80%)
+PASS  C2 order wins > exact win rate > exact avg differential; shared places (1,1,..)  :: {"P":1,"T":1,"q1":1,"q8":1,"q9":1,"r1":1,"q4":7,"U":8,"r4":8,"R":10,"r5":11,"r6":11,"q5":13,"q6":13,"q2":15,"q3":15,"q7":15,"r2":15,"r3":15}
+PASS  C3 opposition tie-break skipped for the entire tied group when any member lacks it  :: {"A":1,"B":1,"E":1,"F":1,"I":1,"J":1,"C":7,"D":7,"G":7,"H":7,"K":7,"L":7}
+PASS  C3b opposition tie-break applies when all tied have it (A beat stronger opposition)  :: {"A":1,"B":1,"E":3,"F":3,"C":5,"D":5,"G":5,"H":5}
+      (C4 opposition tolerance 1e-9 is pairwise, hence non-transitive: W0,W1,W2 with opposition 0, 0.9e-9, 1.8e-9 get ranks {"W1":1,"W2":1,"W0":3})
+PASS  C5 performance board: 12 sets over 3 sessions qualifies; 11 sets or 2 sessions do not  :: A
+PASS  C5b nobody qualifies -> empty board (no champion), requirement not lowered
+PASS  C6 the same match id twice is rejected by the board
+PASS  C7 zero-match player is listed as unranked, not ranked by rate
+
+0 failed checks

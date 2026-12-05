@@ -1,0 +1,50 @@
+F1 equal waits, opening: order seedA   = p04 p06 p05 p09 p03 p07 p02 p01 p08
+F1                       order seedA(2)= p04 p06 p05 p09 p03 p07 p02 p01 p08  identical=true
+F1                       order seedB   = p06 p08 p05 p03 p01 p07 p09 p04 p02
+F1 propose twice identical=true  teams p02+p03 v p05+p08 exact=true evaluated=126 pool=9 mandatory=0
+F1b first pairing of 4 identical players over 200 different session seeds: [["p01+p02 v p03+p04",200]]
+F1c 8 identical players, 1 court, 200 seeds: quartet varies by seed, pairing inside quartet: [["lowest two ids partner",200]]
+F2 3 players, 2 courts free at once: 0 match(es) on courts [], exact=true, waiting_reason=only 3 player(s) available; a set needs four, left out=3
+F2 4 players, 2 courts free at once: 1 match(es) on courts [1], exact=true, waiting_reason=null, left out=0
+F2 5 players, 2 courts free at once: 1 match(es) on courts [1], exact=true, waiting_reason=null, left out=1
+F2 7 players, 2 courts free at once: 1 match(es) on courts [1], exact=true, waiting_reason=null, left out=3
+F2 8 players, 2 courts free at once: 2 match(es) on courts [2,1], exact=true, waiting_reason=null, left out=0
+F2 9 players, 2 courts free at once: 2 match(es) on courts [2,1], exact=true, waiting_reason=null, left out=1
+F3 after set 1 (p01-p04 played, p05-p08 waited 30 min, 'late' arrives at 30): order p07 p08 p06 p05 late p01 p02 p03 p04
+     tier p05: [0, 0, 0, 0, 1, 2, 3, 6, 0, 0, 0, 0]  (prot,skips,protWait,protSince,noStart,matchDebtB,timeDebtB,waitB,-consec,incomplete,open1,open2)
+     tier late: [0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0]  (prot,skips,protWait,protSince,noStart,matchDebtB,timeDebtB,waitB,-consec,incomplete,open1,open2)
+     tier p01: [0, 0, 0, 0, 0, -2, -3, 0, -1, 0, 0, 0]  (prot,skips,protWait,protSince,noStart,matchDebtB,timeDebtB,waitB,-consec,incomplete,open1,open2)
+     proposal: p05,p06,p07,p08 mandatory= pool=p07,p08,p06,p05
+     => the late arrival (0 min waited) is in the SAME 'no start yet' tier as four players who waited 30 min, separated only by match-debt bucket: p05 debt=1/2 vs late=0
+F3b 9 players/1 court: set1 p02,p04,p06,p09; set2 p01,p03,p05,p08; never-played after two dispatches: p07 (skips 1)
+     at 60: order p07 late p02 p09 p06 p04 p05 p08 p01 p03 ; protected: p07
+F4 return from rest: p05 waited 30, rested, returned at 60: tier [0, 0, 0, 0, 1, 2, 4, 0, 0, 0, 0, 0] wait=0 eStarts=2/3 eTime=20 order p05 p04 p06 p02 p01 p03
+F5 cutoff 38:00.000 left: startable=["1"] idle=awaiting organizer approval
+F5 cutoff 37:59.999 left: startable=[] idle=too close to the end of the booking for a full set
+F5 cutoff 38:00.001 left: startable=["1"] idle=awaiting organizer approval
+F5b booking entered as two back-to-back windows 0-120 and 120-240: at minute 90 startable=[] reason=too close to the end of the booking for a full set
+F5c planned departure at 100: assignable at 62.0 -> true, at 62.001 -> false
+F5d conservative duration: 29 samples of 50 min -> 38; 30 samples of 50 -> 50  (FreSession fixes cutoff at construction: 38 min)
+F6 9 players, 2 courts start at the same instant. One batch call: p09 skips=1 protected=false dispatches=1 eStarts=8/9
+F6 same instant, but applied one match at a time (how SessionEngine.mirror applies match.started): p09 skips=2 protected=true dispatches=2 eStarts=8/9
+F7 grace 2 min: expire at 1:59.999 -> []; at 2:00.000 -> ["g"]
+     after expiry: statuses waiting,waiting,waiting,waiting starts 0,0,0,0 eStarts 0 wait(min) 2 dispatches 0
+F8 court 2 lost while reserved: match state canceled; players back to waiting,waiting,waiting,waiting; starts 0; startable []
+     30 min later with 1 court for 8: p05 eTime=16 (should be 0.5/min*30 + first minute) ; p05 tier [0, 0, 0, 0, 1, 2, 3, 6, 0, 0, 0, 0]
+A1 winners split (same four return): p01+p03 v p02+p04 objective=[0,0,0,0.800858281] relaxations=[]
+A1 fallback: p01+p03 v p02+p04 approx='deterministic fairness-first fallback' relax=[]
+A2 4 players only, set just finished: at release instant: selected p01,p02,p03,p04 objective[-winRepeat,continuation,-loseRepeat,Q]=[0,2,0,0.800858281] pool=p03,p02,p01,p04
+A2                                     1 ms later:        selected p01,p02,p03,p04 objective[-winRepeat,continuation,-loseRepeat,Q]=[0,0,0,0.800858281] pool=p03,p02,p01,p04
+A3 6 players/1 court after set 1, 100 seeds: waiting p05,p06 always selected; the 2 other places go to winners 200/200 when proposed at the release instant, 95/200 when proposed 1 s later (winner continuation only fires at the exact release millisecond)
+A4 brute force (all subsets x partitions x pairings of ALL assignable players, full 11.8 key) vs propose(exhaustive): 400 random states (5-10 players, 1-2 courts); identical optimum 400; fairness-tier vector differs 0; lower objective differs 0
+A4 bounded exchange search forced on the same states: optimum reached 400/400, worse 0
+A5 opening, 12 players/3 courts, app limits (20,000 / 300 ms): exact=true evaluated=5775 pool=12 wall=125ms repeat-identical=true reason='null'
+A5 opening, 16 players/3 courts, app limits (20,000 / 300 ms): exact=false evaluated=4681 pool=16 wall=256ms repeat-identical=true reason='10510500 candidate assignments exceed the exhaustive limit of 20000; bounded exchange search used'
+A5 opening, 16 players/4 courts, app limits (20,000 / 300 ms): exact=false evaluated=4287 pool=16 wall=261ms repeat-identical=true reason='2627625 candidate assignments exceed the exhaustive limit of 20000; bounded exchange search used'
+A5 opening, 20 players/4 courts, app limits (20,000 / 300 ms): exact=false evaluated=1871 pool=20 wall=300ms repeat-identical=true reason='12730843125 candidate assignments exceed the exhaustive limit of 20000; bounded exchange search used; time budget reached'
+A5 opening, 20 players/5 courts, app limits (20,000 / 300 ms): exact=false evaluated=1722 pool=20 wall=300ms repeat-identical=true reason='2546168625 candidate assignments exceed the exhaustive limit of 20000; bounded exchange search used; time budget reached'
+A5 opening, 13 players/3 courts, app limits (20,000 / 300 ms): exact=false evaluated=3325 pool=13 wall=112ms repeat-identical=true reason='75075 candidate assignments exceed the exhaustive limit of 20000; bounded exchange search used'
+A5 opening, 9 players/2 courts, app limits (20,000 / 300 ms): exact=true evaluated=315 pool=9 wall=26ms repeat-identical=true reason='null'
+A5b 12/3 with a 5 ms budget: exact=false reason='exhaustive search stopped at the 5 ms budget after 256 of 5775 assignments'
+A5b same input 8 times under the wall-clock budget: 1 distinct proposals; evaluated counts 256,256,256,256,256,256,256,256
+A5c counted clock, budget hit after 1 reading: evaluated=256 exact=false first group=p01,p02,p03,p07 (enumeration prefix: lowest ids first)

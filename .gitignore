@@ -21,3 +21,7 @@ lab/runs/*/trajectories.csv
 lab/runs/*/failures.csv
 lab/runs/replay-*/
 lab/runs/smoke/
+
+# Independent audit: bulky raw outputs and scratch copies stay local
+audit/**/raw/
+audit/**/mut/

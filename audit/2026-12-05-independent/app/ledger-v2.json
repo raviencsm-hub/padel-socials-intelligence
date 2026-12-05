@@ -1,0 +1,5582 @@
+{
+ "sets": [
+  {
+   "id": 1,
+   "court": 3,
+   "teamA": [
+    "Tester 07",
+    "Tester 06"
+   ],
+   "teamB": [
+    "Tester 10",
+    "Tester 12"
+   ],
+   "reservedAt": 1796608835842,
+   "suggested": [
+    [
+     "Tester 07",
+     "Tester 06"
+    ],
+    [
+     "Tester 10",
+     "Tester 12"
+    ]
+   ],
+   "mode": "approved",
+   "teamsReason": null,
+   "status": "completed",
+   "history": [
+    "corrected 6-3 -> 6-4 at 11:50"
+   ],
+   "startedAt": 1796608836081,
+   "plannedMin": 34,
+   "endAt": 1796610840000,
+   "endedAt": 1796610841014,
+   "score": [
+    6,
+    4
+   ]
+  },
+  {
+   "id": 2,
+   "court": 1,
+   "teamA": [
+    "Tester 11",
+    "Tester 04"
+   ],
+   "teamB": [
+    "Tester 02",
+    "Tester 01"
+   ],
+   "reservedAt": 1796608837030,
+   "suggested": [
+    [
+     "Tester 11",
+     "Tester 02"
+    ],
+    [
+     "Tester 04",
+     "Tester 01"
+    ]
+   ],
+   "mode": "pairs-changed",
+   "teamsReason": null,
+   "status": "completed",
+   "history": [
+    "winner flipped 4-6 -> 6-4 at 11:50"
+   ],
+   "startedAt": 1796608837226,
+   "plannedMin": 34,
+   "endAt": 1796610840000,
+   "endedAt": 1796610840581,
+   "score": [
+    6,
+    4
+   ]
+  },
+  {
+   "id": 3,
+   "court": 2,
+   "teamA": [
+    "Tester 09",
+    "Tester 03"
+   ],
+   "teamB": [
+    "Tester 08",
+    "Tester 05"
+   ],
+   "reservedAt": 1796608837397,
+   "startedAt": 1796608837397,
+   "suggested": [
+    [
+     "Tester 09",
+     "Tester 03"
+    ],
+    [
+     "Tester 08",
+     "Tester 05"
+    ]
+   ],
+   "mode": "approved",
+   "status": "completed",
+   "history": [
+    "Reserve was double-tapped: the second tap started the set"
+   ],
+   "plannedMin": 29,
+   "endAt": 1796610540000,
+   "endedAt": 1796610540686,
+   "score": [
+    7,
+    5
+   ]
+  },
+  {
+   "id": 4,
+   "court": 2,
+   "teamA": [
+    "Tester 13",
+    "Tester 14"
+   ],
+   "teamB": [
+    "Tester 15",
+    "Tester 08"
+   ],
+   "reservedAt": 1796610541386,
+   "suggested": [
+    [
+     "Tester 13",
+     "Tester 14"
+    ],
+    [
+     "Tester 15",
+     "Tester 08"
+    ]
+   ],
+   "mode": "approved",
+   "teamsReason": null,
+   "status": "completed",
+   "history": [],
+   "startedAt": 1796610541585,
+   "plannedMin": 31,
+   "endAt": 1796612400000,
+   "endedAt": 1796612400536,
+   "score": [
+    6,
+    1
+   ]
+  },
+  {
+   "id": 5,
+   "court": 4,
+   "teamA": [
+    "Tester 09",
+    "Tester 16"
+   ],
+   "teamB": [
+    "Tester 03",
+    "Tester 05"
+   ],
+   "reservedAt": 1796610691140,
+   "suggested": [
+    [
+     "Tester 09",
+     "Tester 16"
+    ],
+    [
+     "Tester 03",
+     "Tester 05"
+    ]
+   ],
+   "mode": "approved",
+   "teamsReason": null,
+   "status": "completed",
+   "history": [],
+   "startedAt": 1796610691345,
+   "plannedMin": 27,
+   "endAt": 1796612280000,
+   "endedAt": 1796612281205,
+   "score": [
+    6,
+    7
+   ]
+  },
+  {
+   "id": 6,
+   "court": 1,
+   "teamA": [
+    "Tester 07",
+    "Tester 10"
+   ],
+   "teamB": [
+    "Tester 04",
+    "Tester 01"
+   ],
+   "reservedAt": 1796610843058,
+   "suggested": [
+    [
+     "Tester 07",
+     "Tester 10"
+    ],
+    [
+     "Tester 04",
+     "Tester 01"
+    ]
+   ],
+   "mode": "approved",
+   "teamsReason": null,
+   "status": "completed",
+   "history": [],
+   "startedAt": 1796610843222,
+   "plannedMin": 38,
+   "endAt": 1796613120000,
+   "endedAt": 1796613120533,
+   "score": [
+    2,
+    6
+   ]
+  },
+  {
+   "id": 7,
+   "court": 3,
+   "teamA": [
+    "Tester 06",
+    "Tester 16"
+   ],
+   "teamB": [
+    "Tester 12",
+    "Tester 09"
+   ],
+   "reservedAt": 1796612282328,
+   "suggested": [
+    [
+     "Tester 06",
+     "Tester 12"
+    ],
+    [
+     "Tester 09",
+     "Tester 02"
+    ]
+   ],
+   "mode": "override",
+   "status": "completed",
+   "history": [],
+   "overrideReason": "Tester asked to play with a friend",
+   "startedAt": 1796612282724,
+   "plannedMin": 24,
+   "endAt": 1796613720000,
+   "endedAt": 1796613720559,
+   "score": [
+    6,
+    4
+   ]
+  },
+  {
+   "id": 8,
+   "court": 2,
+   "teamA": [
+    "Tester 13",
+    "Tester 02"
+   ],
+   "teamB": [
+    "Tester 14",
+    "Tester 05"
+   ],
+   "reservedAt": 1796612401205,
+   "suggested": [
+    [
+     "Tester 13",
+     "Tester 02"
+    ],
+    [
+     "Tester 14",
+     "Tester 05"
+    ]
+   ],
+   "mode": "approved",
+   "teamsReason": null,
+   "status": "completed",
+   "history": [],
+   "startedAt": 1796612401406,
+   "plannedMin": 33,
+   "endAt": 1796614380000,
+   "endedAt": 1796614380615,
+   "score": [
+    7,
+    6
+   ]
+  },
+  {
+   "id": 9,
+   "court": 4,
+   "teamA": [
+    "Tester 17 New",
+    "Tester 15"
+   ],
+   "teamB": [
+    "Tester 03",
+    "Tester 08"
+   ],
+   "reservedAt": 1796612702046,
+   "suggested": [
+    [
+     "Tester 17 New",
+     "Tester 15"
+    ],
+    [
+     "Tester 03",
+     "Tester 08"
+    ]
+   ],
+   "mode": "approved",
+   "teamsReason": null,
+   "status": "completed",
+   "history": [],
+   "startedAt": 1796612702222,
+   "plannedMin": 28,
+   "endAt": 1796614380000,
+   "endedAt": 1796614380987,
+   "score": [
+    0,
+    6
+   ]
+  },
+  {
+   "id": 10,
+   "court": 1,
+   "teamA": [
+    "Tester 07",
+    "Tester 11"
+   ],
+   "teamB": [
+    "Tester 10",
+    "Tester 04"
+   ],
+   "reservedAt": 1796613121203,
+   "suggested": [
+    [
+     "Tester 07",
+     "Tester 11"
+    ],
+    [
+     "Tester 10",
+     "Tester 04"
+    ]
+   ],
+   "mode": "approved",
+   "teamsReason": null,
+   "status": "interrupted",
+   "history": [],
+   "startedAt": 1796613121419,
+   "plannedMin": 36,
+   "endAt": 1796615280000,
+   "endedAt": 1796615280904,
+   "score": null,
+   "interruptReason": "Player injury (audit)"
+  },
+  {
+   "id": 11,
+   "court": 3,
+   "teamA": [
+    "Tester 06",
+    "Tester 16"
+   ],
+   "teamB": [
+    "Tester 09",
+    "Tester 01"
+   ],
+   "reservedAt": 1796613721265,
+   "suggested": [
+    [
+     "Tester 06",
+     "Tester 12"
+    ],
+    [
+     "Tester 09",
+     "Tester 01"
+    ]
+   ],
+   "mode": "approved",
+   "teamsReason": null,
+   "status": "completed",
+   "history": [
+    "before start: Tester 12 swapped out for Tester 16",
+    "score entered late at 11:55 (Confirm double-tapped)"
+   ],
+   "startedAt": 1796613722228,
+   "plannedMin": 30,
+   "endAt": 1796615520000,
+   "endedAt": 1796615520556,
+   "score": [
+    6,
+    2
+   ]
+  },
+  {
+   "id": 12,
+   "court": 2,
+   "teamA": [
+    "Tester 17 New",
+    "Tester 05"
+   ],
+   "teamB": [
+    "Tester 14",
+    "Tester 15"
+   ],
+   "reservedAt": 1796614381753,
+   "suggested": [
+    [
+     "Tester 17 New",
+     "Tester 05"
+    ],
+    [
+     "Tester 14",
+     "Tester 15"
+    ]
+   ],
+   "mode": "approved",
+   "teamsReason": null,
+   "status": "completed",
+   "history": [],
+   "startedAt": 1796614381990,
+   "plannedMin": 26,
+   "endAt": 1796615940000,
+   "endedAt": 1796615940550,
+   "score": [
+    6,
+    3
+   ]
+  },
+  {
+   "id": 13,
+   "court": 4,
+   "teamA": [
+    "Tester 13",
+    "Tester 08"
+   ],
+   "teamB": [
+    "Tester 03",
+    "Tester 02"
+   ],
+   "reservedAt": 1796614382714,
+   "suggested": [
+    [
+     "Tester 13",
+     "Tester 08"
+    ],
+    [
+     "Tester 03",
+     "Tester 02"
+    ]
+   ],
+   "mode": "approved",
+   "teamsReason": null,
+   "status": "completed",
+   "history": [],
+   "startedAt": 1796614382921,
+   "plannedMin": 35,
+   "endAt": 1796616480000,
+   "endedAt": 1796616480579,
+   "score": [
+    3,
+    6
+   ]
+  },
+  {
+   "id": 14,
+   "court": 1,
+   "teamA": [
+    "Tester 07",
+    "Tester 04"
+   ],
+   "teamB": [
+    "Tester 10",
+    "Tester 11"
+   ],
+   "reservedAt": 1796615281621,
+   "suggested": [
+    [
+     "Tester 07",
+     "Tester 04"
+    ],
+    [
+     "Tester 10",
+     "Tester 11"
+    ]
+   ],
+   "mode": "approved",
+   "teamsReason": null,
+   "status": "completed",
+   "history": [],
+   "startedAt": 1796615281807,
+   "plannedMin": 25,
+   "endAt": 1796616780000,
+   "endedAt": 1796616780588,
+   "score": [
+    6,
+    4
+   ]
+  },
+  {
+   "id": 15,
+   "court": 3,
+   "teamA": [
+    "Tester 06",
+    "Tester 09"
+   ],
+   "teamB": [
+    "Tester 16",
+    "Tester 01"
+   ],
+   "reservedAt": 1796615521203,
+   "suggested": [
+    [
+     "Tester 06",
+     "Tester 09"
+    ],
+    [
+     "Tester 16",
+     "Tester 01"
+    ]
+   ],
+   "mode": "approved",
+   "teamsReason": null,
+   "status": "interrupted",
+   "history": [
+    "stopped: court 3 withdrawn"
+   ],
+   "startedAt": 1796615521411,
+   "plannedMin": 32,
+   "endAt": 1796617440000,
+   "endedAt": 1796616003779,
+   "score": null,
+   "interruptReason": "court withdrawn by venue"
+  },
+  {
+   "id": 16,
+   "court": 2,
+   "teamA": [
+    "Tester 06",
+    "Tester 14"
+   ],
+   "teamB": [
+    "Tester 01",
+    "Tester 05"
+   ],
+   "reservedAt": 1796616004563,
+   "suggested": [
+    [
+     "Tester 06",
+     "Tester 14"
+    ],
+    [
+     "Tester 01",
+     "Tester 05"
+    ]
+   ],
+   "mode": "approved",
+   "teamsReason": null,
+   "status": "in_progress",
+   "history": [],
+   "startedAt": 1796616004725,
+   "plannedMin": 29,
+   "endAt": 1796617740000
+  },
+  {
+   "id": 17,
+   "court": 4,
+   "teamA": [
+    "Tester 13",
+    "Tester 03"
+   ],
+   "teamB": [
+    "Tester 08",
+    "Tester 02"
+   ],
+   "reservedAt": 1796616481481,
+   "suggested": [
+    [
+     "Tester 13",
+     "Tester 03"
+    ],
+    [
+     "Tester 08",
+     "Tester 02"
+    ]
+   ],
+   "mode": "approved",
+   "teamsReason": null,
+   "status": "in_progress",
+   "history": [],
+   "startedAt": 1796616481680,
+   "plannedMin": 37,
+   "endAt": 1796618700000
+  },
+  {
+   "id": 18,
+   "court": 1,
+   "teamA": [
+    "Tester 07",
+    "Tester 09"
+   ],
+   "teamB": [
+    "Tester 17 New",
+    "Tester 16"
+   ],
+   "reservedAt": 1796616781306,
+   "suggested": [
+    [
+     "Tester 07",
+     "Tester 09"
+    ],
+    [
+     "Tester 17 New",
+     "Tester 16"
+    ]
+   ],
+   "mode": "approved",
+   "teamsReason": null,
+   "status": "in_progress",
+   "history": [],
+   "startedAt": 1796616781492,
+   "plannedMin": 23,
+   "endAt": 1796618160000
+  }
+ ],
+ "players": {
+  "Tester 01": {
+   "name": "Tester 01",
+   "status": "playing",
+   "intervals": [
+    {
+     "kind": "ready",
+     "from": 1796608202705,
+     "to": 1796608837030
+    },
+    {
+     "kind": "reserved",
+     "from": 1796608837030,
+     "to": 1796608837226
+    },
+    {
+     "kind": "playing",
+     "from": 1796608837226,
+     "to": 1796610840581
+    },
+    {
+     "kind": "ready",
+     "from": 1796610840581,
+     "to": 1796610843058
+    },
+    {
+     "kind": "reserved",
+     "from": 1796610843058,
+     "to": 1796610843222
+    },
+    {
+     "kind": "playing",
+     "from": 1796610843222,
+     "to": 1796613120533
+    },
+    {
+     "kind": "ready",
+     "from": 1796613120533,
+     "to": 1796613721265
+    },
+    {
+     "kind": "reserved",
+     "from": 1796613721265,
+     "to": 1796613722228
+    },
+    {
+     "kind": "playing",
+     "from": 1796613722228,
+     "to": 1796615520556
+    },
+    {
+     "kind": "ready",
+     "from": 1796615520556,
+     "to": 1796615521203
+    },
+    {
+     "kind": "reserved",
+     "from": 1796615521203,
+     "to": 1796615521411
+    },
+    {
+     "kind": "playing",
+     "from": 1796615521411,
+     "to": 1796616003779
+    },
+    {
+     "kind": "ready",
+     "from": 1796616003779,
+     "to": 1796616004563
+    },
+    {
+     "kind": "reserved",
+     "from": 1796616004563,
+     "to": 1796616004725
+    }
+   ],
+   "sets": 5,
+   "setsFinished": 0,
+   "cur": {
+    "kind": "playing",
+    "from": 1796616004725
+   },
+   "readySince": 1796616003779,
+   "checkIn": 1796608202705,
+   "lastSetId": 15,
+   "lastPartner": "Tester 16",
+   "lastResult": null
+  },
+  "Tester 02": {
+   "name": "Tester 02",
+   "status": "playing",
+   "intervals": [
+    {
+     "kind": "ready",
+     "from": 1796608203045,
+     "to": 1796608837030
+    },
+    {
+     "kind": "reserved",
+     "from": 1796608837030,
+     "to": 1796608837226
+    },
+    {
+     "kind": "playing",
+     "from": 1796608837226,
+     "to": 1796610840581
+    },
+    {
+     "kind": "ready",
+     "from": 1796610840581,
+     "to": 1796612401205
+    },
+    {
+     "kind": "reserved",
+     "from": 1796612401205,
+     "to": 1796612401406
+    },
+    {
+     "kind": "playing",
+     "from": 1796612401406,
+     "to": 1796614380615
+    },
+    {
+     "kind": "ready",
+     "from": 1796614380615,
+     "to": 1796614382714
+    },
+    {
+     "kind": "reserved",
+     "from": 1796614382714,
+     "to": 1796614382921
+    },
+    {
+     "kind": "playing",
+     "from": 1796614382921,
+     "to": 1796616480579
+    },
+    {
+     "kind": "ready",
+     "from": 1796616480579,
+     "to": 1796616481481
+    },
+    {
+     "kind": "reserved",
+     "from": 1796616481481,
+     "to": 1796616481680
+    }
+   ],
+   "sets": 4,
+   "setsFinished": 0,
+   "cur": {
+    "kind": "playing",
+    "from": 1796616481680
+   },
+   "readySince": 1796616480579,
+   "checkIn": 1796608203045,
+   "lastSetId": 13,
+   "lastPartner": "Tester 03",
+   "lastResult": "W"
+  },
+  "Tester 08": {
+   "name": "Tester 08",
+   "status": "playing",
+   "intervals": [
+    {
+     "kind": "ready",
+     "from": 1796608203605,
+     "to": 1796608837397
+    },
+    {
+     "kind": "playing",
+     "from": 1796608837397,
+     "to": 1796610540686
+    },
+    {
+     "kind": "ready",
+     "from": 1796610540686,
+     "to": 1796610541386
+    },
+    {
+     "kind": "reserved",
+     "from": 1796610541386,
+     "to": 1796610541585
+    },
+    {
+     "kind": "playing",
+     "from": 1796610541585,
+     "to": 1796612400536
+    },
+    {
+     "kind": "ready",
+     "from": 1796612400536,
+     "to": 1796612702046
+    },
+    {
+     "kind": "reserved",
+     "from": 1796612702046,
+     "to": 1796612702222
+    },
+    {
+     "kind": "playing",
+     "from": 1796612702222,
+     "to": 1796614380987
+    },
+    {
+     "kind": "ready",
+     "from": 1796614380987,
+     "to": 1796614382714
+    },
+    {
+     "kind": "reserved",
+     "from": 1796614382714,
+     "to": 1796614382921
+    },
+    {
+     "kind": "playing",
+     "from": 1796614382921,
+     "to": 1796616480579
+    },
+    {
+     "kind": "ready",
+     "from": 1796616480579,
+     "to": 1796616481481
+    },
+    {
+     "kind": "reserved",
+     "from": 1796616481481,
+     "to": 1796616481680
+    }
+   ],
+   "sets": 5,
+   "setsFinished": 0,
+   "cur": {
+    "kind": "playing",
+    "from": 1796616481680
+   },
+   "readySince": 1796616480579,
+   "checkIn": 1796608203605,
+   "lastSetId": 13,
+   "lastPartner": "Tester 13",
+   "lastResult": "L"
+  },
+  "Tester 11": {
+   "name": "Tester 11",
+   "status": "ready",
+   "intervals": [
+    {
+     "kind": "ready",
+     "from": 1796608203605,
+     "to": 1796608837030
+    },
+    {
+     "kind": "reserved",
+     "from": 1796608837030,
+     "to": 1796608837226
+    },
+    {
+     "kind": "playing",
+     "from": 1796608837226,
+     "to": 1796610840581
+    },
+    {
+     "kind": "ready",
+     "from": 1796610840581,
+     "to": 1796610842167
+    },
+    {
+     "kind": "resting",
+     "from": 1796610842167,
+     "to": 1796613000517
+    },
+    {
+     "kind": "ready",
+     "from": 1796613000517,
+     "to": 1796613121203
+    },
+    {
+     "kind": "reserved",
+     "from": 1796613121203,
+     "to": 1796613121419
+    },
+    {
+     "kind": "playing",
+     "from": 1796613121419,
+     "to": 1796615280904
+    },
+    {
+     "kind": "ready",
+     "from": 1796615280904,
+     "to": 1796615281621
+    },
+    {
+     "kind": "reserved",
+     "from": 1796615281621,
+     "to": 1796615281807
+    },
+    {
+     "kind": "playing",
+     "from": 1796615281807,
+     "to": 1796616780588
+    }
+   ],
+   "sets": 3,
+   "setsFinished": 0,
+   "cur": {
+    "kind": "ready",
+    "from": 1796616780588
+   },
+   "readySince": 1796616780588,
+   "checkIn": 1796608203605,
+   "lastSetId": 14,
+   "lastPartner": "Tester 10",
+   "lastResult": "L"
+  },
+  "Tester 07": {
+   "name": "Tester 07",
+   "status": "playing",
+   "intervals": [
+    {
+     "kind": "ready",
+     "from": 1796608203605,
+     "to": 1796608835842
+    },
+    {
+     "kind": "reserved",
+     "from": 1796608835842,
+     "to": 1796608836081
+    },
+    {
+     "kind": "playing",
+     "from": 1796608836081,
+     "to": 1796610841014
+    },
+    {
+     "kind": "ready",
+     "from": 1796610841014,
+     "to": 1796610843058
+    },
+    {
+     "kind": "reserved",
+     "from": 1796610843058,
+     "to": 1796610843222
+    },
+    {
+     "kind": "playing",
+     "from": 1796610843222,
+     "to": 1796613120533
+    },
+    {
+     "kind": "ready",
+     "from": 1796613120533,
+     "to": 1796613121203
+    },
+    {
+     "kind": "reserved",
+     "from": 1796613121203,
+     "to": 1796613121419
+    },
+    {
+     "kind": "playing",
+     "from": 1796613121419,
+     "to": 1796615280904
+    },
+    {
+     "kind": "ready",
+     "from": 1796615280904,
+     "to": 1796615281621
+    },
+    {
+     "kind": "reserved",
+     "from": 1796615281621,
+     "to": 1796615281807
+    },
+    {
+     "kind": "playing",
+     "from": 1796615281807,
+     "to": 1796616780588
+    },
+    {
+     "kind": "ready",
+     "from": 1796616780588,
+     "to": 1796616781306
+    },
+    {
+     "kind": "reserved",
+     "from": 1796616781306,
+     "to": 1796616781492
+    }
+   ],
+   "sets": 5,
+   "setsFinished": 0,
+   "cur": {
+    "kind": "playing",
+    "from": 1796616781492
+   },
+   "readySince": 1796616780588,
+   "checkIn": 1796608203605,
+   "lastSetId": 14,
+   "lastPartner": "Tester 04",
+   "lastResult": "W"
+  },
+  "Tester 03": {
+   "name": "Tester 03",
+   "status": "playing",
+   "intervals": [
+    {
+     "kind": "ready",
+     "from": 1796608203605,
+     "to": 1796608837397
+    },
+    {
+     "kind": "playing",
+     "from": 1796608837397,
+     "to": 1796610540686
+    },
+    {
+     "kind": "ready",
+     "from": 1796610540686,
+     "to": 1796610691140
+    },
+    {
+     "kind": "reserved",
+     "from": 1796610691140,
+     "to": 1796610691345
+    },
+    {
+     "kind": "playing",
+     "from": 1796610691345,
+     "to": 1796612281205
+    },
+    {
+     "kind": "ready",
+     "from": 1796612281205,
+     "to": 1796612702046
+    },
+    {
+     "kind": "reserved",
+     "from": 1796612702046,
+     "to": 1796612702222
+    },
+    {
+     "kind": "playing",
+     "from": 1796612702222,
+     "to": 1796614380987
+    },
+    {
+     "kind": "ready",
+     "from": 1796614380987,
+     "to": 1796614382714
+    },
+    {
+     "kind": "reserved",
+     "from": 1796614382714,
+     "to": 1796614382921
+    },
+    {
+     "kind": "playing",
+     "from": 1796614382921,
+     "to": 1796616480579
+    },
+    {
+     "kind": "ready",
+     "from": 1796616480579,
+     "to": 1796616481481
+    },
+    {
+     "kind": "reserved",
+     "from": 1796616481481,
+     "to": 1796616481680
+    }
+   ],
+   "sets": 5,
+   "setsFinished": 0,
+   "cur": {
+    "kind": "playing",
+    "from": 1796616481680
+   },
+   "readySince": 1796616480579,
+   "checkIn": 1796608203605,
+   "lastSetId": 13,
+   "lastPartner": "Tester 02",
+   "lastResult": "W"
+  },
+  "Tester 12": {
+   "name": "Tester 12",
+   "status": "left",
+   "intervals": [
+    {
+     "kind": "ready",
+     "from": 1796608203605,
+     "to": 1796608835842
+    },
+    {
+     "kind": "reserved",
+     "from": 1796608835842,
+     "to": 1796608836081
+    },
+    {
+     "kind": "playing",
+     "from": 1796608836081,
+     "to": 1796610841014
+    },
+    {
+     "kind": "ready",
+     "from": 1796610841014,
+     "to": 1796612282328
+    },
+    {
+     "kind": "reserved",
+     "from": 1796612282328,
+     "to": 1796612282724
+    },
+    {
+     "kind": "playing",
+     "from": 1796612282724,
+     "to": 1796613720559
+    },
+    {
+     "kind": "ready",
+     "from": 1796613720559,
+     "to": 1796613721265
+    },
+    {
+     "kind": "reserved",
+     "from": 1796613721265,
+     "to": 1796613721266
+    },
+    {
+     "kind": "ready",
+     "from": 1796613721266,
+     "to": 1796614200674
+    }
+   ],
+   "sets": 2,
+   "setsFinished": 0,
+   "cur": null,
+   "readySince": 1796613720559,
+   "checkIn": 1796608203605,
+   "lastSetId": 7,
+   "lastPartner": "Tester 09",
+   "lastResult": "L",
+   "leftAt": 1796614200674
+  },
+  "Tester 04": {
+   "name": "Tester 04",
+   "status": "ready",
+   "intervals": [
+    {
+     "kind": "ready",
+     "from": 1796608203605,
+     "to": 1796608837030
+    },
+    {
+     "kind": "reserved",
+     "from": 1796608837030,
+     "to": 1796608837226
+    },
+    {
+     "kind": "playing",
+     "from": 1796608837226,
+     "to": 1796610840581
+    },
+    {
+     "kind": "ready",
+     "from": 1796610840581,
+     "to": 1796610843058
+    },
+    {
+     "kind": "reserved",
+     "from": 1796610843058,
+     "to": 1796610843222
+    },
+    {
+     "kind": "playing",
+     "from": 1796610843222,
+     "to": 1796613120533
+    },
+    {
+     "kind": "ready",
+     "from": 1796613120533,
+     "to": 1796613121203
+    },
+    {
+     "kind": "reserved",
+     "from": 1796613121203,
+     "to": 1796613121419
+    },
+    {
+     "kind": "playing",
+     "from": 1796613121419,
+     "to": 1796615280904
+    },
+    {
+     "kind": "ready",
+     "from": 1796615280904,
+     "to": 1796615281621
+    },
+    {
+     "kind": "reserved",
+     "from": 1796615281621,
+     "to": 1796615281807
+    },
+    {
+     "kind": "playing",
+     "from": 1796615281807,
+     "to": 1796616780588
+    }
+   ],
+   "sets": 4,
+   "setsFinished": 0,
+   "cur": {
+    "kind": "ready",
+    "from": 1796616780588
+   },
+   "readySince": 1796616780588,
+   "checkIn": 1796608203605,
+   "lastSetId": 14,
+   "lastPartner": "Tester 07",
+   "lastResult": "W"
+  },
+  "Tester 06": {
+   "name": "Tester 06",
+   "status": "playing",
+   "intervals": [
+    {
+     "kind": "ready",
+     "from": 1796608203605,
+     "to": 1796608835842
+    },
+    {
+     "kind": "reserved",
+     "from": 1796608835842,
+     "to": 1796608836081
+    },
+    {
+     "kind": "playing",
+     "from": 1796608836081,
+     "to": 1796610841014
+    },
+    {
+     "kind": "ready",
+     "from": 1796610841014,
+     "to": 1796612282328
+    },
+    {
+     "kind": "reserved",
+     "from": 1796612282328,
+     "to": 1796612282724
+    },
+    {
+     "kind": "playing",
+     "from": 1796612282724,
+     "to": 1796613720559
+    },
+    {
+     "kind": "ready",
+     "from": 1796613720559,
+     "to": 1796613721265
+    },
+    {
+     "kind": "reserved",
+     "from": 1796613721265,
+     "to": 1796613722228
+    },
+    {
+     "kind": "playing",
+     "from": 1796613722228,
+     "to": 1796615520556
+    },
+    {
+     "kind": "ready",
+     "from": 1796615520556,
+     "to": 1796615521203
+    },
+    {
+     "kind": "reserved",
+     "from": 1796615521203,
+     "to": 1796615521411
+    },
+    {
+     "kind": "playing",
+     "from": 1796615521411,
+     "to": 1796616003779
+    },
+    {
+     "kind": "ready",
+     "from": 1796616003779,
+     "to": 1796616004563
+    },
+    {
+     "kind": "reserved",
+     "from": 1796616004563,
+     "to": 1796616004725
+    }
+   ],
+   "sets": 5,
+   "setsFinished": 0,
+   "cur": {
+    "kind": "playing",
+    "from": 1796616004725
+   },
+   "readySince": 1796616003779,
+   "checkIn": 1796608203605,
+   "lastSetId": 15,
+   "lastPartner": "Tester 09",
+   "lastResult": null
+  },
+  "Tester 05": {
+   "name": "Tester 05",
+   "status": "playing",
+   "intervals": [
+    {
+     "kind": "ready",
+     "from": 1796608203605,
+     "to": 1796608837397
+    },
+    {
+     "kind": "playing",
+     "from": 1796608837397,
+     "to": 1796610540686
+    },
+    {
+     "kind": "ready",
+     "from": 1796610540686,
+     "to": 1796610691140
+    },
+    {
+     "kind": "reserved",
+     "from": 1796610691140,
+     "to": 1796610691345
+    },
+    {
+     "kind": "playing",
+     "from": 1796610691345,
+     "to": 1796612281205
+    },
+    {
+     "kind": "ready",
+     "from": 1796612281205,
+     "to": 1796612401205
+    },
+    {
+     "kind": "reserved",
+     "from": 1796612401205,
+     "to": 1796612401406
+    },
+    {
+     "kind": "playing",
+     "from": 1796612401406,
+     "to": 1796614380615
+    },
+    {
+     "kind": "ready",
+     "from": 1796614380615,
+     "to": 1796614381753
+    },
+    {
+     "kind": "reserved",
+     "from": 1796614381753,
+     "to": 1796614381990
+    },
+    {
+     "kind": "playing",
+     "from": 1796614381990,
+     "to": 1796615940550
+    },
+    {
+     "kind": "ready",
+     "from": 1796615940550,
+     "to": 1796616004563
+    },
+    {
+     "kind": "reserved",
+     "from": 1796616004563,
+     "to": 1796616004725
+    }
+   ],
+   "sets": 5,
+   "setsFinished": 0,
+   "cur": {
+    "kind": "playing",
+    "from": 1796616004725
+   },
+   "readySince": 1796615940550,
+   "checkIn": 1796608203605,
+   "lastSetId": 12,
+   "lastPartner": "Tester 17 New",
+   "lastResult": "W"
+  },
+  "Tester 09": {
+   "name": "Tester 09",
+   "status": "playing",
+   "intervals": [
+    {
+     "kind": "ready",
+     "from": 1796608203605,
+     "to": 1796608837397
+    },
+    {
+     "kind": "playing",
+     "from": 1796608837397,
+     "to": 1796610540686
+    },
+    {
+     "kind": "ready",
+     "from": 1796610540686,
+     "to": 1796610691140
+    },
+    {
+     "kind": "reserved",
+     "from": 1796610691140,
+     "to": 1796610691345
+    },
+    {
+     "kind": "playing",
+     "from": 1796610691345,
+     "to": 1796612281205
+    },
+    {
+     "kind": "ready",
+     "from": 1796612281205,
+     "to": 1796612282328
+    },
+    {
+     "kind": "reserved",
+     "from": 1796612282328,
+     "to": 1796612282724
+    },
+    {
+     "kind": "playing",
+     "from": 1796612282724,
+     "to": 1796613720559
+    },
+    {
+     "kind": "ready",
+     "from": 1796613720559,
+     "to": 1796613721265
+    },
+    {
+     "kind": "reserved",
+     "from": 1796613721265,
+     "to": 1796613722228
+    },
+    {
+     "kind": "playing",
+     "from": 1796613722228,
+     "to": 1796615520556
+    },
+    {
+     "kind": "ready",
+     "from": 1796615520556,
+     "to": 1796615521203
+    },
+    {
+     "kind": "reserved",
+     "from": 1796615521203,
+     "to": 1796615521411
+    },
+    {
+     "kind": "playing",
+     "from": 1796615521411,
+     "to": 1796616003779
+    },
+    {
+     "kind": "ready",
+     "from": 1796616003779,
+     "to": 1796616781306
+    },
+    {
+     "kind": "reserved",
+     "from": 1796616781306,
+     "to": 1796616781492
+    }
+   ],
+   "sets": 6,
+   "setsFinished": 0,
+   "cur": {
+    "kind": "playing",
+    "from": 1796616781492
+   },
+   "readySince": 1796616003779,
+   "checkIn": 1796608203605,
+   "lastSetId": 15,
+   "lastPartner": "Tester 06",
+   "lastResult": null
+  },
+  "Tester 10": {
+   "name": "Tester 10",
+   "status": "ready",
+   "intervals": [
+    {
+     "kind": "ready",
+     "from": 1796608203605,
+     "to": 1796608835842
+    },
+    {
+     "kind": "reserved",
+     "from": 1796608835842,
+     "to": 1796608836081
+    },
+    {
+     "kind": "playing",
+     "from": 1796608836081,
+     "to": 1796610841014
+    },
+    {
+     "kind": "ready",
+     "from": 1796610841014,
+     "to": 1796610843058
+    },
+    {
+     "kind": "reserved",
+     "from": 1796610843058,
+     "to": 1796610843222
+    },
+    {
+     "kind": "playing",
+     "from": 1796610843222,
+     "to": 1796613120533
+    },
+    {
+     "kind": "ready",
+     "from": 1796613120533,
+     "to": 1796613121203
+    },
+    {
+     "kind": "reserved",
+     "from": 1796613121203,
+     "to": 1796613121419
+    },
+    {
+     "kind": "playing",
+     "from": 1796613121419,
+     "to": 1796615280904
+    },
+    {
+     "kind": "ready",
+     "from": 1796615280904,
+     "to": 1796615281621
+    },
+    {
+     "kind": "reserved",
+     "from": 1796615281621,
+     "to": 1796615281807
+    },
+    {
+     "kind": "playing",
+     "from": 1796615281807,
+     "to": 1796616780588
+    }
+   ],
+   "sets": 4,
+   "setsFinished": 0,
+   "cur": {
+    "kind": "ready",
+    "from": 1796616780588
+   },
+   "readySince": 1796616780588,
+   "checkIn": 1796608203605,
+   "lastSetId": 14,
+   "lastPartner": "Tester 11",
+   "lastResult": "L"
+  },
+  "Tester 13": {
+   "name": "Tester 13",
+   "status": "playing",
+   "intervals": [
+    {
+     "kind": "ready",
+     "from": 1796610000475,
+     "to": 1796610541386
+    },
+    {
+     "kind": "reserved",
+     "from": 1796610541386,
+     "to": 1796610541585
+    },
+    {
+     "kind": "playing",
+     "from": 1796610541585,
+     "to": 1796612400536
+    },
+    {
+     "kind": "ready",
+     "from": 1796612400536,
+     "to": 1796612401205
+    },
+    {
+     "kind": "reserved",
+     "from": 1796612401205,
+     "to": 1796612401406
+    },
+    {
+     "kind": "playing",
+     "from": 1796612401406,
+     "to": 1796614380615
+    },
+    {
+     "kind": "ready",
+     "from": 1796614380615,
+     "to": 1796614382714
+    },
+    {
+     "kind": "reserved",
+     "from": 1796614382714,
+     "to": 1796614382921
+    },
+    {
+     "kind": "playing",
+     "from": 1796614382921,
+     "to": 1796616480579
+    },
+    {
+     "kind": "ready",
+     "from": 1796616480579,
+     "to": 1796616481481
+    },
+    {
+     "kind": "reserved",
+     "from": 1796616481481,
+     "to": 1796616481680
+    }
+   ],
+   "sets": 4,
+   "setsFinished": 0,
+   "cur": {
+    "kind": "playing",
+    "from": 1796616481680
+   },
+   "readySince": 1796616480579,
+   "checkIn": 1796610000475,
+   "lastSetId": 13,
+   "lastPartner": "Tester 08",
+   "lastResult": "L"
+  },
+  "Tester 14": {
+   "name": "Tester 14",
+   "status": "playing",
+   "intervals": [
+    {
+     "kind": "ready",
+     "from": 1796610000700,
+     "to": 1796610541386
+    },
+    {
+     "kind": "reserved",
+     "from": 1796610541386,
+     "to": 1796610541585
+    },
+    {
+     "kind": "playing",
+     "from": 1796610541585,
+     "to": 1796612400536
+    },
+    {
+     "kind": "ready",
+     "from": 1796612400536,
+     "to": 1796612401205
+    },
+    {
+     "kind": "reserved",
+     "from": 1796612401205,
+     "to": 1796612401406
+    },
+    {
+     "kind": "playing",
+     "from": 1796612401406,
+     "to": 1796614380615
+    },
+    {
+     "kind": "ready",
+     "from": 1796614380615,
+     "to": 1796614381753
+    },
+    {
+     "kind": "reserved",
+     "from": 1796614381753,
+     "to": 1796614381990
+    },
+    {
+     "kind": "playing",
+     "from": 1796614381990,
+     "to": 1796615940550
+    },
+    {
+     "kind": "ready",
+     "from": 1796615940550,
+     "to": 1796616004563
+    },
+    {
+     "kind": "reserved",
+     "from": 1796616004563,
+     "to": 1796616004725
+    }
+   ],
+   "sets": 4,
+   "setsFinished": 0,
+   "cur": {
+    "kind": "playing",
+    "from": 1796616004725
+   },
+   "readySince": 1796615940550,
+   "checkIn": 1796610000700,
+   "lastSetId": 12,
+   "lastPartner": "Tester 15",
+   "lastResult": "L"
+  },
+  "Tester 15": {
+   "name": "Tester 15",
+   "status": "ready",
+   "intervals": [
+    {
+     "kind": "ready",
+     "from": 1796610240775,
+     "to": 1796610541386
+    },
+    {
+     "kind": "reserved",
+     "from": 1796610541386,
+     "to": 1796610541585
+    },
+    {
+     "kind": "playing",
+     "from": 1796610541585,
+     "to": 1796612400536
+    },
+    {
+     "kind": "ready",
+     "from": 1796612400536,
+     "to": 1796612702046
+    },
+    {
+     "kind": "reserved",
+     "from": 1796612702046,
+     "to": 1796612702222
+    },
+    {
+     "kind": "playing",
+     "from": 1796612702222,
+     "to": 1796614380987
+    },
+    {
+     "kind": "ready",
+     "from": 1796614380987,
+     "to": 1796614381753
+    },
+    {
+     "kind": "reserved",
+     "from": 1796614381753,
+     "to": 1796614381990
+    },
+    {
+     "kind": "playing",
+     "from": 1796614381990,
+     "to": 1796615940550
+    }
+   ],
+   "sets": 3,
+   "setsFinished": 0,
+   "cur": {
+    "kind": "ready",
+    "from": 1796615940550
+   },
+   "readySince": 1796615940550,
+   "checkIn": 1796610240775,
+   "plannedDeparture": 1796617800000,
+   "lastSetId": 12,
+   "lastPartner": "Tester 14",
+   "lastResult": "L"
+  },
+  "Tester 16": {
+   "name": "Tester 16",
+   "status": "playing",
+   "intervals": [
+    {
+     "kind": "ready",
+     "from": 1796610690487,
+     "to": 1796610691140
+    },
+    {
+     "kind": "reserved",
+     "from": 1796610691140,
+     "to": 1796610691345
+    },
+    {
+     "kind": "playing",
+     "from": 1796610691345,
+     "to": 1796612281205
+    },
+    {
+     "kind": "ready",
+     "from": 1796612281205,
+     "to": 1796612282328
+    },
+    {
+     "kind": "reserved",
+     "from": 1796612282328,
+     "to": 1796612282724
+    },
+    {
+     "kind": "playing",
+     "from": 1796612282724,
+     "to": 1796613720559
+    },
+    {
+     "kind": "ready",
+     "from": 1796613720559,
+     "to": 1796613721266
+    },
+    {
+     "kind": "reserved",
+     "from": 1796613721266,
+     "to": 1796613722228
+    },
+    {
+     "kind": "playing",
+     "from": 1796613722228,
+     "to": 1796615520556
+    },
+    {
+     "kind": "ready",
+     "from": 1796615520556,
+     "to": 1796615521203
+    },
+    {
+     "kind": "reserved",
+     "from": 1796615521203,
+     "to": 1796615521411
+    },
+    {
+     "kind": "playing",
+     "from": 1796615521411,
+     "to": 1796616003779
+    },
+    {
+     "kind": "ready",
+     "from": 1796616003779,
+     "to": 1796616781306
+    },
+    {
+     "kind": "reserved",
+     "from": 1796616781306,
+     "to": 1796616781492
+    }
+   ],
+   "sets": 5,
+   "setsFinished": 0,
+   "cur": {
+    "kind": "playing",
+    "from": 1796616781492
+   },
+   "readySince": 1796616003779,
+   "checkIn": 1796610690487,
+   "lastSetId": 15,
+   "lastPartner": "Tester 01",
+   "lastResult": null
+  },
+  "Tester 17 New": {
+   "name": "Tester 17 New",
+   "status": "playing",
+   "intervals": [
+    {
+     "kind": "ready",
+     "from": 1796612700936,
+     "to": 1796612702046
+    },
+    {
+     "kind": "reserved",
+     "from": 1796612702046,
+     "to": 1796612702222
+    },
+    {
+     "kind": "playing",
+     "from": 1796612702222,
+     "to": 1796614380987
+    },
+    {
+     "kind": "ready",
+     "from": 1796614380987,
+     "to": 1796614381753
+    },
+    {
+     "kind": "reserved",
+     "from": 1796614381753,
+     "to": 1796614381990
+    },
+    {
+     "kind": "playing",
+     "from": 1796614381990,
+     "to": 1796615940550
+    },
+    {
+     "kind": "ready",
+     "from": 1796615940550,
+     "to": 1796616781306
+    },
+    {
+     "kind": "reserved",
+     "from": 1796616781306,
+     "to": 1796616781492
+    }
+   ],
+   "sets": 3,
+   "setsFinished": 0,
+   "cur": {
+    "kind": "playing",
+    "from": 1796616781492
+   },
+   "readySince": 1796615940550,
+   "checkIn": 1796612700936,
+   "lastSetId": 12,
+   "lastPartner": "Tester 05",
+   "lastResult": "W"
+  }
+ },
+ "assignments": [
+  {
+   "n": 1,
+   "at": 1796608835407,
+   "time": "10:00",
+   "court": 3,
+   "suggested": [
+    [
+     "Tester 07",
+     "Tester 06"
+    ],
+    [
+     "Tester 10",
+     "Tester 12"
+    ]
+   ],
+   "summary": "Tester 07, Tester 06, Tester 10 and Tester 12 have not played yet today. None of these pairs has played together recently.",
+   "why": [
+    "",
+    "",
+    "",
+    ""
+   ],
+   "banners": [],
+   "engineNote": [
+    "",
+    ""
+   ],
+   "appQueue": [
+    {
+     "name": "Tester 08",
+     "info": "Next in line · 10 min · 0 sets"
+    },
+    {
+     "name": "Tester 01",
+     "info": "10 min · 0 sets"
+    },
+    {
+     "name": "Tester 11",
+     "info": "10 min · 0 sets"
+    },
+    {
+     "name": "Tester 07",
+     "info": "10 min · 0 sets"
+    },
+    {
+     "name": "Tester 02",
+     "info": "10 min · 0 sets"
+    },
+    {
+     "name": "Tester 03",
+     "info": "10 min · 0 sets"
+    },
+    {
+     "name": "Tester 12",
+     "info": "10 min · 0 sets"
+    },
+    {
+     "name": "Tester 04",
+     "info": "10 min · 0 sets"
+    },
+    {
+     "name": "Tester 06",
+     "info": "10 min · 0 sets"
+    },
+    {
+     "name": "Tester 05",
+     "info": "10 min · 0 sets"
+    },
+    {
+     "name": "Tester 09",
+     "info": "10 min · 0 sets"
+    },
+    {
+     "name": "Tester 10",
+     "info": "10 min · 0 sets"
+    }
+   ],
+   "tiles": {
+    "On court": 0,
+    "Waiting": 12,
+    "Resting": 0,
+    "Not here": 4,
+    "Left": 0
+   },
+   "my": {
+    "ready": [
+     {
+      "name": "Tester 01",
+      "sets": 0,
+      "waitMin": 10.5,
+      "lastResult": null,
+      "lastPartner": null
+     },
+     {
+      "name": "Tester 02",
+      "sets": 0,
+      "waitMin": 10.5,
+      "lastResult": null,
+      "lastPartner": null
+     },
+     {
+      "name": "Tester 08",
+      "sets": 0,
+      "waitMin": 10.5,
+      "lastResult": null,
+      "lastPartner": null
+     },
+     {
+      "name": "Tester 11",
+      "sets": 0,
+      "waitMin": 10.5,
+      "lastResult": null,
+      "lastPartner": null
+     },
+     {
+      "name": "Tester 07",
+      "sets": 0,
+      "waitMin": 10.5,
+      "lastResult": null,
+      "lastPartner": null
+     },
+     {
+      "name": "Tester 03",
+      "sets": 0,
+      "waitMin": 10.5,
+      "lastResult": null,
+      "lastPartner": null
+     },
+     {
+      "name": "Tester 12",
+      "sets": 0,
+      "waitMin": 10.5,
+      "lastResult": null,
+      "lastPartner": null
+     },
+     {
+      "name": "Tester 04",
+      "sets": 0,
+      "waitMin": 10.5,
+      "lastResult": null,
+      "lastPartner": null
+     },
+     {
+      "name": "Tester 06",
+      "sets": 0,
+      "waitMin": 10.5,
+      "lastResult": null,
+      "lastPartner": null
+     },
+     {
+      "name": "Tester 05",
+      "sets": 0,
+      "waitMin": 10.5,
+      "lastResult": null,
+      "lastPartner": null
+     },
+     {
+      "name": "Tester 09",
+      "sets": 0,
+      "waitMin": 10.5,
+      "lastResult": null,
+      "lastPartner": null
+     },
+     {
+      "name": "Tester 10",
+      "sets": 0,
+      "waitMin": 10.5,
+      "lastResult": null,
+      "lastPartner": null
+     }
+    ],
+    "selected": [
+     {
+      "name": "Tester 07",
+      "sets": 0,
+      "waitMin": 10.5,
+      "lastResult": null,
+      "lastPartner": null
+     },
+     {
+      "name": "Tester 12",
+      "sets": 0,
+      "waitMin": 10.5,
+      "lastResult": null,
+      "lastPartner": null
+     },
+     {
+      "name": "Tester 06",
+      "sets": 0,
+      "waitMin": 10.5,
+      "lastResult": null,
+      "lastPartner": null
+     },
+     {
+      "name": "Tester 10",
+      "sets": 0,
+      "waitMin": 10.5,
+      "lastResult": null,
+      "lastPartner": null
+     }
+    ],
+    "leftOut": [
+     {
+      "name": "Tester 01",
+      "sets": 0,
+      "waitMin": 10.5,
+      "lastResult": null,
+      "lastPartner": null
+     },
+     {
+      "name": "Tester 02",
+      "sets": 0,
+      "waitMin": 10.5,
+      "lastResult": null,
+      "lastPartner": null
+     },
+     {
+      "name": "Tester 08",
+      "sets": 0,
+      "waitMin": 10.5,
+      "lastResult": null,
+      "lastPartner": null
+     },
+     {
+      "name": "Tester 11",
+      "sets": 0,
+      "waitMin": 10.5,
+      "lastResult": null,
+      "lastPartner": null
+     },
+     {
+      "name": "Tester 03",
+      "sets": 0,
+      "waitMin": 10.5,
+      "lastResult": null,
+      "lastPartner": null
+     },
+     {
+      "name": "Tester 04",
+      "sets": 0,
+      "waitMin": 10.5,
+      "lastResult": null,
+      "lastPartner": null
+     },
+     {
+      "name": "Tester 05",
+      "sets": 0,
+      "waitMin": 10.5,
+      "lastResult": null,
+      "lastPartner": null
+     },
+     {
+      "name": "Tester 09",
+      "sets": 0,
+      "waitMin": 10.5,
+      "lastResult": null,
+      "lastPartner": null
+     }
+    ],
+    "issues": []
+   },
+   "partner": {
+    "keptTogether": [],
+    "winnersInSameMatch": []
+   },
+   "others": [
+    {
+     "court": null,
+     "teams": [
+      [
+       ""
+      ],
+      [
+       ""
+      ]
+     ]
+    },
+    {
+     "court": null,
+     "teams": [
+      [
+       ""
+      ],
+      [
+       ""
+      ]
+     ]
+    }
+   ],
+   "mode": "approved",
+   "reserveToast": {
+    "text": "Court 3 reserved. Start when players are on court.",
+    "error": false
+   },
+   "setId": 1,
+   "taps": 2
+  },
+  {
+   "n": 2,
+   "at": 1796608836250,
+   "time": "10:00",
+   "court": 1,
+   "suggested": [
+    [
+     "Tester 11",
+     "Tester 02"
+    ],
+    [
+     "Tester 04",
+     "Tester 01"
+    ]
+   ],
+   "summary": "Tester 11, Tester 02, Tester 04 and Tester 01 have not played yet today. None of these pairs has played together recently.",
+   "why": [
+    "",
+    "",
+    "",
+    ""
+   ],
+   "banners": [],
+   "engineNote": [
+    "",
+    ""
+   ],
+   "appQueue": [
+    {
+     "name": "Tester 09",
+     "info": "Next in line · 10 min · 0 sets"
+    },
+    {
+     "name": "Tester 11",
+     "info": "10 min · 0 sets"
+    },
+    {
+     "name": "Tester 08",
+     "info": "10 min · 0 sets"
+    },
+    {
+     "name": "Tester 05",
+     "info": "10 min · 0 sets"
+    },
+    {
+     "name": "Tester 04",
+     "info": "10 min · 0 sets"
+    },
+    {
+     "name": "Tester 03",
+     "info": "10 min · 0 sets"
+    },
+    {
+     "name": "Tester 02",
+     "info": "10 min · 0 sets"
+    },
+    {
+     "name": "Tester 01",
+     "info": "10 min · 0 sets"
+    }
+   ],
+   "tiles": {
+    "On court": 4,
+    "Waiting": 8,
+    "Resting": 0,
+    "Not here": 4,
+    "Left": 0
+   },
+   "my": {
+    "ready": [
+     {
+      "name": "Tester 01",
+      "sets": 0,
+      "waitMin": 10.6,
+      "lastResult": null,
+      "lastPartner": null
+     },
+     {
+      "name": "Tester 02",
+      "sets": 0,
+      "waitMin": 10.6,
+      "lastResult": null,
+      "lastPartner": null
+     },
+     {
+      "name": "Tester 08",
+      "sets": 0,
+      "waitMin": 10.5,
+      "lastResult": null,
+      "lastPartner": null
+     },
+     {
+      "name": "Tester 11",
+      "sets": 0,
+      "waitMin": 10.5,
+      "lastResult": null,
+      "lastPartner": null
+     },
+     {
+      "name": "Tester 03",
+      "sets": 0,
+      "waitMin": 10.5,
+      "lastResult": null,
+      "lastPartner": null
+     },
+     {
+      "name": "Tester 04",
+      "sets": 0,
+      "waitMin": 10.5,
+      "lastResult": null,
+      "lastPartner": null
+     },
+     {
+      "name": "Tester 05",
+      "sets": 0,
+      "waitMin": 10.5,
+      "lastResult": null,
+      "lastPartner": null
+     },
+     {
+      "name": "Tester 09",
+      "sets": 0,
+      "waitMin": 10.5,
+      "lastResult": null,
+      "lastPartner": null
+     }
+    ],
+    "selected": [
+     {
+      "name": "Tester 01",
+      "sets": 0,
+      "waitMin": 10.6,
+      "lastResult": null,
+      "lastPartner": null
+     },
+     {
+      "name": "Tester 02",
+      "sets": 0,
+      "waitMin": 10.6,
+      "lastResult": null,
+      "lastPartner": null
+     },
+     {
+      "name": "Tester 11",
+      "sets": 0,
+      "waitMin": 10.5,
+      "lastResult": null,
+      "lastPartner": null
+     },
+     {
+      "name": "Tester 04",
+      "sets": 0,
+      "waitMin": 10.5,
+      "lastResult": null,
+      "lastPartner": null
+     }
+    ],
+    "leftOut": [
+     {
+      "name": "Tester 08",
+      "sets": 0,
+      "waitMin": 10.5,
+      "lastResult": null,
+      "lastPartner": null
+     },
+     {
+      "name": "Tester 03",
+      "sets": 0,
+      "waitMin": 10.5,
+      "lastResult": null,
+      "lastPartner": null
+     },
+     {
+      "name": "Tester 05",
+      "sets": 0,
+      "waitMin": 10.5,
+      "lastResult": null,
+      "lastPartner": null
+     },
+     {
+      "name": "Tester 09",
+      "sets": 0,
+      "waitMin": 10.5,
+      "lastResult": null,
+      "lastPartner": null
+     }
+    ],
+    "issues": []
+   },
+   "partner": {
+    "keptTogether": [],
+    "winnersInSameMatch": []
+   },
+   "others": [
+    {
+     "court": null,
+     "teams": [
+      [
+       ""
+      ],
+      [
+       ""
+      ]
+     ]
+    }
+   ],
+   "mode": "pairs-changed",
+   "pairOptions": [
+    "Tester 11 & Tester 02 vs Tester 04 & Tester 01 · suggested",
+    "Tester 11 & Tester 04 vs Tester 02 & Tester 01",
+    "Tester 11 & Tester 01 vs Tester 02 & Tester 04"
+   ],
+   "chosenTeams": [
+    [
+     "Tester 11",
+     "Tester 04"
+    ],
+    [
+     "Tester 02",
+     "Tester 01"
+    ]
+   ],
+   "reserveToast": {
+    "text": "Court 1 reserved. Start when players are on court.",
+    "error": false
+   },
+   "setId": 2
+  },
+  {
+   "n": 3,
+   "at": 1796608837397,
+   "time": "10:00",
+   "court": 2,
+   "suggested": [
+    [
+     "Tester 09",
+     "Tester 03"
+    ],
+    [
+     "Tester 08",
+     "Tester 05"
+    ]
+   ],
+   "summary": "Tester 09, Tester 03, Tester 08 and Tester 05 have been passed over twice or more, so go first. None of these pairs has played together recently.",
+   "my": null,
+   "partner": {
+    "keptTogether": [],
+    "winnersInSameMatch": []
+   },
+   "mode": "approved",
+   "setId": 3
+  },
+  {
+   "n": 4,
+   "at": 1796610541007,
+   "time": "10:29",
+   "court": 2,
+   "suggested": [
+    [
+     "Tester 13",
+     "Tester 14"
+    ],
+    [
+     "Tester 15",
+     "Tester 08"
+    ]
+   ],
+   "summary": "Tester 13, Tester 14 and Tester 15 have not played yet today. Tester 08 is next by fair share of play. None of these pairs has played together recently.",
+   "why": [
+    "",
+    "",
+    "",
+    ""
+   ],
+   "banners": [],
+   "engineNote": [
+    "",
+    ""
+   ],
+   "appQueue": [
+    {
+     "name": "Tester 13",
+     "info": "Next in line · 9 min · 0 sets"
+    },
+    {
+     "name": "Tester 14",
+     "info": "9 min · 0 sets"
+    },
+    {
+     "name": "Tester 15",
+     "info": "4 min · 0 sets · leaves 12:30"
+    },
+    {
+     "name": "Tester 05",
+     "info": "0 min · 1 set"
+    },
+    {
+     "name": "Tester 09",
+     "info": "0 min · 1 set"
+    },
+    {
+     "name": "Tester 03",
+     "info": "0 min · 1 set"
+    },
+    {
+     "name": "Tester 08",
+     "info": "0 min · 1 set"
+    }
+   ],
+   "tiles": {
+    "On court": 8,
+    "Waiting": 7,
+    "Resting": 0,
+    "Not here": 1,
+    "Left": 0
+   },
+   "my": {
+    "ready": [
+     {
+      "name": "Tester 08",
+      "sets": 1,
+      "waitMin": 0,
+      "lastResult": "L",
+      "lastPartner": "Tester 05"
+     },
+     {
+      "name": "Tester 03",
+      "sets": 1,
+      "waitMin": 0,
+      "lastResult": "W",
+      "lastPartner": "Tester 09"
+     },
+     {
+      "name": "Tester 05",
+      "sets": 1,
+      "waitMin": 0,
+      "lastResult": "L",
+      "lastPartner": "Tester 08"
+     },
+     {
+      "name": "Tester 09",
+      "sets": 1,
+      "waitMin": 0,
+      "lastResult": "W",
+      "lastPartner": "Tester 03"
+     },
+     {
+      "name": "Tester 13",
+      "sets": 0,
+      "waitMin": 9,
+      "lastResult": null,
+      "lastPartner": null
+     },
+     {
+      "name": "Tester 14",
+      "sets": 0,
+      "waitMin": 9,
+      "lastResult": null,
+      "lastPartner": null
+     },
+     {
+      "name": "Tester 15",
+      "sets": 0,
+      "waitMin": 5,
+      "lastResult": null,
+      "lastPartner": null
+     }
+    ],
+    "selected": [
+     {
+      "name": "Tester 08",
+      "sets": 1,
+      "waitMin": 0,
+      "lastResult": "L",
+      "lastPartner": "Tester 05"
+     },
+     {
+      "name": "Tester 13",
+      "sets": 0,
+      "waitMin": 9,
+      "lastResult": null,
+      "lastPartner": null
+     },
+     {
+      "name": "Tester 14",
+      "sets": 0,
+      "waitMin": 9,
+      "lastResult": null,
+      "lastPartner": null
+     },
+     {
+      "name": "Tester 15",
+      "sets": 0,
+      "waitMin": 5,
+      "lastResult": null,
+      "lastPartner": null
+     }
+    ],
+    "leftOut": [
+     {
+      "name": "Tester 03",
+      "sets": 1,
+      "waitMin": 0,
+      "lastResult": "W",
+      "lastPartner": "Tester 09"
+     },
+     {
+      "name": "Tester 05",
+      "sets": 1,
+      "waitMin": 0,
+      "lastResult": "L",
+      "lastPartner": "Tester 08"
+     },
+     {
+      "name": "Tester 09",
+      "sets": 1,
+      "waitMin": 0,
+      "lastResult": "W",
+      "lastPartner": "Tester 03"
+     }
+    ],
+    "issues": []
+   },
+   "partner": {
+    "keptTogether": [],
+    "winnersInSameMatch": []
+   },
+   "others": [],
+   "mode": "approved",
+   "reserveToast": {
+    "text": "Court 2 reserved. Start when players are on court.",
+    "error": false
+   },
+   "setId": 4
+  },
+  {
+   "n": 5,
+   "at": 1796610690806,
+   "time": "10:31",
+   "court": 4,
+   "suggested": [
+    [
+     "Tester 09",
+     "Tester 16"
+    ],
+    [
+     "Tester 03",
+     "Tester 05"
+    ]
+   ],
+   "summary": "Tester 16 has not played yet today. Tester 09, Tester 03 and Tester 05 are next by fair share of play. Partners who won their last set together are on opposite sides. Teams were chosen to mix partners and opponents as much as these four allow.",
+   "why": [
+    "",
+    "",
+    "",
+    ""
+   ],
+   "banners": [],
+   "engineNote": [
+    "",
+    ""
+   ],
+   "appQueue": [
+    {
+     "name": "Tester 16",
+     "info": "Next in line · Just arrived · 0 sets"
+    },
+    {
+     "name": "Tester 05",
+     "info": "2 min · 1 set"
+    },
+    {
+     "name": "Tester 03",
+     "info": "2 min · 1 set"
+    },
+    {
+     "name": "Tester 09",
+     "info": "2 min · 1 set"
+    }
+   ],
+   "tiles": {
+    "On court": 12,
+    "Waiting": 4,
+    "Resting": 0,
+    "Not here": 0,
+    "Left": 0
+   },
+   "my": {
+    "ready": [
+     {
+      "name": "Tester 03",
+      "sets": 1,
+      "waitMin": 2.5,
+      "lastResult": "W",
+      "lastPartner": "Tester 09"
+     },
+     {
+      "name": "Tester 05",
+      "sets": 1,
+      "waitMin": 2.5,
+      "lastResult": "L",
+      "lastPartner": "Tester 08"
+     },
+     {
+      "name": "Tester 09",
+      "sets": 1,
+      "waitMin": 2.5,
+      "lastResult": "W",
+      "lastPartner": "Tester 03"
+     },
+     {
+      "name": "Tester 16",
+      "sets": 0,
+      "waitMin": 0,
+      "lastResult": null,
+      "lastPartner": null
+     }
+    ],
+    "selected": [
+     {
+      "name": "Tester 03",
+      "sets": 1,
+      "waitMin": 2.5,
+      "lastResult": "W",
+      "lastPartner": "Tester 09"
+     },
+     {
+      "name": "Tester 05",
+      "sets": 1,
+      "waitMin": 2.5,
+      "lastResult": "L",
+      "lastPartner": "Tester 08"
+     },
+     {
+      "name": "Tester 09",
+      "sets": 1,
+      "waitMin": 2.5,
+      "lastResult": "W",
+      "lastPartner": "Tester 03"
+     },
+     {
+      "name": "Tester 16",
+      "sets": 0,
+      "waitMin": 0,
+      "lastResult": null,
+      "lastPartner": null
+     }
+    ],
+    "leftOut": [],
+    "issues": []
+   },
+   "partner": {
+    "keptTogether": [],
+    "winnersInSameMatch": [
+     "Tester 03 & Tester 09"
+    ]
+   },
+   "others": [],
+   "mode": "approved",
+   "reserveToast": {
+    "text": "Court 4 reserved. Start when players are on court.",
+    "error": false
+   },
+   "setId": 5
+  },
+  {
+   "n": 6,
+   "at": 1796610842710,
+   "time": "10:34",
+   "court": 1,
+   "suggested": [
+    [
+     "Tester 07",
+     "Tester 10"
+    ],
+    [
+     "Tester 04",
+     "Tester 01"
+    ]
+   ],
+   "summary": "Tester 07, Tester 10, Tester 04 and Tester 01 are next by fair share of play. Partners who won their last set together are on opposite sides. None of these pairs has played together recently.",
+   "why": [
+    "",
+    "",
+    "",
+    ""
+   ],
+   "banners": [],
+   "engineNote": [
+    "",
+    ""
+   ],
+   "appQueue": [
+    {
+     "name": "Tester 01",
+     "info": "Next in line · 0 min · 1 set"
+    },
+    {
+     "name": "Tester 10",
+     "info": "0 min · 1 set"
+    },
+    {
+     "name": "Tester 06",
+     "info": "0 min · 1 set"
+    },
+    {
+     "name": "Tester 12",
+     "info": "0 min · 1 set"
+    },
+    {
+     "name": "Tester 04",
+     "info": "0 min · 1 set"
+    },
+    {
+     "name": "Tester 07",
+     "info": "0 min · 1 set"
+    },
+    {
+     "name": "Tester 02",
+     "info": "0 min · 1 set"
+    }
+   ],
+   "tiles": {
+    "On court": 8,
+    "Waiting": 7,
+    "Resting": 1,
+    "Not here": 0,
+    "Left": 0
+   },
+   "my": {
+    "ready": [
+     {
+      "name": "Tester 01",
+      "sets": 1,
+      "waitMin": 0,
+      "lastResult": "W",
+      "lastPartner": "Tester 02"
+     },
+     {
+      "name": "Tester 02",
+      "sets": 1,
+      "waitMin": 0,
+      "lastResult": "W",
+      "lastPartner": "Tester 01"
+     },
+     {
+      "name": "Tester 07",
+      "sets": 1,
+      "waitMin": 0,
+      "lastResult": "W",
+      "lastPartner": "Tester 06"
+     },
+     {
+      "name": "Tester 12",
+      "sets": 1,
+      "waitMin": 0,
+      "lastResult": "L",
+      "lastPartner": "Tester 10"
+     },
+     {
+      "name": "Tester 04",
+      "sets": 1,
+      "waitMin": 0,
+      "lastResult": "L",
+      "lastPartner": "Tester 11"
+     },
+     {
+      "name": "Tester 06",
+      "sets": 1,
+      "waitMin": 0,
+      "lastResult": "W",
+      "lastPartner": "Tester 07"
+     },
+     {
+      "name": "Tester 10",
+      "sets": 1,
+      "waitMin": 0,
+      "lastResult": "L",
+      "lastPartner": "Tester 12"
+     }
+    ],
+    "selected": [
+     {
+      "name": "Tester 01",
+      "sets": 1,
+      "waitMin": 0,
+      "lastResult": "W",
+      "lastPartner": "Tester 02"
+     },
+     {
+      "name": "Tester 07",
+      "sets": 1,
+      "waitMin": 0,
+      "lastResult": "W",
+      "lastPartner": "Tester 06"
+     },
+     {
+      "name": "Tester 04",
+      "sets": 1,
+      "waitMin": 0,
+      "lastResult": "L",
+      "lastPartner": "Tester 11"
+     },
+     {
+      "name": "Tester 10",
+      "sets": 1,
+      "waitMin": 0,
+      "lastResult": "L",
+      "lastPartner": "Tester 12"
+     }
+    ],
+    "leftOut": [
+     {
+      "name": "Tester 02",
+      "sets": 1,
+      "waitMin": 0,
+      "lastResult": "W",
+      "lastPartner": "Tester 01"
+     },
+     {
+      "name": "Tester 12",
+      "sets": 1,
+      "waitMin": 0,
+      "lastResult": "L",
+      "lastPartner": "Tester 10"
+     },
+     {
+      "name": "Tester 06",
+      "sets": 1,
+      "waitMin": 0,
+      "lastResult": "W",
+      "lastPartner": "Tester 07"
+     }
+    ],
+    "issues": []
+   },
+   "partner": {
+    "keptTogether": [],
+    "winnersInSameMatch": []
+   },
+   "others": [],
+   "mode": "approved",
+   "reserveToast": {
+    "text": "Court 1 reserved. Start when players are on court.",
+    "error": false
+   },
+   "setId": 6
+  },
+  {
+   "n": 7,
+   "at": 1796612281519,
+   "time": "10:58",
+   "court": 3,
+   "suggested": [
+    [
+     "Tester 06",
+     "Tester 12"
+    ],
+    [
+     "Tester 09",
+     "Tester 02"
+    ]
+   ],
+   "summary": "Tester 06, Tester 12, Tester 09 and Tester 02 are next by fair share of play, after waiting up to 24 minutes. Partners who won their last set together are on opposite sides. None of these pairs has played together recently.",
+   "appQueue": [
+    {
+     "name": "Tester 12",
+     "info": "Next in line · 23 min · 1 set"
+    },
+    {
+     "name": "Tester 06",
+     "info": "23 min · 1 set"
+    },
+    {
+     "name": "Tester 02",
+     "info": "24 min · 1 set"
+    },
+    {
+     "name": "Tester 09",
+     "info": "0 min · 2 sets"
+    },
+    {
+     "name": "Tester 05",
+     "info": "0 min · 2 sets"
+    },
+    {
+     "name": "Tester 03",
+     "info": "0 min · 2 sets"
+    },
+    {
+     "name": "Tester 16",
+     "info": "0 min · 1 set"
+    }
+   ],
+   "my": {
+    "ready": [
+     {
+      "name": "Tester 02",
+      "sets": 1,
+      "waitMin": 24,
+      "lastResult": "W",
+      "lastPartner": "Tester 01"
+     },
+     {
+      "name": "Tester 03",
+      "sets": 2,
+      "waitMin": 0,
+      "lastResult": "W",
+      "lastPartner": "Tester 05"
+     },
+     {
+      "name": "Tester 12",
+      "sets": 1,
+      "waitMin": 24,
+      "lastResult": "L",
+      "lastPartner": "Tester 10"
+     },
+     {
+      "name": "Tester 06",
+      "sets": 1,
+      "waitMin": 24,
+      "lastResult": "W",
+      "lastPartner": "Tester 07"
+     },
+     {
+      "name": "Tester 05",
+      "sets": 2,
+      "waitMin": 0,
+      "lastResult": "W",
+      "lastPartner": "Tester 03"
+     },
+     {
+      "name": "Tester 09",
+      "sets": 2,
+      "waitMin": 0,
+      "lastResult": "L",
+      "lastPartner": "Tester 16"
+     },
+     {
+      "name": "Tester 16",
+      "sets": 1,
+      "waitMin": 0,
+      "lastResult": "L",
+      "lastPartner": "Tester 09"
+     }
+    ],
+    "selected": [
+     {
+      "name": "Tester 12",
+      "sets": 1,
+      "waitMin": 24,
+      "lastResult": "L",
+      "lastPartner": "Tester 10"
+     },
+     {
+      "name": "Tester 06",
+      "sets": 1,
+      "waitMin": 24,
+      "lastResult": "W",
+      "lastPartner": "Tester 07"
+     },
+     {
+      "name": "Tester 09",
+      "sets": 2,
+      "waitMin": 0,
+      "lastResult": "L",
+      "lastPartner": "Tester 16"
+     },
+     {
+      "name": "Tester 16",
+      "sets": 1,
+      "waitMin": 0,
+      "lastResult": "L",
+      "lastPartner": "Tester 09"
+     }
+    ],
+    "leftOut": [
+     {
+      "name": "Tester 02",
+      "sets": 1,
+      "waitMin": 24,
+      "lastResult": "W",
+      "lastPartner": "Tester 01"
+     },
+     {
+      "name": "Tester 03",
+      "sets": 2,
+      "waitMin": 0,
+      "lastResult": "W",
+      "lastPartner": "Tester 05"
+     },
+     {
+      "name": "Tester 05",
+      "sets": 2,
+      "waitMin": 0,
+      "lastResult": "W",
+      "lastPartner": "Tester 03"
+     }
+    ],
+    "issues": [
+     "Tester 02 (played 1, waited 24m) left out while Tester 09 (played 2, waited 0m) plays",
+     "Tester 02 (played 1, waited 24m) left out while Tester 16 (same sets, waited 0m) plays"
+    ]
+   },
+   "mode": "override",
+   "override": {
+    "out": "Tester 02",
+    "inn": "Tester 16",
+    "reason": "Tester asked to play with a friend",
+    "disabledNoReason": true,
+    "toast": {
+     "text": "Reserved with override. Fairness effect: skips Tester 02 (owed 0.2) in favour of Tester 16 (ahead 0.5).",
+     "error": false
+    },
+    "sheetBefore": "Choose players for Court 3\nClose\n\nOverrides need a reason and the fairness effect is shown and logged. Only ready players can be chosen; change a player’s real state first if needed.\n\nTester 02 · 0.2 sets behind · waiting 24 min\nTester 06 · 0.2 sets behind · waiting 23 min\nTester 12 · 0.2 sets behind · waiting 23 min\nTester 16 · 0.5 sets ahead · waiting 0 min\nTester 03 · 0.8 sets ahead · waiting 0 min\nTester 05 · 0.8 sets ahead · waiting 0 min\nTester 09 · 0.8 sets ahead · waiting 0 min\nReason\nReserve with override (4/4)"
+   },
+   "taps": 4,
+   "setId": 7,
+   "reservedCardText": "READY TO START · COURT 3\nTester 06 & Tester 16\nvs\nTester 12 & Tester 09\n\nHeld for these players. Start when they are on court.\n\nCancel this reservation"
+  },
+  {
+   "n": 8,
+   "at": 1796612400846,
+   "time": "11:00",
+   "court": 2,
+   "suggested": [
+    [
+     "Tester 13",
+     "Tester 02"
+    ],
+    [
+     "Tester 14",
+     "Tester 05"
+    ]
+   ],
+   "summary": "Tester 02 has been passed over twice or more, so goes first. Tester 13, Tester 14 and Tester 05 are next by fair share of play. Partners who won their last set together are on opposite sides. None of these pairs has played together recently.",
+   "why": [
+    "",
+    "",
+    "",
+    ""
+   ],
+   "banners": [],
+   "engineNote": [
+    "",
+    ""
+   ],
+   "appQueue": [
+    {
+     "name": "Tester 02",
+     "info": "Priority · 26 min · 1 set"
+    },
+    {
+     "name": "Tester 14",
+     "info": "0 min · 1 set"
+    },
+    {
+     "name": "Tester 13",
+     "info": "0 min · 1 set"
+    },
+    {
+     "name": "Tester 05",
+     "info": "1 min · 2 sets"
+    },
+    {
+     "name": "Tester 03",
+     "info": "1 min · 2 sets"
+    },
+    {
+     "name": "Tester 15",
+     "info": "0 min · 1 set · leaves 12:30"
+    },
+    {
+     "name": "Tester 08",
+     "info": "0 min · 2 sets"
+    }
+   ],
+   "tiles": {
+    "On court": 8,
+    "Waiting": 7,
+    "Resting": 1,
+    "Not here": 0,
+    "Left": 0
+   },
+   "my": {
+    "ready": [
+     {
+      "name": "Tester 02",
+      "sets": 1,
+      "waitMin": 26,
+      "lastResult": "W",
+      "lastPartner": "Tester 01"
+     },
+     {
+      "name": "Tester 08",
+      "sets": 2,
+      "waitMin": 0,
+      "lastResult": "L",
+      "lastPartner": "Tester 15"
+     },
+     {
+      "name": "Tester 03",
+      "sets": 2,
+      "waitMin": 2,
+      "lastResult": "W",
+      "lastPartner": "Tester 05"
+     },
+     {
+      "name": "Tester 05",
+      "sets": 2,
+      "waitMin": 2,
+      "lastResult": "W",
+      "lastPartner": "Tester 03"
+     },
+     {
+      "name": "Tester 13",
+      "sets": 1,
+      "waitMin": 0,
+      "lastResult": "W",
+      "lastPartner": "Tester 14"
+     },
+     {
+      "name": "Tester 14",
+      "sets": 1,
+      "waitMin": 0,
+      "lastResult": "W",
+      "lastPartner": "Tester 13"
+     },
+     {
+      "name": "Tester 15",
+      "sets": 1,
+      "waitMin": 0,
+      "lastResult": "L",
+      "lastPartner": "Tester 08"
+     }
+    ],
+    "selected": [
+     {
+      "name": "Tester 02",
+      "sets": 1,
+      "waitMin": 26,
+      "lastResult": "W",
+      "lastPartner": "Tester 01"
+     },
+     {
+      "name": "Tester 05",
+      "sets": 2,
+      "waitMin": 2,
+      "lastResult": "W",
+      "lastPartner": "Tester 03"
+     },
+     {
+      "name": "Tester 13",
+      "sets": 1,
+      "waitMin": 0,
+      "lastResult": "W",
+      "lastPartner": "Tester 14"
+     },
+     {
+      "name": "Tester 14",
+      "sets": 1,
+      "waitMin": 0,
+      "lastResult": "W",
+      "lastPartner": "Tester 13"
+     }
+    ],
+    "leftOut": [
+     {
+      "name": "Tester 08",
+      "sets": 2,
+      "waitMin": 0,
+      "lastResult": "L",
+      "lastPartner": "Tester 15"
+     },
+     {
+      "name": "Tester 03",
+      "sets": 2,
+      "waitMin": 2,
+      "lastResult": "W",
+      "lastPartner": "Tester 05"
+     },
+     {
+      "name": "Tester 15",
+      "sets": 1,
+      "waitMin": 0,
+      "lastResult": "L",
+      "lastPartner": "Tester 08"
+     }
+    ],
+    "issues": [
+     "Tester 15 (played 1, waited 0m) left out while Tester 05 (played 2, waited 2m) plays"
+    ]
+   },
+   "partner": {
+    "keptTogether": [],
+    "winnersInSameMatch": [
+     "Tester 13 & Tester 14"
+    ]
+   },
+   "others": [],
+   "mode": "approved",
+   "reserveToast": {
+    "text": "Court 2 reserved. Start when players are on court.",
+    "error": false
+   },
+   "setId": 8
+  },
+  {
+   "n": 9,
+   "at": 1796612701641,
+   "time": "11:05",
+   "court": 4,
+   "suggested": [
+    [
+     "Tester 17 New",
+     "Tester 15"
+    ],
+    [
+     "Tester 03",
+     "Tester 08"
+    ]
+   ],
+   "summary": "Tester 03 has been passed over twice or more, so goes first. Tester 17 New has not played yet today. Tester 15 and Tester 08 are next by fair share of play, after waiting up to 5 minutes. Partners who won their last set together are on opposite sides. None of these pairs has played together recently.",
+   "why": [
+    "",
+    "",
+    "",
+    ""
+   ],
+   "banners": [],
+   "engineNote": [
+    "",
+    ""
+   ],
+   "appQueue": [
+    {
+     "name": "Tester 03",
+     "info": "Priority · 7 min · 2 sets"
+    },
+    {
+     "name": "Tester 17 New",
+     "info": "Just arrived · 0 sets"
+    },
+    {
+     "name": "Tester 15",
+     "info": "5 min · 1 set · leaves 12:30"
+    },
+    {
+     "name": "Tester 08",
+     "info": "5 min · 2 sets"
+    }
+   ],
+   "tiles": {
+    "On court": 12,
+    "Waiting": 4,
+    "Resting": 1,
+    "Not here": 0,
+    "Left": 0
+   },
+   "my": {
+    "ready": [
+     {
+      "name": "Tester 08",
+      "sets": 2,
+      "waitMin": 5,
+      "lastResult": "L",
+      "lastPartner": "Tester 15"
+     },
+     {
+      "name": "Tester 03",
+      "sets": 2,
+      "waitMin": 7,
+      "lastResult": "W",
+      "lastPartner": "Tester 05"
+     },
+     {
+      "name": "Tester 15",
+      "sets": 1,
+      "waitMin": 5,
+      "lastResult": "L",
+      "lastPartner": "Tester 08"
+     },
+     {
+      "name": "Tester 17 New",
+      "sets": 0,
+      "waitMin": 0,
+      "lastResult": null,
+      "lastPartner": null
+     }
+    ],
+    "selected": [
+     {
+      "name": "Tester 08",
+      "sets": 2,
+      "waitMin": 5,
+      "lastResult": "L",
+      "lastPartner": "Tester 15"
+     },
+     {
+      "name": "Tester 03",
+      "sets": 2,
+      "waitMin": 7,
+      "lastResult": "W",
+      "lastPartner": "Tester 05"
+     },
+     {
+      "name": "Tester 15",
+      "sets": 1,
+      "waitMin": 5,
+      "lastResult": "L",
+      "lastPartner": "Tester 08"
+     },
+     {
+      "name": "Tester 17 New",
+      "sets": 0,
+      "waitMin": 0,
+      "lastResult": null,
+      "lastPartner": null
+     }
+    ],
+    "leftOut": [],
+    "issues": []
+   },
+   "partner": {
+    "keptTogether": [],
+    "winnersInSameMatch": []
+   },
+   "others": [],
+   "mode": "approved",
+   "reserveToast": {
+    "text": "Court 4 reserved. Start when players are on court.",
+    "error": false
+   },
+   "setId": 9
+  },
+  {
+   "n": 10,
+   "at": 1796613120854,
+   "time": "11:12",
+   "court": 1,
+   "suggested": [
+    [
+     "Tester 07",
+     "Tester 11"
+    ],
+    [
+     "Tester 10",
+     "Tester 04"
+    ]
+   ],
+   "summary": "Tester 07, Tester 11, Tester 10 and Tester 04 are next by fair share of play. Partners who won their last set together are on opposite sides. Teams were chosen to mix partners and opponents as much as these four allow.",
+   "why": [
+    "",
+    "",
+    "",
+    ""
+   ],
+   "banners": [],
+   "engineNote": [
+    "",
+    ""
+   ],
+   "appQueue": [
+    {
+     "name": "Tester 11",
+     "info": "Next in line · 2 min · 1 set"
+    },
+    {
+     "name": "Tester 01",
+     "info": "0 min · 2 sets"
+    },
+    {
+     "name": "Tester 04",
+     "info": "0 min · 2 sets"
+    },
+    {
+     "name": "Tester 07",
+     "info": "0 min · 2 sets"
+    },
+    {
+     "name": "Tester 10",
+     "info": "0 min · 2 sets"
+    }
+   ],
+   "tiles": {
+    "On court": 12,
+    "Waiting": 5,
+    "Resting": 0,
+    "Not here": 0,
+    "Left": 0
+   },
+   "my": {
+    "ready": [
+     {
+      "name": "Tester 01",
+      "sets": 2,
+      "waitMin": 0,
+      "lastResult": "W",
+      "lastPartner": "Tester 04"
+     },
+     {
+      "name": "Tester 11",
+      "sets": 1,
+      "waitMin": 2,
+      "lastResult": "L",
+      "lastPartner": "Tester 04"
+     },
+     {
+      "name": "Tester 07",
+      "sets": 2,
+      "waitMin": 0,
+      "lastResult": "L",
+      "lastPartner": "Tester 10"
+     },
+     {
+      "name": "Tester 04",
+      "sets": 2,
+      "waitMin": 0,
+      "lastResult": "W",
+      "lastPartner": "Tester 01"
+     },
+     {
+      "name": "Tester 10",
+      "sets": 2,
+      "waitMin": 0,
+      "lastResult": "L",
+      "lastPartner": "Tester 07"
+     }
+    ],
+    "selected": [
+     {
+      "name": "Tester 11",
+      "sets": 1,
+      "waitMin": 2,
+      "lastResult": "L",
+      "lastPartner": "Tester 04"
+     },
+     {
+      "name": "Tester 07",
+      "sets": 2,
+      "waitMin": 0,
+      "lastResult": "L",
+      "lastPartner": "Tester 10"
+     },
+     {
+      "name": "Tester 04",
+      "sets": 2,
+      "waitMin": 0,
+      "lastResult": "W",
+      "lastPartner": "Tester 01"
+     },
+     {
+      "name": "Tester 10",
+      "sets": 2,
+      "waitMin": 0,
+      "lastResult": "L",
+      "lastPartner": "Tester 07"
+     }
+    ],
+    "leftOut": [
+     {
+      "name": "Tester 01",
+      "sets": 2,
+      "waitMin": 0,
+      "lastResult": "W",
+      "lastPartner": "Tester 04"
+     }
+    ],
+    "issues": []
+   },
+   "partner": {
+    "keptTogether": [],
+    "winnersInSameMatch": []
+   },
+   "others": [],
+   "mode": "approved",
+   "reserveToast": {
+    "text": "Court 1 reserved. Start when players are on court.",
+    "error": false
+   },
+   "setId": 10
+  },
+  {
+   "n": 11,
+   "at": 1796613720858,
+   "time": "11:22",
+   "court": 3,
+   "suggested": [
+    [
+     "Tester 06",
+     "Tester 12"
+    ],
+    [
+     "Tester 09",
+     "Tester 01"
+    ]
+   ],
+   "summary": "Tester 06, Tester 12, Tester 09 and Tester 01 are next by fair share of play, after waiting up to 10 minutes. Partners who won their last set together are on opposite sides. Teams were chosen to mix partners and opponents as much as these four allow.",
+   "why": [
+    "",
+    "",
+    "",
+    ""
+   ],
+   "banners": [],
+   "engineNote": [
+    "",
+    ""
+   ],
+   "appQueue": [
+    {
+     "name": "Tester 12",
+     "info": "Next in line · 0 min · 2 sets"
+    },
+    {
+     "name": "Tester 06",
+     "info": "0 min · 2 sets"
+    },
+    {
+     "name": "Tester 01",
+     "info": "10 min · 2 sets"
+    },
+    {
+     "name": "Tester 09",
+     "info": "0 min · 3 sets"
+    },
+    {
+     "name": "Tester 16",
+     "info": "0 min · 2 sets"
+    }
+   ],
+   "tiles": {
+    "On court": 12,
+    "Waiting": 5,
+    "Resting": 0,
+    "Not here": 0,
+    "Left": 0
+   },
+   "my": {
+    "ready": [
+     {
+      "name": "Tester 01",
+      "sets": 2,
+      "waitMin": 10,
+      "lastResult": "W",
+      "lastPartner": "Tester 04"
+     },
+     {
+      "name": "Tester 12",
+      "sets": 2,
+      "waitMin": 0,
+      "lastResult": "L",
+      "lastPartner": "Tester 09"
+     },
+     {
+      "name": "Tester 06",
+      "sets": 2,
+      "waitMin": 0,
+      "lastResult": "W",
+      "lastPartner": "Tester 16"
+     },
+     {
+      "name": "Tester 09",
+      "sets": 3,
+      "waitMin": 0,
+      "lastResult": "L",
+      "lastPartner": "Tester 12"
+     },
+     {
+      "name": "Tester 16",
+      "sets": 2,
+      "waitMin": 0,
+      "lastResult": "W",
+      "lastPartner": "Tester 06"
+     }
+    ],
+    "selected": [
+     {
+      "name": "Tester 01",
+      "sets": 2,
+      "waitMin": 10,
+      "lastResult": "W",
+      "lastPartner": "Tester 04"
+     },
+     {
+      "name": "Tester 12",
+      "sets": 2,
+      "waitMin": 0,
+      "lastResult": "L",
+      "lastPartner": "Tester 09"
+     },
+     {
+      "name": "Tester 06",
+      "sets": 2,
+      "waitMin": 0,
+      "lastResult": "W",
+      "lastPartner": "Tester 16"
+     },
+     {
+      "name": "Tester 09",
+      "sets": 3,
+      "waitMin": 0,
+      "lastResult": "L",
+      "lastPartner": "Tester 12"
+     }
+    ],
+    "leftOut": [
+     {
+      "name": "Tester 16",
+      "sets": 2,
+      "waitMin": 0,
+      "lastResult": "W",
+      "lastPartner": "Tester 06"
+     }
+    ],
+    "issues": [
+     "Tester 16 (played 2, waited 0m) left out while Tester 09 (played 3, waited 0m) plays"
+    ]
+   },
+   "partner": {
+    "keptTogether": [],
+    "winnersInSameMatch": []
+   },
+   "others": [],
+   "mode": "approved",
+   "reserveToast": {
+    "text": "Court 3 reserved. Start when players are on court.",
+    "error": false
+   },
+   "setId": 11
+  },
+  {
+   "n": 12,
+   "at": 1796614381306,
+   "time": "11:33",
+   "court": 2,
+   "suggested": [
+    [
+     "Tester 17 New",
+     "Tester 05"
+    ],
+    [
+     "Tester 14",
+     "Tester 15"
+    ]
+   ],
+   "summary": "Tester 17 New, Tester 05, Tester 14 and Tester 15 are next by fair share of play. None of these pairs has played together recently.",
+   "why": [
+    "",
+    "",
+    "",
+    ""
+   ],
+   "banners": [],
+   "engineNote": [
+    "",
+    ""
+   ],
+   "appQueue": [
+    {
+     "name": "Tester 02",
+     "info": "Next in line · 0 min · 2 sets"
+    },
+    {
+     "name": "Tester 03",
+     "info": "0 min · 3 sets"
+    },
+    {
+     "name": "Tester 15",
+     "info": "0 min · 2 sets · leaves 12:30"
+    },
+    {
+     "name": "Tester 05",
+     "info": "0 min · 3 sets"
+    },
+    {
+     "name": "Tester 08",
+     "info": "0 min · 3 sets"
+    },
+    {
+     "name": "Tester 13",
+     "info": "0 min · 2 sets"
+    },
+    {
+     "name": "Tester 14",
+     "info": "0 min · 2 sets"
+    },
+    {
+     "name": "Tester 17 New",
+     "info": "0 min · 1 set"
+    }
+   ],
+   "tiles": {
+    "On court": 8,
+    "Waiting": 8,
+    "Resting": 0,
+    "Not here": 0,
+    "Left": 1
+   },
+   "my": {
+    "ready": [
+     {
+      "name": "Tester 02",
+      "sets": 2,
+      "waitMin": 0,
+      "lastResult": "W",
+      "lastPartner": "Tester 13"
+     },
+     {
+      "name": "Tester 08",
+      "sets": 3,
+      "waitMin": 0,
+      "lastResult": "W",
+      "lastPartner": "Tester 03"
+     },
+     {
+      "name": "Tester 03",
+      "sets": 3,
+      "waitMin": 0,
+      "lastResult": "W",
+      "lastPartner": "Tester 08"
+     },
+     {
+      "name": "Tester 05",
+      "sets": 3,
+      "waitMin": 0,
+      "lastResult": "L",
+      "lastPartner": "Tester 14"
+     },
+     {
+      "name": "Tester 13",
+      "sets": 2,
+      "waitMin": 0,
+      "lastResult": "W",
+      "lastPartner": "Tester 02"
+     },
+     {
+      "name": "Tester 14",
+      "sets": 2,
+      "waitMin": 0,
+      "lastResult": "L",
+      "lastPartner": "Tester 05"
+     },
+     {
+      "name": "Tester 15",
+      "sets": 2,
+      "waitMin": 0,
+      "lastResult": "L",
+      "lastPartner": "Tester 17 New"
+     },
+     {
+      "name": "Tester 17 New",
+      "sets": 1,
+      "waitMin": 0,
+      "lastResult": "L",
+      "lastPartner": "Tester 15"
+     }
+    ],
+    "selected": [
+     {
+      "name": "Tester 05",
+      "sets": 3,
+      "waitMin": 0,
+      "lastResult": "L",
+      "lastPartner": "Tester 14"
+     },
+     {
+      "name": "Tester 14",
+      "sets": 2,
+      "waitMin": 0,
+      "lastResult": "L",
+      "lastPartner": "Tester 05"
+     },
+     {
+      "name": "Tester 15",
+      "sets": 2,
+      "waitMin": 0,
+      "lastResult": "L",
+      "lastPartner": "Tester 17 New"
+     },
+     {
+      "name": "Tester 17 New",
+      "sets": 1,
+      "waitMin": 0,
+      "lastResult": "L",
+      "lastPartner": "Tester 15"
+     }
+    ],
+    "leftOut": [
+     {
+      "name": "Tester 02",
+      "sets": 2,
+      "waitMin": 0,
+      "lastResult": "W",
+      "lastPartner": "Tester 13"
+     },
+     {
+      "name": "Tester 08",
+      "sets": 3,
+      "waitMin": 0,
+      "lastResult": "W",
+      "lastPartner": "Tester 03"
+     },
+     {
+      "name": "Tester 03",
+      "sets": 3,
+      "waitMin": 0,
+      "lastResult": "W",
+      "lastPartner": "Tester 08"
+     },
+     {
+      "name": "Tester 13",
+      "sets": 2,
+      "waitMin": 0,
+      "lastResult": "W",
+      "lastPartner": "Tester 02"
+     }
+    ],
+    "issues": [
+     "Tester 02 (played 2, waited 0m) left out while Tester 05 (played 3, waited 0m) plays",
+     "Tester 13 (played 2, waited 0m) left out while Tester 05 (played 3, waited 0m) plays"
+    ]
+   },
+   "partner": {
+    "keptTogether": [],
+    "winnersInSameMatch": []
+   },
+   "others": [
+    {
+     "court": null,
+     "teams": [
+      [
+       ""
+      ],
+      [
+       ""
+      ]
+     ]
+    }
+   ],
+   "mode": "approved",
+   "reserveToast": {
+    "text": "Court 2 reserved. Start when players are on court.",
+    "error": false
+   },
+   "setId": 12
+  },
+  {
+   "n": 13,
+   "at": 1796614382316,
+   "time": "11:33",
+   "court": 4,
+   "suggested": [
+    [
+     "Tester 13",
+     "Tester 08"
+    ],
+    [
+     "Tester 03",
+     "Tester 02"
+    ]
+   ],
+   "summary": "Tester 13, Tester 08, Tester 03 and Tester 02 are next by fair share of play. Partners who won their last set together are on opposite sides. Teams were chosen to mix partners and opponents as much as these four allow.",
+   "why": [
+    "",
+    "",
+    "",
+    ""
+   ],
+   "banners": [],
+   "engineNote": [
+    "",
+    ""
+   ],
+   "appQueue": [
+    {
+     "name": "Tester 02",
+     "info": "Next in line · 0 min · 2 sets"
+    },
+    {
+     "name": "Tester 03",
+     "info": "0 min · 3 sets"
+    },
+    {
+     "name": "Tester 13",
+     "info": "0 min · 2 sets"
+    },
+    {
+     "name": "Tester 08",
+     "info": "0 min · 3 sets"
+    }
+   ],
+   "tiles": {
+    "On court": 12,
+    "Waiting": 4,
+    "Resting": 0,
+    "Not here": 0,
+    "Left": 1
+   },
+   "my": {
+    "ready": [
+     {
+      "name": "Tester 02",
+      "sets": 2,
+      "waitMin": 0,
+      "lastResult": "W",
+      "lastPartner": "Tester 13"
+     },
+     {
+      "name": "Tester 08",
+      "sets": 3,
+      "waitMin": 0,
+      "lastResult": "W",
+      "lastPartner": "Tester 03"
+     },
+     {
+      "name": "Tester 03",
+      "sets": 3,
+      "waitMin": 0,
+      "lastResult": "W",
+      "lastPartner": "Tester 08"
+     },
+     {
+      "name": "Tester 13",
+      "sets": 2,
+      "waitMin": 0,
+      "lastResult": "W",
+      "lastPartner": "Tester 02"
+     }
+    ],
+    "selected": [
+     {
+      "name": "Tester 02",
+      "sets": 2,
+      "waitMin": 0,
+      "lastResult": "W",
+      "lastPartner": "Tester 13"
+     },
+     {
+      "name": "Tester 08",
+      "sets": 3,
+      "waitMin": 0,
+      "lastResult": "W",
+      "lastPartner": "Tester 03"
+     },
+     {
+      "name": "Tester 03",
+      "sets": 3,
+      "waitMin": 0,
+      "lastResult": "W",
+      "lastPartner": "Tester 08"
+     },
+     {
+      "name": "Tester 13",
+      "sets": 2,
+      "waitMin": 0,
+      "lastResult": "W",
+      "lastPartner": "Tester 02"
+     }
+    ],
+    "leftOut": [],
+    "issues": []
+   },
+   "partner": {
+    "keptTogether": [],
+    "winnersInSameMatch": [
+     "Tester 03 & Tester 08",
+     "Tester 02 & Tester 13"
+    ]
+   },
+   "others": [],
+   "mode": "approved",
+   "reserveToast": {
+    "text": "Court 4 reserved. Start when players are on court.",
+    "error": false
+   },
+   "setId": 13
+  },
+  {
+   "n": 14,
+   "at": 1796615281226,
+   "time": "11:48",
+   "court": 1,
+   "suggested": [
+    [
+     "Tester 07",
+     "Tester 04"
+    ],
+    [
+     "Tester 10",
+     "Tester 11"
+    ]
+   ],
+   "summary": "Tester 07, Tester 04, Tester 10 and Tester 11 are next by fair share of play. Partners who won their last set together are on opposite sides. Teams were chosen to mix partners and opponents as much as these four allow.",
+   "why": [
+    "",
+    "",
+    "",
+    ""
+   ],
+   "banners": [],
+   "engineNote": [
+    "",
+    ""
+   ],
+   "appQueue": [
+    {
+     "name": "Tester 10",
+     "info": "Next in line · 0 min · 2 sets"
+    },
+    {
+     "name": "Tester 04",
+     "info": "0 min · 2 sets"
+    },
+    {
+     "name": "Tester 07",
+     "info": "0 min · 2 sets"
+    },
+    {
+     "name": "Tester 11",
+     "info": "0 min · 1 set"
+    }
+   ],
+   "tiles": {
+    "On court": 12,
+    "Waiting": 4,
+    "Resting": 0,
+    "Not here": 0,
+    "Left": 1
+   },
+   "my": {
+    "ready": [
+     {
+      "name": "Tester 11",
+      "sets": 2,
+      "waitMin": 0,
+      "lastResult": null,
+      "lastPartner": "Tester 07"
+     },
+     {
+      "name": "Tester 07",
+      "sets": 3,
+      "waitMin": 0,
+      "lastResult": null,
+      "lastPartner": "Tester 11"
+     },
+     {
+      "name": "Tester 04",
+      "sets": 3,
+      "waitMin": 0,
+      "lastResult": null,
+      "lastPartner": "Tester 10"
+     },
+     {
+      "name": "Tester 10",
+      "sets": 3,
+      "waitMin": 0,
+      "lastResult": null,
+      "lastPartner": "Tester 04"
+     }
+    ],
+    "selected": [
+     {
+      "name": "Tester 11",
+      "sets": 2,
+      "waitMin": 0,
+      "lastResult": null,
+      "lastPartner": "Tester 07"
+     },
+     {
+      "name": "Tester 07",
+      "sets": 3,
+      "waitMin": 0,
+      "lastResult": null,
+      "lastPartner": "Tester 11"
+     },
+     {
+      "name": "Tester 04",
+      "sets": 3,
+      "waitMin": 0,
+      "lastResult": null,
+      "lastPartner": "Tester 10"
+     },
+     {
+      "name": "Tester 10",
+      "sets": 3,
+      "waitMin": 0,
+      "lastResult": null,
+      "lastPartner": "Tester 04"
+     }
+    ],
+    "leftOut": [],
+    "issues": []
+   },
+   "partner": {
+    "keptTogether": [],
+    "winnersInSameMatch": []
+   },
+   "others": [],
+   "mode": "approved",
+   "reserveToast": {
+    "text": "Court 1 reserved. Start when players are on court.",
+    "error": false
+   },
+   "setId": 14
+  },
+  {
+   "n": 15,
+   "at": 1796615520875,
+   "time": "11:52",
+   "court": 3,
+   "suggested": [
+    [
+     "Tester 06",
+     "Tester 09"
+    ],
+    [
+     "Tester 16",
+     "Tester 01"
+    ]
+   ],
+   "summary": "Tester 06, Tester 09, Tester 16 and Tester 01 are next by fair share of play. Teams were chosen to mix partners and opponents as much as these four allow.",
+   "why": [
+    "",
+    "",
+    "",
+    ""
+   ],
+   "banners": [],
+   "engineNote": [
+    "",
+    ""
+   ],
+   "appQueue": [
+    {
+     "name": "Tester 06",
+     "info": "Next in line · 0 min · 3 sets"
+    },
+    {
+     "name": "Tester 01",
+     "info": "0 min · 3 sets"
+    },
+    {
+     "name": "Tester 09",
+     "info": "0 min · 4 sets"
+    },
+    {
+     "name": "Tester 16",
+     "info": "0 min · 3 sets"
+    }
+   ],
+   "tiles": {
+    "On court": 12,
+    "Waiting": 4,
+    "Resting": 0,
+    "Not here": 0,
+    "Left": 1
+   },
+   "my": {
+    "ready": [
+     {
+      "name": "Tester 01",
+      "sets": 3,
+      "waitMin": 0,
+      "lastResult": null,
+      "lastPartner": "Tester 09"
+     },
+     {
+      "name": "Tester 06",
+      "sets": 3,
+      "waitMin": 0,
+      "lastResult": null,
+      "lastPartner": "Tester 16"
+     },
+     {
+      "name": "Tester 09",
+      "sets": 4,
+      "waitMin": 0,
+      "lastResult": null,
+      "lastPartner": "Tester 01"
+     },
+     {
+      "name": "Tester 16",
+      "sets": 3,
+      "waitMin": 0,
+      "lastResult": null,
+      "lastPartner": "Tester 06"
+     }
+    ],
+    "selected": [
+     {
+      "name": "Tester 01",
+      "sets": 3,
+      "waitMin": 0,
+      "lastResult": null,
+      "lastPartner": "Tester 09"
+     },
+     {
+      "name": "Tester 06",
+      "sets": 3,
+      "waitMin": 0,
+      "lastResult": null,
+      "lastPartner": "Tester 16"
+     },
+     {
+      "name": "Tester 09",
+      "sets": 4,
+      "waitMin": 0,
+      "lastResult": null,
+      "lastPartner": "Tester 01"
+     },
+     {
+      "name": "Tester 16",
+      "sets": 3,
+      "waitMin": 0,
+      "lastResult": null,
+      "lastPartner": "Tester 06"
+     }
+    ],
+    "leftOut": [],
+    "issues": []
+   },
+   "partner": {
+    "keptTogether": [],
+    "winnersInSameMatch": []
+   },
+   "others": [],
+   "mode": "approved",
+   "reserveToast": {
+    "text": "Court 3 reserved. Start when players are on court.",
+    "error": false
+   },
+   "setId": 15
+  },
+  {
+   "n": 16,
+   "at": 1796616004187,
+   "time": "12:00",
+   "court": 2,
+   "suggested": [
+    [
+     "Tester 06",
+     "Tester 14"
+    ],
+    [
+     "Tester 01",
+     "Tester 05"
+    ]
+   ],
+   "summary": "Tester 06, Tester 14, Tester 01 and Tester 05 are next by fair share of play. Partners who won their last set together are on opposite sides. Teams were chosen to mix partners and opponents as much as these four allow.",
+   "why": [
+    "",
+    "",
+    "",
+    ""
+   ],
+   "banners": [],
+   "engineNote": [
+    "",
+    ""
+   ],
+   "appQueue": [
+    {
+     "name": "Tester 06",
+     "info": "Next in line · 0 min · 3 sets"
+    },
+    {
+     "name": "Tester 01",
+     "info": "0 min · 3 sets"
+    },
+    {
+     "name": "Tester 14",
+     "info": "1 min · 3 sets"
+    },
+    {
+     "name": "Tester 05",
+     "info": "1 min · 4 sets"
+    },
+    {
+     "name": "Tester 17 New",
+     "info": "1 min · 2 sets"
+    },
+    {
+     "name": "Tester 09",
+     "info": "0 min · 4 sets"
+    },
+    {
+     "name": "Tester 16",
+     "info": "0 min · 3 sets"
+    },
+    {
+     "name": "Tester 15",
+     "info": "1 min · 3 sets · leaves 12:30"
+    }
+   ],
+   "tiles": {
+    "On court": 8,
+    "Waiting": 8,
+    "Resting": 0,
+    "Not here": 0,
+    "Left": 1
+   },
+   "my": {
+    "ready": [
+     {
+      "name": "Tester 01",
+      "sets": 4,
+      "waitMin": 0,
+      "lastResult": null,
+      "lastPartner": "Tester 16"
+     },
+     {
+      "name": "Tester 06",
+      "sets": 4,
+      "waitMin": 0,
+      "lastResult": null,
+      "lastPartner": "Tester 09"
+     },
+     {
+      "name": "Tester 05",
+      "sets": 4,
+      "waitMin": 1.1,
+      "lastResult": "W",
+      "lastPartner": "Tester 17 New"
+     },
+     {
+      "name": "Tester 09",
+      "sets": 5,
+      "waitMin": 0,
+      "lastResult": null,
+      "lastPartner": "Tester 06"
+     },
+     {
+      "name": "Tester 14",
+      "sets": 3,
+      "waitMin": 1.1,
+      "lastResult": "L",
+      "lastPartner": "Tester 15"
+     },
+     {
+      "name": "Tester 15",
+      "sets": 3,
+      "waitMin": 1.1,
+      "lastResult": "L",
+      "lastPartner": "Tester 14"
+     },
+     {
+      "name": "Tester 16",
+      "sets": 4,
+      "waitMin": 0,
+      "lastResult": null,
+      "lastPartner": "Tester 01"
+     },
+     {
+      "name": "Tester 17 New",
+      "sets": 2,
+      "waitMin": 1.1,
+      "lastResult": "W",
+      "lastPartner": "Tester 05"
+     }
+    ],
+    "selected": [
+     {
+      "name": "Tester 01",
+      "sets": 4,
+      "waitMin": 0,
+      "lastResult": null,
+      "lastPartner": "Tester 16"
+     },
+     {
+      "name": "Tester 06",
+      "sets": 4,
+      "waitMin": 0,
+      "lastResult": null,
+      "lastPartner": "Tester 09"
+     },
+     {
+      "name": "Tester 05",
+      "sets": 4,
+      "waitMin": 1.1,
+      "lastResult": "W",
+      "lastPartner": "Tester 17 New"
+     },
+     {
+      "name": "Tester 14",
+      "sets": 3,
+      "waitMin": 1.1,
+      "lastResult": "L",
+      "lastPartner": "Tester 15"
+     }
+    ],
+    "leftOut": [
+     {
+      "name": "Tester 09",
+      "sets": 5,
+      "waitMin": 0,
+      "lastResult": null,
+      "lastPartner": "Tester 06"
+     },
+     {
+      "name": "Tester 15",
+      "sets": 3,
+      "waitMin": 1.1,
+      "lastResult": "L",
+      "lastPartner": "Tester 14"
+     },
+     {
+      "name": "Tester 16",
+      "sets": 4,
+      "waitMin": 0,
+      "lastResult": null,
+      "lastPartner": "Tester 01"
+     },
+     {
+      "name": "Tester 17 New",
+      "sets": 2,
+      "waitMin": 1.1,
+      "lastResult": "W",
+      "lastPartner": "Tester 05"
+     }
+    ],
+    "issues": [
+     "Tester 15 (played 3, waited 1.1m) left out while Tester 01 (played 4, waited 0m) plays",
+     "Tester 15 (played 3, waited 1.1m) left out while Tester 06 (played 4, waited 0m) plays",
+     "Tester 15 (played 3, waited 1.1m) left out while Tester 05 (played 4, waited 1.1m) plays",
+     "Tester 17 New (played 2, waited 1.1m) left out while Tester 01 (played 4, waited 0m) plays",
+     "Tester 17 New (played 2, waited 1.1m) left out while Tester 06 (played 4, waited 0m) plays",
+     "Tester 17 New (played 2, waited 1.1m) left out while Tester 05 (played 4, waited 1.1m) plays",
+     "Tester 17 New (played 2, waited 1.1m) left out while Tester 14 (played 3, waited 1.1m) plays"
+    ]
+   },
+   "partner": {
+    "keptTogether": [],
+    "winnersInSameMatch": []
+   },
+   "others": [],
+   "mode": "approved",
+   "reserveToast": {
+    "text": "Court 2 reserved. Start when players are on court.",
+    "error": false
+   },
+   "setId": 16
+  },
+  {
+   "n": 17,
+   "at": 1796616481090,
+   "time": "12:08",
+   "court": 4,
+   "suggested": [
+    [
+     "Tester 13",
+     "Tester 03"
+    ],
+    [
+     "Tester 08",
+     "Tester 02"
+    ]
+   ],
+   "summary": "Tester 13, Tester 03, Tester 08 and Tester 02 are next by fair share of play. Partners who won their last set together are on opposite sides. Teams were chosen to mix partners and opponents as much as these four allow.",
+   "why": [
+    "",
+    "",
+    "",
+    ""
+   ],
+   "banners": [],
+   "engineNote": [
+    "",
+    ""
+   ],
+   "appQueue": [
+    {
+     "name": "Tester 02",
+     "info": "Next in line · 0 min · 3 sets"
+    },
+    {
+     "name": "Tester 03",
+     "info": "0 min · 4 sets"
+    },
+    {
+     "name": "Tester 13",
+     "info": "0 min · 3 sets"
+    },
+    {
+     "name": "Tester 08",
+     "info": "0 min · 4 sets"
+    },
+    {
+     "name": "Tester 17 New",
+     "info": "9 min · 2 sets"
+    },
+    {
+     "name": "Tester 09",
+     "info": "8 min · 4 sets"
+    },
+    {
+     "name": "Tester 16",
+     "info": "8 min · 3 sets"
+    },
+    {
+     "name": "Tester 15",
+     "info": "9 min · 3 sets · leaves 12:30"
+    }
+   ],
+   "tiles": {
+    "On court": 8,
+    "Waiting": 8,
+    "Resting": 0,
+    "Not here": 0,
+    "Left": 1
+   },
+   "my": {
+    "ready": [
+     {
+      "name": "Tester 02",
+      "sets": 3,
+      "waitMin": 0,
+      "lastResult": "W",
+      "lastPartner": "Tester 03"
+     },
+     {
+      "name": "Tester 08",
+      "sets": 4,
+      "waitMin": 0,
+      "lastResult": "L",
+      "lastPartner": "Tester 13"
+     },
+     {
+      "name": "Tester 03",
+      "sets": 4,
+      "waitMin": 0,
+      "lastResult": "W",
+      "lastPartner": "Tester 02"
+     },
+     {
+      "name": "Tester 09",
+      "sets": 5,
+      "waitMin": 8,
+      "lastResult": null,
+      "lastPartner": "Tester 06"
+     },
+     {
+      "name": "Tester 13",
+      "sets": 3,
+      "waitMin": 0,
+      "lastResult": "L",
+      "lastPartner": "Tester 08"
+     },
+     {
+      "name": "Tester 15",
+      "sets": 3,
+      "waitMin": 9,
+      "lastResult": "L",
+      "lastPartner": "Tester 14"
+     },
+     {
+      "name": "Tester 16",
+      "sets": 4,
+      "waitMin": 8,
+      "lastResult": null,
+      "lastPartner": "Tester 01"
+     },
+     {
+      "name": "Tester 17 New",
+      "sets": 2,
+      "waitMin": 9,
+      "lastResult": "W",
+      "lastPartner": "Tester 05"
+     }
+    ],
+    "selected": [
+     {
+      "name": "Tester 02",
+      "sets": 3,
+      "waitMin": 0,
+      "lastResult": "W",
+      "lastPartner": "Tester 03"
+     },
+     {
+      "name": "Tester 08",
+      "sets": 4,
+      "waitMin": 0,
+      "lastResult": "L",
+      "lastPartner": "Tester 13"
+     },
+     {
+      "name": "Tester 03",
+      "sets": 4,
+      "waitMin": 0,
+      "lastResult": "W",
+      "lastPartner": "Tester 02"
+     },
+     {
+      "name": "Tester 13",
+      "sets": 3,
+      "waitMin": 0,
+      "lastResult": "L",
+      "lastPartner": "Tester 08"
+     }
+    ],
+    "leftOut": [
+     {
+      "name": "Tester 09",
+      "sets": 5,
+      "waitMin": 8,
+      "lastResult": null,
+      "lastPartner": "Tester 06"
+     },
+     {
+      "name": "Tester 15",
+      "sets": 3,
+      "waitMin": 9,
+      "lastResult": "L",
+      "lastPartner": "Tester 14"
+     },
+     {
+      "name": "Tester 16",
+      "sets": 4,
+      "waitMin": 8,
+      "lastResult": null,
+      "lastPartner": "Tester 01"
+     },
+     {
+      "name": "Tester 17 New",
+      "sets": 2,
+      "waitMin": 9,
+      "lastResult": "W",
+      "lastPartner": "Tester 05"
+     }
+    ],
+    "issues": [
+     "Tester 15 (played 3, waited 9m) left out while Tester 02 (same sets, waited 0m) plays",
+     "Tester 15 (played 3, waited 9m) left out while Tester 08 (played 4, waited 0m) plays",
+     "Tester 15 (played 3, waited 9m) left out while Tester 03 (played 4, waited 0m) plays",
+     "Tester 15 (played 3, waited 9m) left out while Tester 13 (same sets, waited 0m) plays",
+     "Tester 16 (played 4, waited 8m) left out while Tester 08 (same sets, waited 0m) plays",
+     "Tester 16 (played 4, waited 8m) left out while Tester 03 (same sets, waited 0m) plays",
+     "Tester 17 New (played 2, waited 9m) left out while Tester 02 (played 3, waited 0m) plays",
+     "Tester 17 New (played 2, waited 9m) left out while Tester 08 (played 4, waited 0m) plays",
+     "Tester 17 New (played 2, waited 9m) left out while Tester 03 (played 4, waited 0m) plays",
+     "Tester 17 New (played 2, waited 9m) left out while Tester 13 (played 3, waited 0m) plays"
+    ]
+   },
+   "partner": {
+    "keptTogether": [],
+    "winnersInSameMatch": [
+     "Tester 02 & Tester 03"
+    ]
+   },
+   "others": [],
+   "mode": "approved",
+   "reserveToast": {
+    "text": "Court 4 reserved. Start when players are on court.",
+    "error": false
+   },
+   "setId": 17
+  },
+  {
+   "n": 18,
+   "at": 1796616780904,
+   "time": "12:13",
+   "court": 1,
+   "suggested": [
+    [
+     "Tester 07",
+     "Tester 09"
+    ],
+    [
+     "Tester 17 New",
+     "Tester 16"
+    ]
+   ],
+   "summary": "Tester 09, Tester 17 New and Tester 16 have been passed over twice or more, so go first. Tester 07 is next by fair share of play. Partners who won their last set together are on opposite sides. Teams were chosen to mix partners and opponents as much as these four allow.",
+   "why": [
+    "",
+    "",
+    "",
+    ""
+   ],
+   "banners": [],
+   "engineNote": [
+    "",
+    ""
+   ],
+   "appQueue": [
+    {
+     "name": "Tester 17 New",
+     "info": "Priority · 14 min · 2 sets"
+    },
+    {
+     "name": "Tester 09",
+     "info": "Priority · 13 min · 4 sets"
+    },
+    {
+     "name": "Tester 16",
+     "info": "Priority · 13 min · 3 sets"
+    },
+    {
+     "name": "Tester 04",
+     "info": "0 min · 3 sets"
+    },
+    {
+     "name": "Tester 07",
+     "info": "0 min · 3 sets"
+    },
+    {
+     "name": "Tester 10",
+     "info": "0 min · 3 sets"
+    },
+    {
+     "name": "Tester 11",
+     "info": "0 min · 2 sets"
+    },
+    {
+     "name": "Tester 15",
+     "info": "14 min · 3 sets · leaves 12:30"
+    }
+   ],
+   "tiles": {
+    "On court": 8,
+    "Waiting": 8,
+    "Resting": 0,
+    "Not here": 0,
+    "Left": 1
+   },
+   "my": {
+    "ready": [
+     {
+      "name": "Tester 11",
+      "sets": 3,
+      "waitMin": 0,
+      "lastResult": "L",
+      "lastPartner": "Tester 10"
+     },
+     {
+      "name": "Tester 07",
+      "sets": 4,
+      "waitMin": 0,
+      "lastResult": "W",
+      "lastPartner": "Tester 04"
+     },
+     {
+      "name": "Tester 04",
+      "sets": 4,
+      "waitMin": 0,
+      "lastResult": "W",
+      "lastPartner": "Tester 07"
+     },
+     {
+      "name": "Tester 09",
+      "sets": 5,
+      "waitMin": 13,
+      "lastResult": null,
+      "lastPartner": "Tester 06"
+     },
+     {
+      "name": "Tester 10",
+      "sets": 4,
+      "waitMin": 0,
+      "lastResult": "L",
+      "lastPartner": "Tester 11"
+     },
+     {
+      "name": "Tester 15",
+      "sets": 3,
+      "waitMin": 14,
+      "lastResult": "L",
+      "lastPartner": "Tester 14"
+     },
+     {
+      "name": "Tester 16",
+      "sets": 4,
+      "waitMin": 13,
+      "lastResult": null,
+      "lastPartner": "Tester 01"
+     },
+     {
+      "name": "Tester 17 New",
+      "sets": 2,
+      "waitMin": 14,
+      "lastResult": "W",
+      "lastPartner": "Tester 05"
+     }
+    ],
+    "selected": [
+     {
+      "name": "Tester 07",
+      "sets": 4,
+      "waitMin": 0,
+      "lastResult": "W",
+      "lastPartner": "Tester 04"
+     },
+     {
+      "name": "Tester 09",
+      "sets": 5,
+      "waitMin": 13,
+      "lastResult": null,
+      "lastPartner": "Tester 06"
+     },
+     {
+      "name": "Tester 16",
+      "sets": 4,
+      "waitMin": 13,
+      "lastResult": null,
+      "lastPartner": "Tester 01"
+     },
+     {
+      "name": "Tester 17 New",
+      "sets": 2,
+      "waitMin": 14,
+      "lastResult": "W",
+      "lastPartner": "Tester 05"
+     }
+    ],
+    "leftOut": [
+     {
+      "name": "Tester 11",
+      "sets": 3,
+      "waitMin": 0,
+      "lastResult": "L",
+      "lastPartner": "Tester 10"
+     },
+     {
+      "name": "Tester 04",
+      "sets": 4,
+      "waitMin": 0,
+      "lastResult": "W",
+      "lastPartner": "Tester 07"
+     },
+     {
+      "name": "Tester 10",
+      "sets": 4,
+      "waitMin": 0,
+      "lastResult": "L",
+      "lastPartner": "Tester 11"
+     },
+     {
+      "name": "Tester 15",
+      "sets": 3,
+      "waitMin": 14,
+      "lastResult": "L",
+      "lastPartner": "Tester 14"
+     }
+    ],
+    "issues": [
+     "Tester 11 (played 3, waited 0m) left out while Tester 07 (played 4, waited 0m) plays",
+     "Tester 11 (played 3, waited 0m) left out while Tester 09 (played 5, waited 13m) plays",
+     "Tester 11 (played 3, waited 0m) left out while Tester 16 (played 4, waited 13m) plays",
+     "Tester 04 (played 4, waited 0m) left out while Tester 09 (played 5, waited 13m) plays",
+     "Tester 10 (played 4, waited 0m) left out while Tester 09 (played 5, waited 13m) plays",
+     "Tester 15 (played 3, waited 14m) left out while Tester 07 (played 4, waited 0m) plays",
+     "Tester 15 (played 3, waited 14m) left out while Tester 09 (played 5, waited 13m) plays",
+     "Tester 15 (played 3, waited 14m) left out while Tester 16 (played 4, waited 13m) plays"
+    ]
+   },
+   "partner": {
+    "keptTogether": [],
+    "winnersInSameMatch": []
+   },
+   "others": [],
+   "mode": "approved",
+   "reserveToast": {
+    "text": "Court 1 reserved. Start when players are on court.",
+    "error": false
+   },
+   "setId": 18
+  }
+ ],
+ "idle": [
+  {
+   "at": 1796608838253,
+   "time": "10:00",
+   "reasons": [
+    "Court 4 is outside its booking."
+   ],
+   "readyCount": 0,
+   "ready": []
+  },
+  {
+   "at": 1796610000855,
+   "time": "10:20",
+   "reasons": [
+    "Court 4 is outside its booking."
+   ],
+   "readyCount": 2,
+   "ready": [
+    {
+     "name": "Tester 13",
+     "sets": 0,
+     "waitMin": 0,
+     "lastResult": null,
+     "lastPartner": null
+    },
+    {
+     "name": "Tester 14",
+     "sets": 0,
+     "waitMin": 0,
+     "lastResult": null,
+     "lastPartner": null
+    }
+   ]
+  },
+  {
+   "at": 1796610241149,
+   "time": "10:24",
+   "reasons": [
+    "Court 4 is outside its booking."
+   ],
+   "readyCount": 3,
+   "ready": [
+    {
+     "name": "Tester 13",
+     "sets": 0,
+     "waitMin": 4,
+     "lastResult": null,
+     "lastPartner": null
+    },
+    {
+     "name": "Tester 14",
+     "sets": 0,
+     "waitMin": 4,
+     "lastResult": null,
+     "lastPartner": null
+    },
+    {
+     "name": "Tester 15",
+     "sets": 0,
+     "waitMin": 0,
+     "lastResult": null,
+     "lastPartner": null
+    }
+   ]
+  },
+  {
+   "at": 1796610541735,
+   "time": "10:29",
+   "reasons": [
+    "Court 4 is outside its booking."
+   ],
+   "readyCount": 3,
+   "ready": [
+    {
+     "name": "Tester 03",
+     "sets": 1,
+     "waitMin": 0,
+     "lastResult": "W",
+     "lastPartner": "Tester 09"
+    },
+    {
+     "name": "Tester 05",
+     "sets": 1,
+     "waitMin": 0,
+     "lastResult": "L",
+     "lastPartner": "Tester 08"
+    },
+    {
+     "name": "Tester 09",
+     "sets": 1,
+     "waitMin": 0,
+     "lastResult": "W",
+     "lastPartner": "Tester 03"
+    }
+   ]
+  },
+  {
+   "at": 1796610631119,
+   "time": "10:30",
+   "reasons": [
+    "Court 4 is free, but fewer than four players are waiting."
+   ],
+   "readyCount": 3,
+   "ready": [
+    {
+     "name": "Tester 03",
+     "sets": 1,
+     "waitMin": 1.5,
+     "lastResult": "W",
+     "lastPartner": "Tester 09"
+    },
+    {
+     "name": "Tester 05",
+     "sets": 1,
+     "waitMin": 1.5,
+     "lastResult": "L",
+     "lastPartner": "Tester 08"
+    },
+    {
+     "name": "Tester 09",
+     "sets": 1,
+     "waitMin": 1.5,
+     "lastResult": "W",
+     "lastPartner": "Tester 03"
+    }
+   ]
+  },
+  {
+   "at": 1796610691493,
+   "time": "10:31",
+   "reasons": [
+    "Every open court is in use."
+   ],
+   "readyCount": 0,
+   "ready": []
+  },
+  {
+   "at": 1796610843370,
+   "time": "10:34",
+   "reasons": [
+    "Court 3 is free, but fewer than four players are waiting."
+   ],
+   "readyCount": 3,
+   "ready": [
+    {
+     "name": "Tester 02",
+     "sets": 1,
+     "waitMin": 0,
+     "lastResult": "W",
+     "lastPartner": "Tester 01"
+    },
+    {
+     "name": "Tester 12",
+     "sets": 1,
+     "waitMin": 0,
+     "lastResult": "L",
+     "lastPartner": "Tester 10"
+    },
+    {
+     "name": "Tester 06",
+     "sets": 1,
+     "waitMin": 0,
+     "lastResult": "W",
+     "lastPartner": "Tester 07"
+    }
+   ]
+  },
+  {
+   "at": 1796611802763,
+   "time": "10:50",
+   "reasons": [
+    "Court 3 is free, but fewer than four players are waiting."
+   ],
+   "readyCount": 3,
+   "ready": [
+    {
+     "name": "Tester 02",
+     "sets": 1,
+     "waitMin": 16,
+     "lastResult": "W",
+     "lastPartner": "Tester 01"
+    },
+    {
+     "name": "Tester 12",
+     "sets": 1,
+     "waitMin": 16,
+     "lastResult": "L",
+     "lastPartner": "Tester 10"
+    },
+    {
+     "name": "Tester 06",
+     "sets": 1,
+     "waitMin": 16,
+     "lastResult": "W",
+     "lastPartner": "Tester 07"
+    }
+   ]
+  },
+  {
+   "at": 1796612282866,
+   "time": "10:58",
+   "reasons": [
+    "Court 4 is free, but fewer than four players are waiting."
+   ],
+   "readyCount": 3,
+   "ready": [
+    {
+     "name": "Tester 02",
+     "sets": 1,
+     "waitMin": 24,
+     "lastResult": "W",
+     "lastPartner": "Tester 01"
+    },
+    {
+     "name": "Tester 03",
+     "sets": 2,
+     "waitMin": 0,
+     "lastResult": "W",
+     "lastPartner": "Tester 05"
+    },
+    {
+     "name": "Tester 05",
+     "sets": 2,
+     "waitMin": 0,
+     "lastResult": "W",
+     "lastPartner": "Tester 03"
+    }
+   ]
+  },
+  {
+   "at": 1796612401551,
+   "time": "11:00",
+   "reasons": [
+    "Court 4 is free, but fewer than four players are waiting."
+   ],
+   "readyCount": 3,
+   "ready": [
+    {
+     "name": "Tester 08",
+     "sets": 2,
+     "waitMin": 0,
+     "lastResult": "L",
+     "lastPartner": "Tester 15"
+    },
+    {
+     "name": "Tester 03",
+     "sets": 2,
+     "waitMin": 2,
+     "lastResult": "W",
+     "lastPartner": "Tester 05"
+    },
+    {
+     "name": "Tester 15",
+     "sets": 1,
+     "waitMin": 0,
+     "lastResult": "L",
+     "lastPartner": "Tester 08"
+    }
+   ]
+  },
+  {
+   "at": 1796612702366,
+   "time": "11:05",
+   "reasons": [
+    "Every open court is in use."
+   ],
+   "readyCount": 0,
+   "ready": []
+  },
+  {
+   "at": 1796613000679,
+   "time": "11:10",
+   "reasons": [
+    "Every open court is in use."
+   ],
+   "readyCount": 1,
+   "ready": [
+    {
+     "name": "Tester 11",
+     "sets": 1,
+     "waitMin": 0,
+     "lastResult": "L",
+     "lastPartner": "Tester 04"
+    }
+   ]
+  },
+  {
+   "at": 1796613121563,
+   "time": "11:12",
+   "reasons": [
+    "Every open court is in use."
+   ],
+   "readyCount": 1,
+   "ready": [
+    {
+     "name": "Tester 01",
+     "sets": 2,
+     "waitMin": 0,
+     "lastResult": "W",
+     "lastPartner": "Tester 04"
+    }
+   ]
+  },
+  {
+   "at": 1796613722399,
+   "time": "11:22",
+   "reasons": [
+    "Every open court is in use."
+   ],
+   "readyCount": 1,
+   "ready": [
+    {
+     "name": "Tester 12",
+     "sets": 2,
+     "waitMin": 0,
+     "lastResult": "L",
+     "lastPartner": "Tester 09"
+    }
+   ]
+  },
+  {
+   "at": 1796614231164,
+   "time": "11:30",
+   "reasons": [
+    "Every open court is in use."
+   ],
+   "readyCount": 0,
+   "ready": []
+  },
+  {
+   "at": 1796614383075,
+   "time": "11:33",
+   "reasons": [
+    "Every open court is in use."
+   ],
+   "readyCount": 0,
+   "ready": []
+  },
+  {
+   "at": 1796615281959,
+   "time": "11:48",
+   "reasons": [
+    "Every open court is in use."
+   ],
+   "readyCount": 0,
+   "ready": []
+  },
+  {
+   "at": 1796615413453,
+   "time": "11:50",
+   "reasons": [
+    "Every open court is in use."
+   ],
+   "readyCount": 0,
+   "ready": []
+  },
+  {
+   "at": 1796615521571,
+   "time": "11:52",
+   "reasons": [
+    "Every open court is in use."
+   ],
+   "readyCount": 0,
+   "ready": []
+  },
+  {
+   "at": 1796615702630,
+   "time": "11:55",
+   "reasons": [
+    "Every open court is in use."
+   ],
+   "readyCount": 0,
+   "ready": []
+  },
+  {
+   "at": 1796615940691,
+   "time": "11:59",
+   "reasons": [
+    "Court 2 is free, but fewer than four players are waiting."
+   ],
+   "readyCount": 4,
+   "ready": [
+    {
+     "name": "Tester 05",
+     "sets": 4,
+     "waitMin": 0,
+     "lastResult": "W",
+     "lastPartner": "Tester 17 New"
+    },
+    {
+     "name": "Tester 14",
+     "sets": 3,
+     "waitMin": 0,
+     "lastResult": "L",
+     "lastPartner": "Tester 15"
+    },
+    {
+     "name": "Tester 15",
+     "sets": 3,
+     "waitMin": 0,
+     "lastResult": "L",
+     "lastPartner": "Tester 14"
+    },
+    {
+     "name": "Tester 17 New",
+     "sets": 2,
+     "waitMin": 0,
+     "lastResult": "W",
+     "lastPartner": "Tester 05"
+    }
+   ]
+  },
+  {
+   "at": 1796616004867,
+   "time": "12:00",
+   "reasons": [
+    "Court 3 is outside its booking."
+   ],
+   "readyCount": 4,
+   "ready": [
+    {
+     "name": "Tester 09",
+     "sets": 5,
+     "waitMin": 0,
+     "lastResult": null,
+     "lastPartner": "Tester 06"
+    },
+    {
+     "name": "Tester 15",
+     "sets": 3,
+     "waitMin": 1.1,
+     "lastResult": "L",
+     "lastPartner": "Tester 14"
+    },
+    {
+     "name": "Tester 16",
+     "sets": 4,
+     "waitMin": 0,
+     "lastResult": null,
+     "lastPartner": "Tester 01"
+    },
+    {
+     "name": "Tester 17 New",
+     "sets": 2,
+     "waitMin": 1.1,
+     "lastResult": "W",
+     "lastPartner": "Tester 05"
+    }
+   ]
+  },
+  {
+   "at": 1796616481842,
+   "time": "12:08",
+   "reasons": [
+    "Court 3 is outside its booking."
+   ],
+   "readyCount": 4,
+   "ready": [
+    {
+     "name": "Tester 09",
+     "sets": 5,
+     "waitMin": 8,
+     "lastResult": null,
+     "lastPartner": "Tester 06"
+    },
+    {
+     "name": "Tester 15",
+     "sets": 3,
+     "waitMin": 9,
+     "lastResult": "L",
+     "lastPartner": "Tester 14"
+    },
+    {
+     "name": "Tester 16",
+     "sets": 4,
+     "waitMin": 8,
+     "lastResult": null,
+     "lastPartner": "Tester 01"
+    },
+    {
+     "name": "Tester 17 New",
+     "sets": 2,
+     "waitMin": 9,
+     "lastResult": "W",
+     "lastPartner": "Tester 05"
+    }
+   ]
+  },
+  {
+   "at": 1796616605113,
+   "time": "12:10",
+   "reasons": [
+    "Court 3 is outside its booking."
+   ],
+   "readyCount": 4,
+   "ready": [
+    {
+     "name": "Tester 09",
+     "sets": 5,
+     "waitMin": 10,
+     "lastResult": null,
+     "lastPartner": "Tester 06"
+    },
+    {
+     "name": "Tester 15",
+     "sets": 3,
+     "waitMin": 11.1,
+     "lastResult": "L",
+     "lastPartner": "Tester 14"
+    },
+    {
+     "name": "Tester 16",
+     "sets": 4,
+     "waitMin": 10,
+     "lastResult": null,
+     "lastPartner": "Tester 01"
+    },
+    {
+     "name": "Tester 17 New",
+     "sets": 2,
+     "waitMin": 11.1,
+     "lastResult": "W",
+     "lastPartner": "Tester 05"
+    }
+   ]
+  },
+  {
+   "at": 1796616781634,
+   "time": "12:13",
+   "reasons": [
+    "Court 3 is outside its booking."
+   ],
+   "readyCount": 4,
+   "ready": [
+    {
+     "name": "Tester 11",
+     "sets": 3,
+     "waitMin": 0,
+     "lastResult": "L",
+     "lastPartner": "Tester 10"
+    },
+    {
+     "name": "Tester 04",
+     "sets": 4,
+     "waitMin": 0,
+     "lastResult": "W",
+     "lastPartner": "Tester 07"
+    },
+    {
+     "name": "Tester 10",
+     "sets": 4,
+     "waitMin": 0,
+     "lastResult": "L",
+     "lastPartner": "Tester 11"
+    },
+    {
+     "name": "Tester 15",
+     "sets": 3,
+     "waitMin": 14,
+     "lastResult": "L",
+     "lastPartner": "Tester 14"
+    }
+   ]
+  }
+ ],
+ "taps": {
+  "checkin:Tester 01": 2,
+  "checkin:Tester 02": 2,
+  "checkin-all": 1,
+  "approve-match": 2,
+  "enter-score": 3,
+  "override": 4,
+  "add-new-player": 2,
+  "correct-score": 11
+ },
+ "defects": []
+}

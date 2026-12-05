@@ -1,0 +1,23 @@
+X1 shuffled input: checksum equal=true; max |dx|=0; repeat bit-identical=true
+X2 fit as of week 1 ignores week-2 evidence: identical=true; E,F absent=true; prediction for an unseen pair EF v AB = 0.4007
+X3 same match id twice: THROWS AcrInputError: duplicate match id s1: a corrected result replaces the evidence, it is not added
+X3 same id, different revision numbers (old + corrected both passed): THROWS AcrInputError: duplicate match id s1: a corrected result replaces the evidence, it is not added
+X3 same set under a second id is counted twice (engine cannot know): A 1.496 -> 1.538
+X3 illegal score 6-5: THROWS AcrInputError: match z has an illegal set score 6-5;  player on both teams: THROWS AcrInputError: match z does not have four distinct players
+X4 forced non-convergence (1 iteration): converged=false covarianceValid=false sigma(A)=null interval=null; predictSetWin still returns 0.7829 (variance treated as 0, no flag on the number); good fit gives 0.7370
+X4 publish(non-converged): THROWS PublicationRefused: fit did not converge
+X4 publish(stale watermark): THROWS PublicationRefused: stale run: fitted on watermark 1, authoritative is 2;  publish(ok) -> version 1
+X5 unplayed entrants: x=0 rating=1 sigma=0.5 status=provisional
+X5 60 straight 6-0 wins for A: rating A=14.83, others 0.407,0.407,0.407; sigma A=0.345 status=developing (3 of 5 distinct partners; 3 of 8 distinct opponents; uncertainty 0.345 vs limit 0.25)
+X6 1 sets: mean sigma 0.460 | 4 sets: mean sigma 0.416 | 8 sets: mean sigma 0.361 | 16 sets: mean sigma 0.290 | 32 sets: mean sigma 0.246 | 64 sets: mean sigma 0.227
+X6 statuses after 64 sets among 8 players (32 each): A:39/developing/0.22 B:40/developing/0.22 C:28/developing/0.23 D:32/developing/0.23 E:24/developing/0.24 F:33/developing/0.22 G:31/developing/0.23 H:29/developing/0.23
+X7 SCI: open ln1.2, live +0.4 -> 1.46568 (doc W7: 1.46568); delta 2.0 -> +0.30; did not play -> 0.3
+X8 shadow report session-2 mean log loss: before the late correction 1.05564, after it 1.66706  -> the 'frozen' session-2 predictions are recomputed from current (corrected) history, not stored
+X8 report keys: notice, modelVersion, parameters, sessions, scoredSets, priorOnlySets, meanLogLoss, coinFlipLogLoss, brier, favouriteWinRate, informativeSets, calibration, evidenceClasses, enoughData; contains any player id: false
+X8 sessions on Thu 12 Nov and Mon 16 Nov (different Monday weeks): evidenceSetsBefore=0,3; week index used = floor(days since first session / 7) = 0 for both (docs/11.3: week = Monday in community timezone)
+X9 one set, q=0.5: A: PI=0.5 se=0.5 n=1 | B: PI=0.5 se=0.5 n=1 | C: PI=-0.5 se=0.5 n=1 | D: PI=-0.5 se=0.5 n=1
+X9 q=1 twice (one upset), one missing: A: PI=-0.5 se=0 n=2 missing=1 available=true | B: PI=-0.5 se=0 n=2 missing=1 available=true | C: PI=0.5 se=0 n=2 missing=1 available=true | D: PI=0.5 se=0 n=2 missing=1 available=true | Z: PI=null se=null n=0 missing=0 available=false
+X9 doc formula check, wins 3 of 4 at q=.6,.6,.4,.5: PI=0.22499999999999998 (hand: (0.4+0.4+0.6-0.5)/4=0.225), se=0.24622144504490262 (hand: sqrt(.24+.24+.24+.25)/4=0.24622144504490262)
+X9 invalid inputs: q=1.2 THROWS PiInputError: match 1 has an invalid prediction 1.2; duplicate id THROWS PiInputError: duplicate match id 1; illegal score 9-1 accepted=true; player on both teams accepted=true
+X10 14 marginal score probabilities at d=0.37 sum to 1.000000000000; P(6-0|d=0,sm=0)=0.015625000000000007 P(7-6)=0.06152343750000005; Q(d=0)=0.5000000000000002
+X10 Fisher information about d from ONE set at d=0: sigma_match 0 -> 2.416; 0.25 -> 2.038; 0.5 -> 1.398; 1.0 -> 0.626   (prior precision of d = 1/(4*sigma0^2) = 1)

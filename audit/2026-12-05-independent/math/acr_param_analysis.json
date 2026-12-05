@@ -1,0 +1,65 @@
+{
+ "true SD .50, prior .50 (matched)": {
+  "mean_pred_fav": 0.7300519361112254,
+  "fav_win_rate": 0.7347222222222223,
+  "logloss": 0.5245963167663598,
+  "coin": 0.6931471805599453,
+  "mean_max_move": 0.8785760970248941,
+  "share_pred_over_80": 0.3439814814814815,
+  "win_rate_when_over_80": 0.8936742934051144
+ },
+ "true SD .25, prior .50": {
+  "mean_pred_fav": 0.6860711040413253,
+  "fav_win_rate": 0.5888888888888889,
+  "logloss": 0.6838730589648244,
+  "coin": 0.6931471805599453,
+  "mean_max_move": 0.6206300406423274,
+  "share_pred_over_80": 0.19583333333333333,
+  "win_rate_when_over_80": 0.7541371158392435
+ },
+ "true SD .15, prior .50": {
+  "mean_pred_fav": 0.6686172053140912,
+  "fav_win_rate": 0.5615740740740741,
+  "logloss": 0.7289699869410375,
+  "coin": 0.6931471805599453,
+  "mean_max_move": 0.5398544812805395,
+  "share_pred_over_80": 0.14166666666666666,
+  "win_rate_when_over_80": 0.6176470588235294
+ },
+ "true SD .25, prior .25 (matched)": {
+  "mean_pred_fav": 0.621001072300737,
+  "fav_win_rate": 0.5990740740740741,
+  "logloss": 0.6596013098916309,
+  "coin": 0.6931471805599453,
+  "mean_max_move": 0.29551133560721027,
+  "share_pred_over_80": 0.03796296296296296,
+  "win_rate_when_over_80": 0.7804878048780488
+ },
+ "true SD .15, prior .15 (matched)": {
+  "mean_pred_fav": 0.5608569739318985,
+  "fav_win_rate": 0.5680555555555555,
+  "logloss": 0.6819143220253981,
+  "coin": 0.6931471805599453,
+  "mean_max_move": 0.1297894474571925,
+  "share_pred_over_80": 0.0,
+  "win_rate_when_over_80": null
+ },
+ "true SD .25 + day SD .20, prior .50": {
+  "mean_pred_fav": 0.6983218255846761,
+  "fav_win_rate": 0.5680555555555555,
+  "logloss": 0.7471697904213292,
+  "coin": 0.6931471805599453,
+  "mean_max_move": 0.6902949238727807,
+  "share_pred_over_80": 0.24074074074074073,
+  "win_rate_when_over_80": 0.6480769230769231
+ },
+ "true SD .25 + day SD .20, prior .25": {
+  "mean_pred_fav": 0.6317695830326135,
+  "fav_win_rate": 0.562962962962963,
+  "logloss": 0.691967897764888,
+  "coin": 0.6931471805599453,
+  "mean_max_move": 0.3239168055777119,
+  "share_pred_over_80": 0.06157407407407407,
+  "win_rate_when_over_80": 0.631578947368421
+ }
+}

@@ -1,0 +1,803 @@
+{
+ "tests": {
+  "v2switch": {
+   "text": "V2 fair rotation is on, from now on.",
+   "error": false
+  },
+  "rulesTextAfterV2": "MONDAY MORNING CREW\nLEAGUE RULES\nHow a Monday works\n\nRotating-partner doubles. Each match is one full set. There are no fixed rounds: a court starts a new set as soon as four suitable players are ready.\n\nWho plays next: the ready player most behind in ranked opportunities always plays. The other three come from players with similar opportunity balances (within 1.0), preferring groups with the same latest result today, then new partnerships, then longest waiting.\n\nOpportunity balance is sets delivered minus the opportunity credit you have earned while checked in and available. Credit grows only while you are ready, reserved or playing ranked — not while resting, absent or in a coach set. It persists across the four Mondays. It is a scheduling estimate, not a guaranteed equal match count.\n\nResting is never penalized. You simply do not earn opportunity credit while resting. Declining coach play is not a refusal.\n\nBooking boundaries: a new set starts only if at least 38 minutes remain before the court’s confirmed boundary and before each player’s planned departure. This buffer reduces risk; it does not guarantee a set finishes.\n\nStandings rules (launch decision A)\nConfirmed. It freezes automatically when the first ranked set starts.\nTotal wins, shared ranks (recommended). Equal wins share a rank: 7, 7, 5 → 1, 1, 3. Playing an extra set can never lower your own rank.\nTotal wins, then raw win rate. Gives a strict order, but an extra loss lowers the rate and can drop a tied player’s rank even though wins are unchanged.\nConfirm standings rules\nOperational settings\n38 min\nStart buffer (pilot assumption)\n1.0\nFlex tolerance (credits)\n9\nAlternatives considered\n44.2 min\nMean set length (credit rate)\n2 min\nReservation expiry\nOff\nCourt holding (experimental)\n\nDuration model: lognormal median 42 min, log SD 0.32 — Uncalibrated pilot assumption (not measured at ProSmash).\n\nVersion history (2)\nChange settings (from now on)\nWho plays next\n\nV2 fair rotation (preview) is deciding.\n\nPlayers passed over twice go first. After that, the order follows bands of sets owed, court time owed and waiting time, counted for this session only. No new set is suggested with under 38 minutes left on a court, and an approved match is held for 2 minutes.\n\nSwitch back to the current rotation\nHome\nStandings\nPlayers\nMore",
+  "court4window": {
+   "text": "Court 4 saved.",
+   "error": false
+  },
+  "forecastText": "MONDAY MORNING CREW\nBack to home\nReady to go live\nAUDIT MONDAY · MON, 7 DEC 2026 · STEP 3 OF 3\nREADY TO GO LIVE\n\nGo live when you are at the courts. Then check players in as they arrive.\n\nSession times are set\nDone\nAt least one court is open\nDone\nYou chose what happens if time runs out\nDone\nThe standings rule is confirmed\nDone\nHow much play to expect\nWorking it out…\nMore options\nGo live\nEverything is set\nBack\nGo live",
+  "goLive": {
+   "text": "You are live. Check players in as they arrive.",
+   "error": false
+  },
+  "checkInAll": {
+   "bar": "10 players are due\nCheck them in together\nCheck in all 10",
+   "toast": {
+    "text": "10 players checked in.",
+    "error": false
+   },
+   "waiting": [
+    "Tester 08",
+    "Tester 01",
+    "Tester 11",
+    "Tester 07",
+    "Tester 02",
+    "Tester 03",
+    "Tester 12",
+    "Tester 04",
+    "Tester 06",
+    "Tester 05",
+    "Tester 09",
+    "Tester 10"
+   ],
+   "stillAbsent": [
+    {
+     "name": "Tester 13",
+     "info": "Expected 10:20"
+    },
+    {
+     "name": "Tester 14",
+     "info": "Expected 10:20"
+    },
+    {
+     "name": "Tester 15",
+     "info": "Not expected"
+    },
+    {
+     "name": "Tester 16",
+     "info": "Not expected"
+    }
+   ]
+  },
+  "before10": {
+   "at": "09:50",
+   "lead": null,
+   "none": [
+    "Court 1 is outside its booking.",
+    "Court 2 is outside its booking.",
+    "Court 3 is outside its booking.",
+    "Court 4 is outside its booking."
+   ],
+   "others": 0
+  },
+  "firstWhy": "NEXT UP · COURT 3\nTester 07 & Tester 12\nvs\nTester 03 & Tester 04\n\nTester 07, Tester 12, Tester 03 and Tester 04 have not played yet today. None of these pairs has played together recently.\n\nChange pairs\nWhy these players\nTester 07\nlevel\nTester 12\nlevel\nTester 03\nlevel\nTester 04\nlevel\n\n“Behind” and “ahead” compare the sets a player has had with their fair share for the time they have been available. This court is booked for 239 more minutes.\n\nChosen by V2 fair rotation and matchmaking (preview): fairness first, then mixed partners and opponents. No ratings are used.\n\nChoose other players",
+  "suggestionAfterReload": {
+   "before": [
+    [
+     "Tester 07",
+     "Tester 12"
+    ],
+    [
+     "Tester 03",
+     "Tester 04"
+    ]
+   ],
+   "after": [
+    [
+     "Tester 07",
+     "Tester 06"
+    ],
+    [
+     "Tester 10",
+     "Tester 12"
+    ]
+   ],
+   "same": false,
+   "sameFour": false,
+   "sameCourt": true
+  },
+  "doubleTapReserve": {
+   "toast": {
+    "text": "Court 2 started. Record the score when the set ends.",
+    "error": false
+   },
+   "reservedCourts": [],
+   "leadAfter": null,
+   "startedImmediately": true
+  },
+  "courtsAt1001": [
+   {
+    "court": 1,
+    "pill": "Set in progress",
+    "text": "COURT 1\nSet in progress\n\nBooked 10:00–14:00\n\nTester 11 & Tester 04\nvs\nTester 02 & Tester 01\n\n0 min played · started 10:00 · court booked until 14:00\n\nSet finished\nStop\nMove court\nSwap a player\nExtra time\nThe venue took this court back"
+   },
+   {
+    "court": 2,
+    "pill": "Set in progress",
+    "text": "COURT 2\nSet in progress\n\nBooked 10:00–14:00\n\nTester 09 & Tester 03\nvs\nTester 08 & Tester 05\n\n0 min played · started 10:00 · court booked until 14:00\n\nSet finished\nStop\nMove court\nSwap a player\nExtra time\nThe venue took this court back"
+   },
+   {
+    "court": 3,
+    "pill": "Set in progress",
+    "text": "COURT 3\nSet in progress\n\nBooked 10:00–14:00\n\nTester 07 & Tester 06\nvs\nTester 10 & Tester 12\n\n0 min played · started 10:00 · court booked until 14:00\n\nSet finished\nStop\nMove court\nSwap a player\nExtra time\nThe venue took this court back"
+   },
+   {
+    "court": 4,
+    "pill": "Opens later",
+    "text": "COURT 4\nOpens later\n\nBooked 10:30–13:00"
+   },
+   {
+    "court": 5,
+    "pill": "Closed",
+    "text": "COURT 5\nClosed\n\nNot booked today"
+   }
+  ],
+  "court4opens": {
+   "at": "10:30",
+   "lead": null,
+   "none": [
+    "Court 4 is free, but fewer than four players are waiting."
+   ],
+   "waiting": [
+    {
+     "name": "Tester 05",
+     "info": "Next in line · 1 min · 1 set"
+    },
+    {
+     "name": "Tester 03",
+     "info": "1 min · 1 set"
+    },
+    {
+     "name": "Tester 09",
+     "info": "1 min · 1 set"
+    }
+   ]
+  },
+  "twoCourtsFree": {
+   "at": "10:34",
+   "courts": [
+    1,
+    3
+   ],
+   "lead": {
+    "court": 3,
+    "teams": [
+     [
+      "Tester 07",
+      "Tester 10"
+     ],
+     [
+      "Tester 04",
+      "Tester 01"
+     ]
+    ]
+   },
+   "others": [
+    {
+     "court": null,
+     "teams": [
+      [
+       ""
+      ],
+      [
+       ""
+      ]
+     ]
+    }
+   ],
+   "ready": [
+    {
+     "name": "Tester 01",
+     "sets": 1,
+     "waitMin": 0,
+     "lastResult": "W",
+     "lastPartner": "Tester 02"
+    },
+    {
+     "name": "Tester 02",
+     "sets": 1,
+     "waitMin": 0,
+     "lastResult": "W",
+     "lastPartner": "Tester 01"
+    },
+    {
+     "name": "Tester 11",
+     "sets": 1,
+     "waitMin": 0,
+     "lastResult": "L",
+     "lastPartner": "Tester 04"
+    },
+    {
+     "name": "Tester 07",
+     "sets": 1,
+     "waitMin": 0,
+     "lastResult": "W",
+     "lastPartner": "Tester 06"
+    },
+    {
+     "name": "Tester 12",
+     "sets": 1,
+     "waitMin": 0,
+     "lastResult": "L",
+     "lastPartner": "Tester 10"
+    },
+    {
+     "name": "Tester 04",
+     "sets": 1,
+     "waitMin": 0,
+     "lastResult": "L",
+     "lastPartner": "Tester 11"
+    },
+    {
+     "name": "Tester 06",
+     "sets": 1,
+     "waitMin": 0,
+     "lastResult": "W",
+     "lastPartner": "Tester 07"
+    },
+    {
+     "name": "Tester 10",
+     "sets": 1,
+     "waitMin": 0,
+     "lastResult": "L",
+     "lastPartner": "Tester 12"
+    }
+   ]
+  },
+  "reload": {
+   "landedOn": "NEXT UP",
+   "same": false,
+   "before": "{\"c\":[\"COURT 1\\nSet in progress\\n\\nBooked 10:00–14:00\\n\\nTester 07 & Tester 10\\nvs\\nTester 04 & Tester 01\\n\\nN min played · started 10:34 · court booked until 14:00\\n\\nSet finished\\nStop\\nMove court\\nSwap a player\\nExtra time\\nThe venue took this court back\",\"COURT 2\\nSet in progress\\n\\nBooked 10:00–14:00\\n\\nTester 13 & Tester 14\\nvs\\nTester 15 & Tester 08\\n\\nN min played · started 10:29 · court booked until 14:00\\n\\nSet finished\\nStop\\nMove court\\nSwap a player\\nExtra time\\nThe venue took this court back\",\"COURT 3\\nFree\\n\\nBooked 10:00–14:00\\n\\nThe venue took this court back\",\"COURT 4\\nSet in progress\\n\\nBooked 10:30–13:00\\n\\nTester 09 & Tester 16\\nvs\\nTester 03 & Tester 05\\n\\nN min played · started 10:31 · court booked until 13:00\\n\\nSet finished\\nStop\\nMove court\\nSwap a player\\nExtra time\\nThe venue took this court back\",\"COURT 5\\nClosed\\n\\nNot booked today\"],\"p\":{\"On court\":[\"Tester 12\",\"Tester 06\",\"Tester 02\"],\"Waiting\":[],\"Resting\":[],\"Not here\":[],\"Left\":[]},\"playing\":[\"Tester 13 & Tester 14 vs Tester 15 & Tester 08\",\"Tester 09 & Tester 16 vs Tester 03 & Tester 05\",\"Tester 07 & Tester 10 vs Tester 04 & Tester 01\"]}",
+   "after": "{\"c\":[\"COURT 1\\nSet in progress\\n\\nBooked 10:00–14:00\\n\\nTester 07 & Tester 10\\nvs\\nTester 04 & Tester 01\\n\\nN min played · started 10:34 · court booked until 14:00\\n\\nSet finished\\nStop\\nMove court\\nSwap a player\\nExtra time\\nThe venue took this court back\",\"COURT 2\\nSet in progress\\n\\nBooked 10:00–14:00\\n\\nTester 13 & Tester 14\\nvs\\nTester 15 & Tester 08\\n\\nN min played · started 10:29 · court booked until 14:00\\n\\nSet finished\\nStop\\nMove court\\nSwap a player\\nExtra time\\nThe venue took this court back\",\"COURT 3\\nFree\\n\\nBooked 10:00–14:00\\n\\nThe venue took this court back\",\"COURT 4\\nSet in progress\\n\\nBooked 10:30–13:00\\n\\nTester 09 & Tester 16\\nvs\\nTester 03 & Tester 05\\n\\nN min played · started 10:31 · court booked until 13:00\\n\\nSet finished\\nStop\\nMove court\\nSwap a player\\nExtra time\\nThe venue took this court back\",\"COURT 5\\nClosed\\n\\nNot booked today\"],\"p\":{\"On court\":[\"Tester 01\",\"Tester 03\",\"Tester 04\",\"Tester 05\",\"Tester 07\",\"Tester 08\",\"Tester 09\",\"Tester 10\",\"Tester 13\",\"Tester 14\",\"Tester 15\",\"Tester 16\"],\"Waiting\":[],\"Resting\":[],\"Not here\":[],\"Left\":[]},\"playing\":[\"Tester 13 & Tester 14 vs Tester 15 & Tester 08\",\"Tester 09 & Tester 16 vs Tester 03 & Tester 05\",\"Tester 07 & Tester 10 vs Tester 04 & Tester 01\"]}"
+  },
+  "duplicateName": "Add and check in a player\nClose\n\nFor someone who is not on your list yet. They join the league and are checked in now. Their turns count from this moment.\n\nName\nYou already have a player called Tester 03 (waiting to play). Is this the same person?\nNo, this is a different person",
+  "newPlayerQueue": [
+   {
+    "name": "Tester 03",
+    "info": "Priority · 7 min · 2 sets"
+   },
+   {
+    "name": "Tester 17 New",
+    "info": "Just arrived · 0 sets"
+   },
+   {
+    "name": "Tester 15",
+    "info": "5 min · 1 set · leaves 12:30"
+   },
+   {
+    "name": "Tester 08",
+    "info": "5 min · 2 sets"
+   }
+  ],
+  "swapSheetOptions": {
+   "out": [
+    "Tester 06",
+    "Tester 12",
+    "Tester 09",
+    "Tester 01"
+   ],
+   "in": [
+    "Tester 16",
+    "Tester 13 · Court 2",
+    "Tester 02 · Court 2",
+    "Tester 14 · Court 2",
+    "Tester 05 · Court 2",
+    "Tester 17 New · Court 4",
+    "Tester 15 · Court 4",
+    "Tester 03 · Court 4",
+    "Tester 08 · Court 4",
+    "Tester 07 · Court 1",
+    "Tester 11 · Court 1",
+    "Tester 10 · Court 1",
+    "Tester 04 · Court 1"
+   ]
+  },
+  "swapReserved": {
+   "out": "Tester 12",
+   "inn": "Tester 16",
+   "toast": {
+    "text": "Players swapped. Tester 06 and Tester 16 won their last set together and are now on the same side.",
+    "error": false
+   }
+  },
+  "trade": {
+   "out": "Tester 07",
+   "inn": "Tester 14",
+   "explain": "Tester 07 and Tester 14 trade places: Tester 14 plays on Court 1, Tester 07 on Court 2.",
+   "toast": {
+    "text": "This change conflicts with recorded history: Tester 07 was not free when the set on Court 2 started, so cannot have played it.",
+    "error": false
+   }
+  },
+  "impossibleScores": [
+   {
+    "score": "6-6",
+    "refused": true,
+    "message": "6–6 is not a completed set. Valid: 6–0 to 6–4, 7–5 or 7–6 (tiebreak at 6–6)."
+   },
+   {
+    "score": "7-7",
+    "refused": true,
+    "message": "7–7 is not a completed set. Valid: 6–0 to 6–4, 7–5 or 7–6 (tiebreak at 6–6)."
+   },
+   {
+    "score": "5-3",
+    "refused": true,
+    "message": "5–3 is not a completed set. Valid: 6–0 to 6–4, 7–5 or 7–6 (tiebreak at 6–6)."
+   },
+   {
+    "score": "8-6",
+    "refused": true,
+    "message": "8–6 is not a completed set. Valid: 6–0 to 6–4, 7–5 or 7–6 (tiebreak at 6–6)."
+   },
+   {
+    "score": "6-5",
+    "refused": true,
+    "message": "6–5 is not a completed set. Valid: 6–0 to 6–4, 7–5 or 7–6 (tiebreak at 6–6)."
+   },
+   {
+    "score": "7-4",
+    "refused": true,
+    "message": "7–4 is not a completed set. Valid: 6–0 to 6–4, 7–5 or 7–6 (tiebreak at 6–6)."
+   },
+   {
+    "score": "0-0",
+    "refused": true,
+    "message": "0–0 is not a completed set. Valid: 6–0 to 6–4, 7–5 or 7–6 (tiebreak at 6–6)."
+   },
+   {
+    "score": "-1-6",
+    "refused": true,
+    "message": "Games must be whole numbers."
+   },
+   {
+    "score": "6.5-3",
+    "refused": true,
+    "message": "Games must be whole numbers."
+   },
+   {
+    "score": "7-0",
+    "refused": true,
+    "message": "7–0 is not a completed set. Valid: 6–0 to 6–4, 7–5 or 7–6 (tiebreak at 6–6)."
+   }
+  ],
+  "correctionSameWinner": {
+   "option": "Court 3 10:00 · Tester 07 & Tester 06 vs Tester 10 & Tester 12 · 6–3",
+   "previewToast": null,
+   "preview": "Actual assignments and the original suggestion snapshots are unchanged; only the accounting below is replayed.\nOpportunity balances that change (0)\n\nNone.\n\nStandings that change (1)\nPlayer\tWins\tValidated sets\tRank\nTester 12\t0 → 0\t2 → 2\t14 → 13",
+   "committed": {
+    "text": "Correction saved. Balances and standings were rebuilt by replay.",
+    "error": false
+   }
+  },
+  "correctionFlip": {
+   "option": "Court 1 10:00 · Tester 11 & Tester 04 vs Tester 02 & Tester 01 · 4–6",
+   "previewToast": null,
+   "preview": "Actual assignments and the original suggestion snapshots are unchanged; only the accounting below is replayed.\nOpportunity balances that change (0)\n\nNone.\n\nStandings that change (9)\nPlayer\tWins\tValidated sets\tRank\nTester 04\t1 → 2\t2 → 2\t7 → 2\nTester 11\t0 → 1\t1 → 1\t13 → 5\nTester 01\t2 → 1\t2 → 2\t2 → 7\nTester 02\t2 → 1\t2 → 2\t5 → 9\nTester 07\t1 → 1\t2 → 2\t9 → 10\nTester 08\t1 → 1\t3 → 3\t10 → 11\nTester 09\t1 → 1\t3 → 3\t10 → 11\nTester 05\t1 → 1\t3 → 3\t12 → 13\nTester 12\t0 → 0\t2 → 2\t13 → 14",
+   "committed": {
+    "text": "Correction saved. Balances and standings were rebuilt by replay.",
+    "error": false
+   }
+  },
+  "correctionRepeat": {
+   "option": "Court 1 10:00 · Tester 11 & Tester 04 vs Tester 02 & Tester 01 · 6–4",
+   "previewToast": null,
+   "preview": "Actual assignments and the original suggestion snapshots are unchanged; only the accounting below is replayed.\nOpportunity balances that change (0)\n\nNone.\n\nStandings that change (0)\n\nNone.",
+   "committed": {
+    "text": "This request key was already used for a different action.",
+    "error": false
+   }
+  },
+  "deleteWhileLive": {
+   "disabledNoReason": true,
+   "toast": {
+    "text": "A set is on court or called. Finish or cancel it before deleting the session.",
+    "error": false
+   },
+   "sessionsLeft": 1
+  },
+  "scoreMissingRow": "Court 3 · Score missing\nTester 06 & Tester 16 vs Tester 09 & Tester 01 · 11:22–11:52\nEnter score",
+  "lateScoreDoubleTap": {
+   "toast": {
+    "text": "Result recorded.",
+    "error": false
+   },
+   "heads": [
+    "Tester 06 & Tester 16 won",
+    "Tester 09 & Tester 01 won"
+   ]
+  },
+  "withdraw": {
+   "before": "COURT 3\nSet in progress\n\nBooked 10:00–14:00\n\nTester 06 & Tester 09\nvs\nTester 16 & Tester 01\n\n7 min played · started 11:52 · court booked until 14:00\n\nSet finished\nStop\nMove court\nSwap a player\nExtra time\nThe venue took this court back",
+   "sheetText": "Court 3 withdrawn\nClose\n\nNo new matches will start on Court 3. Pending reservations there are cancelled.\n\nA set is in progress. After this, record what physically happens: stop, relocate, or a venue-approved finish.\nReason\nWithdraw Court 3",
+   "toast": {
+    "text": "Court 3 withdrawn. A set is in progress on Court 3. Record what physically happens: interrupt, relocate, or a venue-approved finish.",
+    "error": false
+   },
+   "banners": [
+    "Court 3: the booking time has passed. Record what happened (finished, stopped or moved). These players stay on this match until you do.",
+    "Court 3 was taken back during a set."
+   ],
+   "actionbar": "Court 3 needs you\nIts booking time has passed\nRecord what happened",
+   "playing": [
+    "Court 4 · 26 min\nTester 13 & Tester 08 vs Tester 03 & Tester 02\nSet finished",
+    "Court 1 · 11 min\nTester 07 & Tester 04 vs Tester 10 & Tester 11\nSet finished",
+    "Court 3 · 7 min\nTester 06 & Tester 09 vs Tester 16 & Tester 01\nNeeds you\nRecord what happened"
+   ],
+   "resolveSheet": "Court 3: what happened?\nClose\n\nThe booking time for this court has passed. Nothing has been recorded yet, and these players stay on this match until you say what happened.\n\nThe set finished\nEnter the score and the time it ended\nThey stopped\nNo result counts; the minutes played are kept\nThey moved to another court\nSame match, same score, continues there\nThe venue allowed extra time\nRecord who approved it and until when",
+   "relocateSheet": "Relocate Court 3\nClose\n\nThe same match continues on another confirmed, free court: same teams, same score, one result.\n\nCourt 2 — confirmed until 14:00",
+   "stopSheet": "Stop the set on Court 3\nClose\n\nAn interrupted set keeps its played minutes but creates no ranked result. Players return to the ready queue (mark rests separately if needed).\n\nReason\nIt physically stopped earlier than now\nActual stop time\nRecord interruption",
+   "stopToast": {
+    "text": "Recorded as interrupted (no ranked result).",
+    "error": false
+   },
+   "courtsAfter": [
+    {
+     "court": 1,
+     "pill": "Set in progress",
+     "text": "COURT 1\nSet in progress\n\nBooked 10:00–14:00\n\nTester 07 & Tester 04\nvs\nTester 10 & Tester 11\n\n12 min played · started 11:48 · court booked until 14:00\n\nSet finished\nStop\nMove court\nSwap a player\nExtra time\nThe venue took this court back"
+    },
+    {
+     "court": 2,
+     "pill": "Free",
+     "text": "COURT 2\nFree\n\nBooked 10:00–14:00\n\nThe venue took this court back"
+    },
+    {
+     "court": 3,
+     "pill": "Taken back by the venue",
+     "text": "COURT 3\nTaken back by the venue\n\nBooked 10:00–12:00"
+    },
+    {
+     "court": 4,
+     "pill": "Set in progress",
+     "text": "COURT 4\nSet in progress\n\nBooked 10:30–13:00\n\nTester 13 & Tester 08\nvs\nTester 03 & Tester 02\n\n27 min played · started 11:33 · court booked until 13:00\n\nSet finished\nStop\nMove court\nSwap a player\nExtra time\nThe venue took this court back"
+    },
+    {
+     "court": 5,
+     "pill": "Closed",
+     "text": "COURT 5\nClosed\n\nNot booked today"
+    }
+   ]
+  },
+  "doubleTapConfirm": {
+   "toast": {
+    "text": "Set recorded.",
+    "error": false
+   }
+  },
+  "homeLive": "MONDAY MORNING CREW\nSEASON 1\nPLAYING NOW\nPilot season. Everything is recorded, but these results are kept apart from the official competition and from any future ratings.\n1\nSession\n12\nSets counted\n24\nVictories\nAudit Monday\nLive now\n\nMon, 7 Dec 2026 · 10:00–14:00\n\n17 checked in · 12 sets finished\n\nLeaders\n1\nTester 03\n4 wins from 4 sets\n2\nTester 06\n3 wins from 3 sets\n3\nTester 04\n2 wins from 2 sets\nSee full standings\nPlan ahead\nAdd a session dateDelete a session\nAudit Monday\nSession in progress\nOpen session\nHome\nStandings\nPlayers\nMore",
+  "standingsLive": "MONDAY MORNING CREW\nSTANDINGS\nSession\nSeason\nThis month\nWin rate\nLEADING SO FAR\nTester 03\n\nAudit Monday · 2026-12-07 · 12 sets counted. Not final until the session is closed.\n\n1\nTester 03\n4 sets · 100.0% won · +3.0 games a set\n4\nvictories\n2\nTester 06\n3 sets · 100.0% won · +2.7 games a set\n3\nvictories\n3\nTester 04\n2 sets · 100.0% won · +3.0 games a set\n2\nvictories\n4\nTester 16\n3 sets · 66.7% won · +1.7 games a set\n2\nvictories\n5\nTester 13\n3 sets · 66.7% won · +1.0 games a set\n2\nvictories\n6\nTester 02\n3 sets · 66.7% won · +0.7 games a set\n2\nvictories\n7\nTester 05\n4 sets · 50.0% won · +0.3 games a set\n2\nvictories\n8\nTester 11\n1 set · 100.0% won · +2.0 games a set\n1\nvictory\n9\nTester 07\n2 sets · 50.0% won · −1.0 games a set\n1\nvictory\n10\nTester 17 New\n2 sets · 50.0% won · −1.5 games a set\n1\nvictory\n11\nTester 14\n3 sets · 33.3% won · +0.3 games a set\n1\nvictory\n12\nTester 01\n3 sets · 33.3% won · −0.7 games a set\n1\nvictory\n13\nTester 08\n4 sets · 25.0% won · −1.0 games a set\n1\nvictory\n14\nTester 09\n4 sets · 25.0% won · −1.3 games a set\n1\nvictory\n15\nTester 12\n2 sets · 0.0% won · −2.0 games a set\n0\nvictories\n16\nTester 10\n2 sets · 0.0% won · −3.0 games a set\n0\nvictories\n17\nTester 15\n3 sets · 0.0% won · −4.7 games a set\n0\nvictories\nFull table\nHow the standings work\nHome\nStandings\nPlayers\nMore",
+  "playerViewLive": "MONDAY MORNING CREW\nSEASON 1\nView only\nLive\nRankings\nPlayers\nLIVE NOW\nAudit Monday\n\n10:00–14:00 · 4 players waiting\n\nCOURT 1\nPlaying · 21 min\nTester 07 & Tester 04\nagainst\nTester 10 & Tester 11\nCOURT 2\nPlaying · 9 min\nTester 06 & Tester 14\nagainst\nTester 01 & Tester 05\nCOURT 3\nFree\n\nWaiting for the next four.\n\nCOURT 4\nPlaying · 2 min\nTester 13 & Tester 03\nagainst\nTester 08 & Tester 02\nToday\nLEADING: TESTER 03\n1\nTester 03\n4 sets · 100% won\n4\n2\nTester 06\n3 sets · 100% won\n3\n3\nTester 04\n2 sets · 100% won\n2\n4\nTester 16\n3 sets · 67% won\n2\n5\nTester 13\n3 sets · 67% won\n2\n6\nTester 02\n3 sets · 67% won\n2\n7\nTester 05\n4 sets · 50% won\n2\n8\nTester 11\n1 set · 100% won\n1\n9\nTester 07\n2 sets · 50% won\n1\n10\nTester 17 New\n2 sets · 50% won\n1\n11\nTester 14\n3 sets · 33% won\n1\n12\nTester 01\n3 sets · 33% won\n1\n13\nTester 08\n4 sets · 25% won\n1\n14\nTester 09\n4 sets · 25% won\n1\n15\nTester 12\n2 sets · 0% won\n0\n16\nTester 10\n2 sets · 0% won\n0\n17\nTester 15\n3 sets · 0% won\n0\nFinished sets\nTester 13 & Tester 08\nagainst Tester 03 & Tester 02\n3–6\nTester 17 New & Tester 05\nagainst Tester 14 & Tester 15\n6–3\nTester 06 & Tester 16\nagainst Tester 09 & Tester 01\n6–2\nTester 17 New & Tester 15\nagainst Tester 03 & Tester 08\n0–6\nTester 13 & Tester 02\nagainst Tester 14 & Tester 05\n7–6\nTester 06 & Tester 16\nagainst Tester 12 & Tester 09\n6–4\nTester 07 & Tester 10\nagainst Tester 04 & Tester 01\n2–6\nTester 13 & Tester 14\nagainst Tester 15 & Tester 08\n6–1\nTester 09 & Tester 16\nagainst Tester 03 & Tester 05\n6–7\nTester 07 & Tester 06\nagainst Tester 10 & Tester 12\n6–4\nTester 11 & Tester 04\nagainst Tester 02 & Tester 01\n6–4\nTester 09 & Tester 03\nagainst Tester 08 & Tester 05\n7–5\n\nUpdated 12:10\n\nOpen TV screen\nBack to organizer screens",
+  "playerView_Rankings": "MONDAY MORNING CREW\nSEASON 1\nView only\nLive\nRankings\nPlayers\nVictories\nWin rate\nSEASON 1 · 12 SETS\n1\nTester 03\n4 sets · 100% won\n4\n2\nTester 06\n3 sets · 100% won\n3\n3\nTester 04\n2 sets · 100% won\n2\n4\nTester 16\n3 sets · 67% won\n2\n5\nTester 13\n3 sets · 67% won\n2\n6\nTester 02\n3 sets · 67% won\n2\n7\nTester 05\n4 sets · 50% won\n2\n8\nTester 11\n1 set · 100% won\n1\n9\nTester 07\n2 sets · 50% won\n1\n10\nTester 17 New\n2 sets · 50% won\n1\n11\nTester 14\n3 sets · 33% won\n1\n12\nTester 01\n3 sets · 33% won\n1\n13\nTester 08\n4 sets · 25% won\n1\n14\nTester 09\n4 sets · 25% won\n1\n15\nTester 12\n2 sets · 0% won\n0\n16\nTester 10\n2 sets · 0% won\n0\n17\nTester 15\n3 sets · 0% won\n0\n\nOne point for every set you win. Order: victories, then win rate, then average game difference. Equal on all three share a place.\n\nSkill ratings are not published yet. When they launch, everyone starts at 1.00.\n\nUpdated 12:10\n\nOpen TV screen\nBack to organizer screens",
+  "playerView_Players": "MONDAY MORNING CREW\nSEASON 1\nView only\nLive\nRankings\nPlayers\nTester 01\n1 victory in 3 sets\nTester 02\n2 victories in 3 sets\nTester 03\n4 victories in 4 sets\nTester 04\n2 victories in 2 sets\nTester 05\n2 victories in 4 sets\nTester 06\n3 victories in 3 sets\nTester 07\n1 victory in 2 sets\nTester 08\n1 victory in 4 sets\nTester 09\n1 victory in 4 sets\nTester 10\n0 victories in 2 sets\nTester 11\n1 victory in 1 set\nTester 12\n0 victories in 2 sets\nTester 13\n2 victories in 3 sets\nTester 14\n1 victory in 3 sets\nTester 15\n0 victories in 3 sets\nTester 16\n2 victories in 3 sets\nTester 17 New\n1 victory in 2 sets\n\nUpdated 12:10\n\nOpen TV screen\nBack to organizer screens",
+  "tvLive": "MONDAY MORNING CREW\nAUDIT MONDAY\n12:10\nCOURT 1\nPlaying · 22 min\nTester 07 & Tester 04\nagainst\nTester 10 & Tester 11\nCOURT 2\nPlaying · 9 min\nTester 06 & Tester 14\nagainst\nTester 01 & Tester 05\nCOURT 3\nFree\n\nWaiting for the next four.\n\nCOURT 4\nPlaying · 2 min\nTester 13 & Tester 03\nagainst\nTester 08 & Tester 02\nVICTORIES TODAY\n1\nTester 03\n4 sets · 100% won\n4\n2\nTester 06\n3 sets · 100% won\n3\n3\nTester 04\n2 sets · 100% won\n2\n4\nTester 16\n3 sets · 67% won\n2\n5\nTester 13\n3 sets · 67% won\n2\n6\nTester 02\n3 sets · 67% won\n2\n7\nTester 05\n4 sets · 50% won\n2\n8\nTester 11\n1 set · 100% won\n1\nUpdated 12:10 · one point for every set won\nLeave TV screen"
+ },
+ "small": {
+  "players": [
+   {
+    "h": 20,
+    "w": 71,
+    "t": "Tester 01",
+    "tag": "a"
+   },
+   {
+    "h": 20,
+    "w": 74,
+    "t": "Tester 02",
+    "tag": "a"
+   },
+   {
+    "h": 20,
+    "w": 75,
+    "t": "Tester 03",
+    "tag": "a"
+   },
+   {
+    "h": 20,
+    "w": 75,
+    "t": "Tester 04",
+    "tag": "a"
+   },
+   {
+    "h": 20,
+    "w": 74,
+    "t": "Tester 05",
+    "tag": "a"
+   },
+   {
+    "h": 20,
+    "w": 75,
+    "t": "Tester 06",
+    "tag": "a"
+   },
+   {
+    "h": 20,
+    "w": 73,
+    "t": "Tester 07",
+    "tag": "a"
+   },
+   {
+    "h": 20,
+    "w": 75,
+    "t": "Tester 08",
+    "tag": "a"
+   },
+   {
+    "h": 20,
+    "w": 75,
+    "t": "Tester 09",
+    "tag": "a"
+   },
+   {
+    "h": 20,
+    "w": 71,
+    "t": "Tester 10",
+    "tag": "a"
+   },
+   {
+    "h": 20,
+    "w": 67,
+    "t": "Tester 11",
+    "tag": "a"
+   },
+   {
+    "h": 20,
+    "w": 70,
+    "t": "Tester 12",
+    "tag": "a"
+   },
+   {
+    "h": 20,
+    "w": 71,
+    "t": "Tester 13",
+    "tag": "a"
+   },
+   {
+    "h": 20,
+    "w": 71,
+    "t": "Tester 14",
+    "tag": "a"
+   },
+   {
+    "h": 20,
+    "w": 70,
+    "t": "Tester 15",
+    "tag": "a"
+   },
+   {
+    "h": 20,
+    "w": 71,
+    "t": "Tester 16",
+    "tag": "a"
+   }
+  ],
+  "rules": [
+   {
+    "h": 24,
+    "w": 24,
+    "t": "INPUT",
+    "tag": "input[radio]"
+   },
+   {
+    "h": 24,
+    "w": 24,
+    "t": "INPUT",
+    "tag": "input[radio]"
+   }
+  ],
+  "standings": [
+   {
+    "h": 20,
+    "w": 75,
+    "t": "Tester 03",
+    "tag": "a"
+   },
+   {
+    "h": 20,
+    "w": 75,
+    "t": "Tester 06",
+    "tag": "a"
+   },
+   {
+    "h": 20,
+    "w": 75,
+    "t": "Tester 04",
+    "tag": "a"
+   },
+   {
+    "h": 20,
+    "w": 71,
+    "t": "Tester 16",
+    "tag": "a"
+   },
+   {
+    "h": 20,
+    "w": 71,
+    "t": "Tester 13",
+    "tag": "a"
+   },
+   {
+    "h": 20,
+    "w": 74,
+    "t": "Tester 02",
+    "tag": "a"
+   },
+   {
+    "h": 20,
+    "w": 74,
+    "t": "Tester 05",
+    "tag": "a"
+   },
+   {
+    "h": 20,
+    "w": 67,
+    "t": "Tester 11",
+    "tag": "a"
+   },
+   {
+    "h": 20,
+    "w": 73,
+    "t": "Tester 07",
+    "tag": "a"
+   },
+   {
+    "h": 20,
+    "w": 109,
+    "t": "Tester 17 New",
+    "tag": "a"
+   },
+   {
+    "h": 20,
+    "w": 71,
+    "t": "Tester 14",
+    "tag": "a"
+   },
+   {
+    "h": 20,
+    "w": 71,
+    "t": "Tester 01",
+    "tag": "a"
+   },
+   {
+    "h": 20,
+    "w": 75,
+    "t": "Tester 08",
+    "tag": "a"
+   },
+   {
+    "h": 20,
+    "w": 75,
+    "t": "Tester 09",
+    "tag": "a"
+   },
+   {
+    "h": 20,
+    "w": 70,
+    "t": "Tester 12",
+    "tag": "a"
+   },
+   {
+    "h": 20,
+    "w": 71,
+    "t": "Tester 10",
+    "tag": "a"
+   },
+   {
+    "h": 20,
+    "w": 70,
+    "t": "Tester 15",
+    "tag": "a"
+   },
+   {
+    "h": 18,
+    "w": 66,
+    "t": "Tester 03",
+    "tag": "a"
+   },
+   {
+    "h": 18,
+    "w": 66,
+    "t": "Tester 06",
+    "tag": "a"
+   },
+   {
+    "h": 18,
+    "w": 66,
+    "t": "Tester 04",
+    "tag": "a"
+   },
+   {
+    "h": 18,
+    "w": 63,
+    "t": "Tester 16",
+    "tag": "a"
+   },
+   {
+    "h": 18,
+    "w": 63,
+    "t": "Tester 13",
+    "tag": "a"
+   },
+   {
+    "h": 18,
+    "w": 66,
+    "t": "Tester 02",
+    "tag": "a"
+   },
+   {
+    "h": 18,
+    "w": 66,
+    "t": "Tester 05",
+    "tag": "a"
+   },
+   {
+    "h": 18,
+    "w": 60,
+    "t": "Tester 11",
+    "tag": "a"
+   },
+   {
+    "h": 18,
+    "w": 65,
+    "t": "Tester 07",
+    "tag": "a"
+   },
+   {
+    "h": 18,
+    "w": 98,
+    "t": "Tester 17 New",
+    "tag": "a"
+   },
+   {
+    "h": 18,
+    "w": 63,
+    "t": "Tester 14",
+    "tag": "a"
+   },
+   {
+    "h": 18,
+    "w": 63,
+    "t": "Tester 01",
+    "tag": "a"
+   },
+   {
+    "h": 18,
+    "w": 66,
+    "t": "Tester 08",
+    "tag": "a"
+   },
+   {
+    "h": 18,
+    "w": 66,
+    "t": "Tester 09",
+    "tag": "a"
+   },
+   {
+    "h": 18,
+    "w": 63,
+    "t": "Tester 12",
+    "tag": "a"
+   },
+   {
+    "h": 18,
+    "w": 63,
+    "t": "Tester 10",
+    "tag": "a"
+   },
+   {
+    "h": 18,
+    "w": 62,
+    "t": "Tester 15",
+    "tag": "a"
+   }
+  ]
+ },
+ "errors": [],
+ "consoleErrors": [],
+ "external": [],
+ "taps": {
+  "checkin:Tester 01": 2,
+  "checkin:Tester 02": 2,
+  "checkin-all": 1,
+  "approve-match": 2,
+  "enter-score": 3,
+  "override": 4,
+  "add-new-player": 2,
+  "correct-score": 11
+ },
+ "sessionReached": "live"
+}

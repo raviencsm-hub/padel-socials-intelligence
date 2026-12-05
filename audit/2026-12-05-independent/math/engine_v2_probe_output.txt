@@ -1,0 +1,26 @@
+E1 9 players, 2 courts, V2 on: proposals court 2: p01,p03,p07,p09 | court 1: p02,p05,p06,p08 engine=v2-ame
+E1 second half of the joint proposal after reserving the first: availability_changed: Availability changed since this suggestion was made. Review the updated suggestion.
+E1 refreshed proposal for the other court: court 1: p04,p05,p06,p08 (original second quartet was p02,p05,p06,p08)
+E1 both sets started at the same timestamp; the one waiting player p02: skips=2 protected=true (docs/12.1: simultaneous starts count ONE bypass); dispatches=2
+E2 override #1 (same four go on again, waiting p01,p06 never played): ACCEPTED warnings=["Fairness effect: skips p01 (owed 0.5), p06 (owed 0.5) in favour of p04 (ahead 0.5), p05 (ahead 0.5)."]
+E2 at 60: p01 skips=2 protected=true; p06 skips=2 protected=true
+E2 override #2 excluding two PROTECTED waiting players: ACCEPTED warnings=["Fairness effect: skips p01 (owed 0.9), p06 (owed 0.9) in favour of p03 (ahead 1.1), p05 (ahead 1.1)."]
+E2 after it starts: p01 skips=3 waited 60 min, starts 0; p06 skips=3 waited 60 min, starts 0; sets of the favoured four: 3,3,3,3
+E3 set 1 p01+p02 beat p03+p04; next proposal p01+p03 v p02+p04 :: p01, p03, p02 and p04 are next by fair share of play. Partners who won their last set together are on opposite sides. Teams were chosen to mix partners and opponents as much as these four allow.
+E3 organizer re-picks the winning pair together, no reason: reason_required: p01 and p02 won their last set together, so they go on opposite sides. To keep them together, give a reason.
+E3 same teams through the generic override with reason 'x': ACCEPTED warnings=["Same players as the suggestion."] snapshot.summary='Organizer override: x'
+E3b winners p02,p03; reserved teams p01+p02 v p03+p05
+E3b swap in the waiting player for p01: accepted warnings=[]
+E4 reservation at 0 expires at +2 min
+E4 start exactly at expiry (2:00): availability_changed: The reservation expired. Refresh for a new suggestion.
+E4 sweep at 2:00 -> match.cancelled(expired); players p02:ready/starts 0/skips 0/wait 2 p03:ready/starts 0/skips 0/wait 2 p04:ready/starts 0/skips 0/wait 2 p05:ready/starts 0/skips 0/wait 2
+E4 new reservation, start at +1:59.4: accepted
+E5 minute 201.9 (38.10 left): proposals=1 idle=[]
+E5 minute 202 (38.00 left): proposals=1 idle=[]
+E5 minute 202.01 (37.99 left): proposals=0 idle=["Court 1 is too close to the end of its booking for a full set (38 minutes are needed)."]
+E5 reserved at 201 (39 left), start pressed at 202.5 (37.5 left): availability_changed: Only 37 min remain before Court 1's boundary; the start buffer is 38 min.
+E5 override at 210 (30 left): availability_changed: Court 1 has 30 minutes left on its booking. A new set needs 38.
+E6 16 players/3 courts: stored record exact=false approximate_reason='10510500 candidate assignments exceed the exhaustive limit of 20000; bounded exchange search used' evaluated=4384
+E6 text shown to the organizer: summary='p03, p05, p07 and p13 have not played yet today. None of these pairs has played together recently.' notes=[] snapshot.fallback=false
+E7 20 players/4 courts with partner history, identical input 12 times, app limits: 1 distinct proposals; total quality 3.1999..3.1999; assignments evaluated 2485..4444
+E7 same input, generous search (400 restarts, no time limit): total quality 3.2022 after 458314 assignments
