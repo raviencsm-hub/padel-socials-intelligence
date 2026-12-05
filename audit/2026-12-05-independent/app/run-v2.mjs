@@ -332,6 +332,13 @@ try {
           const t = await toast(H);
           R.note('swap-reserved', { at, set: set.id, out, inn, toast: t });
           tests.swapReserved = { out, inn, toast: t };
+          // V2 says an approved match is held for 2 minutes. Leave it unstarted for 3 minutes and look.
+          const r0 = await R.readNow();
+          await shot(H, 'now-reserved-hold-text', true);
+          await advance(H, 3 * 60000);
+          const r1 = await R.readNow();
+          tests.hold = { textAtReserve: r0.reserved?.text ?? null, stillReservedAfter3Min: !!r1.reserved, textAfter3Min: r1.reserved?.text ?? null, leadAfter3Min: r1.lead?.court ?? null };
+          R.note('hold-3-min', { at: await pnow(H), ...tests.hold });
           if (t && /Players swapped/.test(t.text)) {
             set.teamA = set.teamA.map((n) => (n === out ? inn : n));
             set.history.push(`before start: ${out} swapped out for ${inn}`);
@@ -468,7 +475,7 @@ try {
     run: async (s) => {
       const real = s.endAt;
       await advanceTo(H, real + 6 * 60000);
-      const r = await R.finish(s, { lateTime: hm(real), shotName: 'result-sheet-late-entry' });
+      const r = await R.finish(s, { lateTime: hm(real), realEnd: real, shotName: 'result-sheet-late-entry' });
       if (r.ok) { s.endedAt = real; s.history.push(`entered 6 min late with finish time ${hm(real)}`); for (const n of [...s.teamA, ...s.teamB]) { const pl = R.pl(n); pl.readySince = real; } }
     },
   });
@@ -908,7 +915,8 @@ try {
   scraped.players = {};
   await step('player-pages', async () => {
     for (const name of Object.keys(R.players).concat(['Tester 17 New']).filter((v, i, a) => a.indexOf(v) === i)) {
-      await appTab(H, 'Standings').click();
+      // dispatchEvent: on a player page with a long correction text the tab bar is pushed out of the visible screen (defect D-03)
+      await appTab(H, 'Standings').dispatchEvent('click');
       await p.getByRole('heading', { name: 'Standings', level: 1 }).waitFor();
       const link = p.locator('ol.list a', { hasText: name }).first();
       if (await link.count()) await link.click();
@@ -924,8 +932,13 @@ try {
         text: document.body.innerText,
       }));
       texts[`player-${name}`] = scraped.players[name].text;
-      if (name === 'Tester 01') { await shot(H, 'player-history-page', true); await sweep('player-history'); }
+      const lay = await p.evaluate(() => ({ scrollW: document.documentElement.scrollWidth, clientW: document.documentElement.clientWidth, tabbarTop: document.querySelector('nav.tabbar')?.getBoundingClientRect().top, visibleH: visualViewport.height }));
+      scraped.players[name].layout = lay;
+      if (lay.scrollW > lay.clientW && !tests.playerPageOverflow) { tests.playerPageOverflow = { name, ...lay }; await shot(H, 'player-history-overflow-tab-bar-off-screen'); }
+      if (name === 'Tester 01') await shot(H, 'player-history-page', true);
     }
+    await appTab(H, 'Home').dispatchEvent('click');
+    await p.waitForTimeout(300);
   });
   await step('review-and-exports', async () => {
     await appTab(H, 'More').click();

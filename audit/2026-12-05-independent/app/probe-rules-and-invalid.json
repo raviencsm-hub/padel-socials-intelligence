@@ -1,0 +1,67 @@
+{
+ "rulesBefore": [
+  "v1 08:00 \"Pilot defaults with simple time rules\" engine=legacy buffer=warn/65 holdMin=0",
+  "v2 09:30 \"Switched to V2 fair rotation (preview) from the rules screen\" engine=v2 buffer=block/38 holdMin=2"
+ ],
+ "holdNoReload": "READY TO START · COURT 2 | Tester 02 & Tester 09 | vs | Tester 06 & Tester 05 | Held for these players until 10:02. Start when they are on court. | Cancel this reservation",
+ "holdNoReloadAfter150s": "NEXT UP · COURT 2 | Tester 02 & Tester 09 | vs | Tester 06 & Tester 05 | Tester 02, Tester 09, Tester 06 and Tester 05 have not played yet today. None of these pairs has played together recently. | Change pairs | Why these players",
+ "eventsAfterExpiry": "16:player.checked_in  17:player.checked_in  18:match.reserved c2  19:match.cancelled",
+ "rulesAfterOneReload": [
+  "v1 08:00 \"Pilot defaults with simple time rules\" engine=legacy buffer=warn/65 holdMin=0",
+  "v2 09:30 \"Switched to V2 fair rotation (preview) from the rules screen\" engine=v2 buffer=block/38 holdMin=2",
+  "v3 10:02 \"Simple time rules: late starts warn instead of block; reservations do not time out\" engine=v2 buffer=warn/38 holdMin=0"
+ ],
+ "holdAfterReload": "READY TO START · COURT 2 | Tester 02 & Tester 04 | vs | Tester 12 & Tester 07 | Held for these players. Start when they are on court. | Cancel this reservation",
+ "holdAfterReloadAfter180s": "READY TO START · COURT 2 | Tester 02 & Tester 04 | vs | Tester 12 & Tester 07 | Held for these players. Start when they are on court. | Cancel this reservation",
+ "rulesAfterSecondReload": [
+  "v1 08:00 \"Pilot defaults with simple time rules\" engine=legacy buffer=warn/65 holdMin=0",
+  "v2 09:30 \"Switched to V2 fair rotation (preview) from the rules screen\" engine=v2 buffer=block/38 holdMin=2",
+  "v3 10:02 \"Simple time rules: late starts warn instead of block; reservations do not time out\" engine=v2 buffer=warn/38 holdMin=0"
+ ],
+ "rulesScreen": [
+  "Booking boundaries: you are warned before starting a set with under 38 minutes left on the court. You can still start it; a set that does not finish does not count.",
+  "38 min",
+  "Start buffer (pilot assumption)",
+  "Reservation expiry",
+  "Court holding (experimental)",
+  "Version history (3)",
+  "Effective from the start — Pilot defaults with simple time rules",
+  "v2",
+  "Effective Mon, 7 Dec 2026 09:30 — Switched to V2 fair rotation (preview) from the rules screen",
+  "Effective Mon, 7 Dec 2026 10:02 — Simple time rules: late starts warn instead of block; reservations do not time out",
+  "V2 fair rotation (preview) is deciding.",
+  "Players passed over twice go first. After that, the order follows bands of sets owed, court time owed and waiting time, counted for this session only. No new set is suggested with under 38 minutes left on a court, and an approved match is held for 2 minutes."
+ ],
+ "doubleResult": {
+  "tabA": "Set recorded.",
+  "tabB": "This match is already completed.",
+  "completedEvents": 1,
+  "resultEvents": []
+ },
+ "staleOverride": {
+  "victim": "Tester 02",
+  "restToast": "Tester 02 is resting (no penalty).",
+  "victimStillListed": false,
+  "button": "Reserve with override (4/4)",
+  "toast": "This changed while you were looking. Tester 02 is no longer ready (resting). Refresh for a new suggestion.",
+  "tail": "21:match.started  22:match.completed  23:player.rest_started"
+ },
+ "simultaneousReserve": {
+  "clicks": [
+   "button gone before the tap landed",
+   "tapped"
+  ],
+  "leadA": "NEXT UP · COURT 1 | Tester 08 & Tester 09 | vs | Tester 06 & Tester 03 | Tester 08, Tester 09, Tester 06 and Tester 03 have not played yet today. None of these pairs has played together recently. | Change pairs | Why these players",
+  "leadB": "NEXT UP · COURT 1 | Tester 08 & Tester 09 | vs | Tester 06 & Tester 03 | Tester 08, Tester 09, Tester 06 and Tester 03 have not played yet today. None of these pairs has played together recently. | Change pairs | Why these players",
+  "sameSuggestion": true,
+  "toastB": null,
+  "reservationsStored": 1,
+  "afterA": "READY TO START · COURT 1 | Tester 08 & Tester 09 | vs | Tester 06 & Tester 03 | Held for these players. Start when they are on court. | Cancel this reservation",
+  "afterB": "READY TO START · COURT 1 | Tester 08 & Tester 09 | vs | Tester 06 & Tester 03 | Held for these players. Start when they are on court. | Cancel this reservation"
+ },
+ "errors": [
+  [],
+  [],
+  []
+ ]
+}

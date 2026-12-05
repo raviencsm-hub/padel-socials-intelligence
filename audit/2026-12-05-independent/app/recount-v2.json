@@ -1,0 +1,428 @@
+{
+ "ledger": {
+  "setsStarted": 22,
+  "counted": 18,
+  "interrupted": 3,
+  "voided": 1,
+  "players": 17
+ },
+ "checks": 696,
+ "mismatches": [
+  {
+   "what": "player page Tester 02: ready waiting minutes",
+   "mine": 94.62858333333334,
+   "app": 98,
+   "tolerance": 2
+  },
+  {
+   "what": "player page Tester 05: ready waiting minutes",
+   "mine": 81.6307,
+   "app": 85,
+   "tolerance": 2
+  },
+  {
+   "what": "player page Tester 06: ready waiting minutes",
+   "mine": 94.63168333333334,
+   "app": 98,
+   "tolerance": 2
+  },
+  {
+   "what": "player page Tester 16: ready waiting minutes",
+   "mine": 94.70238333333333,
+   "app": 98,
+   "tolerance": 2
+  }
+ ],
+ "standings": [
+  {
+   "rank": 1,
+   "name": "Tester 10",
+   "victories": 4,
+   "counted": 4,
+   "started": 5,
+   "winRate": 1,
+   "gameDiffPerSet": 3,
+   "readyWaitMin": 67,
+   "restMin": 36,
+   "courtMin": 152
+  },
+  {
+   "rank": 2,
+   "name": "Tester 01",
+   "victories": 4,
+   "counted": 6,
+   "started": 6,
+   "winRate": 0.667,
+   "gameDiffPerSet": 0.83,
+   "readyWaitMin": 84,
+   "restMin": 0,
+   "courtMin": 171
+  },
+  {
+   "rank": 3,
+   "name": "Tester 15",
+   "victories": 3,
+   "counted": 3,
+   "started": 3,
+   "winRate": 1,
+   "gameDiffPerSet": 4.67,
+   "readyWaitMin": 38,
+   "restMin": 0,
+   "courtMin": 94
+  },
+  {
+   "rank": 4,
+   "name": "Tester 16",
+   "victories": 3,
+   "counted": 4,
+   "started": 5,
+   "winRate": 0.75,
+   "gameDiffPerSet": 2,
+   "readyWaitMin": 95,
+   "restMin": 0,
+   "courtMin": 116
+  },
+  {
+   "rank": 5,
+   "name": "Tester 03",
+   "victories": 3,
+   "counted": 4,
+   "started": 6,
+   "winRate": 0.75,
+   "gameDiffPerSet": 0.75,
+   "readyWaitMin": 72,
+   "restMin": 0,
+   "courtMin": 183
+  },
+  {
+   "rank": 6,
+   "name": "Tester 11",
+   "victories": 3,
+   "counted": 4,
+   "started": 6,
+   "winRate": 0.75,
+   "gameDiffPerSet": 0.25,
+   "readyWaitMin": 56,
+   "restMin": 0,
+   "courtMin": 199
+  },
+  {
+   "rank": 7,
+   "name": "Tester 13",
+   "victories": 3,
+   "counted": 5,
+   "started": 5,
+   "winRate": 0.6,
+   "gameDiffPerSet": 0.4,
+   "readyWaitMin": 62,
+   "restMin": 0,
+   "courtMin": 163
+  },
+  {
+   "rank": 8,
+   "name": "Tester 02",
+   "victories": 2,
+   "counted": 5,
+   "started": 6,
+   "winRate": 0.4,
+   "gameDiffPerSet": -0.8,
+   "readyWaitMin": 95,
+   "restMin": 0,
+   "courtMin": 157
+  },
+  {
+   "rank": 9,
+   "name": "Tester 05",
+   "victories": 2,
+   "counted": 5,
+   "started": 6,
+   "winRate": 0.4,
+   "gameDiffPerSet": -1,
+   "readyWaitMin": 82,
+   "restMin": 0,
+   "courtMin": 170
+  },
+  {
+   "rank": 10,
+   "name": "Tester 08",
+   "victories": 2,
+   "counted": 6,
+   "started": 6,
+   "winRate": 0.333,
+   "gameDiffPerSet": -1,
+   "readyWaitMin": 85,
+   "restMin": 0,
+   "courtMin": 170
+  },
+  {
+   "rank": 11,
+   "name": "Tester 04",
+   "victories": 2,
+   "counted": 6,
+   "started": 6,
+   "winRate": 0.333,
+   "gameDiffPerSet": -1.17,
+   "readyWaitMin": 87,
+   "restMin": 0,
+   "courtMin": 168
+  },
+  {
+   "rank": 12,
+   "name": "Tester 12",
+   "victories": 1,
+   "counted": 2,
+   "started": 2,
+   "winRate": 0.5,
+   "gameDiffPerSet": 0,
+   "readyWaitMin": 43,
+   "restMin": 0,
+   "courtMin": 57
+  },
+  {
+   "rank": 13,
+   "name": "Tester 07",
+   "victories": 1,
+   "counted": 3,
+   "started": 6,
+   "winRate": 0.333,
+   "gameDiffPerSet": 0,
+   "readyWaitMin": 46,
+   "restMin": 0,
+   "courtMin": 209
+  },
+  {
+   "rank": 13,
+   "name": "Tester 17 New",
+   "victories": 1,
+   "counted": 3,
+   "started": 3,
+   "winRate": 0.333,
+   "gameDiffPerSet": 0,
+   "readyWaitMin": 87,
+   "restMin": 0,
+   "courtMin": 93
+  },
+  {
+   "rank": 15,
+   "name": "Tester 09",
+   "victories": 1,
+   "counted": 3,
+   "started": 6,
+   "winRate": 0.333,
+   "gameDiffPerSet": -1.33,
+   "readyWaitMin": 46,
+   "restMin": 0,
+   "courtMin": 209
+  },
+  {
+   "rank": 16,
+   "name": "Tester 06",
+   "victories": 1,
+   "counted": 5,
+   "started": 6,
+   "winRate": 0.2,
+   "gameDiffPerSet": -1.6,
+   "readyWaitMin": 95,
+   "restMin": 0,
+   "courtMin": 157
+  },
+  {
+   "rank": 17,
+   "name": "Tester 14",
+   "victories": 0,
+   "counted": 4,
+   "started": 5,
+   "winRate": 0,
+   "gameDiffPerSet": -2.75,
+   "readyWaitMin": 53,
+   "restMin": 0,
+   "courtMin": 172
+  }
+ ],
+ "setsPlayedDefinitions": [
+  {
+   "name": "Tester 01",
+   "myStarted": 6,
+   "myCounted": 6,
+   "tableSetsPlayed": 6,
+   "pageDelivered": 6,
+   "csvDelivered": 6
+  },
+  {
+   "name": "Tester 02",
+   "myStarted": 6,
+   "myCounted": 5,
+   "tableSetsPlayed": 5,
+   "pageDelivered": 5,
+   "csvDelivered": 5
+  },
+  {
+   "name": "Tester 07",
+   "myStarted": 6,
+   "myCounted": 3,
+   "tableSetsPlayed": 4,
+   "pageDelivered": 4,
+   "csvDelivered": 4
+  },
+  {
+   "name": "Tester 11",
+   "myStarted": 6,
+   "myCounted": 4,
+   "tableSetsPlayed": 5,
+   "pageDelivered": 5,
+   "csvDelivered": 5
+  },
+  {
+   "name": "Tester 10",
+   "myStarted": 5,
+   "myCounted": 4,
+   "tableSetsPlayed": 4,
+   "pageDelivered": 4,
+   "csvDelivered": 4
+  },
+  {
+   "name": "Tester 05",
+   "myStarted": 6,
+   "myCounted": 5,
+   "tableSetsPlayed": 5,
+   "pageDelivered": 5,
+   "csvDelivered": 5
+  },
+  {
+   "name": "Tester 12",
+   "myStarted": 2,
+   "myCounted": 2,
+   "tableSetsPlayed": 2,
+   "pageDelivered": 2,
+   "csvDelivered": 2
+  },
+  {
+   "name": "Tester 09",
+   "myStarted": 6,
+   "myCounted": 3,
+   "tableSetsPlayed": 4,
+   "pageDelivered": 4,
+   "csvDelivered": 4
+  },
+  {
+   "name": "Tester 08",
+   "myStarted": 6,
+   "myCounted": 6,
+   "tableSetsPlayed": 6,
+   "pageDelivered": 6,
+   "csvDelivered": 6
+  },
+  {
+   "name": "Tester 06",
+   "myStarted": 6,
+   "myCounted": 5,
+   "tableSetsPlayed": 5,
+   "pageDelivered": 5,
+   "csvDelivered": 5
+  },
+  {
+   "name": "Tester 04",
+   "myStarted": 6,
+   "myCounted": 6,
+   "tableSetsPlayed": 6,
+   "pageDelivered": 6,
+   "csvDelivered": 6
+  },
+  {
+   "name": "Tester 03",
+   "myStarted": 6,
+   "myCounted": 4,
+   "tableSetsPlayed": 5,
+   "pageDelivered": 5,
+   "csvDelivered": 5
+  },
+  {
+   "name": "Tester 13",
+   "myStarted": 5,
+   "myCounted": 5,
+   "tableSetsPlayed": 5,
+   "pageDelivered": 5,
+   "csvDelivered": 5
+  },
+  {
+   "name": "Tester 14",
+   "myStarted": 5,
+   "myCounted": 4,
+   "tableSetsPlayed": 4,
+   "pageDelivered": 4,
+   "csvDelivered": 4
+  },
+  {
+   "name": "Tester 15",
+   "myStarted": 3,
+   "myCounted": 3,
+   "tableSetsPlayed": 3,
+   "pageDelivered": 3,
+   "csvDelivered": 3
+  },
+  {
+   "name": "Tester 16",
+   "myStarted": 5,
+   "myCounted": 4,
+   "tableSetsPlayed": 4,
+   "pageDelivered": 4,
+   "csvDelivered": 4
+  },
+  {
+   "name": "Tester 17 New",
+   "myStarted": 3,
+   "myCounted": 3,
+   "tableSetsPlayed": 3,
+   "pageDelivered": 3,
+   "csvDelivered": 3
+  }
+ ],
+ "voidedInCsv": [
+  {
+   "set": 18,
+   "status": "completed",
+   "score": "",
+   "completion": "within",
+   "revisions": "2"
+  }
+ ],
+ "confusingScoreRows": [
+  "Tester 01: Lost 7–5 | Court 2 · 10:00 · with Tester 08 vs Tester 04 & Tester 11",
+  "Tester 01: Won 6–7 | Court 4 · 10:31 · with Tester 11 vs Tester 16 & Tester 04",
+  "Tester 01: Lost 7–6 | Court 2 · 11:00 · with Tester 14 vs Tester 11 & Tester 13",
+  "Tester 01: Won 4–6 | Court 4 · 11:59 · with Tester 08 vs Tester 04 & Tester 14",
+  "Tester 02: Lost 6–4 | Court 1 · 10:00 · with Tester 05 vs Tester 10 & Tester 09",
+  "Tester 02: Lost 6–2 | Court 3 · 11:25 · with Tester 06 vs Tester 05 & Tester 16",
+  "Tester 02: Lost 7–5 | Court 2 · 12:08 · with Tester 13 vs Tester 05 & Tester 06",
+  "Tester 07: Lost 7–5 | Court 3 · 10:00 · with Tester 06 vs Tester 12 & Tester 03",
+  "Tester 07: Won 2–6 | Court 1 · 10:34 · with Tester 03 vs Tester 09 & Tester 05",
+  "Tester 07: Lost 6–4 | Court 1 · 11:48 · with Tester 09 vs Tester 10 & Tester 03",
+  "Tester 11: Won 6–7 | Court 4 · 10:31 · with Tester 01 vs Tester 16 & Tester 04",
+  "Tester 05: Lost 6–4 | Court 1 · 10:00 · with Tester 02 vs Tester 10 & Tester 09",
+  "Tester 05: Lost 6–1 | Court 2 · 13:19 · with Tester 03 vs Tester 10 & Tester 13",
+  "Tester 12: Lost 6–4 | Court 3 · 10:58 · with Tester 06 vs Tester 16 & Tester 02",
+  "Tester 09: Lost 6–4 | Court 1 · 11:48 · with Tester 07 vs Tester 10 & Tester 03",
+  "Tester 08: Lost 7–5 | Court 2 · 10:00 · with Tester 01 vs Tester 04 & Tester 11",
+  "Tester 08: Lost 6–3 | Court 4 · 11:33 · with Tester 14 vs Tester 04 & Tester 01",
+  "Tester 08: Won 4–6 | Court 4 · 11:59 · with Tester 01 vs Tester 04 & Tester 14",
+  "Tester 08: Lost 6–4 | Court 2 · 12:51 · with Tester 06 vs Tester 02 & Tester 01",
+  "Tester 06: Lost 7–5 | Court 3 · 10:00 · with Tester 07 vs Tester 12 & Tester 03",
+  "Tester 06: Lost 6–4 | Court 3 · 10:58 · with Tester 12 vs Tester 16 & Tester 02",
+  "Tester 06: Lost 6–2 | Court 3 · 11:25 · with Tester 02 vs Tester 05 & Tester 16",
+  "Tester 06: Lost 6–4 | Court 2 · 12:51 · with Tester 08 vs Tester 02 & Tester 01",
+  "Tester 04: Lost 6–3 | Court 1 · 12:36 · with Tester 17 New vs Tester 10 & Tester 16",
+  "Tester 03: Won 2–6 | Court 1 · 10:34 · with Tester 07 vs Tester 09 & Tester 05",
+  "Tester 03: Lost 6–1 | Court 2 · 13:19 · with Tester 05 vs Tester 10 & Tester 13",
+  "Tester 13: Lost 6–1 | Court 2 · 10:29 · with Tester 14 vs Tester 08 & Tester 15",
+  "Tester 13: Won 3–6 | Court 2 · 11:33 · with Tester 15 vs Tester 11 & Tester 17 New",
+  "Tester 13: Lost 7–5 | Court 2 · 12:08 · with Tester 02 vs Tester 05 & Tester 06",
+  "Tester 14: Lost 6–1 | Court 2 · 10:29 · with Tester 13 vs Tester 08 & Tester 15",
+  "Tester 14: Lost 7–6 | Court 2 · 11:00 · with Tester 01 vs Tester 11 & Tester 13",
+  "Tester 14: Lost 6–3 | Court 4 · 11:33 · with Tester 08 vs Tester 04 & Tester 01",
+  "Tester 15: Won 0–6 | Court 4 · 11:05 · with Tester 17 New vs Tester 04 & Tester 08",
+  "Tester 15: Won 3–6 | Court 2 · 11:33 · with Tester 13 vs Tester 11 & Tester 17 New",
+  "Tester 17 New: Won 0–6 | Court 4 · 11:05 · with Tester 15 vs Tester 04 & Tester 08",
+  "Tester 17 New: Lost 6–3 | Court 1 · 12:36 · with Tester 04 vs Tester 10 & Tester 16"
+ ],
+ "cancelledRowsInMatchesCsv": 0
+}

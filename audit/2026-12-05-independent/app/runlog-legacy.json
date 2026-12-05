@@ -1,0 +1,471 @@
+[
+ {
+  "kind": "checkIn",
+  "at": 1796608500653,
+  "name": "Tester 01",
+  "toast": {
+   "text": "Tester 01 checked in.",
+   "error": false
+  },
+  "taps": null
+ },
+ {
+  "kind": "checkIn",
+  "at": 1796608500868,
+  "name": "Tester 02",
+  "toast": {
+   "text": "Tester 02 checked in.",
+   "error": false
+  },
+  "taps": null
+ },
+ {
+  "kind": "checkIn",
+  "at": 1796608501085,
+  "name": "Tester 03",
+  "toast": {
+   "text": "Tester 03 checked in.",
+   "error": false
+  },
+  "taps": null
+ },
+ {
+  "kind": "checkIn",
+  "at": 1796608501286,
+  "name": "Tester 04",
+  "toast": {
+   "text": "Tester 04 checked in.",
+   "error": false
+  },
+  "taps": null
+ },
+ {
+  "kind": "checkIn",
+  "at": 1796608501491,
+  "name": "Tester 05",
+  "toast": {
+   "text": "Tester 05 checked in.",
+   "error": false
+  },
+  "taps": null
+ },
+ {
+  "kind": "checkIn",
+  "at": 1796608501701,
+  "name": "Tester 06",
+  "toast": {
+   "text": "Tester 06 checked in.",
+   "error": false
+  },
+  "taps": null
+ },
+ {
+  "kind": "checkIn",
+  "at": 1796608501901,
+  "name": "Tester 07",
+  "toast": {
+   "text": "Tester 07 checked in.",
+   "error": false
+  },
+  "taps": null
+ },
+ {
+  "kind": "checkIn",
+  "at": 1796608502101,
+  "name": "Tester 08",
+  "toast": {
+   "text": "Tester 08 checked in.",
+   "error": false
+  },
+  "taps": null
+ },
+ {
+  "kind": "checkIn",
+  "at": 1796608502305,
+  "name": "Tester 09",
+  "toast": {
+   "text": "Tester 09 checked in.",
+   "error": false
+  },
+  "taps": null
+ },
+ {
+  "kind": "checkIn",
+  "at": 1796608502503,
+  "name": "Tester 10",
+  "toast": {
+   "text": "Tester 10 checked in.",
+   "error": false
+  },
+  "taps": null
+ },
+ {
+  "kind": "checkIn",
+  "at": 1796608502704,
+  "name": "Tester 11",
+  "toast": {
+   "text": "Tester 11 checked in.",
+   "error": false
+  },
+  "taps": null
+ },
+ {
+  "kind": "checkIn",
+  "at": 1796608502903,
+  "name": "Tester 12",
+  "toast": {
+   "text": "Tester 12 checked in.",
+   "error": false
+  },
+  "taps": null
+ },
+ {
+  "kind": "start",
+  "at": 1796608811998,
+  "set": 1,
+  "court": 1,
+  "teams": "Tester 01 & Tester 04 vs Tester 03 & Tester 02",
+  "plannedEnd": "10:34",
+  "toast": "Court 1 started. Record the score when the set ends."
+ },
+ {
+  "kind": "start",
+  "at": 1796608812765,
+  "set": 2,
+  "court": 2,
+  "teams": "Tester 07 & Tester 08 vs Tester 05 & Tester 06",
+  "plannedEnd": "10:34",
+  "toast": "Court 2 started. Record the score when the set ends."
+ },
+ {
+  "kind": "start",
+  "at": 1796608813548,
+  "set": 3,
+  "court": 3,
+  "teams": "Tester 12 & Tester 11 vs Tester 09 & Tester 10",
+  "plannedEnd": "10:29",
+  "toast": "Court 3 started. Record the score when the set ends."
+ },
+ {
+  "kind": "no-suggestion",
+  "at": 1796608813693,
+  "reasons": [
+   "Every open court is in use."
+  ],
+  "myReady": 0,
+  "actionbar": ""
+ },
+ {
+  "kind": "step",
+  "at": 1796609700253,
+  "name": "late arrivals"
+ },
+ {
+  "kind": "checkIn",
+  "at": 1796609700449,
+  "name": "Tester 13",
+  "toast": {
+   "text": "Tester 13 checked in.",
+   "error": false
+  },
+  "taps": null
+ },
+ {
+  "kind": "checkIn",
+  "at": 1796609700648,
+  "name": "Tester 14",
+  "toast": {
+   "text": "Tester 14 checked in.",
+   "error": false
+  },
+  "taps": null
+ },
+ {
+  "kind": "no-suggestion",
+  "at": 1796609700800,
+  "reasons": [
+   "Every open court is in use."
+  ],
+  "myReady": 2,
+  "actionbar": ""
+ },
+ {
+  "kind": "finish",
+  "at": 1796610540587,
+  "set": 3,
+  "court": 3,
+  "score": "7-5",
+  "taps": null,
+  "toast": "Set recorded.",
+  "banner": [
+   "Tester 12 & Tester 11 win 7–5"
+  ],
+  "label": "Set finished"
+ },
+ {
+  "kind": "start",
+  "at": 1796610541404,
+  "set": 4,
+  "court": 3,
+  "teams": "Tester 12 & Tester 13 vs Tester 11 & Tester 14",
+  "plannedEnd": "11:00",
+  "toast": "Court 3 started. Record the score when the set ends."
+ },
+ {
+  "kind": "no-suggestion",
+  "at": 1796610541552,
+  "reasons": [
+   "Every open court is in use."
+  ],
+  "myReady": 2,
+  "actionbar": ""
+ },
+ {
+  "kind": "simultaneous-finish",
+  "at": 1796610840000,
+  "courts": [
+   1,
+   2
+  ]
+ },
+ {
+  "kind": "finish",
+  "at": 1796610840525,
+  "set": 1,
+  "court": 1,
+  "score": "6-3",
+  "taps": null,
+  "toast": "Set recorded.",
+  "banner": [
+   "Tester 01 & Tester 04 win 6–3"
+  ],
+  "label": "Set finished"
+ },
+ {
+  "kind": "finish",
+  "at": 1796610840857,
+  "set": 2,
+  "court": 2,
+  "score": "4-6",
+  "taps": null,
+  "toast": "Set recorded.",
+  "banner": [
+   "Tester 05 & Tester 06 win 6–4"
+  ],
+  "label": "Set finished"
+ },
+ {
+  "kind": "start",
+  "at": 1796610841641,
+  "set": 5,
+  "court": 1,
+  "teams": "Tester 09 & Tester 03 vs Tester 10 & Tester 02",
+  "plannedEnd": "11:01",
+  "toast": "Court 1 started. Record the score when the set ends."
+ },
+ {
+  "kind": "start",
+  "at": 1796610842425,
+  "set": 6,
+  "court": 2,
+  "teams": "Tester 01 & Tester 05 vs Tester 04 & Tester 06",
+  "plannedEnd": "11:12",
+  "toast": "Court 2 started. Record the score when the set ends."
+ },
+ {
+  "kind": "no-suggestion",
+  "at": 1796610842570,
+  "reasons": [
+   "Every open court is in use."
+  ],
+  "myReady": 2,
+  "actionbar": ""
+ },
+ {
+  "kind": "step",
+  "at": 1796612160253,
+  "name": "under 65 minutes left: what does the suggestion say"
+ },
+ {
+  "kind": "no-suggestion",
+  "at": 1796612160688,
+  "reasons": [
+   "Every open court is in use."
+  ],
+  "myReady": 2,
+  "actionbar": ""
+ },
+ {
+  "kind": "finish",
+  "at": 1796612400512,
+  "set": 4,
+  "court": 3,
+  "score": "6-1",
+  "taps": null,
+  "toast": "Set recorded.",
+  "banner": [
+   "Tester 12 & Tester 13 win 6–1"
+  ],
+  "label": "Set finished"
+ },
+ {
+  "kind": "start",
+  "at": 1796612401292,
+  "set": 7,
+  "court": 3,
+  "teams": "Tester 11 & Tester 07 vs Tester 14 & Tester 08",
+  "plannedEnd": "11:24",
+  "toast": "Court 3 started. Record the score when the set ends."
+ },
+ {
+  "kind": "no-suggestion",
+  "at": 1796612401438,
+  "reasons": [
+   "Every open court is in use."
+  ],
+  "myReady": 2,
+  "actionbar": ""
+ },
+ {
+  "kind": "finish",
+  "at": 1796612460521,
+  "set": 5,
+  "court": 1,
+  "score": "6-7",
+  "taps": null,
+  "toast": "Set recorded.",
+  "banner": [
+   "Tester 10 & Tester 02 win 7–6"
+  ],
+  "label": "Set finished"
+ },
+ {
+  "kind": "start",
+  "at": 1796612461321,
+  "set": 8,
+  "court": 1,
+  "teams": "Tester 12 & Tester 10 vs Tester 13 & Tester 02",
+  "plannedEnd": "11:34",
+  "toast": "Court 1 started. Record the score when the set ends."
+ },
+ {
+  "kind": "no-suggestion",
+  "at": 1796612461465,
+  "reasons": [
+   "Every open court is in use."
+  ],
+  "myReady": 2,
+  "actionbar": ""
+ },
+ {
+  "kind": "finish",
+  "at": 1796613120507,
+  "set": 6,
+  "court": 2,
+  "score": "2-6",
+  "taps": null,
+  "toast": "Set recorded.",
+  "banner": [
+   "Tester 04 & Tester 06 win 6–2"
+  ],
+  "label": "Set finished"
+ },
+ {
+  "kind": "start",
+  "at": 1796613121307,
+  "set": 9,
+  "court": 2,
+  "teams": "Tester 01 & Tester 03 vs Tester 09 & Tester 05",
+  "plannedEnd": "11:40",
+  "toast": "Court 2 started. Record the score when the set ends."
+ },
+ {
+  "kind": "no-suggestion",
+  "at": 1796613121452,
+  "reasons": [
+   "Every open court is in use."
+  ],
+  "myReady": 2,
+  "actionbar": ""
+ },
+ {
+  "kind": "finish",
+  "at": 1796613840493,
+  "set": 7,
+  "court": 3,
+  "score": "6-4",
+  "taps": null,
+  "toast": "Set recorded.",
+  "banner": [
+   "Tester 11 & Tester 07 win 6–4"
+  ],
+  "label": "Set finished"
+ },
+ {
+  "kind": "start",
+  "at": 1796613841277,
+  "set": 10,
+  "court": 3,
+  "teams": "Tester 11 & Tester 04 vs Tester 07 & Tester 06",
+  "plannedEnd": "12:00",
+  "toast": "Court 3 started. Record the score when the set ends."
+ },
+ {
+  "kind": "no-suggestion",
+  "at": 1796613841420,
+  "reasons": [
+   "Every open court is in use."
+  ],
+  "myReady": 2,
+  "actionbar": ""
+ },
+ {
+  "kind": "finish",
+  "at": 1796614440509,
+  "set": 8,
+  "court": 1,
+  "score": "7-6",
+  "taps": null,
+  "toast": "Set recorded.",
+  "banner": [
+   "Tester 12 & Tester 10 win 7–6"
+  ],
+  "label": "Set finished"
+ },
+ {
+  "kind": "start",
+  "at": 1796614441293,
+  "set": 11,
+  "court": 1,
+  "teams": "Tester 13 & Tester 14 vs Tester 08 & Tester 02",
+  "plannedEnd": "12:04",
+  "toast": "Court 1 started. Record the score when the set ends."
+ },
+ {
+  "kind": "no-suggestion",
+  "at": 1796614441437,
+  "reasons": [
+   "Every open court is in use."
+  ],
+  "myReady": 2,
+  "actionbar": ""
+ },
+ {
+  "kind": "step",
+  "at": 1796614500253,
+  "name": "stop starting sets"
+ },
+ {
+  "kind": "finish",
+  "at": 1796614800506,
+  "set": 9,
+  "court": 2,
+  "score": "0-6",
+  "taps": null,
+  "toast": "Set recorded.",
+  "banner": [
+   "Tester 09 & Tester 05 win 6–0"
+  ],
+  "label": "Set finished"
+ }
+]

@@ -1,317 +1,317 @@
 {
- "homeAfterClose": "MONDAY MORNING CREW\nSEASON 1\nSEASON\nPilot season. Everything is recorded, but these results are kept apart from the official competition and from any future ratings.\n1\nSession\n19\nSets counted\n38\nVictories\nNo active session\n\nCreate a session to start. It will appear here, ready to set up.\n\nLeaders\n1\nTester 04\n5 wins from 6 sets\n2\nTester 08\n4 wins from 6 sets\n3\nTester 03\n3 wins from 4 sets\nSee full standings\nAll sessions\nAudit Monday\nMon, 7 Dec 2026 · 17 played, 19 sets\nPlan ahead\nAdd a session dateDelete a session\nHome\nStandings\nPlayers\nMore",
+ "homeAfterClose": "MONDAY MORNING CREW\nSEASON 1\nSEASON\nPilot season. Everything is recorded, but these results are kept apart from the official competition and from any future ratings.\n1\nSession\n19\nSets counted\n38\nVictories\nNo active session\n\nCreate a session to start. It will appear here, ready to set up.\n\nLeaders\n1\nTester 10\n4 wins from 4 sets\n2\nTester 03\n4 wins from 5 sets\n3\nTester 15\n3 wins from 3 sets\nSee full standings\nAll sessions\nAudit Monday\nMon, 7 Dec 2026 · 17 played, 19 sets\nPlan ahead\nAdd a session dateDelete a session\nHome\nStandings\nPlayers\nMore",
  "standingsAtClose": {
-  "lead": "SESSION CHAMPION\nTester 04\n\nAudit Monday · 2026-12-07 · 19 sets counted. Published.",
+  "lead": "SESSION CHAMPION\nTester 10\n\nAudit Monday · 2026-12-07 · 19 sets counted. Published.",
   "session": [
    {
     "rank": "1",
-    "name": "Tester 04",
-    "detail": "6 sets · 83.3% won · +2.0 games a set",
-    "points": "5"
+    "name": "Tester 10",
+    "detail": "4 sets · 100.0% won · +3.0 games a set",
+    "points": "4"
    },
    {
     "rank": "2",
-    "name": "Tester 08",
-    "detail": "6 sets · 66.7% won · +1.2 games a set",
+    "name": "Tester 03",
+    "detail": "5 sets · 80.0% won · +1.6 games a set",
     "points": "4"
    },
    {
     "rank": "3",
-    "name": "Tester 03",
-    "detail": "4 sets · 75.0% won · +2.0 games a set",
+    "name": "Tester 15",
+    "detail": "3 sets · 100.0% won · +4.7 games a set",
     "points": "3"
    },
    {
-    "rank": "3",
+    "rank": "4",
     "name": "Tester 16",
     "detail": "4 sets · 75.0% won · +2.0 games a set",
     "points": "3"
    },
    {
     "rank": "5",
-    "name": "Tester 01",
-    "detail": "5 sets · 60.0% won · +0.8 games a set",
+    "name": "Tester 13",
+    "detail": "5 sets · 60.0% won · +0.4 games a set",
     "points": "3"
    },
    {
     "rank": "6",
-    "name": "Tester 05",
-    "detail": "6 sets · 50.0% won · +0.2 games a set",
+    "name": "Tester 11",
+    "detail": "5 sets · 60.0% won · −0.8 games a set",
     "points": "3"
    },
    {
     "rank": "7",
-    "name": "Tester 15",
-    "detail": "3 sets · 66.7% won · +0.7 games a set",
-    "points": "2"
+    "name": "Tester 01",
+    "detail": "6 sets · 50.0% won · +0.2 games a set",
+    "points": "3"
    },
    {
     "rank": "8",
-    "name": "Tester 09",
-    "detail": "4 sets · 50.0% won · +0.3 games a set",
-    "points": "2"
+    "name": "Tester 08",
+    "detail": "6 sets · 50.0% won · −0.3 games a set",
+    "points": "3"
    },
    {
-    "rank": "8",
-    "name": "Tester 11",
-    "detail": "4 sets · 50.0% won · +0.3 games a set",
+    "rank": "9",
+    "name": "Tester 07",
+    "detail": "4 sets · 50.0% won · +1.3 games a set",
     "points": "2"
    },
    {
     "rank": "10",
-    "name": "Tester 07",
-    "detail": "4 sets · 50.0% won · −1.3 games a set",
-    "points": "2"
-   },
-   {
-    "rank": "11",
-    "name": "Tester 10",
-    "detail": "5 sets · 40.0% won · −0.6 games a set",
-    "points": "2"
-   },
-   {
-    "rank": "11",
-    "name": "Tester 14",
-    "detail": "5 sets · 40.0% won · −0.6 games a set",
-    "points": "2"
-   },
-   {
-    "rank": "13",
-    "name": "Tester 02",
+    "name": "Tester 06",
     "detail": "5 sets · 40.0% won · −0.8 games a set",
     "points": "2"
    },
    {
-    "rank": "13",
-    "name": "Tester 13",
-    "detail": "5 sets · 40.0% won · −0.8 games a set",
+    "rank": "11",
+    "name": "Tester 05",
+    "detail": "5 sets · 40.0% won · −1.0 games a set",
     "points": "2"
+   },
+   {
+    "rank": "12",
+    "name": "Tester 04",
+    "detail": "6 sets · 33.3% won · −1.2 games a set",
+    "points": "2"
+   },
+   {
+    "rank": "13",
+    "name": "Tester 12",
+    "detail": "2 sets · 50.0% won · 0.0 games a set",
+    "points": "1"
+   },
+   {
+    "rank": "14",
+    "name": "Tester 17 New",
+    "detail": "3 sets · 33.3% won · 0.0 games a set",
+    "points": "1"
    },
    {
     "rank": "15",
-    "name": "Tester 12",
-    "detail": "5 sets · 20.0% won · −1.0 games a set",
+    "name": "Tester 09",
+    "detail": "4 sets · 25.0% won · −2.3 games a set",
     "points": "1"
    },
    {
     "rank": "16",
-    "name": "Tester 06",
-    "detail": "2 sets · 0.0% won · −3.0 games a set",
-    "points": "0"
+    "name": "Tester 02",
+    "detail": "5 sets · 20.0% won · −1.6 games a set",
+    "points": "1"
    },
    {
     "rank": "17",
-    "name": "Tester 17 New",
-    "detail": "3 sets · 0.0% won · −4.7 games a set",
+    "name": "Tester 14",
+    "detail": "4 sets · 0.0% won · −2.8 games a set",
     "points": "0"
    }
   ],
   "season": [
    {
     "rank": "1",
-    "name": "Tester 04",
-    "detail": "6 sets · 83.3% won · +2.0 games a set",
-    "points": "5"
+    "name": "Tester 10",
+    "detail": "4 sets · 100.0% won · +3.0 games a set",
+    "points": "4"
    },
    {
     "rank": "2",
-    "name": "Tester 08",
-    "detail": "6 sets · 66.7% won · +1.2 games a set",
+    "name": "Tester 03",
+    "detail": "5 sets · 80.0% won · +1.6 games a set",
     "points": "4"
    },
    {
     "rank": "3",
-    "name": "Tester 03",
-    "detail": "4 sets · 75.0% won · +2.0 games a set",
+    "name": "Tester 15",
+    "detail": "3 sets · 100.0% won · +4.7 games a set",
     "points": "3"
    },
    {
-    "rank": "3",
+    "rank": "4",
     "name": "Tester 16",
     "detail": "4 sets · 75.0% won · +2.0 games a set",
     "points": "3"
    },
    {
     "rank": "5",
-    "name": "Tester 01",
-    "detail": "5 sets · 60.0% won · +0.8 games a set",
+    "name": "Tester 13",
+    "detail": "5 sets · 60.0% won · +0.4 games a set",
     "points": "3"
    },
    {
     "rank": "6",
-    "name": "Tester 05",
-    "detail": "6 sets · 50.0% won · +0.2 games a set",
+    "name": "Tester 11",
+    "detail": "5 sets · 60.0% won · −0.8 games a set",
     "points": "3"
    },
    {
     "rank": "7",
-    "name": "Tester 15",
-    "detail": "3 sets · 66.7% won · +0.7 games a set",
-    "points": "2"
+    "name": "Tester 01",
+    "detail": "6 sets · 50.0% won · +0.2 games a set",
+    "points": "3"
    },
    {
     "rank": "8",
-    "name": "Tester 09",
-    "detail": "4 sets · 50.0% won · +0.3 games a set",
-    "points": "2"
+    "name": "Tester 08",
+    "detail": "6 sets · 50.0% won · −0.3 games a set",
+    "points": "3"
    },
    {
-    "rank": "8",
-    "name": "Tester 11",
-    "detail": "4 sets · 50.0% won · +0.3 games a set",
+    "rank": "9",
+    "name": "Tester 07",
+    "detail": "4 sets · 50.0% won · +1.3 games a set",
     "points": "2"
    },
    {
     "rank": "10",
-    "name": "Tester 07",
-    "detail": "4 sets · 50.0% won · −1.3 games a set",
-    "points": "2"
-   },
-   {
-    "rank": "11",
-    "name": "Tester 10",
-    "detail": "5 sets · 40.0% won · −0.6 games a set",
-    "points": "2"
-   },
-   {
-    "rank": "11",
-    "name": "Tester 14",
-    "detail": "5 sets · 40.0% won · −0.6 games a set",
-    "points": "2"
-   },
-   {
-    "rank": "13",
-    "name": "Tester 02",
+    "name": "Tester 06",
     "detail": "5 sets · 40.0% won · −0.8 games a set",
     "points": "2"
    },
    {
-    "rank": "13",
-    "name": "Tester 13",
-    "detail": "5 sets · 40.0% won · −0.8 games a set",
+    "rank": "11",
+    "name": "Tester 05",
+    "detail": "5 sets · 40.0% won · −1.0 games a set",
     "points": "2"
+   },
+   {
+    "rank": "12",
+    "name": "Tester 04",
+    "detail": "6 sets · 33.3% won · −1.2 games a set",
+    "points": "2"
+   },
+   {
+    "rank": "13",
+    "name": "Tester 12",
+    "detail": "2 sets · 50.0% won · 0.0 games a set",
+    "points": "1"
+   },
+   {
+    "rank": "14",
+    "name": "Tester 17 New",
+    "detail": "3 sets · 33.3% won · 0.0 games a set",
+    "points": "1"
    },
    {
     "rank": "15",
-    "name": "Tester 12",
-    "detail": "5 sets · 20.0% won · −1.0 games a set",
+    "name": "Tester 09",
+    "detail": "4 sets · 25.0% won · −2.3 games a set",
     "points": "1"
    },
    {
     "rank": "16",
-    "name": "Tester 06",
-    "detail": "2 sets · 0.0% won · −3.0 games a set",
-    "points": "0"
+    "name": "Tester 02",
+    "detail": "5 sets · 20.0% won · −1.6 games a set",
+    "points": "1"
    },
    {
     "rank": "17",
-    "name": "Tester 17 New",
-    "detail": "3 sets · 0.0% won · −4.7 games a set",
+    "name": "Tester 14",
+    "detail": "4 sets · 0.0% won · −2.8 games a set",
     "points": "0"
    }
   ],
-  "seasonText": "MONDAY MORNING CREW\nSTANDINGS\nSession\nSeason\nThis month\nWin rate\n\nEvery session of the season added together.\n\n1\nTester 04\n6 sets · 83.3% won · +2.0 games a set\n5\nvictories\n2\nTester 08\n6 sets · 66.7% won · +1.2 games a set\n4\nvictories\n3\nTester 03\n4 sets · 75.0% won · +2.0 games a set\n3\nvictories\n3\nTester 16\n4 sets · 75.0% won · +2.0 games a set\n3\nvictories\n5\nTester 01\n5 sets · 60.0% won · +0.8 games a set\n3\nvictories\n6\nTester 05\n6 sets · 50.0% won · +0.2 games a set\n3\nvictories\n7\nTester 15\n3 sets · 66.7% won · +0.7 games a set\n2\nvictories\n8\nTester 09\n4 sets · 50.0% won · +0.3 games a set\n2\nvictories\n8\nTester 11\n4 sets · 50.0% won · +0.3 games a set\n2\nvictories\n10\nTester 07\n4 sets · 50.0% won · −1.3 games a set\n2\nvictories\n11\nTester 10\n5 sets · 40.0% won · −0.6 games a set\n2\nvictories\n11\nTester 14\n5 sets · 40.0% won · −0.6 games a set\n2\nvictories\n13\nTester 02\n5 sets · 40.0% won · −0.8 games a set\n2\nvictories\n13\nTester 13\n5 sets · 40.0% won · −0.8 games a set\n2\nvictories\n15\nTester 12\n5 sets · 20.0% won · −1.0 games a set\n1\nvictory\n16\nTester 06\n2 sets · 0.0% won · −3.0 games a set\n0\nvictories\n17\nTester 17 New\n3 sets · 0.0% won · −4.7 games a set\n0\nvictories\nFull table\nHow the standings work\nHome\nStandings\nPlayers\nMore",
+  "seasonText": "MONDAY MORNING CREW\nSTANDINGS\nSession\nSeason\nThis month\nWin rate\n\nEvery session of the season added together.\n\n1\nTester 10\n4 sets · 100.0% won · +3.0 games a set\n4\nvictories\n2\nTester 03\n5 sets · 80.0% won · +1.6 games a set\n4\nvictories\n3\nTester 15\n3 sets · 100.0% won · +4.7 games a set\n3\nvictories\n4\nTester 16\n4 sets · 75.0% won · +2.0 games a set\n3\nvictories\n5\nTester 13\n5 sets · 60.0% won · +0.4 games a set\n3\nvictories\n6\nTester 11\n5 sets · 60.0% won · −0.8 games a set\n3\nvictories\n7\nTester 01\n6 sets · 50.0% won · +0.2 games a set\n3\nvictories\n8\nTester 08\n6 sets · 50.0% won · −0.3 games a set\n3\nvictories\n9\nTester 07\n4 sets · 50.0% won · +1.3 games a set\n2\nvictories\n10\nTester 06\n5 sets · 40.0% won · −0.8 games a set\n2\nvictories\n11\nTester 05\n5 sets · 40.0% won · −1.0 games a set\n2\nvictories\n12\nTester 04\n6 sets · 33.3% won · −1.2 games a set\n2\nvictories\n13\nTester 12\n2 sets · 50.0% won · 0.0 games a set\n1\nvictory\n14\nTester 17 New\n3 sets · 33.3% won · 0.0 games a set\n1\nvictory\n15\nTester 09\n4 sets · 25.0% won · −2.3 games a set\n1\nvictory\n16\nTester 02\n5 sets · 20.0% won · −1.6 games a set\n1\nvictory\n17\nTester 14\n4 sets · 0.0% won · −2.8 games a set\n0\nvictories\nFull table\nHow the standings work\nHome\nStandings\nPlayers\nMore",
   "month": [
    {
     "rank": "1",
-    "name": "Tester 04",
-    "detail": "6 sets · 83.3% won · +2.0 games a set",
-    "points": "5"
+    "name": "Tester 10",
+    "detail": "4 sets · 100.0% won · +3.0 games a set",
+    "points": "4"
    },
    {
     "rank": "2",
-    "name": "Tester 08",
-    "detail": "6 sets · 66.7% won · +1.2 games a set",
+    "name": "Tester 03",
+    "detail": "5 sets · 80.0% won · +1.6 games a set",
     "points": "4"
    },
    {
     "rank": "3",
-    "name": "Tester 03",
-    "detail": "4 sets · 75.0% won · +2.0 games a set",
+    "name": "Tester 15",
+    "detail": "3 sets · 100.0% won · +4.7 games a set",
     "points": "3"
    },
    {
-    "rank": "3",
+    "rank": "4",
     "name": "Tester 16",
     "detail": "4 sets · 75.0% won · +2.0 games a set",
     "points": "3"
    },
    {
     "rank": "5",
-    "name": "Tester 01",
-    "detail": "5 sets · 60.0% won · +0.8 games a set",
+    "name": "Tester 13",
+    "detail": "5 sets · 60.0% won · +0.4 games a set",
     "points": "3"
    },
    {
     "rank": "6",
-    "name": "Tester 05",
-    "detail": "6 sets · 50.0% won · +0.2 games a set",
+    "name": "Tester 11",
+    "detail": "5 sets · 60.0% won · −0.8 games a set",
     "points": "3"
    },
    {
     "rank": "7",
-    "name": "Tester 15",
-    "detail": "3 sets · 66.7% won · +0.7 games a set",
-    "points": "2"
+    "name": "Tester 01",
+    "detail": "6 sets · 50.0% won · +0.2 games a set",
+    "points": "3"
    },
    {
     "rank": "8",
-    "name": "Tester 09",
-    "detail": "4 sets · 50.0% won · +0.3 games a set",
-    "points": "2"
+    "name": "Tester 08",
+    "detail": "6 sets · 50.0% won · −0.3 games a set",
+    "points": "3"
    },
    {
-    "rank": "8",
-    "name": "Tester 11",
-    "detail": "4 sets · 50.0% won · +0.3 games a set",
+    "rank": "9",
+    "name": "Tester 07",
+    "detail": "4 sets · 50.0% won · +1.3 games a set",
     "points": "2"
    },
    {
     "rank": "10",
-    "name": "Tester 07",
-    "detail": "4 sets · 50.0% won · −1.3 games a set",
-    "points": "2"
-   },
-   {
-    "rank": "11",
-    "name": "Tester 10",
-    "detail": "5 sets · 40.0% won · −0.6 games a set",
-    "points": "2"
-   },
-   {
-    "rank": "11",
-    "name": "Tester 14",
-    "detail": "5 sets · 40.0% won · −0.6 games a set",
-    "points": "2"
-   },
-   {
-    "rank": "13",
-    "name": "Tester 02",
+    "name": "Tester 06",
     "detail": "5 sets · 40.0% won · −0.8 games a set",
     "points": "2"
    },
    {
-    "rank": "13",
-    "name": "Tester 13",
-    "detail": "5 sets · 40.0% won · −0.8 games a set",
+    "rank": "11",
+    "name": "Tester 05",
+    "detail": "5 sets · 40.0% won · −1.0 games a set",
     "points": "2"
+   },
+   {
+    "rank": "12",
+    "name": "Tester 04",
+    "detail": "6 sets · 33.3% won · −1.2 games a set",
+    "points": "2"
+   },
+   {
+    "rank": "13",
+    "name": "Tester 12",
+    "detail": "2 sets · 50.0% won · 0.0 games a set",
+    "points": "1"
+   },
+   {
+    "rank": "14",
+    "name": "Tester 17 New",
+    "detail": "3 sets · 33.3% won · 0.0 games a set",
+    "points": "1"
    },
    {
     "rank": "15",
-    "name": "Tester 12",
-    "detail": "5 sets · 20.0% won · −1.0 games a set",
+    "name": "Tester 09",
+    "detail": "4 sets · 25.0% won · −2.3 games a set",
     "points": "1"
    },
    {
     "rank": "16",
-    "name": "Tester 06",
-    "detail": "2 sets · 0.0% won · −3.0 games a set",
-    "points": "0"
+    "name": "Tester 02",
+    "detail": "5 sets · 20.0% won · −1.6 games a set",
+    "points": "1"
    },
    {
     "rank": "17",
-    "name": "Tester 17 New",
-    "detail": "3 sets · 0.0% won · −4.7 games a set",
+    "name": "Tester 14",
+    "detail": "4 sets · 0.0% won · −2.8 games a set",
     "points": "0"
    }
   ],
@@ -319,531 +319,19 @@
   "table": [
    [
     "1",
-    "Tester 04",
-    "5",
-    "1",
-    "6",
-    "83.3%",
-    "70.0%",
-    "1",
-    "6",
-    "174"
-   ],
-   [
-    "2",
-    "Tester 08",
+    "Tester 10",
     "4",
-    "2",
-    "6",
-    "66.7%",
-    "60.0%",
-    "1",
-    "6",
-    "186"
-   ],
-   [
-    "3",
-    "Tester 03",
-    "3",
-    "1",
+    "0",
     "4",
+    "100.0%",
     "75.0%",
-    "62.5%",
     "1",
     "4",
     "116"
    ],
    [
-    "3",
-    "Tester 16",
-    "3",
-    "1",
-    "4",
-    "75.0%",
-    "62.5%",
-    "1",
-    "4",
-    "104"
-   ],
-   [
-    "5",
-    "Tester 01",
-    "3",
     "2",
-    "5",
-    "60.0%",
-    "55.6%",
-    "1",
-    "5",
-    "144"
-   ],
-   [
-    "6",
-    "Tester 05",
-    "3",
-    "3",
-    "6",
-    "50.0%",
-    "50.0%",
-    "1",
-    "6",
-    "182"
-   ],
-   [
-    "7",
-    "Tester 15",
-    "2",
-    "1",
-    "3",
-    "66.7%",
-    "57.1%",
-    "1",
-    "3",
-    "85"
-   ],
-   [
-    "8",
-    "Tester 09",
-    "2",
-    "2",
-    "4",
-    "50.0%",
-    "50.0%",
-    "1",
-    "4",
-    "127"
-   ],
-   [
-    "8",
-    "Tester 11",
-    "2",
-    "2",
-    "4",
-    "50.0%",
-    "50.0%",
-    "1",
-    "4",
-    "127"
-   ],
-   [
-    "10",
-    "Tester 07",
-    "2",
-    "2",
-    "4",
-    "50.0%",
-    "50.0%",
-    "1",
-    "4",
-    "120"
-   ],
-   [
-    "11",
-    "Tester 10",
-    "2",
-    "3",
-    "5",
-    "40.0%",
-    "44.4%",
-    "1",
-    "5",
-    "147"
-   ],
-   [
-    "11",
-    "Tester 14",
-    "2",
-    "3",
-    "5",
-    "40.0%",
-    "44.4%",
-    "1",
-    "5",
-    "147"
-   ],
-   [
-    "13",
-    "Tester 02",
-    "2",
-    "3",
-    "5",
-    "40.0%",
-    "44.4%",
-    "1",
-    "5",
-    "144"
-   ],
-   [
-    "13",
-    "Tester 13",
-    "2",
-    "3",
-    "5",
-    "40.0%",
-    "44.4%",
-    "1",
-    "5",
-    "163"
-   ],
-   [
-    "15",
-    "Tester 12",
-    "1",
-    "4",
-    "5",
-    "20.0%",
-    "33.3%",
-    "1",
-    "5",
-    "151"
-   ],
-   [
-    "16",
-    "Tester 06",
-    "0",
-    "2",
-    "2",
-    "0.0%",
-    "33.3%",
-    "1",
-    "2",
-    "71"
-   ],
-   [
-    "17",
-    "Tester 17 New",
-    "0",
-    "3",
-    "3",
-    "0.0%",
-    "28.6%",
-    "1",
-    "3",
-    "78"
-   ]
-  ],
-  "check": "Check: 38 wins from 19 counted sets, two winners per set."
- },
- "standings": {
-  "lead": "SESSION CHAMPION\nTester 01\n\nAudit Monday · 2026-12-07 · 18 sets counted. Published, revised 1 time after corrections.",
-  "session": [
-   {
-    "rank": "1",
-    "name": "Tester 01",
-    "detail": "5 sets · 80.0% won · +1.6 games a set",
-    "points": "4"
-   },
-   {
-    "rank": "2",
-    "name": "Tester 08",
-    "detail": "6 sets · 66.7% won · +1.2 games a set",
-    "points": "4"
-   },
-   {
-    "rank": "3",
-    "name": "Tester 03",
-    "detail": "4 sets · 75.0% won · +2.0 games a set",
-    "points": "3"
-   },
-   {
-    "rank": "4",
-    "name": "Tester 04",
-    "detail": "5 sets · 60.0% won · +0.6 games a set",
-    "points": "3"
-   },
-   {
-    "rank": "5",
-    "name": "Tester 14",
-    "detail": "5 sets · 60.0% won · +0.2 games a set",
-    "points": "3"
-   },
-   {
-    "rank": "6",
-    "name": "Tester 05",
-    "detail": "6 sets · 50.0% won · +0.2 games a set",
-    "points": "3"
-   },
-   {
-    "rank": "7",
-    "name": "Tester 16",
-    "detail": "3 sets · 66.7% won · +1.0 games a set",
-    "points": "2"
-   },
-   {
-    "rank": "8",
-    "name": "Tester 15",
-    "detail": "3 sets · 66.7% won · +0.7 games a set",
-    "points": "2"
-   },
-   {
-    "rank": "9",
-    "name": "Tester 07",
-    "detail": "3 sets · 66.7% won · 0.0 games a set",
-    "points": "2"
-   },
-   {
-    "rank": "10",
-    "name": "Tester 09",
-    "detail": "4 sets · 50.0% won · +0.3 games a set",
-    "points": "2"
-   },
-   {
-    "rank": "10",
-    "name": "Tester 11",
-    "detail": "4 sets · 50.0% won · +0.3 games a set",
-    "points": "2"
-   },
-   {
-    "rank": "12",
-    "name": "Tester 10",
-    "detail": "5 sets · 40.0% won · −0.6 games a set",
-    "points": "2"
-   },
-   {
-    "rank": "13",
-    "name": "Tester 13",
-    "detail": "5 sets · 40.0% won · −0.8 games a set",
-    "points": "2"
-   },
-   {
-    "rank": "14",
-    "name": "Tester 12",
-    "detail": "5 sets · 20.0% won · −1.0 games a set",
-    "points": "1"
-   },
-   {
-    "rank": "15",
-    "name": "Tester 02",
-    "detail": "5 sets · 20.0% won · −1.6 games a set",
-    "points": "1"
-   },
-   {
-    "rank": "16",
-    "name": "Tester 06",
-    "detail": "2 sets · 0.0% won · −3.0 games a set",
-    "points": "0"
-   },
-   {
-    "rank": "17",
-    "name": "Tester 17 New",
-    "detail": "2 sets · 0.0% won · −4.5 games a set",
-    "points": "0"
-   }
-  ],
-  "season": [
-   {
-    "rank": "1",
-    "name": "Tester 01",
-    "detail": "5 sets · 80.0% won · +1.6 games a set",
-    "points": "4"
-   },
-   {
-    "rank": "2",
-    "name": "Tester 08",
-    "detail": "6 sets · 66.7% won · +1.2 games a set",
-    "points": "4"
-   },
-   {
-    "rank": "3",
-    "name": "Tester 03",
-    "detail": "4 sets · 75.0% won · +2.0 games a set",
-    "points": "3"
-   },
-   {
-    "rank": "4",
-    "name": "Tester 04",
-    "detail": "5 sets · 60.0% won · +0.6 games a set",
-    "points": "3"
-   },
-   {
-    "rank": "5",
-    "name": "Tester 14",
-    "detail": "5 sets · 60.0% won · +0.2 games a set",
-    "points": "3"
-   },
-   {
-    "rank": "6",
-    "name": "Tester 05",
-    "detail": "6 sets · 50.0% won · +0.2 games a set",
-    "points": "3"
-   },
-   {
-    "rank": "7",
-    "name": "Tester 16",
-    "detail": "3 sets · 66.7% won · +1.0 games a set",
-    "points": "2"
-   },
-   {
-    "rank": "8",
-    "name": "Tester 15",
-    "detail": "3 sets · 66.7% won · +0.7 games a set",
-    "points": "2"
-   },
-   {
-    "rank": "9",
-    "name": "Tester 07",
-    "detail": "3 sets · 66.7% won · 0.0 games a set",
-    "points": "2"
-   },
-   {
-    "rank": "10",
-    "name": "Tester 09",
-    "detail": "4 sets · 50.0% won · +0.3 games a set",
-    "points": "2"
-   },
-   {
-    "rank": "10",
-    "name": "Tester 11",
-    "detail": "4 sets · 50.0% won · +0.3 games a set",
-    "points": "2"
-   },
-   {
-    "rank": "12",
-    "name": "Tester 10",
-    "detail": "5 sets · 40.0% won · −0.6 games a set",
-    "points": "2"
-   },
-   {
-    "rank": "13",
-    "name": "Tester 13",
-    "detail": "5 sets · 40.0% won · −0.8 games a set",
-    "points": "2"
-   },
-   {
-    "rank": "14",
-    "name": "Tester 12",
-    "detail": "5 sets · 20.0% won · −1.0 games a set",
-    "points": "1"
-   },
-   {
-    "rank": "15",
-    "name": "Tester 02",
-    "detail": "5 sets · 20.0% won · −1.6 games a set",
-    "points": "1"
-   },
-   {
-    "rank": "16",
-    "name": "Tester 06",
-    "detail": "2 sets · 0.0% won · −3.0 games a set",
-    "points": "0"
-   },
-   {
-    "rank": "17",
-    "name": "Tester 17 New",
-    "detail": "2 sets · 0.0% won · −4.5 games a set",
-    "points": "0"
-   }
-  ],
-  "seasonText": "MONDAY MORNING CREW\nSTANDINGS\nSession\nSeason\nThis month\nWin rate\n\nEvery session of the season added together.\n\n1\nTester 01\n5 sets · 80.0% won · +1.6 games a set\n4\nvictories\n2\nTester 08\n6 sets · 66.7% won · +1.2 games a set\n4\nvictories\n3\nTester 03\n4 sets · 75.0% won · +2.0 games a set\n3\nvictories\n4\nTester 04\n5 sets · 60.0% won · +0.6 games a set\n3\nvictories\n5\nTester 14\n5 sets · 60.0% won · +0.2 games a set\n3\nvictories\n6\nTester 05\n6 sets · 50.0% won · +0.2 games a set\n3\nvictories\n7\nTester 16\n3 sets · 66.7% won · +1.0 games a set\n2\nvictories\n8\nTester 15\n3 sets · 66.7% won · +0.7 games a set\n2\nvictories\n9\nTester 07\n3 sets · 66.7% won · 0.0 games a set\n2\nvictories\n10\nTester 09\n4 sets · 50.0% won · +0.3 games a set\n2\nvictories\n10\nTester 11\n4 sets · 50.0% won · +0.3 games a set\n2\nvictories\n12\nTester 10\n5 sets · 40.0% won · −0.6 games a set\n2\nvictories\n13\nTester 13\n5 sets · 40.0% won · −0.8 games a set\n2\nvictories\n14\nTester 12\n5 sets · 20.0% won · −1.0 games a set\n1\nvictory\n15\nTester 02\n5 sets · 20.0% won · −1.6 games a set\n1\nvictory\n16\nTester 06\n2 sets · 0.0% won · −3.0 games a set\n0\nvictories\n17\nTester 17 New\n2 sets · 0.0% won · −4.5 games a set\n0\nvictories\nFull table\nHow the standings work\nHome\nStandings\nPlayers\nMore",
-  "month": [
-   {
-    "rank": "1",
-    "name": "Tester 01",
-    "detail": "5 sets · 80.0% won · +1.6 games a set",
-    "points": "4"
-   },
-   {
-    "rank": "2",
-    "name": "Tester 08",
-    "detail": "6 sets · 66.7% won · +1.2 games a set",
-    "points": "4"
-   },
-   {
-    "rank": "3",
-    "name": "Tester 03",
-    "detail": "4 sets · 75.0% won · +2.0 games a set",
-    "points": "3"
-   },
-   {
-    "rank": "4",
-    "name": "Tester 04",
-    "detail": "5 sets · 60.0% won · +0.6 games a set",
-    "points": "3"
-   },
-   {
-    "rank": "5",
-    "name": "Tester 14",
-    "detail": "5 sets · 60.0% won · +0.2 games a set",
-    "points": "3"
-   },
-   {
-    "rank": "6",
-    "name": "Tester 05",
-    "detail": "6 sets · 50.0% won · +0.2 games a set",
-    "points": "3"
-   },
-   {
-    "rank": "7",
-    "name": "Tester 16",
-    "detail": "3 sets · 66.7% won · +1.0 games a set",
-    "points": "2"
-   },
-   {
-    "rank": "8",
-    "name": "Tester 15",
-    "detail": "3 sets · 66.7% won · +0.7 games a set",
-    "points": "2"
-   },
-   {
-    "rank": "9",
-    "name": "Tester 07",
-    "detail": "3 sets · 66.7% won · 0.0 games a set",
-    "points": "2"
-   },
-   {
-    "rank": "10",
-    "name": "Tester 09",
-    "detail": "4 sets · 50.0% won · +0.3 games a set",
-    "points": "2"
-   },
-   {
-    "rank": "10",
-    "name": "Tester 11",
-    "detail": "4 sets · 50.0% won · +0.3 games a set",
-    "points": "2"
-   },
-   {
-    "rank": "12",
-    "name": "Tester 10",
-    "detail": "5 sets · 40.0% won · −0.6 games a set",
-    "points": "2"
-   },
-   {
-    "rank": "13",
-    "name": "Tester 13",
-    "detail": "5 sets · 40.0% won · −0.8 games a set",
-    "points": "2"
-   },
-   {
-    "rank": "14",
-    "name": "Tester 12",
-    "detail": "5 sets · 20.0% won · −1.0 games a set",
-    "points": "1"
-   },
-   {
-    "rank": "15",
-    "name": "Tester 02",
-    "detail": "5 sets · 20.0% won · −1.6 games a set",
-    "points": "1"
-   },
-   {
-    "rank": "16",
-    "name": "Tester 06",
-    "detail": "2 sets · 0.0% won · −3.0 games a set",
-    "points": "0"
-   },
-   {
-    "rank": "17",
-    "name": "Tester 17 New",
-    "detail": "2 sets · 0.0% won · −4.5 games a set",
-    "points": "0"
-   }
-  ],
-  "rateText": "MONDAY MORNING CREW\nSTANDINGS\nSession\nSeason\nThis month\nWin rate\n\nBest win rate, for players with at least 12 sets over at least 3 sessions. This is a separate board; it does not decide the champion.\n\nNo qualified player yet\n\nNobody has played 12 sets over 3 sessions so far. The requirement is not lowered to fill the board.\n\nFull table\nHow the standings work\nHome\nStandings\nPlayers\nMore",
-  "table": [
-   [
-    "1",
-    "Tester 01",
+    "Tester 03",
     "4",
     "1",
     "5",
@@ -851,23 +339,23 @@
     "66.7%",
     "1",
     "5",
-    "144"
-   ],
-   [
-    "2",
-    "Tester 08",
-    "4",
-    "2",
-    "6",
-    "66.7%",
-    "60.0%",
-    "1",
-    "6",
-    "186"
+    "147"
    ],
    [
     "3",
-    "Tester 03",
+    "Tester 15",
+    "3",
+    "0",
+    "3",
+    "100.0%",
+    "71.4%",
+    "1",
+    "3",
+    "94"
+   ],
+   [
+    "4",
+    "Tester 16",
     "3",
     "1",
     "4",
@@ -875,23 +363,11 @@
     "62.5%",
     "1",
     "4",
-    "116"
-   ],
-   [
-    "4",
-    "Tester 04",
-    "3",
-    "2",
-    "5",
-    "60.0%",
-    "55.6%",
-    "1",
-    "6",
-    "174"
+    "111"
    ],
    [
     "5",
-    "Tester 14",
+    "Tester 13",
     "3",
     "2",
     "5",
@@ -899,118 +375,130 @@
     "55.6%",
     "1",
     "5",
-    "147"
+    "163"
    ],
    [
     "6",
-    "Tester 05",
+    "Tester 11",
     "3",
-    "3",
-    "6",
-    "50.0%",
-    "50.0%",
+    "2",
+    "5",
+    "60.0%",
+    "55.6%",
     "1",
-    "6",
-    "182"
+    "5",
+    "146"
    ],
    [
     "7",
-    "Tester 16",
-    "2",
-    "1",
+    "Tester 01",
     "3",
-    "66.7%",
-    "57.1%",
+    "3",
+    "6",
+    "50.0%",
+    "50.0%",
     "1",
-    "4",
-    "104"
+    "6",
+    "171"
    ],
    [
     "8",
-    "Tester 15",
-    "2",
-    "1",
+    "Tester 08",
     "3",
-    "66.7%",
-    "57.1%",
-    "1",
     "3",
-    "85"
+    "6",
+    "50.0%",
+    "50.0%",
+    "1",
+    "6",
+    "170"
    ],
    [
     "9",
     "Tester 07",
     "2",
-    "1",
-    "3",
-    "66.7%",
-    "57.1%",
+    "2",
+    "4",
+    "50.0%",
+    "50.0%",
     "1",
     "4",
     "120"
    ],
    [
     "10",
-    "Tester 09",
+    "Tester 06",
     "2",
-    "2",
-    "4",
-    "50.0%",
-    "50.0%",
+    "3",
+    "5",
+    "40.0%",
+    "44.4%",
     "1",
-    "4",
-    "127"
+    "5",
+    "152"
    ],
    [
-    "10",
-    "Tester 11",
+    "11",
+    "Tester 05",
     "2",
-    "2",
-    "4",
-    "50.0%",
-    "50.0%",
+    "3",
+    "5",
+    "40.0%",
+    "44.4%",
     "1",
-    "4",
-    "127"
+    "5",
+    "165"
    ],
    [
     "12",
-    "Tester 10",
+    "Tester 04",
     "2",
-    "3",
-    "5",
+    "4",
+    "6",
+    "33.3%",
     "40.0%",
-    "44.4%",
     "1",
-    "5",
-    "147"
+    "6",
+    "168"
    ],
    [
     "13",
-    "Tester 13",
-    "2",
-    "3",
-    "5",
-    "40.0%",
-    "44.4%",
+    "Tester 12",
     "1",
-    "5",
-    "163"
+    "1",
+    "2",
+    "50.0%",
+    "50.0%",
+    "1",
+    "2",
+    "57"
    ],
    [
     "14",
-    "Tester 12",
+    "Tester 17 New",
     "1",
-    "4",
-    "5",
-    "20.0%",
+    "2",
+    "3",
     "33.3%",
+    "42.9%",
     "1",
-    "5",
-    "151"
+    "3",
+    "93"
    ],
    [
     "15",
+    "Tester 09",
+    "1",
+    "3",
+    "4",
+    "25.0%",
+    "37.5%",
+    "1",
+    "4",
+    "120"
+   ],
+   [
+    "16",
     "Tester 02",
     "1",
     "4",
@@ -1019,38 +507,1089 @@
     "33.3%",
     "1",
     "5",
-    "144"
+    "152"
+   ],
+   [
+    "17",
+    "Tester 14",
+    "0",
+    "4",
+    "4",
+    "0.0%",
+    "25.0%",
+    "1",
+    "4",
+    "119"
+   ]
+  ],
+  "check": "Check: 38 wins from 19 counted sets, two winners per set."
+ },
+ "standings": {
+  "lead": "SESSION CHAMPION\nTester 10\n\nAudit Monday · 2026-12-07 · 18 sets counted. Published, revised 1 time after corrections.",
+  "session": [
+   {
+    "rank": "1",
+    "name": "Tester 10",
+    "detail": "4 sets · 100.0% won · +3.0 games a set",
+    "points": "4"
+   },
+   {
+    "rank": "2",
+    "name": "Tester 01",
+    "detail": "6 sets · 66.7% won · +0.8 games a set",
+    "points": "4"
+   },
+   {
+    "rank": "3",
+    "name": "Tester 15",
+    "detail": "3 sets · 100.0% won · +4.7 games a set",
+    "points": "3"
+   },
+   {
+    "rank": "4",
+    "name": "Tester 16",
+    "detail": "4 sets · 75.0% won · +2.0 games a set",
+    "points": "3"
+   },
+   {
+    "rank": "5",
+    "name": "Tester 03",
+    "detail": "4 sets · 75.0% won · +0.8 games a set",
+    "points": "3"
+   },
+   {
+    "rank": "6",
+    "name": "Tester 11",
+    "detail": "4 sets · 75.0% won · +0.3 games a set",
+    "points": "3"
+   },
+   {
+    "rank": "7",
+    "name": "Tester 13",
+    "detail": "5 sets · 60.0% won · +0.4 games a set",
+    "points": "3"
+   },
+   {
+    "rank": "8",
+    "name": "Tester 02",
+    "detail": "5 sets · 40.0% won · −0.8 games a set",
+    "points": "2"
+   },
+   {
+    "rank": "9",
+    "name": "Tester 05",
+    "detail": "5 sets · 40.0% won · −1.0 games a set",
+    "points": "2"
+   },
+   {
+    "rank": "10",
+    "name": "Tester 08",
+    "detail": "6 sets · 33.3% won · −1.0 games a set",
+    "points": "2"
+   },
+   {
+    "rank": "11",
+    "name": "Tester 04",
+    "detail": "6 sets · 33.3% won · −1.2 games a set",
+    "points": "2"
+   },
+   {
+    "rank": "12",
+    "name": "Tester 12",
+    "detail": "2 sets · 50.0% won · 0.0 games a set",
+    "points": "1"
+   },
+   {
+    "rank": "13",
+    "name": "Tester 07",
+    "detail": "3 sets · 33.3% won · 0.0 games a set",
+    "points": "1"
+   },
+   {
+    "rank": "13",
+    "name": "Tester 17 New",
+    "detail": "3 sets · 33.3% won · 0.0 games a set",
+    "points": "1"
+   },
+   {
+    "rank": "15",
+    "name": "Tester 09",
+    "detail": "3 sets · 33.3% won · −1.3 games a set",
+    "points": "1"
+   },
+   {
+    "rank": "16",
+    "name": "Tester 06",
+    "detail": "5 sets · 20.0% won · −1.6 games a set",
+    "points": "1"
+   },
+   {
+    "rank": "17",
+    "name": "Tester 14",
+    "detail": "4 sets · 0.0% won · −2.8 games a set",
+    "points": "0"
+   }
+  ],
+  "season": [
+   {
+    "rank": "1",
+    "name": "Tester 10",
+    "detail": "4 sets · 100.0% won · +3.0 games a set",
+    "points": "4"
+   },
+   {
+    "rank": "2",
+    "name": "Tester 01",
+    "detail": "6 sets · 66.7% won · +0.8 games a set",
+    "points": "4"
+   },
+   {
+    "rank": "3",
+    "name": "Tester 15",
+    "detail": "3 sets · 100.0% won · +4.7 games a set",
+    "points": "3"
+   },
+   {
+    "rank": "4",
+    "name": "Tester 16",
+    "detail": "4 sets · 75.0% won · +2.0 games a set",
+    "points": "3"
+   },
+   {
+    "rank": "5",
+    "name": "Tester 03",
+    "detail": "4 sets · 75.0% won · +0.8 games a set",
+    "points": "3"
+   },
+   {
+    "rank": "6",
+    "name": "Tester 11",
+    "detail": "4 sets · 75.0% won · +0.3 games a set",
+    "points": "3"
+   },
+   {
+    "rank": "7",
+    "name": "Tester 13",
+    "detail": "5 sets · 60.0% won · +0.4 games a set",
+    "points": "3"
+   },
+   {
+    "rank": "8",
+    "name": "Tester 02",
+    "detail": "5 sets · 40.0% won · −0.8 games a set",
+    "points": "2"
+   },
+   {
+    "rank": "9",
+    "name": "Tester 05",
+    "detail": "5 sets · 40.0% won · −1.0 games a set",
+    "points": "2"
+   },
+   {
+    "rank": "10",
+    "name": "Tester 08",
+    "detail": "6 sets · 33.3% won · −1.0 games a set",
+    "points": "2"
+   },
+   {
+    "rank": "11",
+    "name": "Tester 04",
+    "detail": "6 sets · 33.3% won · −1.2 games a set",
+    "points": "2"
+   },
+   {
+    "rank": "12",
+    "name": "Tester 12",
+    "detail": "2 sets · 50.0% won · 0.0 games a set",
+    "points": "1"
+   },
+   {
+    "rank": "13",
+    "name": "Tester 07",
+    "detail": "3 sets · 33.3% won · 0.0 games a set",
+    "points": "1"
+   },
+   {
+    "rank": "13",
+    "name": "Tester 17 New",
+    "detail": "3 sets · 33.3% won · 0.0 games a set",
+    "points": "1"
+   },
+   {
+    "rank": "15",
+    "name": "Tester 09",
+    "detail": "3 sets · 33.3% won · −1.3 games a set",
+    "points": "1"
+   },
+   {
+    "rank": "16",
+    "name": "Tester 06",
+    "detail": "5 sets · 20.0% won · −1.6 games a set",
+    "points": "1"
+   },
+   {
+    "rank": "17",
+    "name": "Tester 14",
+    "detail": "4 sets · 0.0% won · −2.8 games a set",
+    "points": "0"
+   }
+  ],
+  "seasonText": "MONDAY MORNING CREW\nSTANDINGS\nSession\nSeason\nThis month\nWin rate\n\nEvery session of the season added together.\n\n1\nTester 10\n4 sets · 100.0% won · +3.0 games a set\n4\nvictories\n2\nTester 01\n6 sets · 66.7% won · +0.8 games a set\n4\nvictories\n3\nTester 15\n3 sets · 100.0% won · +4.7 games a set\n3\nvictories\n4\nTester 16\n4 sets · 75.0% won · +2.0 games a set\n3\nvictories\n5\nTester 03\n4 sets · 75.0% won · +0.8 games a set\n3\nvictories\n6\nTester 11\n4 sets · 75.0% won · +0.3 games a set\n3\nvictories\n7\nTester 13\n5 sets · 60.0% won · +0.4 games a set\n3\nvictories\n8\nTester 02\n5 sets · 40.0% won · −0.8 games a set\n2\nvictories\n9\nTester 05\n5 sets · 40.0% won · −1.0 games a set\n2\nvictories\n10\nTester 08\n6 sets · 33.3% won · −1.0 games a set\n2\nvictories\n11\nTester 04\n6 sets · 33.3% won · −1.2 games a set\n2\nvictories\n12\nTester 12\n2 sets · 50.0% won · 0.0 games a set\n1\nvictory\n13\nTester 07\n3 sets · 33.3% won · 0.0 games a set\n1\nvictory\n13\nTester 17 New\n3 sets · 33.3% won · 0.0 games a set\n1\nvictory\n15\nTester 09\n3 sets · 33.3% won · −1.3 games a set\n1\nvictory\n16\nTester 06\n5 sets · 20.0% won · −1.6 games a set\n1\nvictory\n17\nTester 14\n4 sets · 0.0% won · −2.8 games a set\n0\nvictories\nFull table\nHow the standings work\nHome\nStandings\nPlayers\nMore",
+  "month": [
+   {
+    "rank": "1",
+    "name": "Tester 10",
+    "detail": "4 sets · 100.0% won · +3.0 games a set",
+    "points": "4"
+   },
+   {
+    "rank": "2",
+    "name": "Tester 01",
+    "detail": "6 sets · 66.7% won · +0.8 games a set",
+    "points": "4"
+   },
+   {
+    "rank": "3",
+    "name": "Tester 15",
+    "detail": "3 sets · 100.0% won · +4.7 games a set",
+    "points": "3"
+   },
+   {
+    "rank": "4",
+    "name": "Tester 16",
+    "detail": "4 sets · 75.0% won · +2.0 games a set",
+    "points": "3"
+   },
+   {
+    "rank": "5",
+    "name": "Tester 03",
+    "detail": "4 sets · 75.0% won · +0.8 games a set",
+    "points": "3"
+   },
+   {
+    "rank": "6",
+    "name": "Tester 11",
+    "detail": "4 sets · 75.0% won · +0.3 games a set",
+    "points": "3"
+   },
+   {
+    "rank": "7",
+    "name": "Tester 13",
+    "detail": "5 sets · 60.0% won · +0.4 games a set",
+    "points": "3"
+   },
+   {
+    "rank": "8",
+    "name": "Tester 02",
+    "detail": "5 sets · 40.0% won · −0.8 games a set",
+    "points": "2"
+   },
+   {
+    "rank": "9",
+    "name": "Tester 05",
+    "detail": "5 sets · 40.0% won · −1.0 games a set",
+    "points": "2"
+   },
+   {
+    "rank": "10",
+    "name": "Tester 08",
+    "detail": "6 sets · 33.3% won · −1.0 games a set",
+    "points": "2"
+   },
+   {
+    "rank": "11",
+    "name": "Tester 04",
+    "detail": "6 sets · 33.3% won · −1.2 games a set",
+    "points": "2"
+   },
+   {
+    "rank": "12",
+    "name": "Tester 12",
+    "detail": "2 sets · 50.0% won · 0.0 games a set",
+    "points": "1"
+   },
+   {
+    "rank": "13",
+    "name": "Tester 07",
+    "detail": "3 sets · 33.3% won · 0.0 games a set",
+    "points": "1"
+   },
+   {
+    "rank": "13",
+    "name": "Tester 17 New",
+    "detail": "3 sets · 33.3% won · 0.0 games a set",
+    "points": "1"
+   },
+   {
+    "rank": "15",
+    "name": "Tester 09",
+    "detail": "3 sets · 33.3% won · −1.3 games a set",
+    "points": "1"
+   },
+   {
+    "rank": "16",
+    "name": "Tester 06",
+    "detail": "5 sets · 20.0% won · −1.6 games a set",
+    "points": "1"
+   },
+   {
+    "rank": "17",
+    "name": "Tester 14",
+    "detail": "4 sets · 0.0% won · −2.8 games a set",
+    "points": "0"
+   }
+  ],
+  "rateText": "MONDAY MORNING CREW\nSTANDINGS\nSession\nSeason\nThis month\nWin rate\n\nBest win rate, for players with at least 12 sets over at least 3 sessions. This is a separate board; it does not decide the champion.\n\nNo qualified player yet\n\nNobody has played 12 sets over 3 sessions so far. The requirement is not lowered to fill the board.\n\nFull table\nHow the standings work\nHome\nStandings\nPlayers\nMore",
+  "table": [
+   [
+    "1",
+    "Tester 10",
+    "4",
+    "0",
+    "4",
+    "100.0%",
+    "75.0%",
+    "1",
+    "4",
+    "116"
+   ],
+   [
+    "2",
+    "Tester 01",
+    "4",
+    "2",
+    "6",
+    "66.7%",
+    "60.0%",
+    "1",
+    "6",
+    "171"
+   ],
+   [
+    "3",
+    "Tester 15",
+    "3",
+    "0",
+    "3",
+    "100.0%",
+    "71.4%",
+    "1",
+    "3",
+    "94"
+   ],
+   [
+    "4",
+    "Tester 16",
+    "3",
+    "1",
+    "4",
+    "75.0%",
+    "62.5%",
+    "1",
+    "4",
+    "111"
+   ],
+   [
+    "5",
+    "Tester 03",
+    "3",
+    "1",
+    "4",
+    "75.0%",
+    "62.5%",
+    "1",
+    "5",
+    "147"
+   ],
+   [
+    "6",
+    "Tester 11",
+    "3",
+    "1",
+    "4",
+    "75.0%",
+    "62.5%",
+    "1",
+    "5",
+    "146"
+   ],
+   [
+    "7",
+    "Tester 13",
+    "3",
+    "2",
+    "5",
+    "60.0%",
+    "55.6%",
+    "1",
+    "5",
+    "163"
+   ],
+   [
+    "8",
+    "Tester 02",
+    "2",
+    "3",
+    "5",
+    "40.0%",
+    "44.4%",
+    "1",
+    "5",
+    "152"
+   ],
+   [
+    "9",
+    "Tester 05",
+    "2",
+    "3",
+    "5",
+    "40.0%",
+    "44.4%",
+    "1",
+    "5",
+    "165"
+   ],
+   [
+    "10",
+    "Tester 08",
+    "2",
+    "4",
+    "6",
+    "33.3%",
+    "40.0%",
+    "1",
+    "6",
+    "170"
+   ],
+   [
+    "11",
+    "Tester 04",
+    "2",
+    "4",
+    "6",
+    "33.3%",
+    "40.0%",
+    "1",
+    "6",
+    "168"
+   ],
+   [
+    "12",
+    "Tester 12",
+    "1",
+    "1",
+    "2",
+    "50.0%",
+    "50.0%",
+    "1",
+    "2",
+    "57"
+   ],
+   [
+    "13",
+    "Tester 07",
+    "1",
+    "2",
+    "3",
+    "33.3%",
+    "42.9%",
+    "1",
+    "4",
+    "120"
+   ],
+   [
+    "13",
+    "Tester 17 New",
+    "1",
+    "2",
+    "3",
+    "33.3%",
+    "42.9%",
+    "1",
+    "3",
+    "93"
+   ],
+   [
+    "15",
+    "Tester 09",
+    "1",
+    "2",
+    "3",
+    "33.3%",
+    "42.9%",
+    "1",
+    "4",
+    "120"
    ],
    [
     "16",
     "Tester 06",
-    "0",
-    "2",
-    "2",
-    "0.0%",
+    "1",
+    "4",
+    "5",
+    "20.0%",
     "33.3%",
     "1",
-    "2",
-    "71"
+    "5",
+    "152"
    ],
    [
     "17",
-    "Tester 17 New",
+    "Tester 14",
     "0",
-    "2",
-    "2",
+    "4",
+    "4",
     "0.0%",
-    "33.3%",
+    "25.0%",
     "1",
-    "3",
-    "78"
+    "4",
+    "119"
    ]
   ],
   "check": "Check: 36 wins from 18 counted sets, two winners per set. 1 played set(s) have no counted result."
  },
- "players": {},
- "review": "MONDAY MORNING CREW\nFAIRNESS & PILOT REVIEW\n\nDescriptive pilot measurements from recorded history. No universal pass/fail threshold has been established; reference values are comparisons, not promises.\n\n19\nCompleted ranked sets\n18\nCounted results (numbers add up)\n0\nCoach sets (unranked)\n3\nInterrupted starts\n9.1%\nRepeat partnerships (4/44)\n0.0%\nSame-result groups (all 22 starts)\n—\nSame-result, eligible starts (0)\n0.078\nGini, sets per eligible hour (n=17)\n5 min / 32 min\nWait P50 / P90 (pooled, 106 spells)\n58 min\nLongest wait (incl. terminal)\nPer Monday\nSession\tAttended\tRanked sets\tValidated\tCoach\tInterrupted (min lost)\tOverruns\tExpired holds\tCohort gap (n)\tWait P90\nAudit Monday\t17\t19\t18\t0\t3 (97)\t0\t0\t— (0)\t32 min\n\nSeason-long strict cohort: 0 players (unavailable: fewer than two).\n\nForecast vs actual\nSession\tPre-session forecast (5–95%)\tActual\tError\tIn range?\nAudit Monday\t12–17 (mean 14.5)\t19\t-4.5\tNo\n\nObserved coverage of forecast ranges is reported separately from Monte Carlo error. With four Mondays it is anecdotal.\n\nReturn attendance\n\nPlayers attending one Monday who also attended the next. Descriptive only; not a ranking input.\n\nOpportunity balances\nPlayer\tBalance\tDelivered\tCredit\tEligible h\nTester 07\t0.3 sets behind\t4\t4.27\t4.2\nTester 09\t0.3 sets behind\t4\t4.27\t4.2\nTester 11\t0.3 sets behind\t4\t4.27\t4.2\nTester 17 New\tlevel\t3\t2.99\t3.0\nTester 06\t0.2 sets ahead\t2\t1.82\t1.7\nTester 16\t0.4 sets ahead\t4\t3.60\t3.6\nTester 03\t0.4 sets ahead\t4\t3.60\t3.7\nTester 15\t0.4 sets ahead\t3\t2.58\t2.2\nTester 01\t0.7 sets ahead\t5\t4.27\t4.2\nTester 02\t0.7 sets ahead\t5\t4.27\t4.2\nTester 10\t0.7 sets ahead\t5\t4.27\t4.2\nTester 12\t0.7 sets ahead\t5\t4.27\t4.2\nTester 13\t1.2 sets ahead\t5\t3.82\t3.8\nTester 14\t1.2 sets ahead\t5\t3.82\t3.8\nTester 04\t1.7 sets ahead\t6\t4.27\t4.2\nTester 05\t1.7 sets ahead\t6\t4.27\t4.2\nTester 08\t1.7 sets ahead\t6\t4.27\t4.2\nSet durations and calibration\n\n19 completed full sets recorded, mean 29.8 min.\n\nOnly 19 completed sets recorded; keep the stated prior duration model until more venue data exists.\n\nDefinitions\nHome\nStandings\nPlayers\nMore",
- "history": "MONDAY MORNING CREW\nHISTORY AND CORRECTIONS\nMake a correction\n\nOriginals are kept. Corrections change the accounting of what actually happened, never who actually played (except an explicit participation correction). Preview the impact before committing.\n\nSession\nAudit Monday (closed)\n\nFinished\n\nClosed sessions are read-only. Reopen with a reason to correct them; the reopening is audited.\nReopen for corrections\nExport\nEvents CSV\nMatches CSV\nPlayers CSV\nPilot metrics JSON\nV2 rating check JSON (no ratings)\nTimeline (121 entries)\nSession closed: Corrections complete\nAudit Monday · happened 14:05 · #121\nResult voided: audit: this set was not finished, score entered by mistake\nAudit Monday · happened 14:05 · #120\nResult corrected to 6–4: audit: winner was the other pair\nAudit Monday · happened 14:05 · #119\nSession reopened for corrections: audit: wrong winner found after closing\nAudit Monday · happened 14:05 · #118\nSession closed\nAudit Monday · happened 14:05 · #117\nMatch interrupted: Stopped at the booking boundary\nAudit Monday · happened 14:00 · entered Mon, 7 Dec 2026 14:01 (late entry) · #116\nFull set completed (Court 2): 6–1\nAudit Monday · happened 13:46 · #115\nMatch started on Court 2\nAudit Monday · happened 13:19 · #114\nRanked set reserved on Court 2: Tester 03 & Tester 13 vs Tester 08 & Tester 05\nAudit Monday · happened 13:19 · #113\nFull set completed (Court 2): 4–6\nAudit Monday · happened 13:19 · #112\nMatch started on Court 1\nAudit Monday · happened 13:07 · #111\nRanked set reserved on Court 1: Tester 07 & Tester 12 vs Tester 16 & Tester 17 New\nAudit Monday · happened 13:07 · #110\nFull set completed (Court 1): 6–3\nAudit Monday · happened 13:07 · #109\nMatch started on Court 2\nAudit Monday · happened 12:51 · #108\nRanked set reserved on Court 2: Tester 01 & Tester 14 vs Tester 02 & Tester 04\nAudit Monday · happened 12:51 · #107\nFull set completed (Court 2): 7–5\nAudit Monday · happened 12:45 · entered Mon, 7 Dec 2026 12:51 (late entry) · #106\nMatch started on Court 1\nAudit Monday · happened 12:36 · #105\nRanked set reserved on Court 1: Tester 03 & Tester 10 vs Tester 11 & Tester 09\nAudit Monday · happened 12:36 · #104\nFull set completed (Court 1): 1–6\nAudit Monday · happened 12:36 · #103\nTester 15 left\nAudit Monday · happened 12:36 · #102\nFull set completed (Court 4): 4–6\nAudit Monday · happened 12:29 · #101\nMatch started on Court 1\nAudit Monday · happened 12:13 · #100\nRanked set reserved on Court 1: Tester 07 & Tester 17 New vs Tester 04 & Tester 16\nAudit Monday · happened 12:13 · #99\nFull set completed (Court 1): 6–4\nAudit Monday · happened 12:13 · #98\nMatch started on Court 2\nAudit Monday · happened 12:08 · #97\nRanked set reserved on Court 2: Tester 08 & Tester 12 vs Tester 13 & Tester 05\nAudit Monday · happened 12:08 · #96\nFull set completed (Court 2): 3–6\nAudit Monday · happened 12:08 · #95\nMatch started on Court 4\nAudit Monday · happened 12:00 · #94\nRanked set reserved on Court 4: Tester 01 & Tester 10 vs Tester 02 & Tester 14\nAudit Monday · happened 12:00 · #93\nMatch interrupted: Stopped at the booking boundary\nAudit Monday · happened 12:00 · #92\nCourt 3 withdrawn: Venue needs the court (audit)\nAudit Monday · happened 12:00 · #91\nFull set completed (Court 4): 6–3\nAudit Monday · happened 11:59 · #90\nResult recorded: 6–2\nAudit Monday · happened 11:55 · #89\nMatch started on Court 3\nAudit Monday · happened 11:52 · #88\nRanked set reserved on Court 3: Tester 01 & Tester 02 vs Tester 10 & Tester 16\nAudit Monday · happened 11:52 · #87\nFull set completed (Court 3): no score yet\nAudit Monday · happened 11:52 · #86\nResult corrected to 7–5: audit: second correction of the same set (after re-selecting)\nAudit Monday · happened 11:50 · #85\nResult corrected to 6–4: audit: wrong team recorded as winner\nAudit Monday · happened 11:50 · #84\nResult corrected to 6–4: audit: score was 6-4 not 6-3\nAudit Monday · happened 11:50 · #83\nMatch started on Court 1\nAudit Monday · happened 11:48 · #82\nRanked set reserved on Court 1: Tester 07 & Tester 09 vs Tester 03 & Tester 11\nAudit Monday · happened 11:48 · #81\nMatch interrupted: Player injury (audit)\nAudit Monday · happened 11:48 · #80\nMatch started on Court 2\nAudit Monday · happened 11:33 · #79\nRanked set reserved on Court 2: Tester 08 & Tester 13 vs Tester 04 & Tester 05\nAudit Monday · happened 11:33 · #78\nMatch started on Court 4\nAudit Monday · happened 11:33 · #77\nRanked set reserved on Court 4: Tester 15 & Tester 14 vs Tester 12 & Tester 17 New\nAudit Monday · happened 11:33 · #76\nFull set completed (Court 4): 0–6\nAudit Monday · happened 11:33 · #75\nFull set completed (Court 2): 7–6\nAudit Monday · happened 11:33 · #74\nTester 06 left\nAudit Monday · happened 11:30 · #73\nMatch started on Court 3\nAudit Monday · happened 11:22 · #72\nParticipant corrected: Tester 06 → Tester 16: Players swapped at the court\nAudit Monday · happened 11:22 · #71\nRanked set reserved on Court 3: Tester 01 & Tester 06 vs Tester 02 & Tester 10\nAudit Monday · happened 11:22 · #70\nFull set completed (Court 3): 6–4\nAudit Monday · happened 11:22 · #69\nMatch started on Court 1\nAudit Monday · happened 11:12 · #68\nRanked set reserved on Court 1: Tester 07 & Tester 11 vs Tester 03 & Tester 09\nAudit Monday · happened 11:12 · #67\nFull set completed (Court 1): 2–6\nAudit Monday · happened 11:12 · #66\nTester 03 returned from rest\nAudit Monday · happened 11:10 · #65\nMatch started on Court 4\nAudit Monday · happened 11:05 · #64\nRanked set reserved on Court 4: Tester 15 & Tester 17 New vs Tester 08 & Tester 05\nAudit Monday · happened 11:05 · #63\nTester 17 New checked in\nAudit Monday · happened 11:05 · #62\nMatch started on Court 2\nAudit Monday · happened 11:00 · #61\nRanked set reserved on Court 2: Tester 13 & Tester 04 vs Tester 14 & Tester 12\nAudit Monday · happened 11:00 · #60\nFull set completed (Court 2): 6–1\nAudit Monday · happened 11:00 · #59\nMatch started on Court 3\nAudit Monday · happened 10:58 · #58\nRanked set reserved on Court 3: Tester 01 & Tester 10 vs Tester 02 & Tester 16 — override: Tester asked to play with a friend\nAudit Monday · happened 10:58 · #57\nFull set completed (Court 4): 6–7\nAudit Monday · happened 10:58 · #56\nMatch started on Court 1\nAudit Monday · happened 10:34 · #55\nRanked set reserved on Court 1: Tester 07 & Tester 06 vs Tester 11 & Tester 09\nAudit Monday · happened 10:34 · #54\nTester 03 started resting\nAudit Monday · happened 10:34 · #53\nFull set completed (Court 3): 6–3\nAudit Monday · happened 10:34 · #52\nFull set completed (Court 1): 4–6\nAudit Monday · happened 10:34 · #51\nMatch started on Court 4\nAudit Monday · happened 10:31 · #50\nRanked set reserved on Court 4: Tester 04 & Tester 12 vs Tester 05 & Tester 16\nAudit Monday · happened 10:31 · #49\nTester 16 checked in\nAudit Monday · happened 10:31 · #48\nMatch started on Court 2\nAudit Monday · happened 10:29 · #47\nRanked set reserved on Court 2: Tester 15 & Tester 08 vs Tester 13 & Tester 14\nAudit Monday · happened 10:29 · #46\nFull set completed (Court 2): 7–5\nAudit Monday · happened 10:29 · #45\nTester 15 checked in (plans to leave 12:30)\nAudit Monday · happened 10:24 · #44\nTester 14 checked in\nAudit Monday · happened 10:20 · #43\nTester 13 checked in\nAudit Monday · happened 10:20 · #42\nMatch started on Court 2\nAudit Monday · happened 10:00 · #41\nRanked set reserved on Court 2: Tester 08 & Tester 04 vs Tester 12 & Tester 05\nAudit Monday · happened 10:00 · #40\nMatch started on Court 1\nAudit Monday · happened 10:00 · #39\nRanked set reserved on Court 1: Tester 03 & Tester 11 vs Tester 02 & Tester 09\nAudit Monday · happened 10:00 · #38\nMatch started on Court 3\nAudit Monday · happened 10:00 · #37\nRanked set reserved on Court 3: Tester 07 & Tester 01 vs Tester 06 & Tester 10\nAudit Monday · happened 10:00 · #36\nTester 12 checked in\nAudit Monday · happened 09:50 · #35\nTester 11 checked in\nAudit Monday · happened 09:50 · #34\nTester 10 checked in\nAudit Monday · happened 09:50 · #33\nTester 09 checked in\nAudit Monday · happened 09:50 · #32\nTester 08 checked in\nAudit Monday · happened 09:50 · #31\nTester 07 checked in\nAudit Monday · happened 09:50 · #30\nTester 06 checked in\nAudit Monday · happened 09:50 · #29\nTester 05 checked in\nAudit Monday · happened 09:50 · #28\nTester 04 checked in\nAudit Monday · happened 09:50 · #27\nTester 03 checked in\nAudit Monday · happened 09:50 · #26\nTester 02 checked in\nAudit Monday · happened 09:50 · #25\nTester 01 checked in\nAudit Monday · happened 09:50 · #24\nSession went live\nAudit Monday · happened 09:50 · #23\nCourt 4 windows: 10:30–13:00 confirmed (Updated from venue confirmation)\nAudit Monday · happened 09:30 · #22\nTester 14 RSVP: yes, arriving 10:20\nAudit Monday · happened 09:30 · #21\nTester 13 RSVP: yes, arriving 10:20\nAudit Monday · happened 09:30 · #20\nTester 14 RSVP: yes\nAudit Monday · happened 09:30 · #19\nTester 13 RSVP: yes\nAudit Monday · happened 09:30 · #18\nTester 12 RSVP: yes\nAudit Monday · happened 09:30 · #17\nTester 11 RSVP: yes\nAudit Monday · happened 09:30 · #16\nTester 10 RSVP: yes\nAudit Monday · happened 09:30 · #15\nTester 09 RSVP: yes\nAudit Monday · happened 09:30 · #14\nTester 08 RSVP: yes\nAudit Monday · happened 09:30 · #13\nTester 07 RSVP: yes\nAudit Monday · happened 09:30 · #12\nTester 06 RSVP: yes\nAudit Monday · happened 09:30 · #11\nTester 05 RSVP: yes\nAudit Monday · happened 09:30 · #10\nTester 04 RSVP: yes\nAudit Monday · happened 09:30 · #9\nTester 03 RSVP: yes\nAudit Monday · happened 09:30 · #8\nTester 02 RSVP: yes\nAudit Monday · happened 09:30 · #7\nTester 01 RSVP: yes\nAudit Monday · happened 09:30 · #6\nCourt 4 windows: 10:00–14:00 confirmed (Open for the whole session)\nAudit Monday · happened 09:30 · #5\nCourt 3 windows: 10:00–14:00 confirmed (Open for the whole session)\nAudit Monday · happened 09:30 · #4\nCourt 2 windows: 10:00–14:00 confirmed (Open for the whole session)\nAudit Monday · happened 09:30 · #3\nCourt 1 windows: 10:00–14:00 confirmed (Open for the whole session)\nAudit Monday · happened 09:30 · #2\nSession set for 10:00–14:00; boundary policy “interrupt” (confirmed)\nAudit Monday · happened 09:30 · #1\nHome\nStandings\nPlayers\nMore",
+ "players": {
+  "Tester 01": {
+   "kpis": {
+    "Mondays attended (top)": "1",
+    "Ranked sets delivered (top)": "6",
+    "Opportunity credit earned (top)": "4.27",
+    "Opportunity balance (top)": "1.7 sets ahead",
+    "Rank-eligible minutes (top)": "255",
+    "Coach sets (unranked) (top)": "0",
+    "Ranked play (completed)": "171 min",
+    "Partial (interrupted)": "0 min",
+    "Coach play": "0 min",
+    "Ready waiting": "84 min",
+    "Reserved waiting": "0 min",
+    "Voluntary rest": "0 min"
+   },
+   "results": [
+    "Lost 7–5 | Court 2 · 10:00 · with Tester 08 vs Tester 04 & Tester 11",
+    "Won 6–7 | Court 4 · 10:31 · with Tester 11 vs Tester 16 & Tester 04",
+    "Lost 7–6 | Court 2 · 11:00 · with Tester 14 vs Tester 11 & Tester 13",
+    "Won 6–3 | Court 4 · 11:33 · with Tester 04 vs Tester 08 & Tester 14",
+    "Won 4–6 | Court 4 · 11:59 · with Tester 08 vs Tester 04 & Tester 14",
+    "Won 6–4 | Court 2 · 12:51 · with Tester 02 vs Tester 08 & Tester 06",
+    "Result corrected to 6–4: audit: winner was the other pair | Mon, 7 Dec 2026 14:05"
+   ],
+   "text": "MONDAY MORNING CREW\nTESTER 01\n1\nMondays attended\n6\nRanked sets delivered\n4.27\nOpportunity credit earned\n1.7 sets ahead\nOpportunity balance\n255\nRank-eligible minutes\n0\nCoach sets (unranked)\nPartners this season (5)\nAudit Monday · 2026-12-07\nAttended\n\n09:50–14:05 · 255 min attended\n\n171 min\nRanked play (completed)\n0 min\nPartial (interrupted)\n0 min\nCoach play\n84 min\nReady waiting\n0 min\nReserved waiting\n0 min\nVoluntary rest\n\nThese minutes add up to the time attended. Longest wait: 46 min (includes final wait before leaving).\n\nLost 7–5\nCourt 2 · 10:00 · with Tester 08 vs Tester 04 & Tester 11\nWon 6–7\nCourt 4 · 10:31 · with Tester 11 vs Tester 16 & Tester 04\nLost 7–6\nCourt 2 · 11:00 · with Tester 14 vs Tester 11 & Tester 13\nWon 6–3\nCourt 4 · 11:33 · with Tester 04 vs Tester 08 & Tester 14\nWon 4–6\nCourt 4 · 11:59 · with Tester 08 vs Tester 04 & Tester 14\nWon 6–4\nCourt 2 · 12:51 · with Tester 02 vs Tester 08 & Tester 06\nCorrections affecting this player\nResult corrected to 6–4: audit: winner was the other pair\nMon, 7 Dec 2026 14:05\nHome\nStandings\nPlayers\nMore",
+   "layout": {
+    "scrollW": 470,
+    "clientW": 390,
+    "tabbarTop": 741,
+    "visibleH": 664
+   }
+  },
+  "Tester 02": {
+   "kpis": {
+    "Mondays attended (top)": "1",
+    "Ranked sets delivered (top)": "5",
+    "Opportunity credit earned (top)": "4.27",
+    "Opportunity balance (top)": "0.7 sets ahead",
+    "Rank-eligible minutes (top)": "255",
+    "Coach sets (unranked) (top)": "0",
+    "Ranked play (completed)": "152 min",
+    "Partial (interrupted)": "5 min",
+    "Coach play": "0 min",
+    "Ready waiting": "95 min",
+    "Reserved waiting": "3 min",
+    "Voluntary rest": "0 min"
+   },
+   "results": [
+    "Lost 6–4 | Court 1 · 10:00 · with Tester 05 vs Tester 10 & Tester 09",
+    "Won 6–4 | Court 3 · 10:58 · with Tester 16 vs Tester 12 & Tester 06",
+    "Lost 6–2 | Court 3 · 11:25 · with Tester 06 vs Tester 05 & Tester 16",
+    "Interrupted — no result | Court 3 · 11:55 · with Tester 05 vs Tester 16 & Tester 06",
+    "Lost 7–5 | Court 2 · 12:08 · with Tester 13 vs Tester 05 & Tester 06",
+    "Won 6–4 | Court 2 · 12:51 · with Tester 01 vs Tester 08 & Tester 06",
+    "Participant corrected: Tester 12 → Tester 16: Players swapped at the court | Mon, 7 Dec 2026 11:22",
+    "Result corrected to 6–4: audit: score was 6-4 not 6-3 | Mon, 7 Dec 2026 11:50",
+    "Result corrected to 6–4: audit: winner was the other pair | Mon, 7 Dec 2026 14:05"
+   ],
+   "text": "MONDAY MORNING CREW\nTESTER 02\n1\nMondays attended\n5\nRanked sets delivered\n4.27\nOpportunity credit earned\n0.7 sets ahead\nOpportunity balance\n255\nRank-eligible minutes\n0\nCoach sets (unranked)\nPartners this season (5)\nAudit Monday · 2026-12-07\nAttended\n\n09:50–14:05 · 255 min attended\n\n152 min\nRanked play (completed)\n5 min\nPartial (interrupted)\n0 min\nCoach play\n95 min\nReady waiting\n3 min\nReserved waiting\n0 min\nVoluntary rest\n\nThese minutes add up to the time attended. Longest wait: 46 min (includes final wait before leaving).\n\nLost 6–4\nCourt 1 · 10:00 · with Tester 05 vs Tester 10 & Tester 09\nWon 6–4\nCourt 3 · 10:58 · with Tester 16 vs Tester 12 & Tester 06\nLost 6–2\nCourt 3 · 11:25 · with Tester 06 vs Tester 05 & Tester 16\nInterrupted — no result\nCourt 3 · 11:55 · with Tester 05 vs Tester 16 & Tester 06\nLost 7–5\nCourt 2 · 12:08 · with Tester 13 vs Tester 05 & Tester 06\nWon 6–4\nCourt 2 · 12:51 · with Tester 01 vs Tester 08 & Tester 06\nCorrections affecting this player\nParticipant corrected: Tester 12 → Tester 16: Players swapped at the court\nMon, 7 Dec 2026 11:22\nResult corrected to 6–4: audit: score was 6-4 not 6-3\nMon, 7 Dec 2026 11:50\nResult corrected to 6–4: audit: winner was the other pair\nMon, 7 Dec 2026 14:05\nHome\nStandings\nPlayers\nMore",
+   "layout": {
+    "scrollW": 607,
+    "clientW": 390,
+    "tabbarTop": 974,
+    "visibleH": 664
+   }
+  },
+  "Tester 07": {
+   "kpis": {
+    "Mondays attended (top)": "1",
+    "Ranked sets delivered (top)": "4",
+    "Opportunity credit earned (top)": "4.27",
+    "Opportunity balance (top)": "0.3 sets behind",
+    "Rank-eligible minutes (top)": "255",
+    "Coach sets (unranked) (top)": "0",
+    "Ranked play (completed)": "120 min",
+    "Partial (interrupted)": "89 min",
+    "Coach play": "0 min",
+    "Ready waiting": "46 min",
+    "Reserved waiting": "0 min",
+    "Voluntary rest": "0 min"
+   },
+   "results": [
+    "Lost 7–5 | Court 3 · 10:00 · with Tester 06 vs Tester 12 & Tester 03",
+    "Won 2–6 | Court 1 · 10:34 · with Tester 03 vs Tester 09 & Tester 05",
+    "Interrupted — no result | Court 1 · 11:12 · with Tester 10 vs Tester 09 & Tester 03",
+    "Lost 6–4 | Court 1 · 11:48 · with Tester 09 vs Tester 10 & Tester 03",
+    "Result voided | Court 1 · 12:13 · with Tester 03 vs Tester 09 & Tester 11",
+    "Interrupted — no result | Court 1 · 13:07 · with Tester 11 vs Tester 09 & Tester 14",
+    "Result corrected to 6–4: audit: wrong team recorded as winner | Mon, 7 Dec 2026 11:50",
+    "Result corrected to 7–5: audit: second correction of the same set (after re-selecting) | Mon, 7 Dec 2026 11:50",
+    "Result voided: audit: this set was not finished, score entered by mistake | Mon, 7 Dec 2026 14:05"
+   ],
+   "text": "MONDAY MORNING CREW\nTESTER 07\n1\nMondays attended\n4\nRanked sets delivered\n4.27\nOpportunity credit earned\n0.3 sets behind\nOpportunity balance\n255\nRank-eligible minutes\n0\nCoach sets (unranked)\nPartners this season (5)\nAudit Monday · 2026-12-07\nAttended\n\n09:50–14:05 · 255 min attended\n\n120 min\nRanked play (completed)\n89 min\nPartial (interrupted)\n0 min\nCoach play\n46 min\nReady waiting\n0 min\nReserved waiting\n0 min\nVoluntary rest\n\nThese minutes add up to the time attended. Longest wait: 30 min (includes final wait before leaving).\n\nLost 7–5\nCourt 3 · 10:00 · with Tester 06 vs Tester 12 & Tester 03\nWon 2–6\nCourt 1 · 10:34 · with Tester 03 vs Tester 09 & Tester 05\nInterrupted — no result\nCourt 1 · 11:12 · with Tester 10 vs Tester 09 & Tester 03\nLost 6–4\nCourt 1 · 11:48 · with Tester 09 vs Tester 10 & Tester 03\nResult voided\nCourt 1 · 12:13 · with Tester 03 vs Tester 09 & Tester 11\nInterrupted — no result\nCourt 1 · 13:07 · with Tester 11 vs Tester 09 & Tester 14\nCorrections affecting this player\nResult corrected to 6–4: audit: wrong team recorded as winner\nMon, 7 Dec 2026 11:50\nResult corrected to 7–5: audit: second correction of the same set (after re-selecting)\nMon, 7 Dec 2026 11:50\nResult voided: audit: this set was not finished, score entered by mistake\nMon, 7 Dec 2026 14:05\nHome\nStandings\nPlayers\nMore",
+   "layout": {
+    "scrollW": 687,
+    "clientW": 390,
+    "tabbarTop": 1110,
+    "visibleH": 664
+   }
+  },
+  "Tester 11": {
+   "kpis": {
+    "Mondays attended (top)": "1",
+    "Ranked sets delivered (top)": "5",
+    "Opportunity credit earned (top)": "4.27",
+    "Opportunity balance (top)": "0.7 sets ahead",
+    "Rank-eligible minutes (top)": "255",
+    "Coach sets (unranked) (top)": "0",
+    "Ranked play (completed)": "146 min",
+    "Partial (interrupted)": "53 min",
+    "Coach play": "0 min",
+    "Ready waiting": "56 min",
+    "Reserved waiting": "0 min",
+    "Voluntary rest": "0 min"
+   },
+   "results": [
+    "Won 7–5 | Court 2 · 10:00 · with Tester 04 vs Tester 01 & Tester 08",
+    "Won 6–7 | Court 4 · 10:31 · with Tester 01 vs Tester 16 & Tester 04",
+    "Won 7–6 | Court 2 · 11:00 · with Tester 13 vs Tester 01 & Tester 14",
+    "Lost 3–6 | Court 2 · 11:33 · with Tester 17 New vs Tester 15 & Tester 13",
+    "Result voided | Court 1 · 12:13 · with Tester 09 vs Tester 07 & Tester 03",
+    "Interrupted — no result | Court 1 · 13:07 · with Tester 07 vs Tester 09 & Tester 14",
+    "Result voided: audit: this set was not finished, score entered by mistake | Mon, 7 Dec 2026 14:05"
+   ],
+   "text": "MONDAY MORNING CREW\nTESTER 11\n1\nMondays attended\n5\nRanked sets delivered\n4.27\nOpportunity credit earned\n0.7 sets ahead\nOpportunity balance\n255\nRank-eligible minutes\n0\nCoach sets (unranked)\nPartners this season (6)\nAudit Monday · 2026-12-07\nAttended\n\n09:50–14:05 · 255 min attended\n\n146 min\nRanked play (completed)\n53 min\nPartial (interrupted)\n0 min\nCoach play\n56 min\nReady waiting\n0 min\nReserved waiting\n0 min\nVoluntary rest\n\nThese minutes add up to the time attended. Longest wait: 30 min (includes final wait before leaving).\n\nWon 7–5\nCourt 2 · 10:00 · with Tester 04 vs Tester 01 & Tester 08\nWon 6–7\nCourt 4 · 10:31 · with Tester 01 vs Tester 16 & Tester 04\nWon 7–6\nCourt 2 · 11:00 · with Tester 13 vs Tester 01 & Tester 14\nLost 3–6\nCourt 2 · 11:33 · with Tester 17 New vs Tester 15 & Tester 13\nResult voided\nCourt 1 · 12:13 · with Tester 09 vs Tester 07 & Tester 03\nInterrupted — no result\nCourt 1 · 13:07 · with Tester 07 vs Tester 09 & Tester 14\nCorrections affecting this player\nResult voided: audit: this set was not finished, score entered by mistake\nMon, 7 Dec 2026 14:05\nHome\nStandings\nPlayers\nMore",
+   "layout": {
+    "scrollW": 591,
+    "clientW": 390,
+    "tabbarTop": 947,
+    "visibleH": 664
+   }
+  },
+  "Tester 10": {
+   "kpis": {
+    "Mondays attended (top)": "1",
+    "Ranked sets delivered (top)": "4",
+    "Opportunity credit earned (top)": "3.60",
+    "Opportunity balance (top)": "0.4 sets ahead",
+    "Rank-eligible minutes (top)": "219",
+    "Coach sets (unranked) (top)": "0",
+    "Ranked play (completed)": "116 min",
+    "Partial (interrupted)": "36 min",
+    "Coach play": "0 min",
+    "Ready waiting": "67 min",
+    "Reserved waiting": "0 min",
+    "Voluntary rest": "36 min"
+   },
+   "results": [
+    "Won 6–4 | Court 1 · 10:00 · with Tester 09 vs Tester 05 & Tester 02",
+    "Interrupted — no result | Court 1 · 11:12 · with Tester 07 vs Tester 09 & Tester 03",
+    "Won 6–4 | Court 1 · 11:48 · with Tester 03 vs Tester 09 & Tester 07",
+    "Won 6–3 | Court 1 · 12:36 · with Tester 16 vs Tester 04 & Tester 17 New",
+    "Won 6–1 | Court 2 · 13:19 · with Tester 13 vs Tester 05 & Tester 03",
+    "Result corrected to 6–4: audit: score was 6-4 not 6-3 | Mon, 7 Dec 2026 11:50"
+   ],
+   "text": "MONDAY MORNING CREW\nTESTER 10\n1\nMondays attended\n4\nRanked sets delivered\n3.60\nOpportunity credit earned\n0.4 sets ahead\nOpportunity balance\n219\nRank-eligible minutes\n0\nCoach sets (unranked)\nPartners this season (5)\nAudit Monday · 2026-12-07\nAttended\n\n09:50–14:05 · 255 min attended\n\n116 min\nRanked play (completed)\n36 min\nPartial (interrupted)\n0 min\nCoach play\n67 min\nReady waiting\n0 min\nReserved waiting\n36 min\nVoluntary rest\n\nThese minutes add up to the time attended. Longest wait: 24 min (includes final wait before leaving).\n\nWon 6–4\nCourt 1 · 10:00 · with Tester 09 vs Tester 05 & Tester 02\nInterrupted — no result\nCourt 1 · 11:12 · with Tester 07 vs Tester 09 & Tester 03\nWon 6–4\nCourt 1 · 11:48 · with Tester 03 vs Tester 09 & Tester 07\nWon 6–3\nCourt 1 · 12:36 · with Tester 16 vs Tester 04 & Tester 17 New\nWon 6–1\nCourt 2 · 13:19 · with Tester 13 vs Tester 05 & Tester 03\nCorrections affecting this player\nResult corrected to 6–4: audit: score was 6-4 not 6-3\nMon, 7 Dec 2026 11:50\nHome\nStandings\nPlayers\nMore",
+   "layout": {
+    "scrollW": 445,
+    "clientW": 390,
+    "tabbarTop": 698,
+    "visibleH": 664
+   }
+  },
+  "Tester 05": {
+   "kpis": {
+    "Mondays attended (top)": "1",
+    "Ranked sets delivered (top)": "5",
+    "Opportunity credit earned (top)": "4.27",
+    "Opportunity balance (top)": "0.7 sets ahead",
+    "Rank-eligible minutes (top)": "255",
+    "Coach sets (unranked) (top)": "0",
+    "Ranked play (completed)": "165 min",
+    "Partial (interrupted)": "5 min",
+    "Coach play": "0 min",
+    "Ready waiting": "82 min",
+    "Reserved waiting": "3 min",
+    "Voluntary rest": "0 min"
+   },
+   "results": [
+    "Lost 6–4 | Court 1 · 10:00 · with Tester 02 vs Tester 10 & Tester 09",
+    "Lost 2–6 | Court 1 · 10:34 · with Tester 09 vs Tester 07 & Tester 03",
+    "Won 6–2 | Court 3 · 11:25 · with Tester 16 vs Tester 02 & Tester 06",
+    "Interrupted — no result | Court 3 · 11:55 · with Tester 02 vs Tester 16 & Tester 06",
+    "Won 7–5 | Court 2 · 12:08 · with Tester 06 vs Tester 02 & Tester 13",
+    "Lost 6–1 | Court 2 · 13:19 · with Tester 03 vs Tester 10 & Tester 13",
+    "Participant corrected: Tester 12 → Tester 16: Players swapped at the court | Mon, 7 Dec 2026 11:22",
+    "Result corrected to 6–4: audit: score was 6-4 not 6-3 | Mon, 7 Dec 2026 11:50"
+   ],
+   "text": "MONDAY MORNING CREW\nTESTER 05\n1\nMondays attended\n5\nRanked sets delivered\n4.27\nOpportunity credit earned\n0.7 sets ahead\nOpportunity balance\n255\nRank-eligible minutes\n0\nCoach sets (unranked)\nPartners this season (5)\nAudit Monday · 2026-12-07\nAttended\n\n09:50–14:05 · 255 min attended\n\n165 min\nRanked play (completed)\n5 min\nPartial (interrupted)\n0 min\nCoach play\n82 min\nReady waiting\n3 min\nReserved waiting\n0 min\nVoluntary rest\n\nThese minutes add up to the time attended. Longest wait: 34 min (includes final wait before leaving).\n\nLost 6–4\nCourt 1 · 10:00 · with Tester 02 vs Tester 10 & Tester 09\nLost 2–6\nCourt 1 · 10:34 · with Tester 09 vs Tester 07 & Tester 03\nWon 6–2\nCourt 3 · 11:25 · with Tester 16 vs Tester 02 & Tester 06\nInterrupted — no result\nCourt 3 · 11:55 · with Tester 02 vs Tester 16 & Tester 06\nWon 7–5\nCourt 2 · 12:08 · with Tester 06 vs Tester 02 & Tester 13\nLost 6–1\nCourt 2 · 13:19 · with Tester 03 vs Tester 10 & Tester 13\nCorrections affecting this player\nParticipant corrected: Tester 12 → Tester 16: Players swapped at the court\nMon, 7 Dec 2026 11:22\nResult corrected to 6–4: audit: score was 6-4 not 6-3\nMon, 7 Dec 2026 11:50\nHome\nStandings\nPlayers\nMore",
+   "layout": {
+    "scrollW": 607,
+    "clientW": 390,
+    "tabbarTop": 974,
+    "visibleH": 664
+   }
+  },
+  "Tester 12": {
+   "kpis": {
+    "Mondays attended (top)": "1",
+    "Ranked sets delivered (top)": "2",
+    "Opportunity credit earned (top)": "1.82",
+    "Opportunity balance (top)": "0.2 sets ahead",
+    "Rank-eligible minutes (top)": "100",
+    "Coach sets (unranked) (top)": "0",
+    "Ranked play (completed)": "57 min",
+    "Partial (interrupted)": "0 min",
+    "Coach play": "0 min",
+    "Ready waiting": "43 min",
+    "Reserved waiting": "0 min",
+    "Voluntary rest": "0 min"
+   },
+   "results": [
+    "Won 7–5 | Court 3 · 10:00 · with Tester 03 vs Tester 07 & Tester 06",
+    "Lost 6–4 | Court 3 · 10:58 · with Tester 06 vs Tester 16 & Tester 02",
+    "Participant corrected: Tester 12 → Tester 16: Players swapped at the court | Mon, 7 Dec 2026 11:22",
+    "Result corrected to 6–4: audit: wrong team recorded as winner | Mon, 7 Dec 2026 11:50",
+    "Result corrected to 7–5: audit: second correction of the same set (after re-selecting) | Mon, 7 Dec 2026 11:50"
+   ],
+   "text": "MONDAY MORNING CREW\nTESTER 12\n1\nMondays attended\n2\nRanked sets delivered\n1.82\nOpportunity credit earned\n0.2 sets ahead\nOpportunity balance\n100\nRank-eligible minutes\n0\nCoach sets (unranked)\nPartners this season (2)\nAudit Monday · 2026-12-07\nAttended\n\n09:50–11:30 · 100 min attended\n\n57 min\nRanked play (completed)\n0 min\nPartial (interrupted)\n0 min\nCoach play\n43 min\nReady waiting\n0 min\nReserved waiting\n0 min\nVoluntary rest\n\nThese minutes add up to the time attended. Longest wait: 24 min (includes final wait before leaving).\n\nWon 7–5\nCourt 3 · 10:00 · with Tester 03 vs Tester 07 & Tester 06\nLost 6–4\nCourt 3 · 10:58 · with Tester 06 vs Tester 16 & Tester 02\nCorrections affecting this player\nParticipant corrected: Tester 12 → Tester 16: Players swapped at the court\nMon, 7 Dec 2026 11:22\nResult corrected to 6–4: audit: wrong team recorded as winner\nMon, 7 Dec 2026 11:50\nResult corrected to 7–5: audit: second correction of the same set (after re-selecting)\nMon, 7 Dec 2026 11:50\nHome\nStandings\nPlayers\nMore",
+   "layout": {
+    "scrollW": 687,
+    "clientW": 390,
+    "tabbarTop": 1110,
+    "visibleH": 664
+   }
+  },
+  "Tester 09": {
+   "kpis": {
+    "Mondays attended (top)": "1",
+    "Ranked sets delivered (top)": "4",
+    "Opportunity credit earned (top)": "4.27",
+    "Opportunity balance (top)": "0.3 sets behind",
+    "Rank-eligible minutes (top)": "255",
+    "Coach sets (unranked) (top)": "0",
+    "Ranked play (completed)": "120 min",
+    "Partial (interrupted)": "89 min",
+    "Coach play": "0 min",
+    "Ready waiting": "46 min",
+    "Reserved waiting": "0 min",
+    "Voluntary rest": "0 min"
+   },
+   "results": [
+    "Won 6–4 | Court 1 · 10:00 · with Tester 10 vs Tester 05 & Tester 02",
+    "Lost 2–6 | Court 1 · 10:34 · with Tester 05 vs Tester 07 & Tester 03",
+    "Interrupted — no result | Court 1 · 11:12 · with Tester 03 vs Tester 10 & Tester 07",
+    "Lost 6–4 | Court 1 · 11:48 · with Tester 07 vs Tester 10 & Tester 03",
+    "Result voided | Court 1 · 12:13 · with Tester 11 vs Tester 07 & Tester 03",
+    "Interrupted — no result | Court 1 · 13:07 · with Tester 14 vs Tester 07 & Tester 11",
+    "Result corrected to 6–4: audit: score was 6-4 not 6-3 | Mon, 7 Dec 2026 11:50",
+    "Result voided: audit: this set was not finished, score entered by mistake | Mon, 7 Dec 2026 14:05"
+   ],
+   "text": "MONDAY MORNING CREW\nTESTER 09\n1\nMondays attended\n4\nRanked sets delivered\n4.27\nOpportunity credit earned\n0.3 sets behind\nOpportunity balance\n255\nRank-eligible minutes\n0\nCoach sets (unranked)\nPartners this season (6)\nAudit Monday · 2026-12-07\nAttended\n\n09:50–14:05 · 255 min attended\n\n120 min\nRanked play (completed)\n89 min\nPartial (interrupted)\n0 min\nCoach play\n46 min\nReady waiting\n0 min\nReserved waiting\n0 min\nVoluntary rest\n\nThese minutes add up to the time attended. Longest wait: 30 min (includes final wait before leaving).\n\nWon 6–4\nCourt 1 · 10:00 · with Tester 10 vs Tester 05 & Tester 02\nLost 2–6\nCourt 1 · 10:34 · with Tester 05 vs Tester 07 & Tester 03\nInterrupted — no result\nCourt 1 · 11:12 · with Tester 03 vs Tester 10 & Tester 07\nLost 6–4\nCourt 1 · 11:48 · with Tester 07 vs Tester 10 & Tester 03\nResult voided\nCourt 1 · 12:13 · with Tester 11 vs Tester 07 & Tester 03\nInterrupted — no result\nCourt 1 · 13:07 · with Tester 14 vs Tester 07 & Tester 11\nCorrections affecting this player\nResult corrected to 6–4: audit: score was 6-4 not 6-3\nMon, 7 Dec 2026 11:50\nResult voided: audit: this set was not finished, score entered by mistake\nMon, 7 Dec 2026 14:05\nHome\nStandings\nPlayers\nMore",
+   "layout": {
+    "scrollW": 591,
+    "clientW": 390,
+    "tabbarTop": 947,
+    "visibleH": 664
+   }
+  },
+  "Tester 08": {
+   "kpis": {
+    "Mondays attended (top)": "1",
+    "Ranked sets delivered (top)": "6",
+    "Opportunity credit earned (top)": "4.27",
+    "Opportunity balance (top)": "1.7 sets ahead",
+    "Rank-eligible minutes (top)": "255",
+    "Coach sets (unranked) (top)": "0",
+    "Ranked play (completed)": "170 min",
+    "Partial (interrupted)": "0 min",
+    "Coach play": "0 min",
+    "Ready waiting": "85 min",
+    "Reserved waiting": "0 min",
+    "Voluntary rest": "0 min"
+   },
+   "results": [
+    "Lost 7–5 | Court 2 · 10:00 · with Tester 01 vs Tester 04 & Tester 11",
+    "Won 6–1 | Court 2 · 10:29 · with Tester 15 vs Tester 13 & Tester 14",
+    "Lost 0–6 | Court 4 · 11:05 · with Tester 04 vs Tester 17 New & Tester 15",
+    "Lost 6–3 | Court 4 · 11:33 · with Tester 14 vs Tester 04 & Tester 01",
+    "Won 4–6 | Court 4 · 11:59 · with Tester 01 vs Tester 04 & Tester 14",
+    "Lost 6–4 | Court 2 · 12:51 · with Tester 06 vs Tester 02 & Tester 01",
+    "Result corrected to 6–4: audit: winner was the other pair | Mon, 7 Dec 2026 14:05"
+   ],
+   "text": "MONDAY MORNING CREW\nTESTER 08\n1\nMondays attended\n6\nRanked sets delivered\n4.27\nOpportunity credit earned\n1.7 sets ahead\nOpportunity balance\n255\nRank-eligible minutes\n0\nCoach sets (unranked)\nPartners this season (5)\nAudit Monday · 2026-12-07\nAttended\n\n09:50–14:05 · 255 min attended\n\n170 min\nRanked play (completed)\n0 min\nPartial (interrupted)\n0 min\nCoach play\n85 min\nReady waiting\n0 min\nReserved waiting\n0 min\nVoluntary rest\n\nThese minutes add up to the time attended. Longest wait: 46 min (includes final wait before leaving).\n\nLost 7–5\nCourt 2 · 10:00 · with Tester 01 vs Tester 04 & Tester 11\nWon 6–1\nCourt 2 · 10:29 · with Tester 15 vs Tester 13 & Tester 14\nLost 0–6\nCourt 4 · 11:05 · with Tester 04 vs Tester 17 New & Tester 15\nLost 6–3\nCourt 4 · 11:33 · with Tester 14 vs Tester 04 & Tester 01\nWon 4–6\nCourt 4 · 11:59 · with Tester 01 vs Tester 04 & Tester 14\nLost 6–4\nCourt 2 · 12:51 · with Tester 06 vs Tester 02 & Tester 01\nCorrections affecting this player\nResult corrected to 6–4: audit: winner was the other pair\nMon, 7 Dec 2026 14:05\nHome\nStandings\nPlayers\nMore",
+   "layout": {
+    "scrollW": 470,
+    "clientW": 390,
+    "tabbarTop": 741,
+    "visibleH": 664
+   }
+  },
+  "Tester 06": {
+   "kpis": {
+    "Mondays attended (top)": "1",
+    "Ranked sets delivered (top)": "5",
+    "Opportunity credit earned (top)": "4.27",
+    "Opportunity balance (top)": "0.7 sets ahead",
+    "Rank-eligible minutes (top)": "255",
+    "Coach sets (unranked) (top)": "0",
+    "Ranked play (completed)": "152 min",
+    "Partial (interrupted)": "5 min",
+    "Coach play": "0 min",
+    "Ready waiting": "95 min",
+    "Reserved waiting": "3 min",
+    "Voluntary rest": "0 min"
+   },
+   "results": [
+    "Lost 7–5 | Court 3 · 10:00 · with Tester 07 vs Tester 12 & Tester 03",
+    "Lost 6–4 | Court 3 · 10:58 · with Tester 12 vs Tester 16 & Tester 02",
+    "Lost 6–2 | Court 3 · 11:25 · with Tester 02 vs Tester 05 & Tester 16",
+    "Interrupted — no result | Court 3 · 11:55 · with Tester 16 vs Tester 05 & Tester 02",
+    "Won 7–5 | Court 2 · 12:08 · with Tester 05 vs Tester 02 & Tester 13",
+    "Lost 6–4 | Court 2 · 12:51 · with Tester 08 vs Tester 02 & Tester 01",
+    "Participant corrected: Tester 12 → Tester 16: Players swapped at the court | Mon, 7 Dec 2026 11:22",
+    "Result corrected to 6–4: audit: wrong team recorded as winner | Mon, 7 Dec 2026 11:50",
+    "Result corrected to 7–5: audit: second correction of the same set (after re-selecting) | Mon, 7 Dec 2026 11:50",
+    "Result corrected to 6–4: audit: winner was the other pair | Mon, 7 Dec 2026 14:05"
+   ],
+   "text": "MONDAY MORNING CREW\nTESTER 06\n1\nMondays attended\n5\nRanked sets delivered\n4.27\nOpportunity credit earned\n0.7 sets ahead\nOpportunity balance\n255\nRank-eligible minutes\n0\nCoach sets (unranked)\nPartners this season (6)\nAudit Monday · 2026-12-07\nAttended\n\n09:50–14:05 · 255 min attended\n\n152 min\nRanked play (completed)\n5 min\nPartial (interrupted)\n0 min\nCoach play\n95 min\nReady waiting\n3 min\nReserved waiting\n0 min\nVoluntary rest\n\nThese minutes add up to the time attended. Longest wait: 46 min (includes final wait before leaving).\n\nLost 7–5\nCourt 3 · 10:00 · with Tester 07 vs Tester 12 & Tester 03\nLost 6–4\nCourt 3 · 10:58 · with Tester 12 vs Tester 16 & Tester 02\nLost 6–2\nCourt 3 · 11:25 · with Tester 02 vs Tester 05 & Tester 16\nInterrupted — no result\nCourt 3 · 11:55 · with Tester 16 vs Tester 05 & Tester 02\nWon 7–5\nCourt 2 · 12:08 · with Tester 05 vs Tester 02 & Tester 13\nLost 6–4\nCourt 2 · 12:51 · with Tester 08 vs Tester 02 & Tester 01\nCorrections affecting this player\nParticipant corrected: Tester 12 → Tester 16: Players swapped at the court\nMon, 7 Dec 2026 11:22\nResult corrected to 6–4: audit: wrong team recorded as winner\nMon, 7 Dec 2026 11:50\nResult corrected to 7–5: audit: second correction of the same set (after re-selecting)\nMon, 7 Dec 2026 11:50\nResult corrected to 6–4: audit: winner was the other pair\nMon, 7 Dec 2026 14:05\nHome\nStandings\nPlayers\nMore",
+   "layout": {
+    "scrollW": 687,
+    "clientW": 390,
+    "tabbarTop": 1110,
+    "visibleH": 664
+   }
+  },
+  "Tester 04": {
+   "kpis": {
+    "Mondays attended (top)": "1",
+    "Ranked sets delivered (top)": "6",
+    "Opportunity credit earned (top)": "4.27",
+    "Opportunity balance (top)": "1.7 sets ahead",
+    "Rank-eligible minutes (top)": "255",
+    "Coach sets (unranked) (top)": "0",
+    "Ranked play (completed)": "168 min",
+    "Partial (interrupted)": "0 min",
+    "Coach play": "0 min",
+    "Ready waiting": "87 min",
+    "Reserved waiting": "0 min",
+    "Voluntary rest": "0 min"
+   },
+   "results": [
+    "Won 7–5 | Court 2 · 10:00 · with Tester 11 vs Tester 01 & Tester 08",
+    "Lost 6–7 | Court 4 · 10:31 · with Tester 16 vs Tester 11 & Tester 01",
+    "Lost 0–6 | Court 4 · 11:05 · with Tester 08 vs Tester 17 New & Tester 15",
+    "Won 6–3 | Court 4 · 11:33 · with Tester 01 vs Tester 08 & Tester 14",
+    "Lost 4–6 | Court 4 · 11:59 · with Tester 14 vs Tester 01 & Tester 08",
+    "Lost 6–3 | Court 1 · 12:36 · with Tester 17 New vs Tester 10 & Tester 16"
+   ],
+   "text": "MONDAY MORNING CREW\nTESTER 04\n1\nMondays attended\n6\nRanked sets delivered\n4.27\nOpportunity credit earned\n1.7 sets ahead\nOpportunity balance\n255\nRank-eligible minutes\n0\nCoach sets (unranked)\nPartners this season (6)\nAudit Monday · 2026-12-07\nAttended\n\n09:50–14:05 · 255 min attended\n\n168 min\nRanked play (completed)\n0 min\nPartial (interrupted)\n0 min\nCoach play\n87 min\nReady waiting\n0 min\nReserved waiting\n0 min\nVoluntary rest\n\nThese minutes add up to the time attended. Longest wait: 58 min (includes final wait before leaving).\n\nWon 7–5\nCourt 2 · 10:00 · with Tester 11 vs Tester 01 & Tester 08\nLost 6–7\nCourt 4 · 10:31 · with Tester 16 vs Tester 11 & Tester 01\nLost 0–6\nCourt 4 · 11:05 · with Tester 08 vs Tester 17 New & Tester 15\nWon 6–3\nCourt 4 · 11:33 · with Tester 01 vs Tester 08 & Tester 14\nLost 4–6\nCourt 4 · 11:59 · with Tester 14 vs Tester 01 & Tester 08\nLost 6–3\nCourt 1 · 12:36 · with Tester 17 New vs Tester 10 & Tester 16\nHome\nStandings\nPlayers\nMore",
+   "layout": {
+    "scrollW": 390,
+    "clientW": 390,
+    "tabbarTop": 604,
+    "visibleH": 664
+   }
+  },
+  "Tester 03": {
+   "kpis": {
+    "Mondays attended (top)": "1",
+    "Ranked sets delivered (top)": "5",
+    "Opportunity credit earned (top)": "4.27",
+    "Opportunity balance (top)": "0.7 sets ahead",
+    "Rank-eligible minutes (top)": "255",
+    "Coach sets (unranked) (top)": "0",
+    "Ranked play (completed)": "147 min",
+    "Partial (interrupted)": "36 min",
+    "Coach play": "0 min",
+    "Ready waiting": "72 min",
+    "Reserved waiting": "0 min",
+    "Voluntary rest": "0 min"
+   },
+   "results": [
+    "Won 7–5 | Court 3 · 10:00 · with Tester 12 vs Tester 07 & Tester 06",
+    "Won 2–6 | Court 1 · 10:34 · with Tester 07 vs Tester 09 & Tester 05",
+    "Interrupted — no result | Court 1 · 11:12 · with Tester 09 vs Tester 10 & Tester 07",
+    "Won 6–4 | Court 1 · 11:48 · with Tester 10 vs Tester 09 & Tester 07",
+    "Result voided | Court 1 · 12:13 · with Tester 07 vs Tester 09 & Tester 11",
+    "Lost 6–1 | Court 2 · 13:19 · with Tester 05 vs Tester 10 & Tester 13",
+    "Result corrected to 6–4: audit: wrong team recorded as winner | Mon, 7 Dec 2026 11:50",
+    "Result corrected to 7–5: audit: second correction of the same set (after re-selecting) | Mon, 7 Dec 2026 11:50",
+    "Result voided: audit: this set was not finished, score entered by mistake | Mon, 7 Dec 2026 14:05"
+   ],
+   "text": "MONDAY MORNING CREW\nTESTER 03\n1\nMondays attended\n5\nRanked sets delivered\n4.27\nOpportunity credit earned\n0.7 sets ahead\nOpportunity balance\n255\nRank-eligible minutes\n0\nCoach sets (unranked)\nPartners this season (5)\nAudit Monday · 2026-12-07\nAttended\n\n09:50–14:05 · 255 min attended\n\n147 min\nRanked play (completed)\n36 min\nPartial (interrupted)\n0 min\nCoach play\n72 min\nReady waiting\n0 min\nReserved waiting\n0 min\nVoluntary rest\n\nThese minutes add up to the time attended. Longest wait: 42 min (includes final wait before leaving).\n\nWon 7–5\nCourt 3 · 10:00 · with Tester 12 vs Tester 07 & Tester 06\nWon 2–6\nCourt 1 · 10:34 · with Tester 07 vs Tester 09 & Tester 05\nInterrupted — no result\nCourt 1 · 11:12 · with Tester 09 vs Tester 10 & Tester 07\nWon 6–4\nCourt 1 · 11:48 · with Tester 10 vs Tester 09 & Tester 07\nResult voided\nCourt 1 · 12:13 · with Tester 07 vs Tester 09 & Tester 11\nLost 6–1\nCourt 2 · 13:19 · with Tester 05 vs Tester 10 & Tester 13\nCorrections affecting this player\nResult corrected to 6–4: audit: wrong team recorded as winner\nMon, 7 Dec 2026 11:50\nResult corrected to 7–5: audit: second correction of the same set (after re-selecting)\nMon, 7 Dec 2026 11:50\nResult voided: audit: this set was not finished, score entered by mistake\nMon, 7 Dec 2026 14:05\nHome\nStandings\nPlayers\nMore",
+   "layout": {
+    "scrollW": 687,
+    "clientW": 390,
+    "tabbarTop": 1110,
+    "visibleH": 664
+   }
+  },
+  "Tester 13": {
+   "kpis": {
+    "Mondays attended (top)": "1",
+    "Ranked sets delivered (top)": "5",
+    "Opportunity credit earned (top)": "3.82",
+    "Opportunity balance (top)": "1.2 sets ahead",
+    "Rank-eligible minutes (top)": "225",
+    "Coach sets (unranked) (top)": "0",
+    "Ranked play (completed)": "163 min",
+    "Partial (interrupted)": "0 min",
+    "Coach play": "0 min",
+    "Ready waiting": "62 min",
+    "Reserved waiting": "0 min",
+    "Voluntary rest": "0 min"
+   },
+   "results": [
+    "Lost 6–1 | Court 2 · 10:29 · with Tester 14 vs Tester 08 & Tester 15",
+    "Won 7–6 | Court 2 · 11:00 · with Tester 11 vs Tester 01 & Tester 14",
+    "Won 3–6 | Court 2 · 11:33 · with Tester 15 vs Tester 11 & Tester 17 New",
+    "Lost 7–5 | Court 2 · 12:08 · with Tester 02 vs Tester 05 & Tester 06",
+    "Won 6–1 | Court 2 · 13:19 · with Tester 10 vs Tester 05 & Tester 03"
+   ],
+   "text": "MONDAY MORNING CREW\nTESTER 13\n1\nMondays attended\n5\nRanked sets delivered\n3.82\nOpportunity credit earned\n1.2 sets ahead\nOpportunity balance\n225\nRank-eligible minutes\n0\nCoach sets (unranked)\nPartners this season (5)\nAudit Monday · 2026-12-07\nAttended\n\n10:20–14:05 · 225 min attended\n\n163 min\nRanked play (completed)\n0 min\nPartial (interrupted)\n0 min\nCoach play\n62 min\nReady waiting\n0 min\nReserved waiting\n0 min\nVoluntary rest\n\nThese minutes add up to the time attended. Longest wait: 34 min (includes final wait before leaving).\n\nLost 6–1\nCourt 2 · 10:29 · with Tester 14 vs Tester 08 & Tester 15\nWon 7–6\nCourt 2 · 11:00 · with Tester 11 vs Tester 01 & Tester 14\nWon 3–6\nCourt 2 · 11:33 · with Tester 15 vs Tester 11 & Tester 17 New\nLost 7–5\nCourt 2 · 12:08 · with Tester 02 vs Tester 05 & Tester 06\nWon 6–1\nCourt 2 · 13:19 · with Tester 10 vs Tester 05 & Tester 03\nHome\nStandings\nPlayers\nMore",
+   "layout": {
+    "scrollW": 390,
+    "clientW": 390,
+    "tabbarTop": 604,
+    "visibleH": 664
+   }
+  },
+  "Tester 14": {
+   "kpis": {
+    "Mondays attended (top)": "1",
+    "Ranked sets delivered (top)": "4",
+    "Opportunity credit earned (top)": "3.82",
+    "Opportunity balance (top)": "0.2 sets ahead",
+    "Rank-eligible minutes (top)": "225",
+    "Coach sets (unranked) (top)": "0",
+    "Ranked play (completed)": "119 min",
+    "Partial (interrupted)": "53 min",
+    "Coach play": "0 min",
+    "Ready waiting": "53 min",
+    "Reserved waiting": "0 min",
+    "Voluntary rest": "0 min"
+   },
+   "results": [
+    "Lost 6–1 | Court 2 · 10:29 · with Tester 13 vs Tester 08 & Tester 15",
+    "Lost 7–6 | Court 2 · 11:00 · with Tester 01 vs Tester 11 & Tester 13",
+    "Lost 6–3 | Court 4 · 11:33 · with Tester 08 vs Tester 04 & Tester 01",
+    "Lost 4–6 | Court 4 · 11:59 · with Tester 04 vs Tester 01 & Tester 08",
+    "Interrupted — no result | Court 1 · 13:07 · with Tester 09 vs Tester 07 & Tester 11"
+   ],
+   "text": "MONDAY MORNING CREW\nTESTER 14\n1\nMondays attended\n4\nRanked sets delivered\n3.82\nOpportunity credit earned\n0.2 sets ahead\nOpportunity balance\n225\nRank-eligible minutes\n0\nCoach sets (unranked)\nPartners this season (5)\nAudit Monday · 2026-12-07\nAttended\n\n10:20–14:05 · 225 min attended\n\n119 min\nRanked play (completed)\n53 min\nPartial (interrupted)\n0 min\nCoach play\n53 min\nReady waiting\n0 min\nReserved waiting\n0 min\nVoluntary rest\n\nThese minutes add up to the time attended. Longest wait: 39 min (includes final wait before leaving).\n\nLost 6–1\nCourt 2 · 10:29 · with Tester 13 vs Tester 08 & Tester 15\nLost 7–6\nCourt 2 · 11:00 · with Tester 01 vs Tester 11 & Tester 13\nLost 6–3\nCourt 4 · 11:33 · with Tester 08 vs Tester 04 & Tester 01\nLost 4–6\nCourt 4 · 11:59 · with Tester 04 vs Tester 01 & Tester 08\nInterrupted — no result\nCourt 1 · 13:07 · with Tester 09 vs Tester 07 & Tester 11\nHome\nStandings\nPlayers\nMore",
+   "layout": {
+    "scrollW": 390,
+    "clientW": 390,
+    "tabbarTop": 604,
+    "visibleH": 664
+   }
+  },
+  "Tester 15": {
+   "kpis": {
+    "Mondays attended (top)": "1",
+    "Ranked sets delivered (top)": "3",
+    "Opportunity credit earned (top)": "2.58",
+    "Opportunity balance (top)": "0.4 sets ahead",
+    "Rank-eligible minutes (top)": "132",
+    "Coach sets (unranked) (top)": "0",
+    "Ranked play (completed)": "94 min",
+    "Partial (interrupted)": "0 min",
+    "Coach play": "0 min",
+    "Ready waiting": "38 min",
+    "Reserved waiting": "0 min",
+    "Voluntary rest": "0 min"
+   },
+   "results": [
+    "Won 6–1 | Court 2 · 10:29 · with Tester 08 vs Tester 13 & Tester 14",
+    "Won 0–6 | Court 4 · 11:05 · with Tester 17 New vs Tester 04 & Tester 08",
+    "Won 3–6 | Court 2 · 11:33 · with Tester 13 vs Tester 11 & Tester 17 New"
+   ],
+   "text": "MONDAY MORNING CREW\nTESTER 15\n1\nMondays attended\n3\nRanked sets delivered\n2.58\nOpportunity credit earned\n0.4 sets ahead\nOpportunity balance\n132\nRank-eligible minutes\n0\nCoach sets (unranked)\nPartners this season (3)\nAudit Monday · 2026-12-07\nAttended\n\n10:24–12:36 · 132 min attended\n\n94 min\nRanked play (completed)\n0 min\nPartial (interrupted)\n0 min\nCoach play\n38 min\nReady waiting\n0 min\nReserved waiting\n0 min\nVoluntary rest\n\nThese minutes add up to the time attended. Longest wait: 28 min (includes final wait before leaving).\n\nWon 6–1\nCourt 2 · 10:29 · with Tester 08 vs Tester 13 & Tester 14\nWon 0–6\nCourt 4 · 11:05 · with Tester 17 New vs Tester 04 & Tester 08\nWon 3–6\nCourt 2 · 11:33 · with Tester 13 vs Tester 11 & Tester 17 New\nHome\nStandings\nPlayers\nMore",
+   "layout": {
+    "scrollW": 390,
+    "clientW": 390,
+    "tabbarTop": 604,
+    "visibleH": 664
+   }
+  },
+  "Tester 16": {
+   "kpis": {
+    "Mondays attended (top)": "1",
+    "Ranked sets delivered (top)": "4",
+    "Opportunity credit earned (top)": "3.60",
+    "Opportunity balance (top)": "0.4 sets ahead",
+    "Rank-eligible minutes (top)": "214",
+    "Coach sets (unranked) (top)": "0",
+    "Ranked play (completed)": "111 min",
+    "Partial (interrupted)": "5 min",
+    "Coach play": "0 min",
+    "Ready waiting": "95 min",
+    "Reserved waiting": "3 min",
+    "Voluntary rest": "0 min"
+   },
+   "results": [
+    "Lost 6–7 | Court 4 · 10:31 · with Tester 04 vs Tester 11 & Tester 01",
+    "Won 6–4 | Court 3 · 10:58 · with Tester 02 vs Tester 12 & Tester 06",
+    "Won 6–2 | Court 3 · 11:25 · with Tester 05 vs Tester 02 & Tester 06",
+    "Interrupted — no result | Court 3 · 11:55 · with Tester 06 vs Tester 05 & Tester 02",
+    "Won 6–3 | Court 1 · 12:36 · with Tester 10 vs Tester 04 & Tester 17 New",
+    "Participant corrected: Tester 12 → Tester 16: Players swapped at the court | Mon, 7 Dec 2026 11:22"
+   ],
+   "text": "MONDAY MORNING CREW\nTESTER 16\n1\nMondays attended\n4\nRanked sets delivered\n3.60\nOpportunity credit earned\n0.4 sets ahead\nOpportunity balance\n214\nRank-eligible minutes\n0\nCoach sets (unranked)\nPartners this season (5)\nAudit Monday · 2026-12-07\nAttended\n\n10:31–14:05 · 214 min attended\n\n111 min\nRanked play (completed)\n5 min\nPartial (interrupted)\n0 min\nCoach play\n95 min\nReady waiting\n3 min\nReserved waiting\n0 min\nVoluntary rest\n\nThese minutes add up to the time attended. Longest wait: 58 min (includes final wait before leaving).\n\nLost 6–7\nCourt 4 · 10:31 · with Tester 04 vs Tester 11 & Tester 01\nWon 6–4\nCourt 3 · 10:58 · with Tester 02 vs Tester 12 & Tester 06\nWon 6–2\nCourt 3 · 11:25 · with Tester 05 vs Tester 02 & Tester 06\nInterrupted — no result\nCourt 3 · 11:55 · with Tester 06 vs Tester 05 & Tester 02\nWon 6–3\nCourt 1 · 12:36 · with Tester 10 vs Tester 04 & Tester 17 New\nCorrections affecting this player\nParticipant corrected: Tester 12 → Tester 16: Players swapped at the court\nMon, 7 Dec 2026 11:22\nHome\nStandings\nPlayers\nMore",
+   "layout": {
+    "scrollW": 607,
+    "clientW": 390,
+    "tabbarTop": 974,
+    "visibleH": 664
+   }
+  },
+  "Tester 17 New": {
+   "kpis": {
+    "Mondays attended (top)": "1",
+    "Ranked sets delivered (top)": "3",
+    "Opportunity credit earned (top)": "2.99",
+    "Opportunity balance (top)": "level",
+    "Rank-eligible minutes (top)": "180",
+    "Coach sets (unranked) (top)": "0",
+    "Ranked play (completed)": "93 min",
+    "Partial (interrupted)": "0 min",
+    "Coach play": "0 min",
+    "Ready waiting": "87 min",
+    "Reserved waiting": "0 min",
+    "Voluntary rest": "0 min"
+   },
+   "results": [
+    "Won 0–6 | Court 4 · 11:05 · with Tester 15 vs Tester 04 & Tester 08",
+    "Lost 3–6 | Court 2 · 11:33 · with Tester 11 vs Tester 15 & Tester 13",
+    "Lost 6–3 | Court 1 · 12:36 · with Tester 04 vs Tester 10 & Tester 16"
+   ],
+   "text": "MONDAY MORNING CREW\nTESTER 17 NEW\n1\nMondays attended\n3\nRanked sets delivered\n2.99\nOpportunity credit earned\nlevel\nOpportunity balance\n180\nRank-eligible minutes\n0\nCoach sets (unranked)\nPartners this season (3)\nAudit Monday · 2026-12-07\nAttended\n\n11:05–14:05 · 180 min attended\n\n93 min\nRanked play (completed)\n0 min\nPartial (interrupted)\n0 min\nCoach play\n87 min\nReady waiting\n0 min\nReserved waiting\n0 min\nVoluntary rest\n\nThese minutes add up to the time attended. Longest wait: 58 min (includes final wait before leaving).\n\nWon 0–6\nCourt 4 · 11:05 · with Tester 15 vs Tester 04 & Tester 08\nLost 3–6\nCourt 2 · 11:33 · with Tester 11 vs Tester 15 & Tester 13\nLost 6–3\nCourt 1 · 12:36 · with Tester 04 vs Tester 10 & Tester 16\nHome\nStandings\nPlayers\nMore",
+   "layout": {
+    "scrollW": 390,
+    "clientW": 390,
+    "tabbarTop": 604,
+    "visibleH": 664
+   }
+  }
+ },
+ "review": "MONDAY MORNING CREW\nFAIRNESS & PILOT REVIEW\n\nDescriptive pilot measurements from recorded history. No universal pass/fail threshold has been established; reference values are comparisons, not promises.\n\n19\nCompleted ranked sets\n18\nCounted results (numbers add up)\n0\nCoach sets (unranked)\n3\nInterrupted starts\n6.8%\nRepeat partnerships (3/44)\n0.0%\nSame-result groups (all 22 starts)\n—\nSame-result, eligible starts (0)\n0.071\nGini, sets per eligible hour (n=17)\n5 min / 34 min\nWait P50 / P90 (pooled, 106 spells)\n58 min\nLongest wait (incl. terminal)\nPer Monday\nSession\tAttended\tRanked sets\tValidated\tCoach\tInterrupted (min lost)\tOverruns\tExpired holds\tCohort gap (n)\tWait P90\nAudit Monday\t17\t19\t18\t0\t3 (94)\t0\t0\t— (0)\t34 min\n\nSeason-long strict cohort: 0 players (unavailable: fewer than two).\n\nForecast vs actual\nSession\tPre-session forecast (5–95%)\tActual\tError\tIn range?\nAudit Monday\t12–17 (mean 14.5)\t19\t-4.5\tNo\n\nObserved coverage of forecast ranges is reported separately from Monte Carlo error. With four Mondays it is anecdotal.\n\nReturn attendance\n\nPlayers attending one Monday who also attended the next. Descriptive only; not a ranking input.\n\nOpportunity balances\nPlayer\tBalance\tDelivered\tCredit\tEligible h\nTester 07\t0.3 sets behind\t4\t4.27\t4.2\nTester 09\t0.3 sets behind\t4\t4.27\t4.2\nTester 17 New\tlevel\t3\t2.99\t3.0\nTester 12\t0.2 sets ahead\t2\t1.82\t1.7\nTester 14\t0.2 sets ahead\t4\t3.82\t3.8\nTester 16\t0.4 sets ahead\t4\t3.60\t3.6\nTester 10\t0.4 sets ahead\t4\t3.60\t3.7\nTester 15\t0.4 sets ahead\t3\t2.58\t2.2\nTester 02\t0.7 sets ahead\t5\t4.27\t4.2\nTester 03\t0.7 sets ahead\t5\t4.27\t4.2\nTester 05\t0.7 sets ahead\t5\t4.27\t4.2\nTester 06\t0.7 sets ahead\t5\t4.27\t4.2\nTester 11\t0.7 sets ahead\t5\t4.27\t4.2\nTester 13\t1.2 sets ahead\t5\t3.82\t3.8\nTester 01\t1.7 sets ahead\t6\t4.27\t4.3\nTester 04\t1.7 sets ahead\t6\t4.27\t4.2\nTester 08\t1.7 sets ahead\t6\t4.27\t4.2\nSet durations and calibration\n\n19 completed full sets recorded, mean 29.8 min.\n\nOnly 19 completed sets recorded; keep the stated prior duration model until more venue data exists.\n\nDefinitions\nHome\nStandings\nPlayers\nMore",
+ "history": "MONDAY MORNING CREW\nHISTORY AND CORRECTIONS\nMake a correction\n\nOriginals are kept. Corrections change the accounting of what actually happened, never who actually played (except an explicit participation correction). Preview the impact before committing.\n\nSession\nAudit Monday (closed)\n\nFinished\n\nClosed sessions are read-only. Reopen with a reason to correct them; the reopening is audited.\nReopen for corrections\nExport\nEvents CSV\nMatches CSV\nPlayers CSV\nPilot metrics JSON\nV2 rating check JSON (no ratings)\nTimeline (121 entries)\nSession closed: Corrections complete\nAudit Monday · happened 14:05 · #121\nResult voided: audit: this set was not finished, score entered by mistake\nAudit Monday · happened 14:05 · #120\nResult corrected to 6–4: audit: winner was the other pair\nAudit Monday · happened 14:05 · #119\nSession reopened for corrections: audit: wrong winner found after closing\nAudit Monday · happened 14:05 · #118\nSession closed\nAudit Monday · happened 14:05 · #117\nMatch interrupted: Stopped at the booking boundary\nAudit Monday · happened 14:00 · entered Mon, 7 Dec 2026 14:01 (late entry) · #116\nFull set completed (Court 2): 6–1\nAudit Monday · happened 13:46 · #115\nMatch started on Court 2\nAudit Monday · happened 13:19 · #114\nRanked set reserved on Court 2: Tester 10 & Tester 13 vs Tester 05 & Tester 03\nAudit Monday · happened 13:19 · #113\nFull set completed (Court 2): 4–6\nAudit Monday · happened 13:19 · #112\nMatch started on Court 1\nAudit Monday · happened 13:07 · #111\nRanked set reserved on Court 1: Tester 09 & Tester 14 vs Tester 07 & Tester 11\nAudit Monday · happened 13:07 · #110\nFull set completed (Court 1): 6–3\nAudit Monday · happened 13:07 · #109\nMatch started on Court 2\nAudit Monday · happened 12:51 · #108\nRanked set reserved on Court 2: Tester 02 & Tester 01 vs Tester 08 & Tester 06\nAudit Monday · happened 12:51 · #107\nFull set completed (Court 2): 7–5\nAudit Monday · happened 12:45 · entered Mon, 7 Dec 2026 12:51 (late entry) · #106\nMatch started on Court 1\nAudit Monday · happened 12:36 · #105\nRanked set reserved on Court 1: Tester 10 & Tester 16 vs Tester 04 & Tester 17 New\nAudit Monday · happened 12:36 · #104\nFull set completed (Court 1): 1–6\nAudit Monday · happened 12:36 · #103\nTester 15 left\nAudit Monday · happened 12:36 · #102\nFull set completed (Court 4): 4–6\nAudit Monday · happened 12:28 · #101\nMatch started on Court 1\nAudit Monday · happened 12:13 · #100\nRanked set reserved on Court 1: Tester 09 & Tester 11 vs Tester 07 & Tester 03\nAudit Monday · happened 12:13 · #99\nFull set completed (Court 1): 6–4\nAudit Monday · happened 12:13 · #98\nMatch started on Court 2\nAudit Monday · happened 12:08 · #97\nRanked set reserved on Court 2: Tester 05 & Tester 06 vs Tester 02 & Tester 13\nAudit Monday · happened 12:08 · #96\nFull set completed (Court 2): 3–6\nAudit Monday · happened 12:08 · #95\nMatch interrupted: Stopped at the booking boundary\nAudit Monday · happened 12:00 · #94\nCourt 3 withdrawn: Venue needs the court (audit)\nAudit Monday · happened 12:00 · #93\nMatch started on Court 4\nAudit Monday · happened 11:59 · #92\nRanked set reserved on Court 4: Tester 04 & Tester 14 vs Tester 01 & Tester 08\nAudit Monday · happened 11:59 · #91\nFull set completed (Court 4): 6–3\nAudit Monday · happened 11:59 · #90\nResult recorded: 6–2\nAudit Monday · happened 11:58 · #89\nMatch started on Court 3\nAudit Monday · happened 11:55 · #88\nRanked set reserved on Court 3: Tester 16 & Tester 06 vs Tester 05 & Tester 02\nAudit Monday · happened 11:55 · #87\nFull set completed (Court 3): no score yet\nAudit Monday · happened 11:55 · #86\nResult corrected to 7–5: audit: second correction of the same set (after re-selecting)\nAudit Monday · happened 11:50 · #85\nResult corrected to 6–4: audit: wrong team recorded as winner\nAudit Monday · happened 11:50 · #84\nResult corrected to 6–4: audit: score was 6-4 not 6-3\nAudit Monday · happened 11:50 · #83\nMatch started on Court 1\nAudit Monday · happened 11:48 · #82\nRanked set reserved on Court 1: Tester 10 & Tester 03 vs Tester 09 & Tester 07\nAudit Monday · happened 11:48 · #81\nMatch interrupted: Player injury (audit)\nAudit Monday · happened 11:48 · #80\nMatch started on Court 2\nAudit Monday · happened 11:33 · #79\nRanked set reserved on Court 2: Tester 11 & Tester 17 New vs Tester 15 & Tester 13\nAudit Monday · happened 11:33 · #78\nMatch started on Court 4\nAudit Monday · happened 11:33 · #77\nRanked set reserved on Court 4: Tester 04 & Tester 01 vs Tester 08 & Tester 14\nAudit Monday · happened 11:33 · #76\nFull set completed (Court 4): 0–6\nAudit Monday · happened 11:33 · #75\nFull set completed (Court 2): 7–6\nAudit Monday · happened 11:33 · #74\nTester 12 left\nAudit Monday · happened 11:30 · #73\nMatch started on Court 3\nAudit Monday · happened 11:25 · #72\nParticipant corrected: Tester 12 → Tester 16: Players swapped at the court\nAudit Monday · happened 11:22 · #71\nRanked set reserved on Court 3: Tester 05 & Tester 12 vs Tester 02 & Tester 06\nAudit Monday · happened 11:22 · #70\nFull set completed (Court 3): 6–4\nAudit Monday · happened 11:22 · #69\nMatch started on Court 1\nAudit Monday · happened 11:12 · #68\nRanked set reserved on Court 1: Tester 10 & Tester 07 vs Tester 09 & Tester 03\nAudit Monday · happened 11:12 · #67\nFull set completed (Court 1): 2–6\nAudit Monday · happened 11:12 · #66\nTester 10 returned from rest\nAudit Monday · happened 11:10 · #65\nMatch started on Court 4\nAudit Monday · happened 11:05 · #64\nRanked set reserved on Court 4: Tester 04 & Tester 08 vs Tester 17 New & Tester 15\nAudit Monday · happened 11:05 · #63\nTester 17 New checked in\nAudit Monday · happened 11:05 · #62\nMatch started on Court 2\nAudit Monday · happened 11:00 · #61\nRanked set reserved on Court 2: Tester 11 & Tester 13 vs Tester 01 & Tester 14\nAudit Monday · happened 11:00 · #60\nFull set completed (Court 2): 6–1\nAudit Monday · happened 11:00 · #59\nMatch started on Court 3\nAudit Monday · happened 10:58 · #58\nRanked set reserved on Court 3: Tester 16 & Tester 02 vs Tester 12 & Tester 06 — override: Tester asked to play with a friend\nAudit Monday · happened 10:58 · #57\nFull set completed (Court 4): 6–7\nAudit Monday · happened 10:58 · #56\nMatch started on Court 1\nAudit Monday · happened 10:34 · #55\nRanked set reserved on Court 1: Tester 09 & Tester 05 vs Tester 07 & Tester 03\nAudit Monday · happened 10:34 · #54\nTester 10 started resting\nAudit Monday · happened 10:34 · #53\nFull set completed (Court 3): 4–6\nAudit Monday · happened 10:34 · #52\nFull set completed (Court 1): 6–3\nAudit Monday · happened 10:34 · #51\nMatch started on Court 4\nAudit Monday · happened 10:31 · #50\nRanked set reserved on Court 4: Tester 16 & Tester 04 vs Tester 11 & Tester 01\nAudit Monday · happened 10:31 · #49\nTester 16 checked in\nAudit Monday · happened 10:31 · #48\nMatch started on Court 2\nAudit Monday · happened 10:29 · #47\nRanked set reserved on Court 2: Tester 08 & Tester 15 vs Tester 13 & Tester 14\nAudit Monday · happened 10:29 · #46\nFull set completed (Court 2): 7–5\nAudit Monday · happened 10:29 · #45\nTester 15 checked in (plans to leave 12:30)\nAudit Monday · happened 10:24 · #44\nTester 14 checked in\nAudit Monday · happened 10:20 · #43\nTester 13 checked in\nAudit Monday · happened 10:20 · #42\nMatch started on Court 2\nAudit Monday · happened 10:00 · #41\nRanked set reserved on Court 2: Tester 04 & Tester 11 vs Tester 01 & Tester 08\nAudit Monday · happened 10:00 · #40\nMatch started on Court 3\nAudit Monday · happened 10:00 · #39\nRanked set reserved on Court 3: Tester 12 & Tester 03 vs Tester 07 & Tester 06\nAudit Monday · happened 10:00 · #38\nMatch started on Court 1\nAudit Monday · happened 10:00 · #37\nRanked set reserved on Court 1: Tester 10 & Tester 09 vs Tester 05 & Tester 02\nAudit Monday · happened 10:00 · #36\nTester 12 checked in\nAudit Monday · happened 09:50 · #35\nTester 11 checked in\nAudit Monday · happened 09:50 · #34\nTester 10 checked in\nAudit Monday · happened 09:50 · #33\nTester 09 checked in\nAudit Monday · happened 09:50 · #32\nTester 08 checked in\nAudit Monday · happened 09:50 · #31\nTester 07 checked in\nAudit Monday · happened 09:50 · #30\nTester 06 checked in\nAudit Monday · happened 09:50 · #29\nTester 05 checked in\nAudit Monday · happened 09:50 · #28\nTester 04 checked in\nAudit Monday · happened 09:50 · #27\nTester 03 checked in\nAudit Monday · happened 09:50 · #26\nTester 02 checked in\nAudit Monday · happened 09:50 · #25\nTester 01 checked in\nAudit Monday · happened 09:50 · #24\nSession went live\nAudit Monday · happened 09:50 · #23\nCourt 4 windows: 10:30–13:00 confirmed (Updated from venue confirmation)\nAudit Monday · happened 09:30 · #22\nTester 14 RSVP: yes, arriving 10:20\nAudit Monday · happened 09:30 · #21\nTester 13 RSVP: yes, arriving 10:20\nAudit Monday · happened 09:30 · #20\nTester 14 RSVP: yes\nAudit Monday · happened 09:30 · #19\nTester 13 RSVP: yes\nAudit Monday · happened 09:30 · #18\nTester 12 RSVP: yes\nAudit Monday · happened 09:30 · #17\nTester 11 RSVP: yes\nAudit Monday · happened 09:30 · #16\nTester 10 RSVP: yes\nAudit Monday · happened 09:30 · #15\nTester 09 RSVP: yes\nAudit Monday · happened 09:30 · #14\nTester 08 RSVP: yes\nAudit Monday · happened 09:30 · #13\nTester 07 RSVP: yes\nAudit Monday · happened 09:30 · #12\nTester 06 RSVP: yes\nAudit Monday · happened 09:30 · #11\nTester 05 RSVP: yes\nAudit Monday · happened 09:30 · #10\nTester 04 RSVP: yes\nAudit Monday · happened 09:30 · #9\nTester 03 RSVP: yes\nAudit Monday · happened 09:30 · #8\nTester 02 RSVP: yes\nAudit Monday · happened 09:30 · #7\nTester 01 RSVP: yes\nAudit Monday · happened 09:30 · #6\nCourt 4 windows: 10:00–14:00 confirmed (Open for the whole session)\nAudit Monday · happened 09:30 · #5\nCourt 3 windows: 10:00–14:00 confirmed (Open for the whole session)\nAudit Monday · happened 09:30 · #4\nCourt 2 windows: 10:00–14:00 confirmed (Open for the whole session)\nAudit Monday · happened 09:30 · #3\nCourt 1 windows: 10:00–14:00 confirmed (Open for the whole session)\nAudit Monday · happened 09:30 · #2\nSession set for 10:00–14:00; boundary policy “interrupt” (confirmed)\nAudit Monday · happened 09:30 · #1\nHome\nStandings\nPlayers\nMore",
  "exports": {
   "Events CSV": "mmc-events.csv",
   "Matches CSV": "mmc-matches.csv",
@@ -1065,26 +1604,26 @@
    "at": "14:05",
    "supersedes": null,
    "champions": [
-    "Tester 04"
+    "Tester 10"
    ],
    "rows": [
-    "1 Tester 04 5",
-    "2 Tester 08 4",
-    "3 Tester 03 3",
-    "3 Tester 16 3",
-    "5 Tester 01 3",
-    "6 Tester 05 3",
-    "7 Tester 15 2",
-    "8 Tester 09 2",
-    "8 Tester 11 2",
-    "10 Tester 07 2",
-    "11 Tester 10 2",
-    "11 Tester 14 2",
-    "13 Tester 02 2",
-    "13 Tester 13 2",
-    "15 Tester 12 1",
-    "16 Tester 06 0",
-    "17 Tester 17 New 0"
+    "1 Tester 10 4",
+    "2 Tester 03 4",
+    "3 Tester 15 3",
+    "4 Tester 16 3",
+    "5 Tester 13 3",
+    "6 Tester 11 3",
+    "7 Tester 01 3",
+    "8 Tester 08 3",
+    "9 Tester 07 2",
+    "10 Tester 06 2",
+    "11 Tester 05 2",
+    "12 Tester 04 2",
+    "13 Tester 12 1",
+    "14 Tester 17 New 1",
+    "15 Tester 09 1",
+    "16 Tester 02 1",
+    "17 Tester 14 0"
    ]
   },
   {
@@ -1093,41 +1632,58 @@
    "at": "14:05",
    "supersedes": 1,
    "champions": [
-    "Tester 01"
+    "Tester 10"
    ],
    "rows": [
-    "1 Tester 01 4",
-    "2 Tester 08 4",
-    "3 Tester 03 3",
-    "4 Tester 04 3",
-    "5 Tester 14 3",
-    "6 Tester 05 3",
-    "7 Tester 16 2",
-    "8 Tester 15 2",
-    "9 Tester 07 2",
-    "10 Tester 09 2",
-    "10 Tester 11 2",
-    "12 Tester 10 2",
-    "13 Tester 13 2",
-    "14 Tester 12 1",
-    "15 Tester 02 1",
-    "16 Tester 06 0",
-    "17 Tester 17 New 0"
+    "1 Tester 10 4",
+    "2 Tester 01 4",
+    "3 Tester 15 3",
+    "4 Tester 16 3",
+    "5 Tester 03 3",
+    "6 Tester 11 3",
+    "7 Tester 13 3",
+    "8 Tester 02 2",
+    "9 Tester 05 2",
+    "10 Tester 08 2",
+    "11 Tester 04 2",
+    "12 Tester 12 1",
+    "13 Tester 07 1",
+    "13 Tester 17 New 1",
+    "15 Tester 09 1",
+    "16 Tester 06 1",
+    "17 Tester 14 0"
    ]
   }
  ],
  "texts": {
-  "home-after-close": "MONDAY MORNING CREW\nSEASON 1\nSEASON\nPilot season. Everything is recorded, but these results are kept apart from the official competition and from any future ratings.\n1\nSession\n19\nSets counted\n38\nVictories\nNo active session\n\nCreate a session to start. It will appear here, ready to set up.\n\nLeaders\n1\nTester 04\n5 wins from 6 sets\n2\nTester 08\n4 wins from 6 sets\n3\nTester 03\n3 wins from 4 sets\nSee full standings\nAll sessions\nAudit Monday\nMon, 7 Dec 2026 · 17 played, 19 sets\nPlan ahead\nAdd a session dateDelete a session\nHome\nStandings\nPlayers\nMore",
-  "standings-at-close": "MONDAY MORNING CREW\nSTANDINGS\nSession\nSeason\nThis month\nWin rate\nSESSION CHAMPION\nTester 04\n\nAudit Monday · 2026-12-07 · 19 sets counted. Published.\n\n1\nTester 04\n6 sets · 83.3% won · +2.0 games a set\n5\nvictories\n2\nTester 08\n6 sets · 66.7% won · +1.2 games a set\n4\nvictories\n3\nTester 03\n4 sets · 75.0% won · +2.0 games a set\n3\nvictories\n3\nTester 16\n4 sets · 75.0% won · +2.0 games a set\n3\nvictories\n5\nTester 01\n5 sets · 60.0% won · +0.8 games a set\n3\nvictories\n6\nTester 05\n6 sets · 50.0% won · +0.2 games a set\n3\nvictories\n7\nTester 15\n3 sets · 66.7% won · +0.7 games a set\n2\nvictories\n8\nTester 09\n4 sets · 50.0% won · +0.3 games a set\n2\nvictories\n8\nTester 11\n4 sets · 50.0% won · +0.3 games a set\n2\nvictories\n10\nTester 07\n4 sets · 50.0% won · −1.3 games a set\n2\nvictories\n11\nTester 10\n5 sets · 40.0% won · −0.6 games a set\n2\nvictories\n11\nTester 14\n5 sets · 40.0% won · −0.6 games a set\n2\nvictories\n13\nTester 02\n5 sets · 40.0% won · −0.8 games a set\n2\nvictories\n13\nTester 13\n5 sets · 40.0% won · −0.8 games a set\n2\nvictories\n15\nTester 12\n5 sets · 20.0% won · −1.0 games a set\n1\nvictory\n16\nTester 06\n2 sets · 0.0% won · −3.0 games a set\n0\nvictories\n17\nTester 17 New\n3 sets · 0.0% won · −4.7 games a set\n0\nvictories\nFull table\nRank\tPlayer\tWins\tLosses\tSets\tWin rate\tAdjusted rate\tSessions\tSets played\tMinutes\n1\tTester 04\t5\t1\t6\t83.3%\t70.0%\t1\t6\t174\n2\tTester 08\t4\t2\t6\t66.7%\t60.0%\t1\t6\t186\n3\tTester 03\t3\t1\t4\t75.0%\t62.5%\t1\t4\t116\n3\tTester 16\t3\t1\t4\t75.0%\t62.5%\t1\t4\t104\n5\tTester 01\t3\t2\t5\t60.0%\t55.6%\t1\t5\t144\n6\tTester 05\t3\t3\t6\t50.0%\t50.0%\t1\t6\t182\n7\tTester 15\t2\t1\t3\t66.7%\t57.1%\t1\t3\t85\n8\tTester 09\t2\t2\t4\t50.0%\t50.0%\t1\t4\t127\n8\tTester 11\t2\t2\t4\t50.0%\t50.0%\t1\t4\t127\n10\tTester 07\t2\t2\t4\t50.0%\t50.0%\t1\t4\t120\n11\tTester 10\t2\t3\t5\t40.0%\t44.4%\t1\t5\t147\n11\tTester 14\t2\t3\t5\t40.0%\t44.4%\t1\t5\t147\n13\tTester 02\t2\t3\t5\t40.0%\t44.4%\t1\t5\t144\n13\tTester 13\t2\t3\t5\t40.0%\t44.4%\t1\t5\t163\n15\tTester 12\t1\t4\t5\t20.0%\t33.3%\t1\t5\t151\n16\tTester 06\t0\t2\t2\t0.0%\t33.3%\t1\t2\t71\n17\tTester 17 New\t0\t3\t3\t0.0%\t28.6%\t1\t3\t78\n\nAdjusted rate = (wins + 2) ÷ (sets + 4). It steadies the win rate for players with few sets.\n\nHow the standings work\n\nYou get one victory for every set your team wins. Losing never takes a victory away, and the score line adds nothing extra.\n\nEvery session starts from zero and has its own champion: the player with the most victories that day. The season and month boards add sessions together.\n\nPlayers level on victories are ordered by win rate, then by average game difference per set. If they are still level they share the place, for example 1, 2, 2, 4.\n\nOnly full sets that were finished and had their score entered count. Sets that were stopped early, practice sets with the coach and cancelled matches do not.\n\nIf a score is corrected after a session is closed, that session's standings are published again as a revision. The earlier version is kept.\n\nCheck: 38 wins from 19 counted sets, two winners per set.\n\nHome\nStandings\nPlayers\nMore",
-  "standings-final": "MONDAY MORNING CREW\nSTANDINGS\nSession\nSeason\nThis month\nWin rate\nSESSION CHAMPION\nTester 01\n\nAudit Monday · 2026-12-07 · 18 sets counted. Published, revised 1 time after corrections.\n\n1\nTester 01\n5 sets · 80.0% won · +1.6 games a set\n4\nvictories\n2\nTester 08\n6 sets · 66.7% won · +1.2 games a set\n4\nvictories\n3\nTester 03\n4 sets · 75.0% won · +2.0 games a set\n3\nvictories\n4\nTester 04\n5 sets · 60.0% won · +0.6 games a set\n3\nvictories\n5\nTester 14\n5 sets · 60.0% won · +0.2 games a set\n3\nvictories\n6\nTester 05\n6 sets · 50.0% won · +0.2 games a set\n3\nvictories\n7\nTester 16\n3 sets · 66.7% won · +1.0 games a set\n2\nvictories\n8\nTester 15\n3 sets · 66.7% won · +0.7 games a set\n2\nvictories\n9\nTester 07\n3 sets · 66.7% won · 0.0 games a set\n2\nvictories\n10\nTester 09\n4 sets · 50.0% won · +0.3 games a set\n2\nvictories\n10\nTester 11\n4 sets · 50.0% won · +0.3 games a set\n2\nvictories\n12\nTester 10\n5 sets · 40.0% won · −0.6 games a set\n2\nvictories\n13\nTester 13\n5 sets · 40.0% won · −0.8 games a set\n2\nvictories\n14\nTester 12\n5 sets · 20.0% won · −1.0 games a set\n1\nvictory\n15\nTester 02\n5 sets · 20.0% won · −1.6 games a set\n1\nvictory\n16\nTester 06\n2 sets · 0.0% won · −3.0 games a set\n0\nvictories\n17\nTester 17 New\n2 sets · 0.0% won · −4.5 games a set\n0\nvictories\nFull table\nRank\tPlayer\tWins\tLosses\tSets\tWin rate\tAdjusted rate\tSessions\tSets played\tMinutes\n1\tTester 01\t4\t1\t5\t80.0%\t66.7%\t1\t5\t144\n2\tTester 08\t4\t2\t6\t66.7%\t60.0%\t1\t6\t186\n3\tTester 03\t3\t1\t4\t75.0%\t62.5%\t1\t4\t116\n4\tTester 04\t3\t2\t5\t60.0%\t55.6%\t1\t6\t174\n5\tTester 14\t3\t2\t5\t60.0%\t55.6%\t1\t5\t147\n6\tTester 05\t3\t3\t6\t50.0%\t50.0%\t1\t6\t182\n7\tTester 16\t2\t1\t3\t66.7%\t57.1%\t1\t4\t104\n8\tTester 15\t2\t1\t3\t66.7%\t57.1%\t1\t3\t85\n9\tTester 07\t2\t1\t3\t66.7%\t57.1%\t1\t4\t120\n10\tTester 09\t2\t2\t4\t50.0%\t50.0%\t1\t4\t127\n10\tTester 11\t2\t2\t4\t50.0%\t50.0%\t1\t4\t127\n12\tTester 10\t2\t3\t5\t40.0%\t44.4%\t1\t5\t147\n13\tTester 13\t2\t3\t5\t40.0%\t44.4%\t1\t5\t163\n14\tTester 12\t1\t4\t5\t20.0%\t33.3%\t1\t5\t151\n15\tTester 02\t1\t4\t5\t20.0%\t33.3%\t1\t5\t144\n16\tTester 06\t0\t2\t2\t0.0%\t33.3%\t1\t2\t71\n17\tTester 17 New\t0\t2\t2\t0.0%\t33.3%\t1\t3\t78\n\nAdjusted rate = (wins + 2) ÷ (sets + 4). It steadies the win rate for players with few sets.\n\nHow the standings work\n\nYou get one victory for every set your team wins. Losing never takes a victory away, and the score line adds nothing extra.\n\nEvery session starts from zero and has its own champion: the player with the most victories that day. The season and month boards add sessions together.\n\nPlayers level on victories are ordered by win rate, then by average game difference per set. If they are still level they share the place, for example 1, 2, 2, 4.\n\nOnly full sets that were finished and had their score entered count. Sets that were stopped early, practice sets with the coach and cancelled matches do not.\n\nIf a score is corrected after a session is closed, that session's standings are published again as a revision. The earlier version is kept.\n\nCheck: 36 wins from 18 counted sets, two winners per set. 1 played set(s) have no counted result.\n\nHome\nStandings\nPlayers\nMore",
-  "fairness-review": "MONDAY MORNING CREW\nFAIRNESS & PILOT REVIEW\n\nDescriptive pilot measurements from recorded history. No universal pass/fail threshold has been established; reference values are comparisons, not promises.\n\n19\nCompleted ranked sets\n18\nCounted results (numbers add up)\n0\nCoach sets (unranked)\n3\nInterrupted starts\n9.1%\nRepeat partnerships (4/44)\n0.0%\nSame-result groups (all 22 starts)\n—\nSame-result, eligible starts (0)\n0.078\nGini, sets per eligible hour (n=17)\n5 min / 32 min\nWait P50 / P90 (pooled, 106 spells)\n58 min\nLongest wait (incl. terminal)\nPer Monday\nSession\tAttended\tRanked sets\tValidated\tCoach\tInterrupted (min lost)\tOverruns\tExpired holds\tCohort gap (n)\tWait P90\nAudit Monday\t17\t19\t18\t0\t3 (97)\t0\t0\t— (0)\t32 min\n\nSeason-long strict cohort: 0 players (unavailable: fewer than two).\n\nForecast vs actual\nSession\tPre-session forecast (5–95%)\tActual\tError\tIn range?\nAudit Monday\t12–17 (mean 14.5)\t19\t-4.5\tNo\n\nObserved coverage of forecast ranges is reported separately from Monte Carlo error. With four Mondays it is anecdotal.\n\nReturn attendance\n\nPlayers attending one Monday who also attended the next. Descriptive only; not a ranking input.\n\nOpportunity balances\nPlayer\tBalance\tDelivered\tCredit\tEligible h\nTester 07\t0.3 sets behind\t4\t4.27\t4.2\nTester 09\t0.3 sets behind\t4\t4.27\t4.2\nTester 11\t0.3 sets behind\t4\t4.27\t4.2\nTester 17 New\tlevel\t3\t2.99\t3.0\nTester 06\t0.2 sets ahead\t2\t1.82\t1.7\nTester 16\t0.4 sets ahead\t4\t3.60\t3.6\nTester 03\t0.4 sets ahead\t4\t3.60\t3.7\nTester 15\t0.4 sets ahead\t3\t2.58\t2.2\nTester 01\t0.7 sets ahead\t5\t4.27\t4.2\nTester 02\t0.7 sets ahead\t5\t4.27\t4.2\nTester 10\t0.7 sets ahead\t5\t4.27\t4.2\nTester 12\t0.7 sets ahead\t5\t4.27\t4.2\nTester 13\t1.2 sets ahead\t5\t3.82\t3.8\nTester 14\t1.2 sets ahead\t5\t3.82\t3.8\nTester 04\t1.7 sets ahead\t6\t4.27\t4.2\nTester 05\t1.7 sets ahead\t6\t4.27\t4.2\nTester 08\t1.7 sets ahead\t6\t4.27\t4.2\nSet durations and calibration\n\n19 completed full sets recorded, mean 29.8 min.\n\nOnly 19 completed sets recorded; keep the stated prior duration model until more venue data exists.\n\nDefinitions\nHome\nStandings\nPlayers\nMore",
-  "history-final": "MONDAY MORNING CREW\nHISTORY AND CORRECTIONS\nMake a correction\n\nOriginals are kept. Corrections change the accounting of what actually happened, never who actually played (except an explicit participation correction). Preview the impact before committing.\n\nSession\nAudit Monday (closed)\n\nFinished\n\nClosed sessions are read-only. Reopen with a reason to correct them; the reopening is audited.\nReopen for corrections\nExport\nEvents CSV\nMatches CSV\nPlayers CSV\nPilot metrics JSON\nV2 rating check JSON (no ratings)\nTimeline (121 entries)\nSession closed: Corrections complete\nAudit Monday · happened 14:05 · #121\nResult voided: audit: this set was not finished, score entered by mistake\nAudit Monday · happened 14:05 · #120\nResult corrected to 6–4: audit: winner was the other pair\nAudit Monday · happened 14:05 · #119\nSession reopened for corrections: audit: wrong winner found after closing\nAudit Monday · happened 14:05 · #118\nSession closed\nAudit Monday · happened 14:05 · #117\nMatch interrupted: Stopped at the booking boundary\nAudit Monday · happened 14:00 · entered Mon, 7 Dec 2026 14:01 (late entry) · #116\nFull set completed (Court 2): 6–1\nAudit Monday · happened 13:46 · #115\nMatch started on Court 2\nAudit Monday · happened 13:19 · #114\nRanked set reserved on Court 2: Tester 03 & Tester 13 vs Tester 08 & Tester 05\nAudit Monday · happened 13:19 · #113\nFull set completed (Court 2): 4–6\nAudit Monday · happened 13:19 · #112\nMatch started on Court 1\nAudit Monday · happened 13:07 · #111\nRanked set reserved on Court 1: Tester 07 & Tester 12 vs Tester 16 & Tester 17 New\nAudit Monday · happened 13:07 · #110\nFull set completed (Court 1): 6–3\nAudit Monday · happened 13:07 · #109\nMatch started on Court 2\nAudit Monday · happened 12:51 · #108\nRanked set reserved on Court 2: Tester 01 & Tester 14 vs Tester 02 & Tester 04\nAudit Monday · happened 12:51 · #107\nFull set completed (Court 2): 7–5\nAudit Monday · happened 12:45 · entered Mon, 7 Dec 2026 12:51 (late entry) · #106\nMatch started on Court 1\nAudit Monday · happened 12:36 · #105\nRanked set reserved on Court 1: Tester 03 & Tester 10 vs Tester 11 & Tester 09\nAudit Monday · happened 12:36 · #104\nFull set completed (Court 1): 1–6\nAudit Monday · happened 12:36 · #103\nTester 15 left\nAudit Monday · happened 12:36 · #102\nFull set completed (Court 4): 4–6\nAudit Monday · happened 12:29 · #101\nMatch started on Court 1\nAudit Monday · happened 12:13 · #100\nRanked set reserved on Court 1: Tester 07 & Tester 17 New vs Tester 04 & Tester 16\nAudit Monday · happened 12:13 · #99\nFull set completed (Court 1): 6–4\nAudit Monday · happened 12:13 · #98\nMatch started on Court 2\nAudit Monday · happened 12:08 · #97\nRanked set reserved on Court 2: Tester 08 & Tester 12 vs Tester 13 & Tester 05\nAudit Monday · happened 12:08 · #96\nFull set completed (Court 2): 3–6\nAudit Monday · happened 12:08 · #95\nMatch started on Court 4\nAudit Monday · happened 12:00 · #94\nRanked set reserved on Court 4: Tester 01 & Tester 10 vs Tester 02 & Tester 14\nAudit Monday · happened 12:00 · #93\nMatch interrupted: Stopped at the booking boundary\nAudit Monday · happened 12:00 · #92\nCourt 3 withdrawn: Venue needs the court (audit)\nAudit Monday · happened 12:00 · #91\nFull set completed (Court 4): 6–3\nAudit Monday · happened 11:59 · #90\nResult recorded: 6–2\nAudit Monday · happened 11:55 · #89\nMatch started on Court 3\nAudit Monday · happened 11:52 · #88\nRanked set reserved on Court 3: Tester 01 & Tester 02 vs Tester 10 & Tester 16\nAudit Monday · happened 11:52 · #87\nFull set completed (Court 3): no score yet\nAudit Monday · happened 11:52 · #86\nResult corrected to 7–5: audit: second correction of the same set (after re-selecting)\nAudit Monday · happened 11:50 · #85\nResult corrected to 6–4: audit: wrong team recorded as winner\nAudit Monday · happened 11:50 · #84\nResult corrected to 6–4: audit: score was 6-4 not 6-3\nAudit Monday · happened 11:50 · #83\nMatch started on Court 1\nAudit Monday · happened 11:48 · #82\nRanked set reserved on Court 1: Tester 07 & Tester 09 vs Tester 03 & Tester 11\nAudit Monday · happened 11:48 · #81\nMatch interrupted: Player injury (audit)\nAudit Monday · happened 11:48 · #80\nMatch started on Court 2\nAudit Monday · happened 11:33 · #79\nRanked set reserved on Court 2: Tester 08 & Tester 13 vs Tester 04 & Tester 05\nAudit Monday · happened 11:33 · #78\nMatch started on Court 4\nAudit Monday · happened 11:33 · #77\nRanked set reserved on Court 4: Tester 15 & Tester 14 vs Tester 12 & Tester 17 New\nAudit Monday · happened 11:33 · #76\nFull set completed (Court 4): 0–6\nAudit Monday · happened 11:33 · #75\nFull set completed (Court 2): 7–6\nAudit Monday · happened 11:33 · #74\nTester 06 left\nAudit Monday · happened 11:30 · #73\nMatch started on Court 3\nAudit Monday · happened 11:22 · #72\nParticipant corrected: Tester 06 → Tester 16: Players swapped at the court\nAudit Monday · happened 11:22 · #71\nRanked set reserved on Court 3: Tester 01 & Tester 06 vs Tester 02 & Tester 10\nAudit Monday · happened 11:22 · #70\nFull set completed (Court 3): 6–4\nAudit Monday · happened 11:22 · #69\nMatch started on Court 1\nAudit Monday · happened 11:12 · #68\nRanked set reserved on Court 1: Tester 07 & Tester 11 vs Tester 03 & Tester 09\nAudit Monday · happened 11:12 · #67\nFull set completed (Court 1): 2–6\nAudit Monday · happened 11:12 · #66\nTester 03 returned from rest\nAudit Monday · happened 11:10 · #65\nMatch started on Court 4\nAudit Monday · happened 11:05 · #64\nRanked set reserved on Court 4: Tester 15 & Tester 17 New vs Tester 08 & Tester 05\nAudit Monday · happened 11:05 · #63\nTester 17 New checked in\nAudit Monday · happened 11:05 · #62\nMatch started on Court 2\nAudit Monday · happened 11:00 · #61\nRanked set reserved on Court 2: Tester 13 & Tester 04 vs Tester 14 & Tester 12\nAudit Monday · happened 11:00 · #60\nFull set completed (Court 2): 6–1\nAudit Monday · happened 11:00 · #59\nMatch started on Court 3\nAudit Monday · happened 10:58 · #58\nRanked set reserved on Court 3: Tester 01 & Tester 10 vs Tester 02 & Tester 16 — override: Tester asked to play with a friend\nAudit Monday · happened 10:58 · #57\nFull set completed (Court 4): 6–7\nAudit Monday · happened 10:58 · #56\nMatch started on Court 1\nAudit Monday · happened 10:34 · #55\nRanked set reserved on Court 1: Tester 07 & Tester 06 vs Tester 11 & Tester 09\nAudit Monday · happened 10:34 · #54\nTester 03 started resting\nAudit Monday · happened 10:34 · #53\nFull set completed (Court 3): 6–3\nAudit Monday · happened 10:34 · #52\nFull set completed (Court 1): 4–6\nAudit Monday · happened 10:34 · #51\nMatch started on Court 4\nAudit Monday · happened 10:31 · #50\nRanked set reserved on Court 4: Tester 04 & Tester 12 vs Tester 05 & Tester 16\nAudit Monday · happened 10:31 · #49\nTester 16 checked in\nAudit Monday · happened 10:31 · #48\nMatch started on Court 2\nAudit Monday · happened 10:29 · #47\nRanked set reserved on Court 2: Tester 15 & Tester 08 vs Tester 13 & Tester 14\nAudit Monday · happened 10:29 · #46\nFull set completed (Court 2): 7–5\nAudit Monday · happened 10:29 · #45\nTester 15 checked in (plans to leave 12:30)\nAudit Monday · happened 10:24 · #44\nTester 14 checked in\nAudit Monday · happened 10:20 · #43\nTester 13 checked in\nAudit Monday · happened 10:20 · #42\nMatch started on Court 2\nAudit Monday · happened 10:00 · #41\nRanked set reserved on Court 2: Tester 08 & Tester 04 vs Tester 12 & Tester 05\nAudit Monday · happened 10:00 · #40\nMatch started on Court 1\nAudit Monday · happened 10:00 · #39\nRanked set reserved on Court 1: Tester 03 & Tester 11 vs Tester 02 & Tester 09\nAudit Monday · happened 10:00 · #38\nMatch started on Court 3\nAudit Monday · happened 10:00 · #37\nRanked set reserved on Court 3: Tester 07 & Tester 01 vs Tester 06 & Tester 10\nAudit Monday · happened 10:00 · #36\nTester 12 checked in\nAudit Monday · happened 09:50 · #35\nTester 11 checked in\nAudit Monday · happened 09:50 · #34\nTester 10 checked in\nAudit Monday · happened 09:50 · #33\nTester 09 checked in\nAudit Monday · happened 09:50 · #32\nTester 08 checked in\nAudit Monday · happened 09:50 · #31\nTester 07 checked in\nAudit Monday · happened 09:50 · #30\nTester 06 checked in\nAudit Monday · happened 09:50 · #29\nTester 05 checked in\nAudit Monday · happened 09:50 · #28\nTester 04 checked in\nAudit Monday · happened 09:50 · #27\nTester 03 checked in\nAudit Monday · happened 09:50 · #26\nTester 02 checked in\nAudit Monday · happened 09:50 · #25\nTester 01 checked in\nAudit Monday · happened 09:50 · #24\nSession went live\nAudit Monday · happened 09:50 · #23\nCourt 4 windows: 10:30–13:00 confirmed (Updated from venue confirmation)\nAudit Monday · happened 09:30 · #22\nTester 14 RSVP: yes, arriving 10:20\nAudit Monday · happened 09:30 · #21\nTester 13 RSVP: yes, arriving 10:20\nAudit Monday · happened 09:30 · #20\nTester 14 RSVP: yes\nAudit Monday · happened 09:30 · #19\nTester 13 RSVP: yes\nAudit Monday · happened 09:30 · #18\nTester 12 RSVP: yes\nAudit Monday · happened 09:30 · #17\nTester 11 RSVP: yes\nAudit Monday · happened 09:30 · #16\nTester 10 RSVP: yes\nAudit Monday · happened 09:30 · #15\nTester 09 RSVP: yes\nAudit Monday · happened 09:30 · #14\nTester 08 RSVP: yes\nAudit Monday · happened 09:30 · #13\nTester 07 RSVP: yes\nAudit Monday · happened 09:30 · #12\nTester 06 RSVP: yes\nAudit Monday · happened 09:30 · #11\nTester 05 RSVP: yes\nAudit Monday · happened 09:30 · #10\nTester 04 RSVP: yes\nAudit Monday · happened 09:30 · #9\nTester 03 RSVP: yes\nAudit Monday · happened 09:30 · #8\nTester 02 RSVP: yes\nAudit Monday · happened 09:30 · #7\nTester 01 RSVP: yes\nAudit Monday · happened 09:30 · #6\nCourt 4 windows: 10:00–14:00 confirmed (Open for the whole session)\nAudit Monday · happened 09:30 · #5\nCourt 3 windows: 10:00–14:00 confirmed (Open for the whole session)\nAudit Monday · happened 09:30 · #4\nCourt 2 windows: 10:00–14:00 confirmed (Open for the whole session)\nAudit Monday · happened 09:30 · #3\nCourt 1 windows: 10:00–14:00 confirmed (Open for the whole session)\nAudit Monday · happened 09:30 · #2\nSession set for 10:00–14:00; boundary policy “interrupt” (confirmed)\nAudit Monday · happened 09:30 · #1\nHome\nStandings\nPlayers\nMore",
-  "player-view-after-close": "MONDAY MORNING CREW\nSEASON 1\nView only\nHome\nRankings\nPlayers\nNO SESSION PLANNED\n\nThe next session will appear here when the organizer plans it.\n\nLAST SESSION · AUDIT MONDAY\nChampion: Tester 01\n1\nTester 01\n5 sets · 80% won\n4\n2\nTester 08\n6 sets · 67% won\n4\n3\nTester 03\n4 sets · 75% won\n3\n4\nTester 04\n5 sets · 60% won\n3\n5\nTester 14\n5 sets · 60% won\n3\n\nUpdated 14:05\n\nOpen TV screen\nBack to organizer screens",
-  "player-view-tab-Home": "MONDAY MORNING CREW\nSEASON 1\nView only\nHome\nRankings\nPlayers\nNO SESSION PLANNED\n\nThe next session will appear here when the organizer plans it.\n\nLAST SESSION · AUDIT MONDAY\nChampion: Tester 01\n1\nTester 01\n5 sets · 80% won\n4\n2\nTester 08\n6 sets · 67% won\n4\n3\nTester 03\n4 sets · 75% won\n3\n4\nTester 04\n5 sets · 60% won\n3\n5\nTester 14\n5 sets · 60% won\n3\n\nUpdated 14:05\n\nOpen TV screen\nBack to organizer screens",
-  "player-view-tab-Rankings": "MONDAY MORNING CREW\nSEASON 1\nView only\nHome\nRankings\nPlayers\nVictories\nWin rate\nSEASON 1 · 18 SETS\n1\nTester 01\n5 sets · 80% won\n4\n2\nTester 08\n6 sets · 67% won\n4\n3\nTester 03\n4 sets · 75% won\n3\n4\nTester 04\n5 sets · 60% won\n3\n5\nTester 14\n5 sets · 60% won\n3\n6\nTester 05\n6 sets · 50% won\n3\n7\nTester 16\n3 sets · 67% won\n2\n8\nTester 15\n3 sets · 67% won\n2\n9\nTester 07\n3 sets · 67% won\n2\n10\nTester 09\n4 sets · 50% won\n2\n10\nTester 11\n4 sets · 50% won\n2\n12\nTester 10\n5 sets · 40% won\n2\n13\nTester 13\n5 sets · 40% won\n2\n14\nTester 12\n5 sets · 20% won\n1\n15\nTester 02\n5 sets · 20% won\n1\n16\nTester 06\n2 sets · 0% won\n0\n17\nTester 17 New\n2 sets · 0% won\n0\n\nOne point for every set you win. Order: victories, then win rate, then average game difference. Equal on all three share a place.\n\nSkill ratings are not published yet. When they launch, everyone starts at 1.00.\n\nUpdated 14:05\n\nOpen TV screen\nBack to organizer screens",
-  "player-view-tab-Players": "MONDAY MORNING CREW\nSEASON 1\nView only\nHome\nRankings\nPlayers\nTester 01\n4 victories in 5 sets\nTester 02\n1 victory in 5 sets\nTester 03\n3 victories in 4 sets\nTester 04\n3 victories in 5 sets\nTester 05\n3 victories in 6 sets\nTester 06\n0 victories in 2 sets\nTester 07\n2 victories in 3 sets\nTester 08\n4 victories in 6 sets\nTester 09\n2 victories in 4 sets\nTester 10\n2 victories in 5 sets\nTester 11\n2 victories in 4 sets\nTester 12\n1 victory in 5 sets\nTester 13\n2 victories in 5 sets\nTester 14\n3 victories in 5 sets\nTester 15\n2 victories in 3 sets\nTester 16\n2 victories in 3 sets\nTester 17 New\n0 victories in 2 sets\n\nUpdated 14:05\n\nOpen TV screen\nBack to organizer screens",
-  "player-view-player-page": "MONDAY MORNING CREW\nSEASON 1\nView only\nHome\nRankings\nPlayers\nAll players\nPLACE 1 THIS SEASON\nTester 01\n4\nVictories\n5\nSets\n80%\nWin rate\n1\nSessions\n152\nMinutes on court\nLAST FIVE SETS\n\nWon\nWon\nWon\nLost\nWon\n\nPARTNERS\nTester 10\n2 sets together\n1 win\nTester 07\n1 set together\n1 win\nTester 14\n1 set together\n1 win\nTester 16\n1 set together\n1 win\n\nSkill ratings are not published yet. When they launch, everyone starts at 1.00.\n\nUpdated 14:05\n\nOpen TV screen\nBack to organizer screens",
-  "tv-after-close": "MONDAY MORNING CREW\nSEASON 1\n14:05\nNO SESSION IS LIVE\n\nThe next session will appear here when it is planned.\n\nCHAMPION · AUDIT MONDAY\nTester 01\nLAST SESSION · AUDIT MONDAY\n1\nTester 01\n5 sets · 80% won\n4\n2\nTester 08\n6 sets · 67% won\n4\n3\nTester 03\n4 sets · 75% won\n3\n4\nTester 04\n5 sets · 60% won\n3\n5\nTester 14\n5 sets · 60% won\n3\n6\nTester 05\n6 sets · 50% won\n3\n7\nTester 16\n3 sets · 67% won\n2\n8\nTester 15\n3 sets · 67% won\n2\nUpdated 14:05 · one point for every set won\nLeave TV screen",
+  "home-after-close": "MONDAY MORNING CREW\nSEASON 1\nSEASON\nPilot season. Everything is recorded, but these results are kept apart from the official competition and from any future ratings.\n1\nSession\n19\nSets counted\n38\nVictories\nNo active session\n\nCreate a session to start. It will appear here, ready to set up.\n\nLeaders\n1\nTester 10\n4 wins from 4 sets\n2\nTester 03\n4 wins from 5 sets\n3\nTester 15\n3 wins from 3 sets\nSee full standings\nAll sessions\nAudit Monday\nMon, 7 Dec 2026 · 17 played, 19 sets\nPlan ahead\nAdd a session dateDelete a session\nHome\nStandings\nPlayers\nMore",
+  "standings-at-close": "MONDAY MORNING CREW\nSTANDINGS\nSession\nSeason\nThis month\nWin rate\nSESSION CHAMPION\nTester 10\n\nAudit Monday · 2026-12-07 · 19 sets counted. Published.\n\n1\nTester 10\n4 sets · 100.0% won · +3.0 games a set\n4\nvictories\n2\nTester 03\n5 sets · 80.0% won · +1.6 games a set\n4\nvictories\n3\nTester 15\n3 sets · 100.0% won · +4.7 games a set\n3\nvictories\n4\nTester 16\n4 sets · 75.0% won · +2.0 games a set\n3\nvictories\n5\nTester 13\n5 sets · 60.0% won · +0.4 games a set\n3\nvictories\n6\nTester 11\n5 sets · 60.0% won · −0.8 games a set\n3\nvictories\n7\nTester 01\n6 sets · 50.0% won · +0.2 games a set\n3\nvictories\n8\nTester 08\n6 sets · 50.0% won · −0.3 games a set\n3\nvictories\n9\nTester 07\n4 sets · 50.0% won · +1.3 games a set\n2\nvictories\n10\nTester 06\n5 sets · 40.0% won · −0.8 games a set\n2\nvictories\n11\nTester 05\n5 sets · 40.0% won · −1.0 games a set\n2\nvictories\n12\nTester 04\n6 sets · 33.3% won · −1.2 games a set\n2\nvictories\n13\nTester 12\n2 sets · 50.0% won · 0.0 games a set\n1\nvictory\n14\nTester 17 New\n3 sets · 33.3% won · 0.0 games a set\n1\nvictory\n15\nTester 09\n4 sets · 25.0% won · −2.3 games a set\n1\nvictory\n16\nTester 02\n5 sets · 20.0% won · −1.6 games a set\n1\nvictory\n17\nTester 14\n4 sets · 0.0% won · −2.8 games a set\n0\nvictories\nFull table\nRank\tPlayer\tWins\tLosses\tSets\tWin rate\tAdjusted rate\tSessions\tSets played\tMinutes\n1\tTester 10\t4\t0\t4\t100.0%\t75.0%\t1\t4\t116\n2\tTester 03\t4\t1\t5\t80.0%\t66.7%\t1\t5\t147\n3\tTester 15\t3\t0\t3\t100.0%\t71.4%\t1\t3\t94\n4\tTester 16\t3\t1\t4\t75.0%\t62.5%\t1\t4\t111\n5\tTester 13\t3\t2\t5\t60.0%\t55.6%\t1\t5\t163\n6\tTester 11\t3\t2\t5\t60.0%\t55.6%\t1\t5\t146\n7\tTester 01\t3\t3\t6\t50.0%\t50.0%\t1\t6\t171\n8\tTester 08\t3\t3\t6\t50.0%\t50.0%\t1\t6\t170\n9\tTester 07\t2\t2\t4\t50.0%\t50.0%\t1\t4\t120\n10\tTester 06\t2\t3\t5\t40.0%\t44.4%\t1\t5\t152\n11\tTester 05\t2\t3\t5\t40.0%\t44.4%\t1\t5\t165\n12\tTester 04\t2\t4\t6\t33.3%\t40.0%\t1\t6\t168\n13\tTester 12\t1\t1\t2\t50.0%\t50.0%\t1\t2\t57\n14\tTester 17 New\t1\t2\t3\t33.3%\t42.9%\t1\t3\t93\n15\tTester 09\t1\t3\t4\t25.0%\t37.5%\t1\t4\t120\n16\tTester 02\t1\t4\t5\t20.0%\t33.3%\t1\t5\t152\n17\tTester 14\t0\t4\t4\t0.0%\t25.0%\t1\t4\t119\n\nAdjusted rate = (wins + 2) ÷ (sets + 4). It steadies the win rate for players with few sets.\n\nHow the standings work\n\nYou get one victory for every set your team wins. Losing never takes a victory away, and the score line adds nothing extra.\n\nEvery session starts from zero and has its own champion: the player with the most victories that day. The season and month boards add sessions together.\n\nPlayers level on victories are ordered by win rate, then by average game difference per set. If they are still level they share the place, for example 1, 2, 2, 4.\n\nOnly full sets that were finished and had their score entered count. Sets that were stopped early, practice sets with the coach and cancelled matches do not.\n\nIf a score is corrected after a session is closed, that session's standings are published again as a revision. The earlier version is kept.\n\nCheck: 38 wins from 19 counted sets, two winners per set.\n\nHome\nStandings\nPlayers\nMore",
+  "standings-final": "MONDAY MORNING CREW\nSTANDINGS\nSession\nSeason\nThis month\nWin rate\nSESSION CHAMPION\nTester 10\n\nAudit Monday · 2026-12-07 · 18 sets counted. Published, revised 1 time after corrections.\n\n1\nTester 10\n4 sets · 100.0% won · +3.0 games a set\n4\nvictories\n2\nTester 01\n6 sets · 66.7% won · +0.8 games a set\n4\nvictories\n3\nTester 15\n3 sets · 100.0% won · +4.7 games a set\n3\nvictories\n4\nTester 16\n4 sets · 75.0% won · +2.0 games a set\n3\nvictories\n5\nTester 03\n4 sets · 75.0% won · +0.8 games a set\n3\nvictories\n6\nTester 11\n4 sets · 75.0% won · +0.3 games a set\n3\nvictories\n7\nTester 13\n5 sets · 60.0% won · +0.4 games a set\n3\nvictories\n8\nTester 02\n5 sets · 40.0% won · −0.8 games a set\n2\nvictories\n9\nTester 05\n5 sets · 40.0% won · −1.0 games a set\n2\nvictories\n10\nTester 08\n6 sets · 33.3% won · −1.0 games a set\n2\nvictories\n11\nTester 04\n6 sets · 33.3% won · −1.2 games a set\n2\nvictories\n12\nTester 12\n2 sets · 50.0% won · 0.0 games a set\n1\nvictory\n13\nTester 07\n3 sets · 33.3% won · 0.0 games a set\n1\nvictory\n13\nTester 17 New\n3 sets · 33.3% won · 0.0 games a set\n1\nvictory\n15\nTester 09\n3 sets · 33.3% won · −1.3 games a set\n1\nvictory\n16\nTester 06\n5 sets · 20.0% won · −1.6 games a set\n1\nvictory\n17\nTester 14\n4 sets · 0.0% won · −2.8 games a set\n0\nvictories\nFull table\nRank\tPlayer\tWins\tLosses\tSets\tWin rate\tAdjusted rate\tSessions\tSets played\tMinutes\n1\tTester 10\t4\t0\t4\t100.0%\t75.0%\t1\t4\t116\n2\tTester 01\t4\t2\t6\t66.7%\t60.0%\t1\t6\t171\n3\tTester 15\t3\t0\t3\t100.0%\t71.4%\t1\t3\t94\n4\tTester 16\t3\t1\t4\t75.0%\t62.5%\t1\t4\t111\n5\tTester 03\t3\t1\t4\t75.0%\t62.5%\t1\t5\t147\n6\tTester 11\t3\t1\t4\t75.0%\t62.5%\t1\t5\t146\n7\tTester 13\t3\t2\t5\t60.0%\t55.6%\t1\t5\t163\n8\tTester 02\t2\t3\t5\t40.0%\t44.4%\t1\t5\t152\n9\tTester 05\t2\t3\t5\t40.0%\t44.4%\t1\t5\t165\n10\tTester 08\t2\t4\t6\t33.3%\t40.0%\t1\t6\t170\n11\tTester 04\t2\t4\t6\t33.3%\t40.0%\t1\t6\t168\n12\tTester 12\t1\t1\t2\t50.0%\t50.0%\t1\t2\t57\n13\tTester 07\t1\t2\t3\t33.3%\t42.9%\t1\t4\t120\n13\tTester 17 New\t1\t2\t3\t33.3%\t42.9%\t1\t3\t93\n15\tTester 09\t1\t2\t3\t33.3%\t42.9%\t1\t4\t120\n16\tTester 06\t1\t4\t5\t20.0%\t33.3%\t1\t5\t152\n17\tTester 14\t0\t4\t4\t0.0%\t25.0%\t1\t4\t119\n\nAdjusted rate = (wins + 2) ÷ (sets + 4). It steadies the win rate for players with few sets.\n\nHow the standings work\n\nYou get one victory for every set your team wins. Losing never takes a victory away, and the score line adds nothing extra.\n\nEvery session starts from zero and has its own champion: the player with the most victories that day. The season and month boards add sessions together.\n\nPlayers level on victories are ordered by win rate, then by average game difference per set. If they are still level they share the place, for example 1, 2, 2, 4.\n\nOnly full sets that were finished and had their score entered count. Sets that were stopped early, practice sets with the coach and cancelled matches do not.\n\nIf a score is corrected after a session is closed, that session's standings are published again as a revision. The earlier version is kept.\n\nCheck: 36 wins from 18 counted sets, two winners per set. 1 played set(s) have no counted result.\n\nHome\nStandings\nPlayers\nMore",
+  "player-Tester 01": "MONDAY MORNING CREW\nTESTER 01\n1\nMondays attended\n6\nRanked sets delivered\n4.27\nOpportunity credit earned\n1.7 sets ahead\nOpportunity balance\n255\nRank-eligible minutes\n0\nCoach sets (unranked)\nPartners this season (5)\nAudit Monday · 2026-12-07\nAttended\n\n09:50–14:05 · 255 min attended\n\n171 min\nRanked play (completed)\n0 min\nPartial (interrupted)\n0 min\nCoach play\n84 min\nReady waiting\n0 min\nReserved waiting\n0 min\nVoluntary rest\n\nThese minutes add up to the time attended. Longest wait: 46 min (includes final wait before leaving).\n\nLost 7–5\nCourt 2 · 10:00 · with Tester 08 vs Tester 04 & Tester 11\nWon 6–7\nCourt 4 · 10:31 · with Tester 11 vs Tester 16 & Tester 04\nLost 7–6\nCourt 2 · 11:00 · with Tester 14 vs Tester 11 & Tester 13\nWon 6–3\nCourt 4 · 11:33 · with Tester 04 vs Tester 08 & Tester 14\nWon 4–6\nCourt 4 · 11:59 · with Tester 08 vs Tester 04 & Tester 14\nWon 6–4\nCourt 2 · 12:51 · with Tester 02 vs Tester 08 & Tester 06\nCorrections affecting this player\nResult corrected to 6–4: audit: winner was the other pair\nMon, 7 Dec 2026 14:05\nHome\nStandings\nPlayers\nMore",
+  "player-Tester 02": "MONDAY MORNING CREW\nTESTER 02\n1\nMondays attended\n5\nRanked sets delivered\n4.27\nOpportunity credit earned\n0.7 sets ahead\nOpportunity balance\n255\nRank-eligible minutes\n0\nCoach sets (unranked)\nPartners this season (5)\nAudit Monday · 2026-12-07\nAttended\n\n09:50–14:05 · 255 min attended\n\n152 min\nRanked play (completed)\n5 min\nPartial (interrupted)\n0 min\nCoach play\n95 min\nReady waiting\n3 min\nReserved waiting\n0 min\nVoluntary rest\n\nThese minutes add up to the time attended. Longest wait: 46 min (includes final wait before leaving).\n\nLost 6–4\nCourt 1 · 10:00 · with Tester 05 vs Tester 10 & Tester 09\nWon 6–4\nCourt 3 · 10:58 · with Tester 16 vs Tester 12 & Tester 06\nLost 6–2\nCourt 3 · 11:25 · with Tester 06 vs Tester 05 & Tester 16\nInterrupted — no result\nCourt 3 · 11:55 · with Tester 05 vs Tester 16 & Tester 06\nLost 7–5\nCourt 2 · 12:08 · with Tester 13 vs Tester 05 & Tester 06\nWon 6–4\nCourt 2 · 12:51 · with Tester 01 vs Tester 08 & Tester 06\nCorrections affecting this player\nParticipant corrected: Tester 12 → Tester 16: Players swapped at the court\nMon, 7 Dec 2026 11:22\nResult corrected to 6–4: audit: score was 6-4 not 6-3\nMon, 7 Dec 2026 11:50\nResult corrected to 6–4: audit: winner was the other pair\nMon, 7 Dec 2026 14:05\nHome\nStandings\nPlayers\nMore",
+  "player-Tester 07": "MONDAY MORNING CREW\nTESTER 07\n1\nMondays attended\n4\nRanked sets delivered\n4.27\nOpportunity credit earned\n0.3 sets behind\nOpportunity balance\n255\nRank-eligible minutes\n0\nCoach sets (unranked)\nPartners this season (5)\nAudit Monday · 2026-12-07\nAttended\n\n09:50–14:05 · 255 min attended\n\n120 min\nRanked play (completed)\n89 min\nPartial (interrupted)\n0 min\nCoach play\n46 min\nReady waiting\n0 min\nReserved waiting\n0 min\nVoluntary rest\n\nThese minutes add up to the time attended. Longest wait: 30 min (includes final wait before leaving).\n\nLost 7–5\nCourt 3 · 10:00 · with Tester 06 vs Tester 12 & Tester 03\nWon 2–6\nCourt 1 · 10:34 · with Tester 03 vs Tester 09 & Tester 05\nInterrupted — no result\nCourt 1 · 11:12 · with Tester 10 vs Tester 09 & Tester 03\nLost 6–4\nCourt 1 · 11:48 · with Tester 09 vs Tester 10 & Tester 03\nResult voided\nCourt 1 · 12:13 · with Tester 03 vs Tester 09 & Tester 11\nInterrupted — no result\nCourt 1 · 13:07 · with Tester 11 vs Tester 09 & Tester 14\nCorrections affecting this player\nResult corrected to 6–4: audit: wrong team recorded as winner\nMon, 7 Dec 2026 11:50\nResult corrected to 7–5: audit: second correction of the same set (after re-selecting)\nMon, 7 Dec 2026 11:50\nResult voided: audit: this set was not finished, score entered by mistake\nMon, 7 Dec 2026 14:05\nHome\nStandings\nPlayers\nMore",
+  "player-Tester 11": "MONDAY MORNING CREW\nTESTER 11\n1\nMondays attended\n5\nRanked sets delivered\n4.27\nOpportunity credit earned\n0.7 sets ahead\nOpportunity balance\n255\nRank-eligible minutes\n0\nCoach sets (unranked)\nPartners this season (6)\nAudit Monday · 2026-12-07\nAttended\n\n09:50–14:05 · 255 min attended\n\n146 min\nRanked play (completed)\n53 min\nPartial (interrupted)\n0 min\nCoach play\n56 min\nReady waiting\n0 min\nReserved waiting\n0 min\nVoluntary rest\n\nThese minutes add up to the time attended. Longest wait: 30 min (includes final wait before leaving).\n\nWon 7–5\nCourt 2 · 10:00 · with Tester 04 vs Tester 01 & Tester 08\nWon 6–7\nCourt 4 · 10:31 · with Tester 01 vs Tester 16 & Tester 04\nWon 7–6\nCourt 2 · 11:00 · with Tester 13 vs Tester 01 & Tester 14\nLost 3–6\nCourt 2 · 11:33 · with Tester 17 New vs Tester 15 & Tester 13\nResult voided\nCourt 1 · 12:13 · with Tester 09 vs Tester 07 & Tester 03\nInterrupted — no result\nCourt 1 · 13:07 · with Tester 07 vs Tester 09 & Tester 14\nCorrections affecting this player\nResult voided: audit: this set was not finished, score entered by mistake\nMon, 7 Dec 2026 14:05\nHome\nStandings\nPlayers\nMore",
+  "player-Tester 10": "MONDAY MORNING CREW\nTESTER 10\n1\nMondays attended\n4\nRanked sets delivered\n3.60\nOpportunity credit earned\n0.4 sets ahead\nOpportunity balance\n219\nRank-eligible minutes\n0\nCoach sets (unranked)\nPartners this season (5)\nAudit Monday · 2026-12-07\nAttended\n\n09:50–14:05 · 255 min attended\n\n116 min\nRanked play (completed)\n36 min\nPartial (interrupted)\n0 min\nCoach play\n67 min\nReady waiting\n0 min\nReserved waiting\n36 min\nVoluntary rest\n\nThese minutes add up to the time attended. Longest wait: 24 min (includes final wait before leaving).\n\nWon 6–4\nCourt 1 · 10:00 · with Tester 09 vs Tester 05 & Tester 02\nInterrupted — no result\nCourt 1 · 11:12 · with Tester 07 vs Tester 09 & Tester 03\nWon 6–4\nCourt 1 · 11:48 · with Tester 03 vs Tester 09 & Tester 07\nWon 6–3\nCourt 1 · 12:36 · with Tester 16 vs Tester 04 & Tester 17 New\nWon 6–1\nCourt 2 · 13:19 · with Tester 13 vs Tester 05 & Tester 03\nCorrections affecting this player\nResult corrected to 6–4: audit: score was 6-4 not 6-3\nMon, 7 Dec 2026 11:50\nHome\nStandings\nPlayers\nMore",
+  "player-Tester 05": "MONDAY MORNING CREW\nTESTER 05\n1\nMondays attended\n5\nRanked sets delivered\n4.27\nOpportunity credit earned\n0.7 sets ahead\nOpportunity balance\n255\nRank-eligible minutes\n0\nCoach sets (unranked)\nPartners this season (5)\nAudit Monday · 2026-12-07\nAttended\n\n09:50–14:05 · 255 min attended\n\n165 min\nRanked play (completed)\n5 min\nPartial (interrupted)\n0 min\nCoach play\n82 min\nReady waiting\n3 min\nReserved waiting\n0 min\nVoluntary rest\n\nThese minutes add up to the time attended. Longest wait: 34 min (includes final wait before leaving).\n\nLost 6–4\nCourt 1 · 10:00 · with Tester 02 vs Tester 10 & Tester 09\nLost 2–6\nCourt 1 · 10:34 · with Tester 09 vs Tester 07 & Tester 03\nWon 6–2\nCourt 3 · 11:25 · with Tester 16 vs Tester 02 & Tester 06\nInterrupted — no result\nCourt 3 · 11:55 · with Tester 02 vs Tester 16 & Tester 06\nWon 7–5\nCourt 2 · 12:08 · with Tester 06 vs Tester 02 & Tester 13\nLost 6–1\nCourt 2 · 13:19 · with Tester 03 vs Tester 10 & Tester 13\nCorrections affecting this player\nParticipant corrected: Tester 12 → Tester 16: Players swapped at the court\nMon, 7 Dec 2026 11:22\nResult corrected to 6–4: audit: score was 6-4 not 6-3\nMon, 7 Dec 2026 11:50\nHome\nStandings\nPlayers\nMore",
+  "player-Tester 12": "MONDAY MORNING CREW\nTESTER 12\n1\nMondays attended\n2\nRanked sets delivered\n1.82\nOpportunity credit earned\n0.2 sets ahead\nOpportunity balance\n100\nRank-eligible minutes\n0\nCoach sets (unranked)\nPartners this season (2)\nAudit Monday · 2026-12-07\nAttended\n\n09:50–11:30 · 100 min attended\n\n57 min\nRanked play (completed)\n0 min\nPartial (interrupted)\n0 min\nCoach play\n43 min\nReady waiting\n0 min\nReserved waiting\n0 min\nVoluntary rest\n\nThese minutes add up to the time attended. Longest wait: 24 min (includes final wait before leaving).\n\nWon 7–5\nCourt 3 · 10:00 · with Tester 03 vs Tester 07 & Tester 06\nLost 6–4\nCourt 3 · 10:58 · with Tester 06 vs Tester 16 & Tester 02\nCorrections affecting this player\nParticipant corrected: Tester 12 → Tester 16: Players swapped at the court\nMon, 7 Dec 2026 11:22\nResult corrected to 6–4: audit: wrong team recorded as winner\nMon, 7 Dec 2026 11:50\nResult corrected to 7–5: audit: second correction of the same set (after re-selecting)\nMon, 7 Dec 2026 11:50\nHome\nStandings\nPlayers\nMore",
+  "player-Tester 09": "MONDAY MORNING CREW\nTESTER 09\n1\nMondays attended\n4\nRanked sets delivered\n4.27\nOpportunity credit earned\n0.3 sets behind\nOpportunity balance\n255\nRank-eligible minutes\n0\nCoach sets (unranked)\nPartners this season (6)\nAudit Monday · 2026-12-07\nAttended\n\n09:50–14:05 · 255 min attended\n\n120 min\nRanked play (completed)\n89 min\nPartial (interrupted)\n0 min\nCoach play\n46 min\nReady waiting\n0 min\nReserved waiting\n0 min\nVoluntary rest\n\nThese minutes add up to the time attended. Longest wait: 30 min (includes final wait before leaving).\n\nWon 6–4\nCourt 1 · 10:00 · with Tester 10 vs Tester 05 & Tester 02\nLost 2–6\nCourt 1 · 10:34 · with Tester 05 vs Tester 07 & Tester 03\nInterrupted — no result\nCourt 1 · 11:12 · with Tester 03 vs Tester 10 & Tester 07\nLost 6–4\nCourt 1 · 11:48 · with Tester 07 vs Tester 10 & Tester 03\nResult voided\nCourt 1 · 12:13 · with Tester 11 vs Tester 07 & Tester 03\nInterrupted — no result\nCourt 1 · 13:07 · with Tester 14 vs Tester 07 & Tester 11\nCorrections affecting this player\nResult corrected to 6–4: audit: score was 6-4 not 6-3\nMon, 7 Dec 2026 11:50\nResult voided: audit: this set was not finished, score entered by mistake\nMon, 7 Dec 2026 14:05\nHome\nStandings\nPlayers\nMore",
+  "player-Tester 08": "MONDAY MORNING CREW\nTESTER 08\n1\nMondays attended\n6\nRanked sets delivered\n4.27\nOpportunity credit earned\n1.7 sets ahead\nOpportunity balance\n255\nRank-eligible minutes\n0\nCoach sets (unranked)\nPartners this season (5)\nAudit Monday · 2026-12-07\nAttended\n\n09:50–14:05 · 255 min attended\n\n170 min\nRanked play (completed)\n0 min\nPartial (interrupted)\n0 min\nCoach play\n85 min\nReady waiting\n0 min\nReserved waiting\n0 min\nVoluntary rest\n\nThese minutes add up to the time attended. Longest wait: 46 min (includes final wait before leaving).\n\nLost 7–5\nCourt 2 · 10:00 · with Tester 01 vs Tester 04 & Tester 11\nWon 6–1\nCourt 2 · 10:29 · with Tester 15 vs Tester 13 & Tester 14\nLost 0–6\nCourt 4 · 11:05 · with Tester 04 vs Tester 17 New & Tester 15\nLost 6–3\nCourt 4 · 11:33 · with Tester 14 vs Tester 04 & Tester 01\nWon 4–6\nCourt 4 · 11:59 · with Tester 01 vs Tester 04 & Tester 14\nLost 6–4\nCourt 2 · 12:51 · with Tester 06 vs Tester 02 & Tester 01\nCorrections affecting this player\nResult corrected to 6–4: audit: winner was the other pair\nMon, 7 Dec 2026 14:05\nHome\nStandings\nPlayers\nMore",
+  "player-Tester 06": "MONDAY MORNING CREW\nTESTER 06\n1\nMondays attended\n5\nRanked sets delivered\n4.27\nOpportunity credit earned\n0.7 sets ahead\nOpportunity balance\n255\nRank-eligible minutes\n0\nCoach sets (unranked)\nPartners this season (6)\nAudit Monday · 2026-12-07\nAttended\n\n09:50–14:05 · 255 min attended\n\n152 min\nRanked play (completed)\n5 min\nPartial (interrupted)\n0 min\nCoach play\n95 min\nReady waiting\n3 min\nReserved waiting\n0 min\nVoluntary rest\n\nThese minutes add up to the time attended. Longest wait: 46 min (includes final wait before leaving).\n\nLost 7–5\nCourt 3 · 10:00 · with Tester 07 vs Tester 12 & Tester 03\nLost 6–4\nCourt 3 · 10:58 · with Tester 12 vs Tester 16 & Tester 02\nLost 6–2\nCourt 3 · 11:25 · with Tester 02 vs Tester 05 & Tester 16\nInterrupted — no result\nCourt 3 · 11:55 · with Tester 16 vs Tester 05 & Tester 02\nWon 7–5\nCourt 2 · 12:08 · with Tester 05 vs Tester 02 & Tester 13\nLost 6–4\nCourt 2 · 12:51 · with Tester 08 vs Tester 02 & Tester 01\nCorrections affecting this player\nParticipant corrected: Tester 12 → Tester 16: Players swapped at the court\nMon, 7 Dec 2026 11:22\nResult corrected to 6–4: audit: wrong team recorded as winner\nMon, 7 Dec 2026 11:50\nResult corrected to 7–5: audit: second correction of the same set (after re-selecting)\nMon, 7 Dec 2026 11:50\nResult corrected to 6–4: audit: winner was the other pair\nMon, 7 Dec 2026 14:05\nHome\nStandings\nPlayers\nMore",
+  "player-Tester 04": "MONDAY MORNING CREW\nTESTER 04\n1\nMondays attended\n6\nRanked sets delivered\n4.27\nOpportunity credit earned\n1.7 sets ahead\nOpportunity balance\n255\nRank-eligible minutes\n0\nCoach sets (unranked)\nPartners this season (6)\nAudit Monday · 2026-12-07\nAttended\n\n09:50–14:05 · 255 min attended\n\n168 min\nRanked play (completed)\n0 min\nPartial (interrupted)\n0 min\nCoach play\n87 min\nReady waiting\n0 min\nReserved waiting\n0 min\nVoluntary rest\n\nThese minutes add up to the time attended. Longest wait: 58 min (includes final wait before leaving).\n\nWon 7–5\nCourt 2 · 10:00 · with Tester 11 vs Tester 01 & Tester 08\nLost 6–7\nCourt 4 · 10:31 · with Tester 16 vs Tester 11 & Tester 01\nLost 0–6\nCourt 4 · 11:05 · with Tester 08 vs Tester 17 New & Tester 15\nWon 6–3\nCourt 4 · 11:33 · with Tester 01 vs Tester 08 & Tester 14\nLost 4–6\nCourt 4 · 11:59 · with Tester 14 vs Tester 01 & Tester 08\nLost 6–3\nCourt 1 · 12:36 · with Tester 17 New vs Tester 10 & Tester 16\nHome\nStandings\nPlayers\nMore",
+  "player-Tester 03": "MONDAY MORNING CREW\nTESTER 03\n1\nMondays attended\n5\nRanked sets delivered\n4.27\nOpportunity credit earned\n0.7 sets ahead\nOpportunity balance\n255\nRank-eligible minutes\n0\nCoach sets (unranked)\nPartners this season (5)\nAudit Monday · 2026-12-07\nAttended\n\n09:50–14:05 · 255 min attended\n\n147 min\nRanked play (completed)\n36 min\nPartial (interrupted)\n0 min\nCoach play\n72 min\nReady waiting\n0 min\nReserved waiting\n0 min\nVoluntary rest\n\nThese minutes add up to the time attended. Longest wait: 42 min (includes final wait before leaving).\n\nWon 7–5\nCourt 3 · 10:00 · with Tester 12 vs Tester 07 & Tester 06\nWon 2–6\nCourt 1 · 10:34 · with Tester 07 vs Tester 09 & Tester 05\nInterrupted — no result\nCourt 1 · 11:12 · with Tester 09 vs Tester 10 & Tester 07\nWon 6–4\nCourt 1 · 11:48 · with Tester 10 vs Tester 09 & Tester 07\nResult voided\nCourt 1 · 12:13 · with Tester 07 vs Tester 09 & Tester 11\nLost 6–1\nCourt 2 · 13:19 · with Tester 05 vs Tester 10 & Tester 13\nCorrections affecting this player\nResult corrected to 6–4: audit: wrong team recorded as winner\nMon, 7 Dec 2026 11:50\nResult corrected to 7–5: audit: second correction of the same set (after re-selecting)\nMon, 7 Dec 2026 11:50\nResult voided: audit: this set was not finished, score entered by mistake\nMon, 7 Dec 2026 14:05\nHome\nStandings\nPlayers\nMore",
+  "player-Tester 13": "MONDAY MORNING CREW\nTESTER 13\n1\nMondays attended\n5\nRanked sets delivered\n3.82\nOpportunity credit earned\n1.2 sets ahead\nOpportunity balance\n225\nRank-eligible minutes\n0\nCoach sets (unranked)\nPartners this season (5)\nAudit Monday · 2026-12-07\nAttended\n\n10:20–14:05 · 225 min attended\n\n163 min\nRanked play (completed)\n0 min\nPartial (interrupted)\n0 min\nCoach play\n62 min\nReady waiting\n0 min\nReserved waiting\n0 min\nVoluntary rest\n\nThese minutes add up to the time attended. Longest wait: 34 min (includes final wait before leaving).\n\nLost 6–1\nCourt 2 · 10:29 · with Tester 14 vs Tester 08 & Tester 15\nWon 7–6\nCourt 2 · 11:00 · with Tester 11 vs Tester 01 & Tester 14\nWon 3–6\nCourt 2 · 11:33 · with Tester 15 vs Tester 11 & Tester 17 New\nLost 7–5\nCourt 2 · 12:08 · with Tester 02 vs Tester 05 & Tester 06\nWon 6–1\nCourt 2 · 13:19 · with Tester 10 vs Tester 05 & Tester 03\nHome\nStandings\nPlayers\nMore",
+  "player-Tester 14": "MONDAY MORNING CREW\nTESTER 14\n1\nMondays attended\n4\nRanked sets delivered\n3.82\nOpportunity credit earned\n0.2 sets ahead\nOpportunity balance\n225\nRank-eligible minutes\n0\nCoach sets (unranked)\nPartners this season (5)\nAudit Monday · 2026-12-07\nAttended\n\n10:20–14:05 · 225 min attended\n\n119 min\nRanked play (completed)\n53 min\nPartial (interrupted)\n0 min\nCoach play\n53 min\nReady waiting\n0 min\nReserved waiting\n0 min\nVoluntary rest\n\nThese minutes add up to the time attended. Longest wait: 39 min (includes final wait before leaving).\n\nLost 6–1\nCourt 2 · 10:29 · with Tester 13 vs Tester 08 & Tester 15\nLost 7–6\nCourt 2 · 11:00 · with Tester 01 vs Tester 11 & Tester 13\nLost 6–3\nCourt 4 · 11:33 · with Tester 08 vs Tester 04 & Tester 01\nLost 4–6\nCourt 4 · 11:59 · with Tester 04 vs Tester 01 & Tester 08\nInterrupted — no result\nCourt 1 · 13:07 · with Tester 09 vs Tester 07 & Tester 11\nHome\nStandings\nPlayers\nMore",
+  "player-Tester 15": "MONDAY MORNING CREW\nTESTER 15\n1\nMondays attended\n3\nRanked sets delivered\n2.58\nOpportunity credit earned\n0.4 sets ahead\nOpportunity balance\n132\nRank-eligible minutes\n0\nCoach sets (unranked)\nPartners this season (3)\nAudit Monday · 2026-12-07\nAttended\n\n10:24–12:36 · 132 min attended\n\n94 min\nRanked play (completed)\n0 min\nPartial (interrupted)\n0 min\nCoach play\n38 min\nReady waiting\n0 min\nReserved waiting\n0 min\nVoluntary rest\n\nThese minutes add up to the time attended. Longest wait: 28 min (includes final wait before leaving).\n\nWon 6–1\nCourt 2 · 10:29 · with Tester 08 vs Tester 13 & Tester 14\nWon 0–6\nCourt 4 · 11:05 · with Tester 17 New vs Tester 04 & Tester 08\nWon 3–6\nCourt 2 · 11:33 · with Tester 13 vs Tester 11 & Tester 17 New\nHome\nStandings\nPlayers\nMore",
+  "player-Tester 16": "MONDAY MORNING CREW\nTESTER 16\n1\nMondays attended\n4\nRanked sets delivered\n3.60\nOpportunity credit earned\n0.4 sets ahead\nOpportunity balance\n214\nRank-eligible minutes\n0\nCoach sets (unranked)\nPartners this season (5)\nAudit Monday · 2026-12-07\nAttended\n\n10:31–14:05 · 214 min attended\n\n111 min\nRanked play (completed)\n5 min\nPartial (interrupted)\n0 min\nCoach play\n95 min\nReady waiting\n3 min\nReserved waiting\n0 min\nVoluntary rest\n\nThese minutes add up to the time attended. Longest wait: 58 min (includes final wait before leaving).\n\nLost 6–7\nCourt 4 · 10:31 · with Tester 04 vs Tester 11 & Tester 01\nWon 6–4\nCourt 3 · 10:58 · with Tester 02 vs Tester 12 & Tester 06\nWon 6–2\nCourt 3 · 11:25 · with Tester 05 vs Tester 02 & Tester 06\nInterrupted — no result\nCourt 3 · 11:55 · with Tester 06 vs Tester 05 & Tester 02\nWon 6–3\nCourt 1 · 12:36 · with Tester 10 vs Tester 04 & Tester 17 New\nCorrections affecting this player\nParticipant corrected: Tester 12 → Tester 16: Players swapped at the court\nMon, 7 Dec 2026 11:22\nHome\nStandings\nPlayers\nMore",
+  "player-Tester 17 New": "MONDAY MORNING CREW\nTESTER 17 NEW\n1\nMondays attended\n3\nRanked sets delivered\n2.99\nOpportunity credit earned\nlevel\nOpportunity balance\n180\nRank-eligible minutes\n0\nCoach sets (unranked)\nPartners this season (3)\nAudit Monday · 2026-12-07\nAttended\n\n11:05–14:05 · 180 min attended\n\n93 min\nRanked play (completed)\n0 min\nPartial (interrupted)\n0 min\nCoach play\n87 min\nReady waiting\n0 min\nReserved waiting\n0 min\nVoluntary rest\n\nThese minutes add up to the time attended. Longest wait: 58 min (includes final wait before leaving).\n\nWon 0–6\nCourt 4 · 11:05 · with Tester 15 vs Tester 04 & Tester 08\nLost 3–6\nCourt 2 · 11:33 · with Tester 11 vs Tester 15 & Tester 13\nLost 6–3\nCourt 1 · 12:36 · with Tester 04 vs Tester 10 & Tester 16\nHome\nStandings\nPlayers\nMore",
+  "fairness-review": "MONDAY MORNING CREW\nFAIRNESS & PILOT REVIEW\n\nDescriptive pilot measurements from recorded history. No universal pass/fail threshold has been established; reference values are comparisons, not promises.\n\n19\nCompleted ranked sets\n18\nCounted results (numbers add up)\n0\nCoach sets (unranked)\n3\nInterrupted starts\n6.8%\nRepeat partnerships (3/44)\n0.0%\nSame-result groups (all 22 starts)\n—\nSame-result, eligible starts (0)\n0.071\nGini, sets per eligible hour (n=17)\n5 min / 34 min\nWait P50 / P90 (pooled, 106 spells)\n58 min\nLongest wait (incl. terminal)\nPer Monday\nSession\tAttended\tRanked sets\tValidated\tCoach\tInterrupted (min lost)\tOverruns\tExpired holds\tCohort gap (n)\tWait P90\nAudit Monday\t17\t19\t18\t0\t3 (94)\t0\t0\t— (0)\t34 min\n\nSeason-long strict cohort: 0 players (unavailable: fewer than two).\n\nForecast vs actual\nSession\tPre-session forecast (5–95%)\tActual\tError\tIn range?\nAudit Monday\t12–17 (mean 14.5)\t19\t-4.5\tNo\n\nObserved coverage of forecast ranges is reported separately from Monte Carlo error. With four Mondays it is anecdotal.\n\nReturn attendance\n\nPlayers attending one Monday who also attended the next. Descriptive only; not a ranking input.\n\nOpportunity balances\nPlayer\tBalance\tDelivered\tCredit\tEligible h\nTester 07\t0.3 sets behind\t4\t4.27\t4.2\nTester 09\t0.3 sets behind\t4\t4.27\t4.2\nTester 17 New\tlevel\t3\t2.99\t3.0\nTester 12\t0.2 sets ahead\t2\t1.82\t1.7\nTester 14\t0.2 sets ahead\t4\t3.82\t3.8\nTester 16\t0.4 sets ahead\t4\t3.60\t3.6\nTester 10\t0.4 sets ahead\t4\t3.60\t3.7\nTester 15\t0.4 sets ahead\t3\t2.58\t2.2\nTester 02\t0.7 sets ahead\t5\t4.27\t4.2\nTester 03\t0.7 sets ahead\t5\t4.27\t4.2\nTester 05\t0.7 sets ahead\t5\t4.27\t4.2\nTester 06\t0.7 sets ahead\t5\t4.27\t4.2\nTester 11\t0.7 sets ahead\t5\t4.27\t4.2\nTester 13\t1.2 sets ahead\t5\t3.82\t3.8\nTester 01\t1.7 sets ahead\t6\t4.27\t4.3\nTester 04\t1.7 sets ahead\t6\t4.27\t4.2\nTester 08\t1.7 sets ahead\t6\t4.27\t4.2\nSet durations and calibration\n\n19 completed full sets recorded, mean 29.8 min.\n\nOnly 19 completed sets recorded; keep the stated prior duration model until more venue data exists.\n\nDefinitions\nHome\nStandings\nPlayers\nMore",
+  "history-final": "MONDAY MORNING CREW\nHISTORY AND CORRECTIONS\nMake a correction\n\nOriginals are kept. Corrections change the accounting of what actually happened, never who actually played (except an explicit participation correction). Preview the impact before committing.\n\nSession\nAudit Monday (closed)\n\nFinished\n\nClosed sessions are read-only. Reopen with a reason to correct them; the reopening is audited.\nReopen for corrections\nExport\nEvents CSV\nMatches CSV\nPlayers CSV\nPilot metrics JSON\nV2 rating check JSON (no ratings)\nTimeline (121 entries)\nSession closed: Corrections complete\nAudit Monday · happened 14:05 · #121\nResult voided: audit: this set was not finished, score entered by mistake\nAudit Monday · happened 14:05 · #120\nResult corrected to 6–4: audit: winner was the other pair\nAudit Monday · happened 14:05 · #119\nSession reopened for corrections: audit: wrong winner found after closing\nAudit Monday · happened 14:05 · #118\nSession closed\nAudit Monday · happened 14:05 · #117\nMatch interrupted: Stopped at the booking boundary\nAudit Monday · happened 14:00 · entered Mon, 7 Dec 2026 14:01 (late entry) · #116\nFull set completed (Court 2): 6–1\nAudit Monday · happened 13:46 · #115\nMatch started on Court 2\nAudit Monday · happened 13:19 · #114\nRanked set reserved on Court 2: Tester 10 & Tester 13 vs Tester 05 & Tester 03\nAudit Monday · happened 13:19 · #113\nFull set completed (Court 2): 4–6\nAudit Monday · happened 13:19 · #112\nMatch started on Court 1\nAudit Monday · happened 13:07 · #111\nRanked set reserved on Court 1: Tester 09 & Tester 14 vs Tester 07 & Tester 11\nAudit Monday · happened 13:07 · #110\nFull set completed (Court 1): 6–3\nAudit Monday · happened 13:07 · #109\nMatch started on Court 2\nAudit Monday · happened 12:51 · #108\nRanked set reserved on Court 2: Tester 02 & Tester 01 vs Tester 08 & Tester 06\nAudit Monday · happened 12:51 · #107\nFull set completed (Court 2): 7–5\nAudit Monday · happened 12:45 · entered Mon, 7 Dec 2026 12:51 (late entry) · #106\nMatch started on Court 1\nAudit Monday · happened 12:36 · #105\nRanked set reserved on Court 1: Tester 10 & Tester 16 vs Tester 04 & Tester 17 New\nAudit Monday · happened 12:36 · #104\nFull set completed (Court 1): 1–6\nAudit Monday · happened 12:36 · #103\nTester 15 left\nAudit Monday · happened 12:36 · #102\nFull set completed (Court 4): 4–6\nAudit Monday · happened 12:28 · #101\nMatch started on Court 1\nAudit Monday · happened 12:13 · #100\nRanked set reserved on Court 1: Tester 09 & Tester 11 vs Tester 07 & Tester 03\nAudit Monday · happened 12:13 · #99\nFull set completed (Court 1): 6–4\nAudit Monday · happened 12:13 · #98\nMatch started on Court 2\nAudit Monday · happened 12:08 · #97\nRanked set reserved on Court 2: Tester 05 & Tester 06 vs Tester 02 & Tester 13\nAudit Monday · happened 12:08 · #96\nFull set completed (Court 2): 3–6\nAudit Monday · happened 12:08 · #95\nMatch interrupted: Stopped at the booking boundary\nAudit Monday · happened 12:00 · #94\nCourt 3 withdrawn: Venue needs the court (audit)\nAudit Monday · happened 12:00 · #93\nMatch started on Court 4\nAudit Monday · happened 11:59 · #92\nRanked set reserved on Court 4: Tester 04 & Tester 14 vs Tester 01 & Tester 08\nAudit Monday · happened 11:59 · #91\nFull set completed (Court 4): 6–3\nAudit Monday · happened 11:59 · #90\nResult recorded: 6–2\nAudit Monday · happened 11:58 · #89\nMatch started on Court 3\nAudit Monday · happened 11:55 · #88\nRanked set reserved on Court 3: Tester 16 & Tester 06 vs Tester 05 & Tester 02\nAudit Monday · happened 11:55 · #87\nFull set completed (Court 3): no score yet\nAudit Monday · happened 11:55 · #86\nResult corrected to 7–5: audit: second correction of the same set (after re-selecting)\nAudit Monday · happened 11:50 · #85\nResult corrected to 6–4: audit: wrong team recorded as winner\nAudit Monday · happened 11:50 · #84\nResult corrected to 6–4: audit: score was 6-4 not 6-3\nAudit Monday · happened 11:50 · #83\nMatch started on Court 1\nAudit Monday · happened 11:48 · #82\nRanked set reserved on Court 1: Tester 10 & Tester 03 vs Tester 09 & Tester 07\nAudit Monday · happened 11:48 · #81\nMatch interrupted: Player injury (audit)\nAudit Monday · happened 11:48 · #80\nMatch started on Court 2\nAudit Monday · happened 11:33 · #79\nRanked set reserved on Court 2: Tester 11 & Tester 17 New vs Tester 15 & Tester 13\nAudit Monday · happened 11:33 · #78\nMatch started on Court 4\nAudit Monday · happened 11:33 · #77\nRanked set reserved on Court 4: Tester 04 & Tester 01 vs Tester 08 & Tester 14\nAudit Monday · happened 11:33 · #76\nFull set completed (Court 4): 0–6\nAudit Monday · happened 11:33 · #75\nFull set completed (Court 2): 7–6\nAudit Monday · happened 11:33 · #74\nTester 12 left\nAudit Monday · happened 11:30 · #73\nMatch started on Court 3\nAudit Monday · happened 11:25 · #72\nParticipant corrected: Tester 12 → Tester 16: Players swapped at the court\nAudit Monday · happened 11:22 · #71\nRanked set reserved on Court 3: Tester 05 & Tester 12 vs Tester 02 & Tester 06\nAudit Monday · happened 11:22 · #70\nFull set completed (Court 3): 6–4\nAudit Monday · happened 11:22 · #69\nMatch started on Court 1\nAudit Monday · happened 11:12 · #68\nRanked set reserved on Court 1: Tester 10 & Tester 07 vs Tester 09 & Tester 03\nAudit Monday · happened 11:12 · #67\nFull set completed (Court 1): 2–6\nAudit Monday · happened 11:12 · #66\nTester 10 returned from rest\nAudit Monday · happened 11:10 · #65\nMatch started on Court 4\nAudit Monday · happened 11:05 · #64\nRanked set reserved on Court 4: Tester 04 & Tester 08 vs Tester 17 New & Tester 15\nAudit Monday · happened 11:05 · #63\nTester 17 New checked in\nAudit Monday · happened 11:05 · #62\nMatch started on Court 2\nAudit Monday · happened 11:00 · #61\nRanked set reserved on Court 2: Tester 11 & Tester 13 vs Tester 01 & Tester 14\nAudit Monday · happened 11:00 · #60\nFull set completed (Court 2): 6–1\nAudit Monday · happened 11:00 · #59\nMatch started on Court 3\nAudit Monday · happened 10:58 · #58\nRanked set reserved on Court 3: Tester 16 & Tester 02 vs Tester 12 & Tester 06 — override: Tester asked to play with a friend\nAudit Monday · happened 10:58 · #57\nFull set completed (Court 4): 6–7\nAudit Monday · happened 10:58 · #56\nMatch started on Court 1\nAudit Monday · happened 10:34 · #55\nRanked set reserved on Court 1: Tester 09 & Tester 05 vs Tester 07 & Tester 03\nAudit Monday · happened 10:34 · #54\nTester 10 started resting\nAudit Monday · happened 10:34 · #53\nFull set completed (Court 3): 4–6\nAudit Monday · happened 10:34 · #52\nFull set completed (Court 1): 6–3\nAudit Monday · happened 10:34 · #51\nMatch started on Court 4\nAudit Monday · happened 10:31 · #50\nRanked set reserved on Court 4: Tester 16 & Tester 04 vs Tester 11 & Tester 01\nAudit Monday · happened 10:31 · #49\nTester 16 checked in\nAudit Monday · happened 10:31 · #48\nMatch started on Court 2\nAudit Monday · happened 10:29 · #47\nRanked set reserved on Court 2: Tester 08 & Tester 15 vs Tester 13 & Tester 14\nAudit Monday · happened 10:29 · #46\nFull set completed (Court 2): 7–5\nAudit Monday · happened 10:29 · #45\nTester 15 checked in (plans to leave 12:30)\nAudit Monday · happened 10:24 · #44\nTester 14 checked in\nAudit Monday · happened 10:20 · #43\nTester 13 checked in\nAudit Monday · happened 10:20 · #42\nMatch started on Court 2\nAudit Monday · happened 10:00 · #41\nRanked set reserved on Court 2: Tester 04 & Tester 11 vs Tester 01 & Tester 08\nAudit Monday · happened 10:00 · #40\nMatch started on Court 3\nAudit Monday · happened 10:00 · #39\nRanked set reserved on Court 3: Tester 12 & Tester 03 vs Tester 07 & Tester 06\nAudit Monday · happened 10:00 · #38\nMatch started on Court 1\nAudit Monday · happened 10:00 · #37\nRanked set reserved on Court 1: Tester 10 & Tester 09 vs Tester 05 & Tester 02\nAudit Monday · happened 10:00 · #36\nTester 12 checked in\nAudit Monday · happened 09:50 · #35\nTester 11 checked in\nAudit Monday · happened 09:50 · #34\nTester 10 checked in\nAudit Monday · happened 09:50 · #33\nTester 09 checked in\nAudit Monday · happened 09:50 · #32\nTester 08 checked in\nAudit Monday · happened 09:50 · #31\nTester 07 checked in\nAudit Monday · happened 09:50 · #30\nTester 06 checked in\nAudit Monday · happened 09:50 · #29\nTester 05 checked in\nAudit Monday · happened 09:50 · #28\nTester 04 checked in\nAudit Monday · happened 09:50 · #27\nTester 03 checked in\nAudit Monday · happened 09:50 · #26\nTester 02 checked in\nAudit Monday · happened 09:50 · #25\nTester 01 checked in\nAudit Monday · happened 09:50 · #24\nSession went live\nAudit Monday · happened 09:50 · #23\nCourt 4 windows: 10:30–13:00 confirmed (Updated from venue confirmation)\nAudit Monday · happened 09:30 · #22\nTester 14 RSVP: yes, arriving 10:20\nAudit Monday · happened 09:30 · #21\nTester 13 RSVP: yes, arriving 10:20\nAudit Monday · happened 09:30 · #20\nTester 14 RSVP: yes\nAudit Monday · happened 09:30 · #19\nTester 13 RSVP: yes\nAudit Monday · happened 09:30 · #18\nTester 12 RSVP: yes\nAudit Monday · happened 09:30 · #17\nTester 11 RSVP: yes\nAudit Monday · happened 09:30 · #16\nTester 10 RSVP: yes\nAudit Monday · happened 09:30 · #15\nTester 09 RSVP: yes\nAudit Monday · happened 09:30 · #14\nTester 08 RSVP: yes\nAudit Monday · happened 09:30 · #13\nTester 07 RSVP: yes\nAudit Monday · happened 09:30 · #12\nTester 06 RSVP: yes\nAudit Monday · happened 09:30 · #11\nTester 05 RSVP: yes\nAudit Monday · happened 09:30 · #10\nTester 04 RSVP: yes\nAudit Monday · happened 09:30 · #9\nTester 03 RSVP: yes\nAudit Monday · happened 09:30 · #8\nTester 02 RSVP: yes\nAudit Monday · happened 09:30 · #7\nTester 01 RSVP: yes\nAudit Monday · happened 09:30 · #6\nCourt 4 windows: 10:00–14:00 confirmed (Open for the whole session)\nAudit Monday · happened 09:30 · #5\nCourt 3 windows: 10:00–14:00 confirmed (Open for the whole session)\nAudit Monday · happened 09:30 · #4\nCourt 2 windows: 10:00–14:00 confirmed (Open for the whole session)\nAudit Monday · happened 09:30 · #3\nCourt 1 windows: 10:00–14:00 confirmed (Open for the whole session)\nAudit Monday · happened 09:30 · #2\nSession set for 10:00–14:00; boundary policy “interrupt” (confirmed)\nAudit Monday · happened 09:30 · #1\nHome\nStandings\nPlayers\nMore",
+  "player-view-after-close": "MONDAY MORNING CREW\nSEASON 1\nView only\nHome\nRankings\nPlayers\nNO SESSION PLANNED\n\nThe next session will appear here when the organizer plans it.\n\nLAST SESSION · AUDIT MONDAY\nChampion: Tester 10\n1\nTester 10\n4 sets · 100% won\n4\n2\nTester 01\n6 sets · 67% won\n4\n3\nTester 15\n3 sets · 100% won\n3\n4\nTester 16\n4 sets · 75% won\n3\n5\nTester 03\n4 sets · 75% won\n3\n\nUpdated 14:05\n\nOpen TV screen\nBack to organizer screens",
+  "player-view-tab-Home": "MONDAY MORNING CREW\nSEASON 1\nView only\nHome\nRankings\nPlayers\nNO SESSION PLANNED\n\nThe next session will appear here when the organizer plans it.\n\nLAST SESSION · AUDIT MONDAY\nChampion: Tester 10\n1\nTester 10\n4 sets · 100% won\n4\n2\nTester 01\n6 sets · 67% won\n4\n3\nTester 15\n3 sets · 100% won\n3\n4\nTester 16\n4 sets · 75% won\n3\n5\nTester 03\n4 sets · 75% won\n3\n\nUpdated 14:05\n\nOpen TV screen\nBack to organizer screens",
+  "player-view-tab-Rankings": "MONDAY MORNING CREW\nSEASON 1\nView only\nHome\nRankings\nPlayers\nVictories\nWin rate\nSEASON 1 · 18 SETS\n1\nTester 10\n4 sets · 100% won\n4\n2\nTester 01\n6 sets · 67% won\n4\n3\nTester 15\n3 sets · 100% won\n3\n4\nTester 16\n4 sets · 75% won\n3\n5\nTester 03\n4 sets · 75% won\n3\n6\nTester 11\n4 sets · 75% won\n3\n7\nTester 13\n5 sets · 60% won\n3\n8\nTester 02\n5 sets · 40% won\n2\n9\nTester 05\n5 sets · 40% won\n2\n10\nTester 08\n6 sets · 33% won\n2\n11\nTester 04\n6 sets · 33% won\n2\n12\nTester 12\n2 sets · 50% won\n1\n13\nTester 07\n3 sets · 33% won\n1\n13\nTester 17 New\n3 sets · 33% won\n1\n15\nTester 09\n3 sets · 33% won\n1\n16\nTester 06\n5 sets · 20% won\n1\n17\nTester 14\n4 sets · 0% won\n0\n\nOne point for every set you win. Order: victories, then win rate, then average game difference. Equal on all three share a place.\n\nSkill ratings are not published yet. When they launch, everyone starts at 1.00.\n\nUpdated 14:05\n\nOpen TV screen\nBack to organizer screens",
+  "player-view-tab-Players": "MONDAY MORNING CREW\nSEASON 1\nView only\nHome\nRankings\nPlayers\nTester 01\n4 victories in 6 sets\nTester 02\n2 victories in 5 sets\nTester 03\n3 victories in 4 sets\nTester 04\n2 victories in 6 sets\nTester 05\n2 victories in 5 sets\nTester 06\n1 victory in 5 sets\nTester 07\n1 victory in 3 sets\nTester 08\n2 victories in 6 sets\nTester 09\n1 victory in 3 sets\nTester 10\n4 victories in 4 sets\nTester 11\n3 victories in 4 sets\nTester 12\n1 victory in 2 sets\nTester 13\n3 victories in 5 sets\nTester 14\n0 victories in 4 sets\nTester 15\n3 victories in 3 sets\nTester 16\n3 victories in 4 sets\nTester 17 New\n1 victory in 3 sets\n\nUpdated 14:05\n\nOpen TV screen\nBack to organizer screens",
+  "player-view-player-page": "MONDAY MORNING CREW\nSEASON 1\nView only\nHome\nRankings\nPlayers\nAll players\nPLACE 2 THIS SEASON\nTester 01\n4\nVictories\n6\nSets\n67%\nWin rate\n1\nSessions\n171\nMinutes on court\nLAST FIVE SETS\n\nWon\nLost\nWon\nWon\nWon\n\nPARTNERS\nTester 08\n2 sets together\n1 win\nTester 02\n1 set together\n1 win\nTester 04\n1 set together\n1 win\nTester 11\n1 set together\n1 win\nTester 14\n1 set together\n0 wins\n\nSkill ratings are not published yet. When they launch, everyone starts at 1.00.\n\nUpdated 14:05\n\nOpen TV screen\nBack to organizer screens",
+  "tv-after-close": "MONDAY MORNING CREW\nSEASON 1\n14:05\nNO SESSION IS LIVE\n\nThe next session will appear here when it is planned.\n\nCHAMPION · AUDIT MONDAY\nTester 10\nLAST SESSION · AUDIT MONDAY\n1\nTester 10\n4 sets · 100% won\n4\n2\nTester 01\n6 sets · 67% won\n4\n3\nTester 15\n3 sets · 100% won\n3\n4\nTester 16\n4 sets · 75% won\n3\n5\nTester 03\n4 sets · 75% won\n3\n6\nTester 11\n4 sets · 75% won\n3\n7\nTester 13\n5 sets · 60% won\n3\n8\nTester 02\n5 sets · 40% won\n2\nUpdated 14:05 · one point for every set won\nLeave TV screen",
   "your-data": "MONDAY MORNING CREW\nBack\nYOUR DATA\nWhere it is saved\n\nSaved on this device, in this browser. Sign in below to also back it up to your account, or use “Download backup”.\n\nOnly you can open it. Changes save as you go.\n\nBack up to your account\n\nOptional. Create an account (or sign in) and every change is also saved to it, so a new or wiped phone gets the league back.\n\nEmail\nPassword\nSign in\nCreate an account\nForgot password\nBackup\n\nA single file with everything: players, Mondays, every check-in, match and correction.\n\nDownload backup\nRestore a backup\n\nChoose a backup file you downloaded earlier. It replaces what is here.\n\nNo demo data here\n\nEverything on this device is yours: 17 players and 1 session.\n\nTo try things with example players, use the separate practice app.\n\nStart over\n\nDeletes this league from storage and returns to the start screen. Download a backup first if you may want it back.\n\nDelete this league…\nHome\nStandings\nPlayers\nMore"
  }
 }

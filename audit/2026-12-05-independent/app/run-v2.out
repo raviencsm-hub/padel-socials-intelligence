@@ -1,128 +1,126 @@
-[09:30] clock {"at":1796607000386,"note":"page clock installed with page.clock.install at 09:30 Manila, Monday 7 Dec 2026"}
-[09:50] checkIn {"at":1796608201969,"name":"Tester 01","toast":{"text":"Tester 01 checked in.","error":false},"taps":2}
-[09:50] checkIn {"at":1796608202239,"name":"Tester 02","toast":{"text":"Tester 02 checked in.","error":false},"taps":2}
-[09:50] check-in-all {"at":1796608202603,"bar":"10 players are due\nCheck them in together\nCheck in all 10","toast":{"text":"10 players checked in.","error":false},"waiting":12,"stillAbsent":["Tester 13: Expected 10:20","Tester 14: Expected 10:20","Tester 15: Not expected","Tester 16: Not expected"]}
-[10:00] suggestion-vs-reload {"at":1796608835680,"before":[["Tester 02","Tester 10"],["Tester 07","Tester 04"]],"after":[["Tester 02","Tester 05"],["Tester 10","Tester 03"]],"same":false,"sameFour":false,"sameCourt":true}
-[10:00] start {"at":1796608836356,"set":1,"court":2,"teams":"Tester 02 & Tester 05 vs Tester 10 & Tester 03","plannedEnd":"10:34","toast":"Court 2 started. Record the score when the set ends."}
-[10:00] start {"at":1796608837293,"set":2,"court":3,"teams":"Tester 01 & Tester 07 vs Tester 08 & Tester 04","plannedEnd":"10:34","toast":"Court 3 started. Record the score when the set ends."}
-[10:00] double-tap-reserve {"at":1796608837439,"toast":{"text":"Court 1 started. Record the score when the set ends.","error":false},"reservedCourts":[],"leadAfter":null}
-[10:00] no-suggestion {"at":1796608838156,"reasons":["Court 4 is outside its booking."],"myReady":0,"actionbar":""}
-[10:20] step {"at":1796610000252,"name":"late arrivals 13 and 14"}
-[10:20] checkIn {"at":1796610000469,"name":"Tester 13","toast":{"text":"Tester 13 checked in.","error":false},"taps":null}
-[10:20] checkIn {"at":1796610000669,"name":"Tester 14","toast":{"text":"Tester 14 checked in.","error":false},"taps":null}
-[10:20] no-suggestion {"at":1796610000817,"reasons":["Court 4 is outside its booking."],"myReady":2,"actionbar":""}
-[10:24] step {"at":1796610240260,"name":"walk-up 15 checks in with a planned departure at 12:30"}
-[10:24] checkIn-with-departure {"at":1796610240676,"toast":{"text":"Tester 15 checked in.","error":false}}
-[10:24] no-suggestion {"at":1796610241024,"reasons":["Court 4 is outside its booking."],"myReady":3,"actionbar":""}
-[10:29] finish {"at":1796610540581,"set":3,"court":1,"score":"7-5","taps":null,"toast":"Set recorded.","banner":["Tester 06 & Tester 12 win 7–5"],"label":"Set finished"}
-[10:29] start {"at":1796610541363,"set":4,"court":1,"teams":"Tester 11 & Tester 15 vs Tester 13 & Tester 14","plannedEnd":"11:00","toast":"Court 1 started. Record the score when the set ends."}
-[10:29] no-suggestion {"at":1796610541506,"reasons":["Court 4 is outside its booking."],"myReady":3,"actionbar":""}
+[09:30] clock {"at":1796607000486,"note":"page clock installed with page.clock.install at 09:30 Manila, Monday 7 Dec 2026"}
+[09:50] checkIn {"at":1796608201417,"name":"Tester 01","toast":{"text":"Tester 01 checked in.","error":false},"taps":2}
+[09:50] checkIn {"at":1796608201684,"name":"Tester 02","toast":{"text":"Tester 02 checked in.","error":false},"taps":2}
+[09:50] check-in-all {"at":1796608202016,"bar":"10 players are due\nCheck them in together\nCheck in all 10","toast":{"text":"10 players checked in.","error":false},"waiting":12,"stillAbsent":["Tester 13: Expected 10:20","Tester 14: Expected 10:20","Tester 15: Not expected","Tester 16: Not expected"]}
+[10:00] suggestion-vs-reload {"at":1796608835633,"before":[["Tester 10","Tester 12"],["Tester 07","Tester 06"]],"after":[["Tester 10","Tester 09"],["Tester 05","Tester 02"]],"same":false,"sameFour":false,"sameCourt":true}
+[10:00] start {"at":1796608836295,"set":1,"court":1,"teams":"Tester 10 & Tester 09 vs Tester 05 & Tester 02","plannedEnd":"10:34","toast":"Court 1 started. Record the score when the set ends."}
+[10:00] start {"at":1796608837147,"set":2,"court":3,"teams":"Tester 12 & Tester 03 vs Tester 07 & Tester 06","plannedEnd":"10:34","toast":"Court 3 started. Record the score when the set ends."}
+[10:00] double-tap-reserve {"at":1796608837293,"toast":{"text":"Court 2 started. Record the score when the set ends.","error":false},"reservedCourts":[],"leadAfter":null}
+[10:00] no-suggestion {"at":1796608837957,"reasons":["Court 4 is outside its booking."],"myReady":0,"actionbar":""}
+[10:20] step {"at":1796610000253,"name":"late arrivals 13 and 14"}
+[10:20] checkIn {"at":1796610000449,"name":"Tester 13","toast":{"text":"Tester 13 checked in.","error":false},"taps":null}
+[10:20] checkIn {"at":1796610000650,"name":"Tester 14","toast":{"text":"Tester 14 checked in.","error":false},"taps":null}
+[10:20] no-suggestion {"at":1796610000797,"reasons":["Court 4 is outside its booking."],"myReady":2,"actionbar":""}
+[10:24] step {"at":1796610240252,"name":"walk-up 15 checks in with a planned departure at 12:30"}
+[10:24] checkIn-with-departure {"at":1796610240595,"toast":{"text":"Tester 15 checked in.","error":false}}
+[10:24] no-suggestion {"at":1796610240946,"reasons":["Court 4 is outside its booking."],"myReady":3,"actionbar":""}
+[10:29] finish {"at":1796610540605,"set":3,"court":2,"score":"7-5","taps":null,"toast":"Set recorded.","banner":["Tester 04 & Tester 11 win 7–5"],"label":"Set finished"}
+[10:29] start {"at":1796610541392,"set":4,"court":2,"teams":"Tester 08 & Tester 15 vs Tester 13 & Tester 14","plannedEnd":"11:00","toast":"Court 2 started. Record the score when the set ends."}
+[10:29] no-suggestion {"at":1796610541550,"reasons":["Court 4 is outside its booking."],"myReady":3,"actionbar":""}
 [10:30] step {"at":1796610630253,"name":"court 4 opens while only three players wait"}
-[10:30] no-suggestion {"at":1796610630938,"reasons":["Court 4 is free, but fewer than four players are waiting."],"myReady":3,"actionbar":""}
-[10:31] step {"at":1796610690255,"name":"walk-up 16 checks in (fourth waiting player)"}
-[10:31] checkIn {"at":1796610690459,"name":"Tester 16","toast":{"text":"Tester 16 checked in.","error":false},"taps":null}
-[10:31] start {"at":1796610691228,"set":5,"court":4,"teams":"Tester 06 & Tester 16 vs Tester 12 & Tester 09","plannedEnd":"10:58","toast":"Court 4 started. Record the score when the set ends."}
-[10:31] no-suggestion {"at":1796610691369,"reasons":["Every open court is in use."],"myReady":0,"actionbar":""}
-[10:34] simultaneous-finish {"at":1796610840000,"courts":[2,3]}
-[10:34] finish {"at":1796610840496,"set":1,"court":2,"score":"6-3","taps":null,"toast":"Set recorded.","banner":["Tester 02 & Tester 05 win 6–3"],"label":"Set finished"}
-[10:34] finish {"at":1796610840864,"set":2,"court":3,"score":"4-6","taps":null,"toast":"Set recorded.","banner":["Tester 08 & Tester 04 win 6–4"],"label":"Set finished"}
-[10:34] rest {"at":1796610841712,"name":"Tester 02","toast":{"text":"Tester 02 is resting (no penalty).","error":false}}
-[10:34] start {"at":1796610842699,"set":6,"court":2,"teams":"Tester 05 & Tester 10 vs Tester 07 & Tester 04","plannedEnd":"11:12","toast":"Court 2 started. Record the score when the set ends."}
-[10:34] no-suggestion {"at":1796610842843,"reasons":["Court 3 is free, but fewer than four players are waiting."],"myReady":3,"actionbar":""}
+[10:30] no-suggestion {"at":1796610630973,"reasons":["Court 4 is free, but fewer than four players are waiting."],"myReady":3,"actionbar":""}
+[10:31] step {"at":1796610690253,"name":"walk-up 16 checks in (fourth waiting player)"}
+[10:31] checkIn {"at":1796610690456,"name":"Tester 16","toast":{"text":"Tester 16 checked in.","error":false},"taps":null}
+[10:31] start {"at":1796610691222,"set":5,"court":4,"teams":"Tester 16 & Tester 04 vs Tester 11 & Tester 01","plannedEnd":"10:58","toast":"Court 4 started. Record the score when the set ends."}
+[10:31] no-suggestion {"at":1796610691368,"reasons":["Every open court is in use."],"myReady":0,"actionbar":""}
+[10:34] simultaneous-finish {"at":1796610840000,"courts":[1,3]}
+[10:34] finish {"at":1796610840504,"set":1,"court":1,"score":"6-3","taps":null,"toast":"Set recorded.","banner":["Tester 10 & Tester 09 win 6–3"],"label":"Set finished"}
+[10:34] finish {"at":1796610840835,"set":2,"court":3,"score":"4-6","taps":null,"toast":"Set recorded.","banner":["Tester 07 & Tester 06 win 6–4"],"label":"Set finished"}
+[10:34] rest {"at":1796610841654,"name":"Tester 10","toast":{"text":"Tester 10 is resting (no penalty).","error":false}}
+[10:34] start {"at":1796610842620,"set":6,"court":1,"teams":"Tester 09 & Tester 05 vs Tester 07 & Tester 03","plannedEnd":"11:12","toast":"Court 1 started. Record the score when the set ends."}
+[10:34] no-suggestion {"at":1796610842768,"reasons":["Court 3 is free, but fewer than four players are waiting."],"myReady":3,"actionbar":""}
 [10:50] step {"at":1796611800253,"name":"reload the page mid-session"}
-[10:50] reload {"at":1796611802028,"same":true,"landed":"NEXT UP"}
-[10:50] no-suggestion {"at":1796611802190,"reasons":["Court 3 is free, but fewer than four players are waiting."],"myReady":3,"actionbar":""}
-[10:58] finish {"at":1796612280913,"set":5,"court":4,"score":"6-7","taps":3,"toast":"Set recorded.","banner":["Tester 12 & Tester 09 win 7–6"],"label":"Set finished"}
-[10:58] special {"at":1796612281058,"name":"manual override"}
-[10:58] start {"at":1796612282092,"set":7,"court":3,"teams":"Tester 03 & Tester 01 vs Tester 16 & Tester 09","plannedEnd":"11:22","toast":"Court 3 started. Record the score when the set ends."}
-[10:58] no-suggestion {"at":1796612282238,"reasons":["Court 4 is free, but fewer than four players are waiting."],"myReady":3,"actionbar":""}
-[11:00] finish {"at":1796612400494,"set":4,"court":1,"score":"6-1","taps":null,"toast":"Set recorded.","banner":["Tester 11 & Tester 15 win 6–1"],"label":"Set finished"}
-[11:00] start {"at":1796612401260,"set":8,"court":1,"teams":"Tester 06 & Tester 13 vs Tester 08 & Tester 14","plannedEnd":"11:33","toast":"Court 1 started. Record the score when the set ends."}
-[11:00] no-suggestion {"at":1796612401405,"reasons":["Court 4 is free, but fewer than four players are waiting."],"myReady":3,"actionbar":""}
+[10:50] reload {"at":1796611801969,"same":true,"landed":"NEXT UP"}
+[10:50] no-suggestion {"at":1796611802127,"reasons":["Court 3 is free, but fewer than four players are waiting."],"myReady":3,"actionbar":""}
+[10:58] finish {"at":1796612280887,"set":5,"court":4,"score":"6-7","taps":3,"toast":"Set recorded.","banner":["Tester 11 & Tester 01 win 7–6"],"label":"Set finished"}
+[10:58] special {"at":1796612281032,"name":"manual override"}
+[10:58] start {"at":1796612282103,"set":7,"court":3,"teams":"Tester 16 & Tester 02 vs Tester 12 & Tester 06","plannedEnd":"11:22","toast":"Court 3 started. Record the score when the set ends."}
+[10:58] no-suggestion {"at":1796612282246,"reasons":["Court 4 is free, but fewer than four players are waiting."],"myReady":3,"actionbar":""}
+[11:00] finish {"at":1796612400495,"set":4,"court":2,"score":"6-1","taps":null,"toast":"Set recorded.","banner":["Tester 08 & Tester 15 win 6–1"],"label":"Set finished"}
+[11:00] start {"at":1796612401295,"set":8,"court":2,"teams":"Tester 11 & Tester 13 vs Tester 01 & Tester 14","plannedEnd":"11:33","toast":"Court 2 started. Record the score when the set ends."}
+[11:00] no-suggestion {"at":1796612401442,"reasons":["Court 4 is free, but fewer than four players are waiting."],"myReady":3,"actionbar":""}
 [11:05] step {"at":1796612700253,"name":"add a brand-new player mid-session"}
-[11:05] new-player {"at":1796612700825,"toast":{"text":"Tester 17 New added and checked in.","error":false}}
-[11:05] start {"at":1796612701927,"set":9,"court":4,"teams":"Tester 12 & Tester 11 vs Tester 17 New & Tester 15","plannedEnd":"11:33","toast":"Court 4 started. Record the score when the set ends."}
-[11:05] no-suggestion {"at":1796612702072,"reasons":["Every open court is in use."],"myReady":0,"actionbar":""}
-[11:10] step {"at":1796613000253,"name":"Tester 02 returns from rest"}
-[11:10] return {"at":1796613000457,"name":"Tester 02","toast":{"text":"Tester 02 is ready.","error":false}}
-[11:10] no-suggestion {"at":1796613000625,"reasons":["Every open court is in use."],"myReady":1,"actionbar":""}
-[11:12] finish {"at":1796613120521,"set":6,"court":2,"score":"2-6","taps":null,"toast":"Set recorded.","banner":["Tester 07 & Tester 04 win 6–2"],"label":"Set finished"}
-[11:12] start {"at":1796613121321,"set":10,"court":2,"teams":"Tester 02 & Tester 10 vs Tester 05 & Tester 07","plannedEnd":"11:48","toast":"Court 2 started. Record the score when the set ends."}
-[11:12] no-suggestion {"at":1796613121468,"reasons":["Every open court is in use."],"myReady":1,"actionbar":""}
-[11:22] finish {"at":1796613720509,"set":7,"court":3,"score":"6-4","taps":null,"toast":"Set recorded.","banner":["Tester 03 & Tester 01 win 6–4"],"label":"Set finished"}
-[11:22] special {"at":1796613720654,"name":"swap a player on a reserved court before start"}
-[11:22] swap-reserved {"at":1796613721140,"set":11,"out":"Tester 09","inn":"Tester 16","toast":{"text":"Players swapped.","error":false}}
-[11:22] start {"at":1796613721856,"set":11,"court":3,"teams":"Tester 03 & Tester 16 vs Tester 01 & Tester 04","plannedEnd":"11:52","toast":"Court 3 started. Record the score when the set ends."}
-[11:22] no-suggestion {"at":1796613722001,"reasons":["Every open court is in use."],"myReady":1,"actionbar":""}
-[11:25] step {"at":1796613900252,"name":"two players trade places between two running courts"}
-[11:25] trade {"at":1796613900756,"x":8,"y":10,"out":"Tester 06","inn":"Tester 05","explain":"Tester 06 and Tester 05 trade places: Tester 05 plays on Court 1, Tester 06 on Court 2.","toast":{"text":"This change conflicts with recorded history: Tester 05 was not free when the set on Court 1 started, so cannot have played it.","error":false}}
-[11:25] no-suggestion {"at":1796613901121,"reasons":["Every open court is in use."],"myReady":1,"actionbar":""}
-[11:30] step {"at":1796614200254,"name":"a waiting player leaves early"}
-[11:30] leave {"at":1796614200541,"name":"Tester 09","toast":{"text":"Tester 09 has left.","error":false},"sheetText":"Tester 09\nClose\n\nReady 1.2 sets ahead (3 assigned vs 1.82 credit) · 3 completed today · lost last set\n\nFull history →\nPlanned departure\nSave\n\nA player is not suggested for a new set in the last 38 minutes before a planned departure.\n\nStart rest\nLeaving\nDeclined a ranked set"}
-[11:30] no-suggestion {"at":1796614230968,"reasons":["Every open court is in use."],"myReady":0,"actionbar":""}
-[11:33] simultaneous-finish {"at":1796614380000,"courts":[1,4]}
-[11:33] finish {"at":1796614380544,"set":8,"court":1,"score":"7-6","taps":null,"toast":"Set recorded.","banner":["Tester 06 & Tester 13 win 7–6"],"label":"Set finished"}
-[11:33] finish {"at":1796614380910,"set":9,"court":4,"score":"0-6","taps":null,"toast":"Set recorded.","banner":["Tester 17 New & Tester 15 win 6–0"],"label":"Set finished"}
-[11:33] start {"at":1796614381709,"set":12,"court":4,"teams":"Tester 06 & Tester 17 New vs Tester 15 & Tester 13","plannedEnd":"11:59","toast":"Court 4 started. Record the score when the set ends."}
-[11:33] start {"at":1796614382508,"set":13,"court":1,"teams":"Tester 08 & Tester 12 vs Tester 11 & Tester 14","plannedEnd":"12:08","toast":"Court 1 started. Record the score when the set ends."}
-[11:33] no-suggestion {"at":1796614382655,"reasons":["Every open court is in use."],"myReady":0,"actionbar":""}
-[11:48] interrupt {"at":1796615280758,"set":10,"toast":{"text":"Recorded as interrupted (no ranked result).","error":false},"disabledNoReason":true,"text":"Stop the set on Court 2\nClose\n\nAn interrupted set keeps its played minutes but creates no ranked result. Players return to the ready queue (mark rests separately if needed).\n\nReason\nIt physically stop"}
-[11:48] start {"at":1796615281555,"set":14,"court":2,"teams":"Tester 02 & Tester 05 vs Tester 10 & Tester 07","plannedEnd":"12:13","toast":"Court 2 started. Record the score when the set ends."}
-[11:48] no-suggestion {"at":1796615281700,"reasons":["Every open court is in use."],"myReady":0,"actionbar":""}
+[11:05] new-player {"at":1796612700843,"toast":{"text":"Tester 17 New added and checked in.","error":false}}
+[11:05] start {"at":1796612701941,"set":9,"court":4,"teams":"Tester 04 & Tester 08 vs Tester 17 New & Tester 15","plannedEnd":"11:33","toast":"Court 4 started. Record the score when the set ends."}
+[11:05] no-suggestion {"at":1796612702087,"reasons":["Every open court is in use."],"myReady":0,"actionbar":""}
+[11:10] step {"at":1796613000253,"name":"Tester 10 returns from rest"}
+[11:10] return {"at":1796613000454,"name":"Tester 10","toast":{"text":"Tester 10 is ready.","error":false}}
+[11:10] no-suggestion {"at":1796613000604,"reasons":["Every open court is in use."],"myReady":1,"actionbar":""}
+[11:12] finish {"at":1796613120501,"set":6,"court":1,"score":"2-6","taps":null,"toast":"Set recorded.","banner":["Tester 07 & Tester 03 win 6–2"],"label":"Set finished"}
+[11:12] start {"at":1796613121285,"set":10,"court":1,"teams":"Tester 10 & Tester 07 vs Tester 09 & Tester 03","plannedEnd":"11:48","toast":"Court 1 started. Record the score when the set ends."}
+[11:12] no-suggestion {"at":1796613121430,"reasons":["Every open court is in use."],"myReady":1,"actionbar":""}
+[11:22] finish {"at":1796613720526,"set":7,"court":3,"score":"6-4","taps":null,"toast":"Set recorded.","banner":["Tester 16 & Tester 02 win 6–4"],"label":"Set finished"}
+[11:22] special {"at":1796613720673,"name":"swap a player on a reserved court before start"}
+[11:22] swap-reserved {"at":1796613721144,"set":11,"out":"Tester 12","inn":"Tester 16","toast":{"text":"Players swapped.","error":false}}
+[11:25] hold-3-min {"at":1796613902218,"textAtReserve":"READY TO START · COURT 3\nTester 05 & Tester 16\nvs\nTester 02 & Tester 06\n\nHeld for these players. Start when they are on court.\n\nCancel this reservation","stillReservedAfter3Min":true,"textAfter3Min":"READY TO START · COURT 3\nTester 05 & Tester 16\nvs\nTester 02 & Tester 06\n\nHeld for these players. Start when they are on court.\n\nCancel this reservati
+[11:25] start {"at":1796613902389,"set":11,"court":3,"teams":"Tester 05 & Tester 16 vs Tester 02 & Tester 06","plannedEnd":"11:55","toast":"Court 3 started. Record the score when the set ends."}
+[11:25] no-suggestion {"at":1796613902535,"reasons":["Every open court is in use."],"myReady":1,"actionbar":""}
+[11:25] step {"at":1796613902537,"name":"two players trade places between two running courts"}
+[11:25] trade {"at":1796613903040,"x":10,"y":8,"out":"Tester 10","inn":"Tester 01","explain":"Tester 10 and Tester 01 trade places: Tester 01 plays on Court 1, Tester 10 on Court 2.","toast":{"text":"This change conflicts with recorded history: Tester 10 was not free when the set on Court 2 started, so cannot have played it.","error":false}}
+[11:25] no-suggestion {"at":1796613903426,"reasons":["Every open court is in use."],"myReady":1,"actionbar":""}
+[11:30] step {"at":1796614200253,"name":"a waiting player leaves early"}
+[11:30] leave {"at":1796614200535,"name":"Tester 12","toast":{"text":"Tester 12 has left.","error":false},"sheetText":"Tester 12\nClose\n\nReady 0.2 sets ahead (2 assigned vs 1.82 credit) · 2 completed today · lost last set\n\nFull history →\nPlanned departure\nSave\n\nA player is not suggested for a new set in the last 38 minutes before a planned departure.\n\nStart rest\nLeaving\nDeclined a ranked set"}
+[11:30] no-suggestion {"at":1796614230914,"reasons":["Every open court is in use."],"myReady":0,"actionbar":""}
+[11:33] simultaneous-finish {"at":1796614380000,"courts":[2,4]}
+[11:33] finish {"at":1796614380494,"set":8,"court":2,"score":"7-6","taps":null,"toast":"Set recorded.","banner":["Tester 11 & Tester 13 win 7–6"],"label":"Set finished"}
+[11:33] finish {"at":1796614380844,"set":9,"court":4,"score":"0-6","taps":null,"toast":"Set recorded.","banner":["Tester 17 New & Tester 15 win 6–0"],"label":"Set finished"}
+[11:33] start {"at":1796614381681,"set":12,"court":4,"teams":"Tester 04 & Tester 01 vs Tester 08 & Tester 14","plannedEnd":"11:59","toast":"Court 4 started. Record the score when the set ends."}
+[11:33] start {"at":1796614382546,"set":13,"court":2,"teams":"Tester 11 & Tester 17 New vs Tester 15 & Tester 13","plannedEnd":"12:08","toast":"Court 2 started. Record the score when the set ends."}
+[11:33] no-suggestion {"at":1796614382695,"reasons":["Every open court is in use."],"myReady":0,"actionbar":""}
+[11:48] interrupt {"at":1796615280716,"set":10,"toast":{"text":"Recorded as interrupted (no ranked result).","error":false},"disabledNoReason":true,"text":"Stop the set on Court 1\nClose\n\nAn interrupted set keeps its played minutes but creates no ranked result. Players return to the ready queue (mark rests separately if needed).\n\nReason\nIt physically stop"}
+[11:48] start {"at":1796615281550,"set":14,"court":1,"teams":"Tester 10 & Tester 03 vs Tester 09 & Tester 07","plannedEnd":"12:13","toast":"Court 1 started. Record the score when the set ends."}
+[11:48] no-suggestion {"at":1796615281695,"reasons":["Every open court is in use."],"myReady":0,"actionbar":""}
 [11:50] step {"at":1796615400253,"name":"corrections during the live session"}
-[11:50] corrections {"at":1796615412943,"r1":{"text":"Correction saved. Balances and standings were rebuilt by replay.","error":false},"r2":{"text":"Correction saved. Balances and standings were rebuilt by replay.","error":false},"r3":{"text":"This request key was already used for a different action.","error":false}}
-[11:50] no-suggestion {"at":1796615413904,"reasons":["Every open court is in use."],"myReady":0,"actionbar":""}
-[11:52] finish {"at":1796615520495,"set":11,"court":3,"score":"pending","taps":null,"toast":"Set recorded.","banner":[],"label":"Set finished"}
-[11:52] start {"at":1796615521295,"set":15,"court":3,"teams":"Tester 03 & Tester 04 vs Tester 01 & Tester 16","plannedEnd":"12:24","toast":"Court 3 started. Record the score when the set ends."}
-[11:52] no-suggestion {"at":1796615521440,"reasons":["Every open court is in use."],"myReady":0,"actionbar":""}
-[11:55] step {"at":1796615700750,"name":"enter the missing score of set 11 with a double tap"}
-[11:55] late-score {"at":1796615701288,"set":11,"toast":{"text":"Result recorded.","error":false}}
-[11:55] no-suggestion {"at":1796615701641,"reasons":["Every open court is in use."],"myReady":0,"actionbar":""}
-[11:59] finish {"at":1796615940499,"set":12,"court":4,"score":"6-3","taps":null,"toast":"Set recorded.","banner":["Tester 06 & Tester 17 New win 6–3"],"label":"Set finished"}
-[11:59] no-suggestion {"at":1796615940642,"reasons":["Court 4 is free, but fewer than four players are waiting."],"myReady":4,"actionbar":""}
-[12:00] step {"at":1796616000253,"name":"court 3 becomes unavailable"}
-[12:00] withdraw-court-3 {"at":1796616000792,"toast":{"text":"Court 3 withdrawn. A set is in progress on Court 3. Record what physically happens: interrupt, relocate, or a venue-approved finish.","error":false},"actionbar":"Court 3 needs you\nIts booking time has passed\nRecord what happened"}
-[12:00] withdraw-stop {"at":1796616003123,"set":15,"toast":{"text":"Recorded as interrupted (no ranked result).","error":false}}
-[12:00] start {"at":1796616004022,"set":16,"court":4,"teams":"Tester 03 & Tester 01 vs Tester 13 & Tester 04","plannedEnd":"12:29","toast":"Court 4 started. Record the score when the set ends."}
-[12:00] no-suggestion {"at":1796616004168,"reasons":["Court 3 is outside its booking."],"myReady":4,"actionbar":""}
-[12:08] finish-double-tap {"at":1796616480507,"set":13,"toast":{"text":"Set recorded.","error":false}}
-[12:08] start {"at":1796616481508,"set":17,"court":1,"teams":"Tester 06 & Tester 08 vs Tester 12 & Tester 14","plannedEnd":"12:45","toast":"Court 1 started. Record the score when the set ends."}
-[12:08] no-suggestion {"at":1796616481664,"reasons":["Court 3 is outside its booking."],"myReady":4,"actionbar":""}
-[12:10] step {"at":1796616600252,"name":"what players see: player view and TV screen during play"}
-[12:10] no-suggestion {"at":1796616605837,"reasons":["Court 3 is outside its booking."],"myReady":4,"actionbar":""}
-[12:13] finish {"at":1796616780523,"set":14,"court":2,"score":"6-4","taps":null,"toast":"Set recorded.","banner":["Tester 02 & Tester 05 win 6–4"],"label":"Set finished"}
-[12:13] start {"at":1796616781308,"set":18,"court":2,"teams":"Tester 05 & Tester 16 vs Tester 17 New & Tester 11","plannedEnd":"12:36","toast":"Court 2 started. Record the score when the set ends."}
-[12:13] no-suggestion {"at":1796616781454,"reasons":["Court 3 is outside its booking."],"myReady":4,"actionbar":""}
+[11:50] corrections {"at":1796615412774,"r1":{"text":"Correction saved. Balances and standings were rebuilt by replay.","error":false},"r2":{"text":"Correction saved. Balances and standings were rebuilt by replay.","error":false},"r3":{"text":"This request key was already used for a different action.","error":false}}
+[11:50] no-suggestion {"at":1796615413752,"reasons":["Every open court is in use."],"myReady":0,"actionbar":""}
+[11:55] finish {"at":1796615700477,"set":11,"court":3,"score":"pending","taps":null,"toast":"Set recorded.","banner":[],"label":"Set finished"}
+[11:55] start {"at":1796615701244,"set":15,"court":3,"teams":"Tester 16 & Tester 06 vs Tester 05 & Tester 02","plannedEnd":"12:27","toast":"Court 3 started. Record the score when the set ends."}
+[11:55] no-suggestion {"at":1796615701389,"reasons":["Every open court is in use."],"myReady":0,"actionbar":""}
+[11:58] step {"at":1796615880732,"name":"enter the missing score of set 11 with a double tap"}
+[11:58] late-score {"at":1796615881239,"set":11,"toast":{"text":"Result recorded.","error":false}}
+[11:58] no-suggestion {"at":1796615881588,"reasons":["Every open court is in use."],"myReady":0,"actionbar":""}
+[11:59] finish {"at":1796615940491,"set":12,"court":4,"score":"6-3","taps":null,"toast":"Set recorded.","banner":["Tester 04 & Tester 01 win 6–3"],"label":"Set finished"}
+[11:59] start {"at":1796615941241,"set":16,"court":4,"teams":"Tester 04 & Tester 14 vs Tester 01 & Tester 08","plannedEnd":"12:28","toast":"Court 4 started. Record the score when the set ends."}
+[11:59] no-suggestion {"at":1796615941387,"reasons":["Every open court is in use."],"myReady":0,"actionbar":""}
+[12:00] step {"at":1796616000252,"name":"court 3 becomes unavailable"}
+[12:00] withdraw-court-3 {"at":1796616000659,"toast":{"text":"Court 3 withdrawn. A set is in progress on Court 3. Record what physically happens: interrupt, relocate, or a venue-approved finish.","error":false},"actionbar":"Court 3 needs you\nIts booking time has passed\nRecord what happened"}
+[12:00] withdraw-stop {"at":1796616002826,"set":15,"toast":{"text":"Recorded as interrupted (no ranked result).","error":false}}
+[12:00] no-suggestion {"at":1796616003078,"reasons":["Court 3 is outside its booking."],"myReady":4,"actionbar":""}
+[12:08] finish-double-tap {"at":1796616480500,"set":13,"toast":{"text":"Set recorded.","error":false}}
+[12:08] start {"at":1796616481450,"set":17,"court":2,"teams":"Tester 05 & Tester 06 vs Tester 02 & Tester 13","plannedEnd":"12:45","toast":"Court 2 started. Record the score when the set ends."}
+[12:08] no-suggestion {"at":1796616481597,"reasons":["Court 3 is outside its booking."],"myReady":4,"actionbar":""}
+[12:10] step {"at":1796616600253,"name":"what players see: player view and TV screen during play"}
+[12:10] no-suggestion {"at":1796616605722,"reasons":["Court 3 is outside its booking."],"myReady":4,"actionbar":""}
+[12:13] finish {"at":1796616780535,"set":14,"court":1,"score":"6-4","taps":null,"toast":"Set recorded.","banner":["Tester 10 & Tester 03 win 6–4"],"label":"Set finished"}
+[12:13] start {"at":1796616781435,"set":18,"court":1,"teams":"Tester 09 & Tester 11 vs Tester 07 & Tester 03","plannedEnd":"12:36","toast":"Court 1 started. Record the score when the set ends."}
+[12:13] no-suggestion {"at":1796616781581,"reasons":["Court 3 is outside its booking."],"myReady":4,"actionbar":""}
 [12:23] step {"at":1796617380253,"name":"start cutoff on court 4 (booked until 13:00)"}
-[12:23] no-suggestion {"at":1796617380966,"reasons":["Court 3 is outside its booking."],"myReady":4,"actionbar":""}
-[12:29] finish {"at":1796617740507,"set":16,"court":4,"score":"4-6","taps":null,"toast":"Set recorded.","banner":["Tester 13 & Tester 04 win 6–4"],"label":"Set finished"}
-[12:29] no-suggestion {"at":1796617740651,"reasons":["Court 3 is outside its booking.","Court 4 is too close to the end of its booking for a full set (38 minutes are needed)."],"myReady":8,"actionbar":""}
+[12:23] no-suggestion {"at":1796617380957,"reasons":["Court 3 is outside its booking."],"myReady":4,"actionbar":""}
+[12:28] finish {"at":1796617680501,"set":16,"court":4,"score":"4-6","taps":null,"toast":"Set recorded.","banner":["Tester 01 & Tester 08 win 6–4"],"label":"Set finished"}
+[12:28] no-suggestion {"at":1796617680646,"reasons":["Court 3 is outside its booking.","Court 4 is too close to the end of its booking for a full set (38 minutes are needed)."],"myReady":8,"actionbar":""}
 [12:30] step {"at":1796617800253,"name":"offline for six minutes"}
-[12:36] offline {"at":1796618169521,"banner":null,"onLine":false,"restToast":{"text":"You are offline. This change was not sent.","error":false},"resultToast":{"text":"You are offline. This change was not sent.","error":false},"eventsWrittenOffline":0,"reloadWorks":true,"afterReload":"MONDAY MORNING CREW\nAUDIT MONDAY · 10:00–14:00\nNEXT UP\nLive now\nNEXT UP\nNo match can start right now\nCourt 3 is outside its 
-[12:36] leave {"at":1796618169825,"name":"Tester 15","toast":{"text":"Tester 15 has left.","error":false},"sheetText":"Tester 15\nClose\n\nReady 0.4 sets ahead (3 assigned vs 2.58 credit) · 3 completed today · lost last set\n\nFull history →\nPlanned departure\nSave\n\nA player is not suggested for a new set in the last 38 minutes before a planned departure.\n\nStart rest\nLeaving\nDeclined a ranked set"}
-[12:36] no-suggestion {"at":1796618199990,"reasons":["Court 3 is outside its booking.","Court 4 is too close to the end of its booking for a full set (38 minutes are needed)."],"myReady":7,"actionbar":""}
-[12:36] finish {"at":1796618200646,"set":18,"court":2,"score":"1-6","taps":null,"toast":"Set recorded.","banner":["Tester 17 New & Tester 11 win 6–1"],"label":"Set finished"}
-[12:36] start {"at":1796618201460,"set":19,"court":2,"teams":"Tester 02 & Tester 07 vs Tester 10 & Tester 01","plannedEnd":"13:07","toast":"Court 2 started. Record the score when the set ends."}
-[12:36] no-suggestion {"at":1796618201606,"reasons":["Court 3 is outside its booking.","Court 4 is too close to the end of its booking for a full set (38 minutes are needed)."],"myReady":7,"actionbar":""}
-[12:51] finish {"at":1796619060725,"set":17,"court":1,"score":"7-5","taps":null,"toast":"Set recorded.","banner":["Tester 06 & Tester 08 win 7–5"],"label":"Set finished"}
-[12:51] start {"at":1796619061556,"set":20,"court":1,"teams":"Tester 03 & Tester 04 vs Tester 08 & Tester 13","plannedEnd":"13:19","toast":"Court 1 started. Record the score when the set ends."}
-[12:51] no-suggestion {"at":1796619061702,"reasons":["Court 3 is outside its booking.","Court 4 is too close to the end of its booking for a full set (38 minutes are needed)."],"myReady":7,"actionbar":""}
-[13:07] finish {"at":1796620020523,"set":19,"court":2,"score":"6-3","taps":null,"toast":"Set recorded.","banner":["Tester 02 & Tester 07 win 6–3"],"label":"Set finished"}
-[13:07] start {"at":1796620021321,"set":21,"court":2,"teams":"Tester 05 & Tester 17 New vs Tester 16 & Tester 11","plannedEnd":"14:02","toast":"Court 2 started. Record the score when the set ends."}
-[13:07] no-suggestion {"at":1796620021472,"reasons":["Court 3 is outside its booking.","Court 4 is outside its booking."],"myReady":7,"actionbar":""}
-[13:19] finish {"at":1796620740517,"set":20,"court":1,"score":"4-6","taps":null,"toast":"Set recorded.","banner":["Tester 08 & Tester 13 win 6–4"],"label":"Set finished"}
-[13:19] start {"at":1796620741355,"set":22,"court":1,"teams":"Tester 02 & Tester 12 vs Tester 06 & Tester 14","plannedEnd":"13:46","toast":"Court 1 started. Record the score when the set ends."}
-[13:19] no-suggestion {"at":1796620741495,"reasons":["Court 3 is outside its booking.","Court 4 is outside its booking."],"myReady":7,"actionbar":""}
+[12:36] offline {"at":1796618169522,"banner":null,"onLine":false,"restToast":{"text":"You are offline. This change was not sent.","error":false},"resultToast":{"text":"You are offline. This change was not sent.","error":false},"eventsWrittenOffline":0,"reloadWorks":true,"afterReload":"MONDAY MORNING CREW\nAUDIT MONDAY · 10:00–14:00\nNEXT UP\nLive now\nNEXT UP\nNo match can start right now\nCourt 3 is outside its 
+[12:36] leave {"at":1796618169859,"name":"Tester 15","toast":{"text":"Tester 15 has left.","error":false},"sheetText":"Tester 15\nClose\n\nReady 0.4 sets ahead (3 assigned vs 2.58 credit) · 3 completed today · won last set\n\nFull history →\nPlanned departure\nSave\n\nA player is not suggested for a new set in the last 38 minutes before a planned departure.\n\nStart rest\nLeaving\nDeclined a ranked set"}
+[12:36] no-suggestion {"at":1796618200010,"reasons":["Court 3 is outside its booking.","Court 4 is too close to the end of its booking for a full set (38 minutes are needed)."],"myReady":7,"actionbar":""}
+[12:36] finish {"at":1796618200638,"set":18,"court":1,"score":"1-6","taps":null,"toast":"Set recorded.","banner":["Tester 07 & Tester 03 win 6–1"],"label":"Set finished"}
+[12:36] start {"at":1796618201387,"set":19,"court":1,"teams":"Tester 10 & Tester 16 vs Tester 04 & Tester 17 New","plannedEnd":"13:07","toast":"Court 1 started. Record the score when the set ends."}
+[12:36] no-suggestion {"at":1796618201534,"reasons":["Court 3 is outside its booking.","Court 4 is too close to the end of its booking for a full set (38 minutes are needed)."],"myReady":7,"actionbar":""}
+[12:51] finish {"at":1796619060664,"set":17,"court":2,"score":"7-5","taps":null,"toast":"Set recorded.","banner":["Tester 05 & Tester 06 win 7–5"],"label":"Set finished"}
+[12:51] start {"at":1796619061432,"set":20,"court":2,"teams":"Tester 02 & Tester 01 vs Tester 08 & Tester 06","plannedEnd":"13:19","toast":"Court 2 started. Record the score when the set ends."}
+[12:51] no-suggestion {"at":1796619061576,"reasons":["Court 3 is outside its booking.","Court 4 is too close to the end of its booking for a full set (38 minutes are needed)."],"myReady":7,"actionbar":""}
+[13:07] finish {"at":1796620020506,"set":19,"court":1,"score":"6-3","taps":null,"toast":"Set recorded.","banner":["Tester 10 & Tester 16 win 6–3"],"label":"Set finished"}
+[13:07] start {"at":1796620021271,"set":21,"court":1,"teams":"Tester 09 & Tester 14 vs Tester 07 & Tester 11","plannedEnd":"14:02","toast":"Court 1 started. Record the score when the set ends."}
+[13:07] no-suggestion {"at":1796620021418,"reasons":["Court 3 is outside its booking.","Court 4 is outside its booking."],"myReady":7,"actionbar":""}
+[13:19] finish {"at":1796620740492,"set":20,"court":2,"score":"4-6","taps":null,"toast":"Set recorded.","banner":["Tester 08 & Tester 06 win 6–4"],"label":"Set finished"}
+[13:19] start {"at":1796620741329,"set":22,"court":2,"teams":"Tester 10 & Tester 13 vs Tester 05 & Tester 03","plannedEnd":"13:46","toast":"Court 2 started. Record the score when the set ends."}
+[13:19] no-suggestion {"at":1796620741469,"reasons":["Court 3 is outside its booking.","Court 4 is outside its booking."],"myReady":7,"actionbar":""}
 [13:23] step {"at":1796620980253,"name":"start cutoff on courts 1 and 2 (booked until 14:00)"}
-[13:23] no-suggestion {"at":1796620981204,"reasons":["Court 3 is outside its booking.","Court 4 is outside its booking."],"myReady":7,"actionbar":""}
-[13:45] step {"at":1796622300253,"name":"try to close the session while a set is on court"}
-[13:45] close-while-playing {"at":1796622300720,"running":["1","2"],"toast":{"text":"Resolve 2 match(es) in progress first (complete, interrupt or relocate).","error":false},"stillLive":true}
-[13:45] no-suggestion {"at":1796622300871,"reasons":["Court 3 is outside its booking.","Court 4 is outside its booking."],"myReady":7,"actionbar":""}
-[13:46] finish {"at":1796622360599,"set":22,"court":1,"score":"6-1","taps":null,"toast":"Set recorded.","banner":["Tester 02 & Tester 12 win 6–1"],"label":"Set finished"}
-[13:46] no-suggestion {"at":1796622360746,"reasons":["Court 1 is too close to the end of its booking for a full set (38 minutes are needed).","Court 3 is outside its booking.","Court 4 is outside its booking."],"myReady":11,"actionbar":""}
-[14:01] boundary-stop {"at":1796623261979,"set":21,"toast":{"text":"Recorded as interrupted (no ranked result).","error":false}}
-[14:05] close {"at":1796623501399,"toast":{"text":"Session closed.","error":false}}
-!! DEFECT W-player-history [low] Page scrolls sideways on player-history :: 
-[14:05] step-error {"at":1796623544029,"name":"player-pages","error":"TimeoutError: locator.click: Timeout 30000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('nav.tabbar').getByRole('link', { name: 'Standings', exact: true })\u001b[22m\n\u001b[2m    - locator resolved to <a data-discover=\"true\" href=\"/s/7badde82-19d2-4366-8933-b987815c0724/standings\">…</a>\u001b[22m\n\u001b[2m  - attempting click act
-[14:06] step-error {"at":1796623574541,"name":"review-and-exports","error":"TimeoutError: locator.click: Timeout 30000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('nav.tabbar').getByRole('link', { name: 'More', exact: true })\u001b[22m\n\u001b[2m    - locator resolved to <a data-discover=\"true\" href=\"/s/7badde82-19d2-4366-8933-b987815c0724/more\">…</a>\u001b[22m\n\u001b[2m  - attempting click action\
-[14:06] step-error {"at":1796623605070,"name":"player-view-after-close","error":"TimeoutError: locator.click: Timeout 30000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('nav.tabbar').getByRole('link', { name: 'More', exact: true })\u001b[22m\n\u001b[2m    - locator resolved to <a data-discover=\"true\" href=\"/s/7badde82-19d2-4366-8933-b987815c0724/more\">…</a>\u001b[22m\n\u001b[2m  - attempting click ac
+[13:23] no-suggestion {"at":1796620981128,"reasons":["Court 3 is outside its booking.","Court 4 is outside its booking."],"myReady":7,"actionbar":""}
+[13:45] step {"at":1796622300252,"name":"try to close the session while a set is on court"}
+[13:45] close-while-playing {"at":1796622300722,"running":["1","2"],"toast":{"text":"Resolve 2 match(es) in progress first (complete, interrupt or relocate).","error":false},"stillLive":true}
+[13:45] no-suggestion {"at":1796622300878,"reasons":["Court 3 is outside its booking.","Court 4 is outside its booking."],"myReady":7,"actionbar":""}
+[13:46] finish {"at":1796622360568,"set":22,"court":2,"score":"6-1","taps":null,"toast":"Set recorded.","banner":["Tester 10 & Tester 13 win 6–1"],"label":"Set finished"}
+[13:46] no-suggestion {"at":1796622360711,"reasons":["Court 2 is too close to the end of its booking for a full set (38 minutes are needed).","Court 3 is outside its booking.","Court 4 is outside its booking."],"myReady":11,"actionbar":""}
+[14:01] boundary-stop {"at":1796623261849,"set":21,"toast":{"text":"Recorded as interrupted (no ranked result).","error":false}}
+[14:05] close {"at":1796623501535,"toast":{"text":"Session closed.","error":false}}
+page errors [] console errors [] external requests []

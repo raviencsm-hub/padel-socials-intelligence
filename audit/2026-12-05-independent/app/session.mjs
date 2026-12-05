@@ -342,7 +342,7 @@ export class Run {
     return heads;
   }
   /** Finish a running set with a score through the result sheet. */
-  async finish(set, { score, count, later = false, lateTime = null, shotName } = {}) {
+  async finish(set, { score, count, later = false, lateTime = null, realEnd = null, shotName } = {}) {
     const H = this.H;
     const [a, b] = score ?? this.scores[(set.id - 1) % this.scores.length];
     if (count) startCount(H, count);
@@ -364,8 +364,7 @@ export class Run {
       this.note('finish-failed', { at, set: set.id, toast: t, label });
       return { ok: false, toast: t };
     }
-    const endedAt = lateTime ? null : at;
-    this.closeSet(set, later ? 'pending' : 'completed', endedAt ?? at, later ? null : [a, b]);
+    this.closeSet(set, later ? 'pending' : 'completed', realEnd ?? at, later ? null : [a, b]);
     // cross-check: the sheet's team headings against my ledger
     if (!later) {
       const A = set.teamA.join(' & ') + ' won';
