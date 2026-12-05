@@ -14,3 +14,5 @@
 - **Not measured:** consecutive-set limit, behaviour on a real phone under load, concurrent organizer devices under V2 (the server path has a stale-suggestion test; the phone app is single-device).
 - **Not built:** see ADR-004 and ADR-005 ("Not done, and why").
 - **Deleting a session removes its entries from the device.** Only the deletion record remains (plus any earlier backup). Not available in server mode. Not tried on a real phone.
+- **Lab findings (synthetic, 5 Dec; `docs/strategy/LAB_FAILURE_REGISTER.md`):** the rating candidate is overconfident and less accurate than simple Elo in weeks 2 to 4 (F01); first-session rating movement is very large (F02); under V2 a two-set gap among full-session players appears in about one session in fourteen (F03); nearly half of sets send the same group straight back on (F04); V2 leaves about 58 court-minutes per session unused before the end (F05).
+- **Lab limits:** no browser walkthrough with V2 on; no simulation of two devices, lost connection, court loss, coaching, swaps or deletion; set length is an assumption, not club data.

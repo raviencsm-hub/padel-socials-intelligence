@@ -4,7 +4,7 @@ Companion to `docs/18-requirements-traceability.md`. Only rows with executed tes
 
 Commands:
 - Contract: `python3 -m unittest discover -s tests -p "test_*.py"` (17 tests)
-- Reference: `cd reference-engine/v2 && python -m unittest discover -s tests -p "test_*.py"` (numpy 2.3.5; 127 tests: ACR 45, FRE 36, AME 24, competition 12, pipeline 10)
+- Reference: `cd reference-engine/v2 && python -m unittest discover -s tests -p "test_*.py"` (numpy 2.3.5; 134 tests as of 5 Dec, of which earlier breakdown: ACR 45, FRE 36, AME 24, competition 12, pipeline 10)
 - App: `npx vitest run`
 
 | Requirement | Test ID (docs/18) | Source | Executed tests | Integrated in app |
@@ -62,6 +62,7 @@ Commands and results on this date:
 | COMP-002, 11.9, 12.3, publication and revision | `src/domain/competition.ts`, `src/server/views.ts::competitionView`, `backend.ts::publishStandings` | `tests/domain/competition.test.ts` (42), `tests/personal/competition-app.test.ts` (7) | Yes |
 | 07 UI: public home, rankings, players, Court TV; containment | `src/server/publicView.ts`, `src/web/pages/Board.tsx`, `Public.tsx` | `tests/personal/public-view.test.ts` (6), e2e "standings and public read-only link" | Yes (organizer device; public link in server mode) |
 | Assisted mode: swap players at the court, players choose pairs, winners stay split unless a reason is given | `src/domain/decide.ts` (`swapPlayers`, reserve), `replay.ts`, `Live.tsx` (`SwapSheet`, `PairsPicker`) | `tests/personal/swap.test.ts` (12, both engines), audit S1, S2, T1 | Yes |
+| Strategic supplement (lab, Performance Index, identity, registration, multi-community) | see `docs/strategy/TRACEABILITY.md` | `tests/lab/lab.test.ts` (15), `tests/domain/v2-performance.test.ts` (10), `test_performance.py` (4) | Lab and index: offline only. Rest: proposed |
 | Delete a session with a visible record (ADR-005 no. 15; "no hidden deletion") | `src/web/local/backend.ts` (`deleteSession`), `store.ts` (`SessionDeletion`), `Season.tsx`, `Audit.tsx` | `tests/personal/delete-session.test.ts` (5), `audit:personal` X1 | Yes (phone app only) |
 | E2E-T01 (synthetic, all engines) | `reference-engine/v2/mmc_ref/integrated.py` | `runs/integrated-2026-12-03/RESULTS.md`, `runs/integrated-2026-12-02-regression/4w` | Reference only |
 

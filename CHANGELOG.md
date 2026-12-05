@@ -36,6 +36,12 @@ Dates are Manila time. "Live" means deployed from `main`. "Branch" means on `v2-
 - Its points, published board and forecasts go with it; every deletion is listed under "Deleted sessions" in History.
 - Tests: `tests/personal/delete-session.test.ts` (5), browser check X1.
 
+### Strategic supplement (5 Dec)
+- Simulation lab (`lab/`): four-week runs on the real engines with a virtual clock, hidden synthetic abilities, seed manifest, metrics, failure register, replay by seed. 100 development and 100 held-out seeds per engine: no hard-invariant failure.
+- Performance Index: experimental offline metric in TypeScript and Python with parity tests. Shown nowhere.
+- Planning documents in `docs/strategy/`: roadmap, traceability, failure register, threat model, migration plan, identity and registration design, multi-community architecture, acceptance gates. ADR-006, decisions D32 to D41.
+- No sign-in, registration, feedback, migration or billing code. Nothing deployed.
+
 ### Validation
 - Integrated simulation of all engines together (`reference-engine/v2/runs/integrated-2026-12-03`), plus a regression run after the tie-comparison change.
 

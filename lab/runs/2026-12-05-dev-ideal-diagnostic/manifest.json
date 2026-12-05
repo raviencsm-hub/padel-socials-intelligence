@@ -1,0 +1,102 @@
+{
+  "what": "Monday Morning Crew simulation lab, track B (engine simulation on a virtual clock). Synthetic data only.",
+  "command": "npx tsx lab/run.ts --set dev --runs 60 --engine v2 --generator ideal --trace 0 --out lab/runs/2026-12-05-dev-ideal-diagnostic",
+  "commit": "b2668ee1dabcbe53363097db2e4f2fa6be42e27c",
+  "branch": "v2-integration",
+  "codeHasUncommittedChanges": false,
+  "node": "v22.23.4",
+  "seedSet": "dev",
+  "seeds": {
+    "first": 2026120500000,
+    "count": 60,
+    "rule": "seed = first + run index"
+  },
+  "generatorRule": "ideal",
+  "engines": [
+    "v2"
+  ],
+  "config": {
+    "weeks": 4,
+    "courts": 3,
+    "sessionMinutes": 240,
+    "misEntryRate": 0.03,
+    "lateRate": 0.18,
+    "earlyRate": 0.12,
+    "restRate": 0.1,
+    "transitionMinutes": 1,
+    "keepEvents": false,
+    "roster": "16 aliases L01..L16 plus two synthetic entrants N01 (week 2) and N02 (week 3)"
+  },
+  "rules": {
+    "v2": {
+      "version": 1,
+      "meanSetMinutes": 44.2,
+      "durationModel": {
+        "kind": "lognormal",
+        "medianMinutes": 42,
+        "logSd": 0.32,
+        "label": "Uncalibrated pilot assumption (not measured at ProSmash)"
+      },
+      "flexTolerance": 1,
+      "maxAlternatives": 9,
+      "startBufferMinutes": 38,
+      "reservationTtlMinutes": 2,
+      "holdingMinutes": 0,
+      "boundaryWarningMinutes": 15,
+      "rotationEngine": "v2",
+      "bufferMode": "block"
+    }
+  },
+  "versions": {
+    "labModel": "lab-generator-1.0",
+    "ratingCandidate": "acr-ts-2.0-candidate.1",
+    "ratingConfig": {
+      "sigma0": 0.5,
+      "tau": 0.05,
+      "sigmaMatch": 0.25,
+      "quadratureOrder": 24,
+      "gradientTol": 0.00001,
+      "solverTol": 1e-9,
+      "maxIterations": 200,
+      "maxCondition": 10000000000,
+      "minEstablishedMatches": 25,
+      "minDevelopingMatches": 10,
+      "minEstablishedPartners": 5,
+      "minEstablishedOpponents": 8,
+      "establishedSigmaMax": 0.25
+    },
+    "ratingConfigIsExperiment": false,
+    "performanceIndex": "pi-candidate-0.1",
+    "matchmakingParams": {
+      "compatibilityScale": 0.5,
+      "challengeScale": 0.4,
+      "partnerHalfLifeDays": 28,
+      "partnerScale": 2,
+      "opponentScale": 4,
+      "infoRef": 0.25,
+      "weights": [
+        0.3,
+        0.25,
+        0.2,
+        0.1,
+        0.1,
+        0.05
+      ],
+      "sigmaMatch": 0.25,
+      "solverBudgetMs": 300,
+      "proposalTtlSec": 30,
+      "exhaustiveLimit": 20000,
+      "restarts": 24,
+      "quadratureOrder": 24
+    },
+    "matchmakingSkillInput": "none (official rating not released): quality separates candidates by partner and opponent variety only"
+  },
+  "activeEngines": {
+    "v2": "V2 Fair Rotation Engine + Adaptive Matchmaking Engine (src/domain/v2/fre.ts, ame.ts via advisor.ts), switched on by rule rotationEngine = v2",
+    "legacy": "Rotation of the live app as deployed today (src/domain/decide.ts recommend, selection.ts). NOT V2.",
+    "rating": "ACR candidate in shadow only: fitted after each session, used to score predictions; never given to the scheduler, never an official rating.",
+    "comparators": "Winner-only Elo and score-aware Elo with the reference benchmark settings. Comparators, not V2."
+  },
+  "determinism": "The matchmaking search budget of 300 ms is replaced by 30,000 clock readings so a run depends only on its seed. Latency figures are wall-clock on this machine and are excluded from the run digest.",
+  "isolation": "No app storage, account backup, credentials, network or real player data is read or written. Output goes only to the --out directory."
+}
