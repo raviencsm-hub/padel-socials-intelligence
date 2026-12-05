@@ -1,0 +1,38 @@
+<title>MMC Independent Audit</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Inter:wght@400;500;600&display=swap">
+<style>
+/* Layout: one reading column for prose, tables and charts allowed to run wider inside their own scrollers; screenshots as a phone-width grid. */
+:root{--bg:#f3f4ef;--surface:#ffffff;--fg:#141a16;--muted:#56605a;--line:#d9ddd3;--accent:#1f6b4a;--lime:#d6f25a;--p0:#b3261e;--p1:#b25e00;--p2:#3a5fb0;--p3:#5f6661;--chartbg:#ffffff;
+--display:"Barlow Condensed","Arial Narrow",sans-serif;--body:Inter,system-ui,-apple-system,"Segoe UI",sans-serif}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#111512;--surface:#1a201c;--fg:#e9ede8;--muted:#a3ada6;--line:#2e3731;--accent:#7fd3a6;--lime:#d6f25a;--p0:#ff8a80;--p1:#ffb866;--p2:#9db8ff;--p3:#aab2ac;--chartbg:#ffffff;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#111512;--surface:#1a201c;--fg:#e9ede8;--muted:#a3ada6;--line:#2e3731;--accent:#7fd3a6;--lime:#d6f25a;--p0:#ff8a80;--p1:#ffb866;--p2:#9db8ff;--p3:#aab2ac;--chartbg:#ffffff;color-scheme:dark}
+body{background:var(--bg);color:var(--fg);font:16px/1.6 var(--body)}
+main{max-width:1040px;margin:0 auto;padding-block:32px 72px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+header .eyebrow{font:600 13px/1 var(--body);letter-spacing:.08em;text-transform:uppercase;color:var(--accent)}
+h1{font:700 clamp(34px,6vw,54px)/1 var(--display);text-transform:uppercase;letter-spacing:.01em;margin:10px 0 0;text-wrap:balance}
+h2{font:700 28px/1.1 var(--display);text-transform:uppercase;letter-spacing:.02em;margin:56px 0 12px;padding-top:20px;border-top:2px solid var(--fg);text-wrap:balance}
+h3{font:600 18px/1.3 var(--body);margin:32px 0 8px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+p,ul,ol{max-width:68ch}
+main>p:first-of-type{color:var(--muted)}
+li{margin:6px 0}
+a{color:var(--accent)}
+code{font:13px/1.4 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;background:var(--surface);border:1px solid var(--line);border-radius:4px;padding:1px 5px;overflow-wrap:anywhere}
+.tw{overflow-x:auto;margin:14px 0 22px;background:var(--surface);border:1px solid var(--line);border-radius:10px}
+table{border-collapse:collapse;width:100%;min-width:560px;font-size:14.5px;line-height:1.45;font-variant-numeric:tabular-nums}
+th,td{text-align:left;vertical-align:top;padding:10px 12px;border-bottom:1px solid var(--line)}
+th{font:600 12px/1.2 var(--body);letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+tr:last-child td{border-bottom:0}
+.pri{font:700 13px/1 var(--body);letter-spacing:.04em;padding:5px 8px;border-radius:5px;color:var(--surface)}
+.pri.p0{background:var(--p0)}.pri.p1{background:var(--p1)}.pri.p2{background:var(--p2)}.pri.p3{background:var(--p3)}
+figure{margin:18px 0}
+figure.chart img{display:block;width:100%;height:auto;background:var(--chartbg);border:1px solid var(--line);border-radius:10px}
+figcaption{font-size:13px;color:var(--muted);margin-top:6px}
+.shots{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:18px;margin:18px 0}
+.shots figure{margin:0;min-width:0}
+.shots img{display:block;width:100%;height:auto;border:1px solid var(--line);border-radius:12px;background:var(--surface)}
+</style>
+<main>
+<header><div class="eyebrow">Monday Morning Crew · 5 December 2026</div><h1>Independent audit of the V2 engines, simulation lab and app</h1></header>
+{{BODY}}
+</main>

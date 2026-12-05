@@ -1,0 +1,699 @@
+<title>MMC Independent Audit</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Inter:wght@400;500;600&display=swap">
+<style>
+/* Layout: one reading column for prose, tables and charts allowed to run wider inside their own scrollers; screenshots as a phone-width grid. */
+:root{--bg:#f3f4ef;--surface:#ffffff;--fg:#141a16;--muted:#56605a;--line:#d9ddd3;--accent:#1f6b4a;--lime:#d6f25a;--p0:#b3261e;--p1:#b25e00;--p2:#3a5fb0;--p3:#5f6661;--chartbg:#ffffff;
+--display:"Barlow Condensed","Arial Narrow",sans-serif;--body:Inter,system-ui,-apple-system,"Segoe UI",sans-serif}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#111512;--surface:#1a201c;--fg:#e9ede8;--muted:#a3ada6;--line:#2e3731;--accent:#7fd3a6;--lime:#d6f25a;--p0:#ff8a80;--p1:#ffb866;--p2:#9db8ff;--p3:#aab2ac;--chartbg:#ffffff;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#111512;--surface:#1a201c;--fg:#e9ede8;--muted:#a3ada6;--line:#2e3731;--accent:#7fd3a6;--lime:#d6f25a;--p0:#ff8a80;--p1:#ffb866;--p2:#9db8ff;--p3:#aab2ac;--chartbg:#ffffff;color-scheme:dark}
+body{background:var(--bg);color:var(--fg);font:16px/1.6 var(--body)}
+main{max-width:1040px;margin:0 auto;padding-block:32px 72px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+header .eyebrow{font:600 13px/1 var(--body);letter-spacing:.08em;text-transform:uppercase;color:var(--accent)}
+h1{font:700 clamp(34px,6vw,54px)/1 var(--display);text-transform:uppercase;letter-spacing:.01em;margin:10px 0 0;text-wrap:balance}
+h2{font:700 28px/1.1 var(--display);text-transform:uppercase;letter-spacing:.02em;margin:56px 0 12px;padding-top:20px;border-top:2px solid var(--fg);text-wrap:balance}
+h3{font:600 18px/1.3 var(--body);margin:32px 0 8px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+p,ul,ol{max-width:68ch}
+main>p:first-of-type{color:var(--muted)}
+li{margin:6px 0}
+a{color:var(--accent)}
+code{font:13px/1.4 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;background:var(--surface);border:1px solid var(--line);border-radius:4px;padding:1px 5px;overflow-wrap:anywhere}
+.tw{overflow-x:auto;margin:14px 0 22px;background:var(--surface);border:1px solid var(--line);border-radius:10px}
+table{border-collapse:collapse;width:100%;min-width:560px;font-size:14.5px;line-height:1.45;font-variant-numeric:tabular-nums}
+th,td{text-align:left;vertical-align:top;padding:10px 12px;border-bottom:1px solid var(--line)}
+th{font:600 12px/1.2 var(--body);letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+tr:last-child td{border-bottom:0}
+.pri{font:700 13px/1 var(--body);letter-spacing:.04em;padding:5px 8px;border-radius:5px;color:var(--surface)}
+.pri.p0{background:var(--p0)}.pri.p1{background:var(--p1)}.pri.p2{background:var(--p2)}.pri.p3{background:var(--p3)}
+figure{margin:18px 0}
+figure.chart img{display:block;width:100%;height:auto;background:var(--chartbg);border:1px solid var(--line);border-radius:10px}
+figcaption{font-size:13px;color:var(--muted);margin-top:6px}
+.shots{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:18px;margin:18px 0}
+.shots figure{margin:0;min-width:0}
+.shots img{display:block;width:100%;height:auto;border:1px solid var(--line);border-radius:12px;background:var(--surface)}
+</style>
+<main>
+<header><div class="eyebrow">Monday Morning Crew · 5 December 2026</div><h1>Independent audit of the V2 engines, simulation lab and app</h1></header>
+<p>5 December 2026. Code audited: branch <code>v2-integration</code> at commit <code>5018136</code> (application code identical to <code>3edc875</code>, which is also what the live app runs since today's merge). Engine versions: rating candidate <code>acr-ts-2.0-candidate.1</code> (sigma0 0.5, tau 0.05, sigmaMatch 0.25), Performance Index <code>pi-candidate-0.1</code>, lab generator <code>lab-generator-1.0</code>, app matchmaking limits 20,000 exact / 300 ms.</p>
+<p>Nothing in this audit touched the live app, real league data or the account backup. No rating was published, nothing was deployed and no code or rule was changed. Every finding below is a report, not a fix.</p>
+<h2>1. Verdict</h2>
+<ul>
+<li><strong>Points, standings and the rating arithmetic are correct.</strong> Three independent recounts (24,819 simulated sets, three generated seasons with corrections, and a four-hour session run by hand in the browser with 696 comparisons) found no counting error.</li>
+<li><strong>The live app has six defects that the earlier tests missed.</strong> They were confirmed on the rotation your players use today. The most serious for courtside use: the app refuses every action while the phone is offline, although all data is on the phone.</li>
+<li><strong>The new rotation (V2) is not ready for a real trial.</strong> It has one high-severity defect (a page reload quietly switches its time rules off) and several medium ones that make the app behave differently from the simulation.</li>
+<li><strong>The rating candidate is overconfident, as reported, and the cause is now clearer.</strong> Two settings, not one, are wrong for the simulated players. It must stay hidden.</li>
+<li><strong>The lab report flattered three figures and had two root causes wrong or incomplete.</strong> All five reported problems do reproduce.</li>
+</ul>
+<h2>2. How independent this audit is</h2>
+<p>Three separate auditors worked from the code and the specifications, without access to the builder's reasoning or conclusions. Each wrote its own scripts and recounts. They are, however, the same underlying AI system that built the platform, so this is weaker than an audit by a person or a different tool. The builder then confirmed five of the findings directly in the source code (marked "confirmed in code" below). The rest rests on the auditors' scripts and outputs, which are saved beside this report and can be rerun.</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Audit</th>
+<th>Method</th>
+<th>Detailed findings</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Simulation lab</td>
+<td>Reran all 460 lab runs; recounted every set from raw event traces with separate Python code; own Elo baselines; 8 stress scenarios of 8 sessions (640 sessions each)</td>
+<td><code>lab/FINDINGS.md</code></td>
+</tr>
+<tr>
+<td>Application</td>
+<td>Local build, phone-sized Chromium, simulated clock 09:30 to 14:05; 4 courts, 17 invented players, 22 sets; own ledger; shorter run and a confirmation run on the live rotation</td>
+<td><code>app/FINDINGS.md</code></td>
+</tr>
+<tr>
+<td>Maths and rules</td>
+<td>Rating re-implemented from <code>docs/11</code> before reading the code; adversarial event sequences; brute-force optimiser comparison; 18 planted bugs against the test suite</td>
+<td><code>math/FINDINGS.md</code></td>
+</tr>
+</tbody>
+</table></div>
+<h2>3. Reported lab findings: reproduced or not</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Reported finding</th>
+<th>Reported</th>
+<th>Independent recount</th>
+<th>Result</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Lab is deterministic</td>
+<td>digests committed</td>
+<td>460 of 460 digests identical</td>
+<td>Reproduced</td>
+</tr>
+<tr>
+<td>Hard rule violations</td>
+<td>0</td>
+<td>0 in 24,819 finalized sets</td>
+<td>Reproduced</td>
+</tr>
+<tr>
+<td>Rating worse than score Elo (held-out, log loss)</td>
+<td>0.661 against 0.635</td>
+<td>0.662 against 0.635</td>
+<td>Reproduced</td>
+</tr>
+<tr>
+<td>Rating overconfident (top bin)</td>
+<td>94% predicted, 88% / 79% observed</td>
+<td>86.8% / 78.3%</td>
+<td>Reproduced</td>
+</tr>
+<tr>
+<td>Cause: day-to-day variation missing from the model</td>
+<td>stated as the cause</td>
+<td>second cause found: starting uncertainty is too wide</td>
+<td>Partly reproduced</td>
+</tr>
+<tr>
+<td>Large first-session rating moves</td>
+<td>mean of run maxima 0.92, max 2.3</td>
+<td>0.913, 2.314; about 1.75 times too spread; 31% wrong sign</td>
+<td>Reproduced</td>
+</tr>
+<tr>
+<td>Two-set gap in playing time on V2</td>
+<td>32 of 400 sessions</td>
+<td>32</td>
+<td>Reproduced; stated cause not confirmed</td>
+</tr>
+<tr>
+<td>Same group plays again</td>
+<td>45.7% V2, 38.4% live rotation</td>
+<td>identical</td>
+<td>Reproduced; stated cause (too few players) <strong>not reproduced</strong></td>
+</tr>
+<tr>
+<td>Unused court time at the end on V2</td>
+<td>58 court-minutes; court use 87% against 93%</td>
+<td>58.2; 87.1% against 92.9%</td>
+<td>Reproduced; the 93% is misleading (section 5)</td>
+</tr>
+<tr>
+<td>Blowout sets</td>
+<td>36%</td>
+<td>35.8% / 35.6%</td>
+<td>Reproduced</td>
+</tr>
+<tr>
+<td>Performance Index flags</td>
+<td>9.8%, correlation 0.60</td>
+<td>10.0%, 0.60</td>
+<td>Reproduced</td>
+</tr>
+<tr>
+<td>Shared session title</td>
+<td>2 to 4.5%</td>
+<td>2.8 to 3.8% only after two tie-breaks; 44 to 51% on wins alone</td>
+<td>Misleading as worded</td>
+</tr>
+<tr>
+<td>"No avoidable idle time on V2"</td>
+<td>0.0</td>
+<td>4.4 court-minutes per session; 23 with many early leavers</td>
+<td><strong>Not reproduced</strong></td>
+</tr>
+<tr>
+<td>"Held-out seeds were run once"</td>
+<td>once</td>
+<td>at least two executions; no tuning found</td>
+<td>Not accurate, harmless</td>
+</tr>
+</tbody>
+</table></div>
+<figure class="chart"><img src="img/01_engine_comparison.png" alt="Engine comparison on fairness and court use" loading="lazy"><figcaption>Engine comparison on fairness and court use</figcaption></figure>
+<figure class="chart"><img src="img/04_logloss_by_week.png" alt="Rating candidate against Elo baselines by week" loading="lazy"><figcaption>Rating candidate against Elo baselines by week</figcaption></figure>
+<figure class="chart"><img src="img/05_calibration.png" alt="Calibration of the rating candidate and score Elo" loading="lazy"><figcaption>Calibration of the rating candidate and score Elo</figcaption></figure>
+<figure class="chart"><img src="img/06_first_session_moves.png" alt="First-session rating movements" loading="lazy"><figcaption>First-session rating movements</figcaption></figure>
+<h2>4. Prioritized failure register</h2>
+<p>Priority: <strong>P0</strong> affects the live app now. <strong>P1</strong> must be fixed before any real session with V2 on. <strong>P2</strong> must be fixed before any rating is shown or the official launch. <strong>P3</strong> improves the lab or the documents. "Legacy" is the rotation the live app uses.</p>
+<h3><span class="pri p0">P0</span> in the live app today</h3>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Failure</th>
+<th>Evidence</th>
+<th>Class</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A01</td>
+<td><strong>Offline, every action is refused.</strong> "You are offline. This change was not sent." No banner, nothing queued, nothing recorded after reconnecting. The data lives on the phone, so there is no reason to refuse.</td>
+<td>Tested on legacy and V2; confirmed in code (<code>src/web/api.ts:76</code>)</td>
+<td>Defect</td>
+</tr>
+<tr>
+<td>A02</td>
+<td><strong>A double tap on Reserve starts the set.</strong> The Start button appears where Reserve was.</td>
+<td>Tested on legacy and V2</td>
+<td>Defect (interaction)</td>
+</tr>
+<tr>
+<td>A03</td>
+<td><strong>A second correction of the same set is refused</strong> ("request key was already used") until the match is selected again.</td>
+<td>Tested on legacy and V2</td>
+<td>Defect</td>
+</tr>
+<tr>
+<td>A04</td>
+<td><strong>Player page overflows sideways.</strong> A long correction reason does not wrap; the page reached 843 px on a 390 px screen and the tab bar left the screen.</td>
+<td>Tested on legacy and V2</td>
+<td>Defect (layout)</td>
+</tr>
+<tr>
+<td>A05</td>
+<td><strong>Refusals look like successes.</strong> Same colour, style and duration as a confirmation.</td>
+<td>Tested on legacy and V2</td>
+<td>Defect (UX)</td>
+</tr>
+<tr>
+<td>A06</td>
+<td><strong>Scores on the player page are shown from team A's side</strong>, giving "Won 5–7" and "Lost 6–3" for team B players.</td>
+<td>Tested on legacy and V2</td>
+<td>Defect (display)</td>
+</tr>
+<tr>
+<td>A07</td>
+<td><strong>An organizer override when reserving a court is not checked against players who are owed a game.</strong> Two owed players reached 3 skips and 60 minutes with 0 sets while four others started a third. The warning does not mention it. The locked rule says overrides must respect protected fairness.</td>
+<td>Reproduced with V2 rules; confirmed in code (<code>src/domain/decide.ts</code>, protection is consulted only for swaps); not run on legacy</td>
+<td>Rule breach; needs an owner decision (section 8)</td>
+</tr>
+</tbody>
+</table></div>
+<h3><span class="pri p1">P1</span> before a real session with V2 on</h3>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Failure</th>
+<th>Evidence</th>
+<th>Class</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>B01</td>
+<td><strong>Reloading the page with V2 on silently adds a "simple time rules" version.</strong> The 2-minute hold stops timing out, the 38-minute cutoff turns into a warning, and the Rules screen contradicts itself.</td>
+<td>Tested; confirmed in code (<code>src/web/local/backend.ts:60-68</code>, a load-time migration that does not exempt V2)</td>
+<td>Defect, high</td>
+</tr>
+<tr>
+<td>B02</td>
+<td><strong>The V2 suggestion changes after a reload or between two tabs with nothing changed.</strong> 2 different proposals in 15 identical calls at 20 players / 4 courts. The first proposal after start-up evaluated a single candidate because the 300 ms budget starts before set-up work.</td>
+<td>Tested in the browser and in the engine</td>
+<td>Defect</td>
+</tr>
+<tr>
+<td>B03</td>
+<td><strong>"Winners stay on" applies only if the suggestion is computed in the exact millisecond the court is released.</strong> The simulation does that every time (200 of 200); one second later it is chance (95 of 200). A live organizer always asks later.</td>
+<td>Tested; confirmed in code (<code>src/domain/v2/ame.ts:333</code>)</td>
+<td>Lab and app differ; "immediate turnover" needs a definition (section 8)</td>
+</tr>
+<tr>
+<td>B04</td>
+<td><strong>Two courts started at the same moment count as two bypasses</strong>, so a waiting player is protected after one round, not two (<code>docs/12.1</code> says one).</td>
+<td>Tested</td>
+<td>Defect, favours the waiting player</td>
+</tr>
+<tr>
+<td>B05</td>
+<td><strong>When the search is cut short the organizer is told nothing.</strong> From 13 players on 3 courts the exact search is replaced by a bounded one; the flag is stored but never shown (<code>docs/11.8</code> says disclose).</td>
+<td>Tested</td>
+<td>Missing disclosure</td>
+</tr>
+<tr>
+<td>B06</td>
+<td><strong>The V2 cutoff is a fixed 38, not connected to the rules setting.</strong> Changing the setting would make proposals and acceptance disagree.</td>
+<td>Confirmed in code (<code>src/domain/v2/fre.ts:43</code>, <code>engine.ts:319</code>)</td>
+<td>Latent defect</td>
+</tr>
+<tr>
+<td>B07</td>
+<td>A joint two-court proposal is re-solved after the first approval and can name a different four.</td>
+<td>Tested</td>
+<td>Defect, low</td>
+</tr>
+<tr>
+<td>B08</td>
+<td>A booking entered as two back-to-back windows triggers the cutoff 38 minutes before the first window ends.</td>
+<td>Tested</td>
+<td>Defect, low</td>
+</tr>
+<tr>
+<td>B09</td>
+<td>Override keeps a winning pair together without recording that it did.</td>
+<td>Tested</td>
+<td>Audit trail gap</td>
+</tr>
+<tr>
+<td>B10</td>
+<td>Misleading wording: Rules page still describes the old picking rule; a withdrawn court is described as "outside its booking"; a player left out because of a planned departure is not explained; trades between running courts are offered but were always refused.</td>
+<td>Tested</td>
+<td>UX</td>
+</tr>
+</tbody>
+</table></div>
+<h3><span class="pri p2">P2</span> before any rating is shown</h3>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Failure</th>
+<th>Evidence</th>
+<th>Class</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>C01</td>
+<td><strong>Rating overconfidence.</strong> Calibration slope 0.52 (1.0 is perfect). It picks winners as often as Elo; only its stated confidence is wrong.</td>
+<td>Recount, own baselines</td>
+<td>Parameter defect (section 6)</td>
+</tr>
+<tr>
+<td>C02</td>
+<td><strong>First-session moves too large.</strong> One 6–2 set between equal players gives 1.18 and 0.85.</td>
+<td>Worked example and recount</td>
+<td>Same cause</td>
+</tr>
+<tr>
+<td>C03</td>
+<td><strong>"Frozen" shadow predictions are recomputed from corrected history.</strong> One late correction changed a session's log loss from 1.056 to 1.667.</td>
+<td>Tested</td>
+<td>Defect (shadow only)</td>
+</tr>
+<tr>
+<td>C04</td>
+<td>A prediction is still returned when the uncertainty matrix is invalid.</td>
+<td>Tested</td>
+<td>Defect, low</td>
+</tr>
+<tr>
+<td>C05</td>
+<td>Session title: on wins alone 44 to 51% of simulated sessions end tied; tie-breaks then favour the tied player with <strong>fewer</strong> sets in 28% of sessions.</td>
+<td>Recount</td>
+<td>Needs an owner decision (section 8)</td>
+</tr>
+</tbody>
+</table></div>
+<h3><span class="pri p3">P3</span> the lab and the documents</h3>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Failure</th>
+<th>Class</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>D01</td>
+<td>"Avoidable idle" counted only players V2 itself calls assignable.</td>
+<td>Metric circular</td>
+</tr>
+<tr>
+<td>D02</td>
+<td>Court use for the live rotation counted sets cut off at the end. On finished sets: 84.9% legacy, 83.9% V2.</td>
+<td>Metric flatters legacy</td>
+</tr>
+<tr>
+<td>D03</td>
+<td>Calibration tables include session 1, where every prediction is 50%.</td>
+<td>Metric flatters the rating</td>
+</tr>
+<tr>
+<td>D04</td>
+<td>Fairness gap leaves out anyone who rested (6.8 of 15.3 attendees remain).</td>
+<td>Metric understated</td>
+</tr>
+<tr>
+<td>D05</td>
+<td>The lab runner swallows refused commands without a trace.</td>
+<td>Harness</td>
+</tr>
+<tr>
+<td>D06</td>
+<td>The lab's search budget never trips; in real time 11 to 16% of V2 runs had a suggestion over 300 ms, which the app would cut short.</td>
+<td>Lab shows the search at its best</td>
+</tr>
+<tr>
+<td>D07</td>
+<td>Failure register F04 cause ("about 15 for 12 places") is wrong; F01 cause is incomplete.</td>
+<td>Register</td>
+</tr>
+<tr>
+<td>D08</td>
+<td>Nine contradictions between documents and code (<code>math/FINDINGS.md</code> section 7), including the parameter registry (1500 ms against 300 ms).</td>
+<td>Documents</td>
+</tr>
+<tr>
+<td>D09</td>
+<td>Tests: of 18 planted bugs, 16 were caught. Reservation expiry has no test. No test covers A07, B02 to B04, B07, B08.</td>
+<td>Test gaps</td>
+</tr>
+</tbody>
+</table></div>
+<h2>5. What is an operational limit and what is a defect</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Observation</th>
+<th>Finding</th>
+<th>Class</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Courts empty in the last 38 minutes on V2</td>
+<td>Cutoffs from 20 to 38 minutes all finish about 15.4 to 15.5 sets per session. A shorter cutoff only turns idle time into unfinished sets.</td>
+<td><strong>Operational.</strong> The time can only be used by something other than a full ranked set.</td>
+</tr>
+<tr>
+<td>V2 looks 6 points worse on court use</td>
+<td>The gap is 1 point once unfinished sets are excluded.</td>
+<td>Metric artefact</td>
+</tr>
+<tr>
+<td>Same group plays again on V2</td>
+<td>With 12 to 14 attending, both rotations repeat 40 to 70% (only two wait). With 20 attending the live rotation falls to 6% and V2 stays at 36 to 40%. Players who come off together share a fairness tier and return as a block.</td>
+<td><strong>Algorithmic consequence of "fairness before quality"</strong>, not a bug. Changing it is an owner decision.</td>
+</tr>
+<tr>
+<td>Two-set gap on V2</td>
+<td>Not removed by a shorter cutoff. Variable set length is the likely cause.</td>
+<td>Cause not established; needs an oracle comparison</td>
+</tr>
+<tr>
+<td>Player with fewer sets left out (8 of 22 assignments in the browser run)</td>
+<td>Most are explained by V2 counting time present (late arrivals, rest) or a planned departure. The screen does not say so.</td>
+<td>Mostly correct behaviour, poorly explained</td>
+</tr>
+<tr>
+<td>Small roster, a court cannot be filled</td>
+<td>159 court-minutes idle per session with 10 or 11 attending; both rotations the same.</td>
+<td>Operational</td>
+</tr>
+</tbody>
+</table></div>
+<figure class="chart"><img src="img/02_idle_over_session.png" alt="Idle court time over the session" loading="lazy"><figcaption>Idle court time over the session</figcaption></figure>
+<figure class="chart"><img src="img/08_cutoff_experiment.png" alt="Cutoff experiment" loading="lazy"><figcaption>Cutoff experiment</figcaption></figure>
+<figure class="chart"><img src="img/03_repetition_by_attendance.png" alt="Repetition by attendance" loading="lazy"><figcaption>Repetition by attendance</figcaption></figure>
+<figure class="chart"><img src="img/07_eight_session_trends.png" alt="Eight-session trends" loading="lazy"><figcaption>Eight-session trends</figcaption></figure>
+<p>Over eight sessions, fairness, idle time and within-session repetition stay flat. Rating overconfidence persists (slope 0.56 to 0.73). Only season-long partner repetition grows, to 79% (V2) and 88% (legacy) by session 8; with 18 players that is arithmetic.</p>
+<h2>6. Root causes</h2>
+<p><strong>Rating overconfidence and large early moves (C01, C02).</strong> Two settings, both in <code>src/domain/v2/acr.ts:37-39</code>. The starting uncertainty (sigma0 0.5) is wider than the spread of the simulated players (0.35), so one set gets 67% of the weight against the starting value. The match-noise setting (0.25) is below the noise actually present, and one day's sets are treated as independent evidence. The lab's own experiment changed only the second setting.</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Settings</th>
+<th>Log loss, held-out</th>
+<th>Calibration slope</th>
+<th>Largest first move</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Current</td>
+<td>0.668</td>
+<td>0.52</td>
+<td>0.91</td>
+</tr>
+<tr>
+<td>sigma0 0.35</td>
+<td>0.645</td>
+<td>0.66</td>
+<td>0.58</td>
+</tr>
+<tr>
+<td>sigmaMatch 0.6</td>
+<td>0.641</td>
+<td>0.72</td>
+<td>0.79</td>
+</tr>
+<tr>
+<td>Both</td>
+<td>0.634</td>
+<td>0.95</td>
+<td>0.47</td>
+</tr>
+<tr>
+<td>Score Elo</td>
+<td>0.638</td>
+<td>1.02</td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<p>These values fit the made-up players only. They are not a recommendation for real players and nothing was changed.</p>
+<p><strong>Reload defect (B01).</strong> A migration written for leagues that predate the simple time rules runs on every load and treats any season whose latest rules are not in "warn" mode as old. V2 uses "block" mode, so it is converted.</p>
+<p><strong>Offline refusal (A01).</strong> One shared check refuses any command when the browser reports it is offline. It was written for the server version and also runs in the on-device version, which needs no network.</p>
+<p><strong>Unstable suggestion (B02, B05).</strong> The search has a wall-clock budget. What it finds depends on how fast the device is at that moment, and the clock starts before one-off set-up work.</p>
+<p><strong>Winners stay on (B03).</strong> The rule is implemented as "released at exactly this instant". The simulation dispatches at that instant; a person never does.</p>
+<p><strong>Group repetition.</strong> Fairness tiers are coarse (a quarter of a match, 5 minutes) and variety ranks fourth among the matchmaker's aims, so cohorts move through the queue together.</p>
+<h2>7. Application test and user experience</h2>
+<p>The four-hour session covered check-in, late arrivals, rest and return, early departure, a new player mid-session, two courts free at once, approval, override, swaps, three interrupted sets, corrections including a winner flip, a withdrawn court, the cutoff, close, reopen, a void, delete-session safeguards, reload, two tabs and offline. No page errors. No per-player skill rating is displayed anywhere.</p>
+<p>Recount: points, ranks, win rates, sets and court minutes matched the independent ledger in 692 of 696 comparisons. The four differences are waiting minutes for players held on a reservation (a definition difference, not traced in the code).</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Action</th>
+<th>Taps</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Check a player in</td>
+<td>2 (1 with "Check in all")</td>
+</tr>
+<tr>
+<td>Approve a match</td>
+<td>2</td>
+</tr>
+<tr>
+<td>Enter a score</td>
+<td>3</td>
+</tr>
+<tr>
+<td>Override</td>
+<td>4 plus a typed reason</td>
+</tr>
+<tr>
+<td>Correct a score</td>
+<td>about 11, and it leaves the live screen</td>
+</tr>
+</tbody>
+</table></div>
+<div class="shots"><figure class="shot"><img src="img/legacy-confirm-d06-offline-rest-refused.jpg" alt="Offline: a rest is refused, no banner" loading="lazy"><figcaption>Offline: a rest is refused, no banner</figcaption></figure>
+<figure class="shot"><img src="img/legacy-confirm-d05-before-double-tap.jpg" alt="Before the double tap on Reserve" loading="lazy"><figcaption>Before the double tap on Reserve</figcaption></figure>
+<figure class="shot"><img src="img/legacy-confirm-d05-after-double-tap.jpg" alt="After the double tap: the set has started" loading="lazy"><figcaption>After the double tap: the set has started</figcaption></figure>
+<figure class="shot"><img src="img/legacy-confirm-d03-player-page-viewport.jpg" alt="Player page wider than the screen" loading="lazy"><figcaption>Player page wider than the screen</figcaption></figure>
+<figure class="shot"><img src="img/legacy-confirm-d04-second-correction-same-set.jpg" alt="Second correction of the same set refused" loading="lazy"><figcaption>Second correction of the same set refused</figcaption></figure>
+<figure class="shot"><img src="img/probe-v2-hold-timed-before-reload.jpg" alt="V2: hold shows its 2-minute limit before reload" loading="lazy"><figcaption>V2: hold shows its 2-minute limit before reload</figcaption></figure>
+<figure class="shot"><img src="img/probe-v2-hold-not-timed-after-reload.jpg" alt="V2: the same hold is untimed after reload" loading="lazy"><figcaption>V2: the same hold is untimed after reload</figcaption></figure>
+<figure class="shot"><img src="img/v2-13-now-first-suggestion.jpg" alt="V2: first suggestion" loading="lazy"><figcaption>V2: first suggestion</figcaption></figure>
+<figure class="shot"><img src="img/v2-14-now-first-suggestion-why.jpg" alt="V2: the &quot;why&quot; explanation" loading="lazy"><figcaption>V2: the &quot;why&quot; explanation</figcaption></figure>
+<figure class="shot"><img src="img/v2-22-now-two-courts-free-at-once.jpg" alt="V2: two courts free at once" loading="lazy"><figcaption>V2: two courts free at once</figcaption></figure>
+<figure class="shot"><img src="img/v2-27-override-sheet-filled.jpg" alt="Override sheet with reason" loading="lazy"><figcaption>Override sheet with reason</figcaption></figure>
+<figure class="shot"><img src="img/v2-21-players-waiting-queue-v2.jpg" alt="Waiting queue with V2" loading="lazy"><figcaption>Waiting queue with V2</figcaption></figure>
+</div><p>Full-page captures show the fixed bars in the middle of the image; that is a capture artefact. All 127 screenshots are in <code>app/screenshots/</code>.</p>
+<p>UX recommendations, in order:</p>
+<ol>
+<li>Record locally when offline, or show a permanent offline banner (A01).</li>
+<li>Make refusals look different from confirmations and keep them until dismissed (A05).</li>
+<li>Ignore a second tap on Reserve for a moment, or separate the two buttons (A02).</li>
+<li>Put "Correct" on each row of "Finished today" (11 taps today).</li>
+<li>Say on the suggestion card why a player with fewer sets is not in it, and why a court is idle (B10).</li>
+<li>At the last possible start, say that it is the last and how many players will not play again.</li>
+<li>Raise small tap targets (player names 20 px high, Rules radio buttons 24 px) to about 44 px.</li>
+<li>Fix the score orientation and the sideways overflow on player pages (A04, A06).</li>
+<li>Replace jargon on the player page ("Opportunity credit", "Rank-eligible minutes").</li>
+</ol>
+<h2>8. Decisions for the owner</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>#</th>
+<th>Question</th>
+<th>Why it is yours</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>May an organizer override leave out players who are owed a game, with a warning, or must it be refused?</td>
+<td>Locked rule against ADR-005 no. 12 (swaps warn only) and the code (A07)</td>
+</tr>
+<tr>
+<td>2</td>
+<td>What does "immediate turnover" mean for winners staying on: the instant of release, or until that court's next match is approved?</td>
+<td>Locked rule wording; the app and the simulation currently differ (B03)</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Session title when players are level on wins: shared, or tie-breaks? If tie-breaks, should win rate favour the player with fewer sets?</td>
+<td>Locked rule "champion = total victories" against the tie order in <code>docs/05</code> and <code>docs/11</code> (C05)</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Accept V2's group repetition as the price of strict fairness, or allow variety among players with nearly equal waits?</td>
+<td>Follows from "fairness before quality"</td>
+</tr>
+<tr>
+<td>5</td>
+<td>Use the last 38 minutes for a short or unranked format, or accept the idle time?</td>
+<td>Shortening the cutoff does not help (section 5); this replaces the "shorter last set" test approved on 5 December</td>
+</tr>
+<tr>
+<td>6</td>
+<td>Should a cut-short search be disclosed to the organizer?</td>
+<td><code>docs/11.8</code> says yes; the app does not (B05)</td>
+</tr>
+</tbody>
+</table></div>
+<h2>9. Regression test scenarios</h2>
+<ol>
+<li>On-device mode offline: check-in, rest and score are recorded, or a banner is visible and nothing looks accepted.</li>
+<li>Double tap on Reserve: court reserved, not started.</li>
+<li>Two corrections of the same set in one visit both succeed.</li>
+<li>Player page with a 200-character correction reason: page width equals the screen, tab bar visible.</li>
+<li>Player page rows show the player's own games first; a team B winner reads "Won 7–5".</li>
+<li>A refusal is visually distinct from a confirmation and persists.</li>
+<li>V2 on, reserve, reload: rule version count unchanged, hold still expires, Rules text unchanged.</li>
+<li>Same stored state loaded twice and in two tabs: identical V2 suggestion, including the first call after start-up.</li>
+<li>Override that would leave out a protected player: refused or explicitly warned and logged, per decision 1.</li>
+<li>Two courts started at the same timestamp: one bypass counted.</li>
+<li>Winners stay on when the proposal is made 1 second, 30 seconds and 2 minutes after release, per decision 2.</li>
+<li>Rule change of the cutoff to another value: proposals and acceptance agree.</li>
+<li>Search cut short: organizer sees a notice.</li>
+<li>Reservation expiry at exactly 2 minutes: start refused, no fairness debit (no test exists today).</li>
+<li>Frozen prediction: a later correction of an earlier set does not change a stored pre-match prediction.</li>
+<li>Full-session recount: independent ledger equals standings, player pages and CSV exports, with an interrupted set, a void and a winner flip after reopen.</li>
+<li>Lab: avoidable idle counted over everyone present; court use on finished sets; calibration without session 1; refused commands counted.</li>
+</ol>
+<h2>10. Recommended remediation plan</h2>
+<p>Nothing here has been started. Each step that changes the live app needs your approval to deploy.</p>
+<ol>
+<li><strong>Live app (A01 to A06).</strong> Small, contained fixes with the regression tests above. A01 first: it is the one that can lose a morning's scores at a venue with poor signal. Until then: keep the phone online, tap Reserve once, and re-select a match before correcting it a second time.</li>
+<li><strong>Decisions 1 to 3</strong> in section 8, since A07, B03 and C05 depend on them.</li>
+<li><strong>V2 before any trial (B01 to B10).</strong> B01 and B02 first. Then repeat the browser session with V2 on, including reload and two tabs.</li>
+<li><strong>Rating (C01 to C04), shadow only.</strong> Fix frozen predictions. Treat the two settings as a calibration question for real pilot results, not for the simulation.</li>
+<li><strong>Lab (D01 to D07).</strong> Correct the metrics, make the lab dispatch a few seconds after release as a person would, use the app's real search budget, add court loss and unannounced departures, and reissue the lab report and failure register.</li>
+<li><strong>Tests and documents (D08, D09).</strong> Add the missing tests; record the contradictions as ADRs.</li>
+</ol>
+<h2>11. Tests that could not be performed</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Not tested</th>
+<th>Why</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Real iPhone or Android device, real four-hour run</td>
+<td>Only phone emulation in Chromium with a simulated clock was available</td>
+</tr>
+<tr>
+<td>Server version, public link, several organizers, account backup and restore</td>
+<td>Out of bounds for this audit (no external services, no production data)</td>
+</tr>
+<tr>
+<td>Court lost mid-session, unannounced departures, no-shows, an organizer who declines suggestions, in the simulation</td>
+<td>The lab's season runner does not support them; a replacement was not written</td>
+</tr>
+<tr>
+<td>Wall-clock against tick search budget, effect on who plays</td>
+<td>Needs the same replacement</td>
+</tr>
+<tr>
+<td>Optimal-schedule (oracle) comparison for the two-set gap</td>
+<td>Not built</td>
+</tr>
+<tr>
+<td>A07 on the legacy rotation; start after a reservation from another tab, court-withdrawal wording and cross-court trades on legacy</td>
+<td>Not run</td>
+</tr>
+<tr>
+<td>A successful trade between running courts, a completed relocation, venue extra time, coach sets, a multi-session season in the browser</td>
+<td>No feasible case arose or time ran out</td>
+</tr>
+<tr>
+<td>Python reference test suite under pytest; database-backed tests</td>
+<td>pytest not installed in the audit environment; database tests excluded to avoid interfering with parallel runs</td>
+</tr>
+<tr>
+<td>Delete-session in the phone backend, engine-failure fallback paths</td>
+<td>Read, not run, by the maths audit; delete-session safeguards were exercised in the browser</td>
+</tr>
+<tr>
+<td>Matchmaking with real skill inputs</td>
+<td>The app supplies none until a rating is approved</td>
+</tr>
+<tr>
+<td>Screen readers, contrast measurement, other screen widths</td>
+<td>Not attempted</td>
+</tr>
+<tr>
+<td>Recount of the "ideal" diagnostic lab run</td>
+<td>Digests reproduced only</td>
+</tr>
+</tbody>
+</table></div>
+<h2>12. Files</h2>
+<ul>
+<li><code>AUDIT_REPORT.md</code> (this report), <code>report/</code> (page and images)</li>
+<li><code>lab/FINDINGS.md</code>, <code>lab/scripts/</code>, <code>lab/charts/</code> (8 charts with CSVs), <code>lab/tables/</code>; raw reruns (about 550 MB) are kept out of the repository and can be regenerated with the commands in the findings</li>
+<li><code>app/FINDINGS.md</code>, Playwright scripts, ledgers (<code>ledger-*.json</code>, <code>.csv</code>), <code>exports-v2/</code>, <code>screenshots/</code></li>
+<li><code>math/FINDINGS.md</code>, scripts and outputs</li>
+</ul>
+</main>

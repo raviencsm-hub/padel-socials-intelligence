@@ -237,3 +237,25 @@ Dark mode (`v2-55` to `v2-58`, `v2-91` to `v2-93`) and the view-only player view
 ## 10. Files in this folder
 
 `FINDINGS.md`, `lib.mjs`, `session.mjs`, `run-v2.mjs`, `run-legacy.mjs`, `recount.mjs`, `fairness.mjs`, `explore.mjs`, `probe-tabs.mjs`, `probe-history.mjs`, `probe-rules-and-invalid.mjs`, `probe-rules-and-invalid.json`, `ledger-v2.json`, `ledger-v2.csv`, `ledger-legacy.json`, `ledger-legacy.csv`, `recount-v2.json`, `runlog-v2.json`, `runlog-legacy.json`, `tests-v2.json`, `tests-legacy.json`, `scraped-v2.json`, `run-v2.out`, `run-legacy.out`, `build.log`, `exports-v2/`, `screenshots/` (115 files).
+
+## 11. Legacy confirmation run
+
+Added after the first report, at the coordinator's request. Same local build, legacy (default) rotation never switched, 14 invented players, 3 courts, simulated 09:40-10:36, Chromium iPhone 13 emulation. 0 page errors, 0 external requests.
+
+Command: `node legacy-confirm.mjs > legacy-confirm.out` (run twice; the second run changed one score so a team-B pair won). Results: `tests-legacy-confirm.json`. Screenshots: `screenshots/legacy-confirm-*.png`.
+
+This replaces the "inferred" statements in section 3 for D-01 and D-03 to D-08: all are now TESTED on legacy.
+
+| Defect | Occurs on legacy | Tested result | Evidence |
+|---|---|---|---|
+| D-01 reload rewrites rules (control) | No | Rule versions 1 before reload, 1 after reload, 1 at end of run; only "Pilot defaults with simple time rules", mode warn | `tests-legacy-confirm.json` key `d01` |
+| D-03 player page overflow | Yes | Tester 07's page after two corrections: page 843 px wide on a 390 px screen; tab bar top at 1376 px with 664 px visible. Worse than in the V2 run (445-470 px) because the reason was longer: the correction line does not wrap at all, so width grows with the reason text | `legacy-confirm-d03-player-page-viewport.png`, `legacy-confirm-d03-d08-player-page-full.png`, key `d03` |
+| D-04 second correction of same set refused | Yes | First correction saved; second in the same visit: "This request key was already used for a different action."; saved after selecting another match and back | `legacy-confirm-d04-second-correction-same-set.png`, `legacy-confirm-d04-second-correction-after-reselect.png`, key `d04` |
+| D-05 double tap on Reserve starts the set | Yes | Double tap on "Reserve Court 1" gave "Court 1 started. Record the score when the set ends." and court 1 was playing | `legacy-confirm-d05-before-double-tap.png`, `legacy-confirm-d05-after-double-tap.png`, key `d05` |
+| D-06 offline actions refused, no banner | Yes | Rest and Confirm result both: "You are offline. This change was not sent."; no banner text on the Now tab; 0 events written offline and 0 after reconnecting | `legacy-confirm-d06-offline-now-tab-no-banner.png`, `legacy-confirm-d06-offline-rest-refused.png`, `legacy-confirm-d06-offline-score-refused.png`, key `d06` |
+| D-07 refusals styled as successes | Yes | Success toast ("Tester 13 is resting (no penalty).") and refusal toast have the same class (`toast`), background rgb(16, 21, 18), text colour and role `status`. The correction refusal in D-04 is styled the same | `legacy-confirm-d07-success-toast-online.png` against `legacy-confirm-d06-offline-rest-refused.png`, key `d07` |
+| D-08 score shown from team A's side | Yes | Team-B players: Tester 12 "Won 5-7", Tester 04 "Lost 6-3", Tester 07 "Lost 7-5" | key `d08`; `legacy-confirm-d08-team-b-player-page-full.png` shows Tester 04's "Lost 6-3" row (the "Won 5-7" row is recorded as text only) |
+
+Not repeated on legacy in this run: D-09, D-11(b) court-withdrawal wording, D-12. Those remain untested on legacy.
+
+Reproduction steps on legacy are the same as in section 3 for each defect, without the V2 switch.

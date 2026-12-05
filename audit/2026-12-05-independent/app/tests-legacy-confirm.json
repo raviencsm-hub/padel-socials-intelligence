@@ -1,0 +1,233 @@
+{
+ "tests": {
+  "d01": {
+   "before": {
+    "count": 1,
+    "engine": [
+     "legacy"
+    ],
+    "reasons": [
+     "Pilot defaults with simple time rules"
+    ],
+    "bufferMode": "warn"
+   },
+   "afterReload": {
+    "count": 1,
+    "engine": [
+     "legacy"
+    ],
+    "reasons": [
+     "Pilot defaults with simple time rules"
+    ],
+    "bufferMode": "warn"
+   },
+   "end": {
+    "count": 1,
+    "engine": [
+     "legacy"
+    ],
+    "reasons": [
+     "Pilot defaults with simple time rules"
+    ],
+    "bufferMode": "warn"
+   }
+  },
+  "d05": {
+   "toast": {
+    "text": "Court 1 started. Record the score when the set ends.",
+    "cls": "toast ",
+    "bg": "rgb(16, 21, 18)",
+    "color": "rgb(244, 245, 240)",
+    "role": "status"
+   },
+   "startedBySecondTap": true,
+   "playingCourts": [
+    1
+   ],
+   "leadCourt": 1
+  },
+  "running": [
+   {
+    "court": 1,
+    "a": [
+     "Tester 01",
+     "Tester 02"
+    ],
+    "b": [
+     "Tester 04",
+     "Tester 03"
+    ]
+   },
+   {
+    "court": 2,
+    "a": [
+     "Tester 08",
+     "Tester 06"
+    ],
+    "b": [
+     "Tester 07",
+     "Tester 05"
+    ]
+   },
+   {
+    "court": 3,
+    "a": [
+     "Tester 11",
+     "Tester 09"
+    ],
+    "b": [
+     "Tester 12",
+     "Tester 10"
+    ]
+   }
+  ],
+  "waiting": [
+   "Tester 13",
+   "Tester 14"
+  ],
+  "d06": {
+   "onLine": false,
+   "banner": null,
+   "restToast": {
+    "text": "You are offline. This change was not sent.",
+    "cls": "toast ",
+    "bg": "rgb(16, 21, 18)",
+    "color": "rgb(244, 245, 240)",
+    "role": "status"
+   },
+   "resultToast": {
+    "text": "You are offline. This change was not sent.",
+    "cls": "toast ",
+    "bg": "rgb(16, 21, 18)",
+    "color": "rgb(244, 245, 240)",
+    "role": "status"
+   },
+   "eventsWrittenOffline": 0,
+   "eventsAfterOnline": 0
+  },
+  "d07": {
+   "success": {
+    "text": "Tester 13 is resting (no penalty).",
+    "cls": "toast ",
+    "bg": "rgb(16, 21, 18)",
+    "color": "rgb(244, 245, 240)",
+    "role": "status"
+   },
+   "refusal": {
+    "text": "You are offline. This change was not sent.",
+    "cls": "toast ",
+    "bg": "rgb(16, 21, 18)",
+    "color": "rgb(244, 245, 240)",
+    "role": "status"
+   },
+   "sameClass": true,
+   "sameBackground": true,
+   "sameColor": true
+  },
+  "finish0": "Set recorded.",
+  "finish1": "Set recorded.",
+  "finish2": "Set recorded.",
+  "d04": {
+   "first": {
+    "previewToast": null,
+    "committed": {
+     "text": "Correction saved. Balances and standings were rebuilt by replay.",
+     "cls": "toast ",
+     "bg": "rgb(16, 21, 18)",
+     "color": "rgb(244, 245, 240)",
+     "role": "status"
+    }
+   },
+   "secondSameVisit": {
+    "previewToast": null,
+    "committed": {
+     "text": "This request key was already used for a different action.",
+     "cls": "toast ",
+     "bg": "rgb(16, 21, 18)",
+     "color": "rgb(244, 245, 240)",
+     "role": "status"
+    }
+   },
+   "afterReselect": {
+    "previewToast": null,
+    "committed": {
+     "text": "Correction saved. Balances and standings were rebuilt by replay.",
+     "cls": "toast ",
+     "bg": "rgb(16, 21, 18)",
+     "color": "rgb(244, 245, 240)",
+     "role": "status"
+    }
+   }
+  },
+  "d03": {
+   "scrollW": 843,
+   "clientW": 390,
+   "innerW": 843,
+   "tabbarTop": 1376,
+   "tabbarBottom": 1436,
+   "visibleH": 664,
+   "wide": [
+    "LI right=843 \"Result corrected to 6–4: audit: wrong team recorded as winne\"",
+    "SPAN right=843 \"Result corrected to 6–4: audit: wrong team recorded as winne\"",
+    "STRONG right=843 \"Result corrected to 6–4: audit: wrong team recorded as winne\"",
+    "LI right=843 \"Result corrected to 7–5: audit: second correction of the sam\"",
+    "SPAN right=843 \"Result corrected to 7–5: audit: second correction of the sam\"",
+    "STRONG right=843 \"Result corrected to 7–5: audit: second correction of the sam\""
+   ],
+   "player": "Tester 07"
+  },
+  "d08": {
+   "Tester 07": [
+    "Lost 7–5 | Court 2 · 10:00 · with Tester 05 vs Tester 08 & Tester 06",
+    "Result corrected to 6–4: audit: wrong team recorded as winner, the organizer misread the card courtside | Mon, 7 Dec 2026 10:36",
+    "Result corrected to 7–5: audit: second correction of the same set (after re-selecting) | Mon, 7 Dec 2026 10:36"
+   ],
+   "ledger": [
+    {
+     "a": [
+      "Tester 01",
+      "Tester 02"
+     ],
+     "b": [
+      "Tester 04",
+      "Tester 03"
+     ]
+    },
+    {
+     "a": [
+      "Tester 08",
+      "Tester 06"
+     ],
+     "b": [
+      "Tester 07",
+      "Tester 05"
+     ]
+    },
+    {
+     "a": [
+      "Tester 11",
+      "Tester 09"
+     ],
+     "b": [
+      "Tester 12",
+      "Tester 10"
+     ]
+    }
+   ],
+   "finalScores": {
+    "set1": "6-3",
+    "set2": "corrected",
+    "set3": "5-7 (team B won)"
+   },
+   "Tester 04": [
+    "Lost 6–3 | Court 1 · 10:00 · with Tester 03 vs Tester 01 & Tester 02"
+   ],
+   "Tester 12": [
+    "Won 5–7 | Court 3 · 10:00 · with Tester 10 vs Tester 11 & Tester 09"
+   ]
+  }
+ },
+ "errors": [],
+ "consoleErrors": [],
+ "external": []
+}
