@@ -28,7 +28,11 @@
     "audit:account": "node scripts/audit-account.mjs",
     "tokens": "node scripts/build-tokens.mjs",
     "tokens:check": "node scripts/build-tokens.mjs --check",
-    "check:isolation": "node scripts/check-isolation.mjs"
+    "check:isolation": "node scripts/check-isolation.mjs",
+    "lab:smoke": "tsx lab/run.ts --set smoke --runs 6 --out lab/runs/smoke",
+    "lab:dev": "tsx lab/run.ts --set dev --runs 100",
+    "lab:report": "tsx lab/report.ts",
+    "test:lab": "vitest run tests/lab"
   },
   "dependencies": {
     "@fontsource-variable/inter": "^5.3.0",

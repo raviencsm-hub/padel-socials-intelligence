@@ -13,3 +13,11 @@ padel-socials-intelligence/
 
 __pycache__/
 *.pyc
+
+# Simulation lab: raw per-run output is regenerated from the seed manifest
+lab/runs/*/runs.jsonl
+lab/runs/*/traces/
+lab/runs/*/trajectories.csv
+lab/runs/*/failures.csv
+lab/runs/replay-*/
+lab/runs/smoke/

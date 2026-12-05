@@ -3,7 +3,7 @@
 // production recommender, durations sampled only AFTER dispatch, boundaries.
 // Used by capacity forecasts and by the seeded stress simulations.
 
-import { decide, recommend, type Command, type NewEvent } from './decide';
+import { decide, recommend, type Command, type NewEvent, type Recommendations } from './decide';
 import { SessionEngine } from './engine';
 import { lognormal, type Rng } from './rng';
 import { MINUTE, type CourtNo, type DomainEvent, type Instant, type MatchId, type PlayerId, type SetScore, type Teams } from './types';
@@ -28,6 +28,13 @@ export interface TrajectoryOptions {
   outcome: (teams: Teams, rng: Rng) => SetScore;
   form?: Record<PlayerId, { w: number; m: number }>;
   surpriseLoss?: { at: Instant; courts: CourtNo[] } | null;
+  /**
+   * Simulation lab: decide a ranked set's score and its length together when it starts (so that length can
+   * depend on the score). When given, it replaces `outcome` and the duration model for ranked sets.
+   */
+  planSet?: (teams: Teams, rng: Rng, startedAt: Instant, matchId: MatchId) => { score: SetScore; minutes: number };
+  /** Called with every set of recommendations before any of it is approved, and how long it took to compute. */
+  onDispatch?: (recs: Recommendations, t: Instant, eng: SessionEngine, computeMs: number) => void;
   /** Called for every event appended (simulation event logs). */
   onEvent?: (e: DomainEvent) => void;
   /** Called after each dispatch decision (stress-test assertions). */
@@ -81,6 +88,7 @@ export function runTrajectory(eng: SessionEngine, plan: PlanPlayer[], opt: Traje
   const res: TrajectoryResult = { rankedCompleted: 0, coachCompleted: 0, interrupted: 0, starts: 0, sameBandStarts: 0, repeatPartnerStarts: 0, perPlayer: {}, completedDurations: [] };
   const form: Record<PlayerId, { w: number; m: number }> = structuredClone(opt.form ?? {});
   const finishAt = new Map<MatchId, Instant>();
+  const planned = new Map<MatchId, SetScore>();
   const scale = opt.durationScale ?? 1;
   const sampleDuration = () => lognormal(r, opt.durationMedian, opt.durationLogSd) * scale;
 
@@ -142,7 +150,9 @@ export function runTrajectory(eng: SessionEngine, plan: PlanPlayer[], opt: Traje
 
   const dispatch = (t: Instant) => {
     for (let guard = 0; guard < 6; guard++) {
+      const c0 = opt.onDispatch ? performance.now() : 0;
       const recs = recommend(eng, t, form);
+      opt.onDispatch?.(recs, t, eng, performance.now() - c0);
       if (!recs.proposals.length) return;
       let progressed = false;
       for (const p of recs.proposals) {
@@ -171,7 +181,10 @@ export function runTrajectory(eng: SessionEngine, plan: PlanPlayer[], opt: Traje
       run({ type: 'cancel', matchId, reason: 'Could not start' }, t);
       return;
     }
-    scheduleEnd(matchId, t, sampleDuration()); // duration drawn only after dispatch
+    const m = eng.state.matches[matchId];
+    const plan = opt.planSet && m.kind === 'ranked' && m.teams ? opt.planSet(m.teams, r, t, matchId) : null;
+    if (plan) planned.set(matchId, plan.score);
+    scheduleEnd(matchId, t, plan ? plan.minutes : sampleDuration()); // duration drawn only after dispatch
   };
 
   const afterMatch = (players: PlayerId[], t: Instant) => {
@@ -198,7 +211,7 @@ export function runTrajectory(eng: SessionEngine, plan: PlanPlayer[], opt: Traje
         case 'finish': {
           const m = eng.state.matches[it.id!];
           if (!m || m.status !== 'in_progress') break;
-          const score = m.kind === 'ranked' && m.teams ? opt.outcome(m.teams, r) : null;
+          const score = m.kind === 'ranked' && m.teams ? (planned.get(m.id) ?? opt.outcome(m.teams, r)) : null;
           if (!run({ type: 'complete', matchId: m.id, score }, t)) break;
           if (m.kind === 'ranked') {
             if (m.completion !== 'overrun') {

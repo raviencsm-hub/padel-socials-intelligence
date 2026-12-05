@@ -110,6 +110,14 @@ export function pairHistory(eng: SessionEngine, now: Instant): History {
   return h;
 }
 
+// The lab replaces the wall-clock search budget with a count of clock readings, so that a simulated run is
+// reproducible from its seed. The app never calls this.
+let runtime: { params: AmeParams; clock?: () => number } = { params: APP_AME_PARAMS };
+export function configureAmeRuntime(next: { params?: AmeParams; clock?: () => number } | null): void {
+  runtime = next ? { params: next.params ?? APP_AME_PARAMS, clock: next.clock } : { params: APP_AME_PARAMS };
+  memo = null;
+}
+
 // One proposal is kept per session state, so repeated reads of the live screen do not repeat the search.
 let memo: { key: string; prop: AmeProposal } | null = null;
 
@@ -124,7 +132,7 @@ export function ameProposal(eng: SessionEngine, fre: FreSession, now: Instant): 
     const order = fre.priorityOrder(now);
     const key = [eng.state.sessionId, eng.state.lastSeq, fre.startableCourts(now).join(','), order.map((q) => `${q}:${fre.fairnessTier(q, now).join('/')}`).join(','), eng.priorPairs.length].join('#');
     if (memo?.key === key) return memo.prop;
-    const prop = propose(fre, now, NO_SKILLS, pairHistory(eng, now), APP_AME_PARAMS);
+    const prop = propose(fre, now, NO_SKILLS, pairHistory(eng, now), runtime.params, null, runtime.clock);
     memo = { key, prop };
     return prop;
   } catch {
