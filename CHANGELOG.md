@@ -2,7 +2,7 @@
 
 Dates are Manila time. "Live" means deployed from `main`. "Branch" means on `v2-integration`, tested, not deployed.
 
-## Branch `v2-integration` (not live)
+## Branch `v2-integration` (merged to `main` and published 5 Dec 2026 at `3edc875`; V2 rotation off by default)
 
 ### Milestone 01: Fair Rotation Engine V2
 - TypeScript port of the reference engine with exact fractions; identical to the Python reference on 40 scripted sessions (1,890 steps).
