@@ -52,7 +52,7 @@ const manifest = {
   command: `npx tsx lab/run.ts ${argv.join(' ')}`,
   commit: git('git rev-parse HEAD'),
   branch: git('git rev-parse --abbrev-ref HEAD'),
-  uncommittedChanges: git('git status --porcelain') !== '',
+  codeHasUncommittedChanges: git('git status --porcelain --untracked-files=no -- src lab reference-engine fixtures package.json') !== '',
   node: process.version,
   seedSet: set,
   seeds: { first: seeds[0], count: seeds.length, rule: 'seed = first + run index' },
